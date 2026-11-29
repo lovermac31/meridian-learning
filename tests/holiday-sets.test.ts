@@ -13,7 +13,7 @@ import {
 } from '../src/config/holidaySets';
 import { PRODUCTS } from '../src/i18n/content/products';
 import { holidayPageSeo, holidaySetComponents, holidaySetText } from '../src/i18n/content/holidaySets';
-import { HOLIDAY_OFFERS, PAID_OFFERS, buyCta, canonicalPaymentMemo, paidOffer, paymentHref, paymentQrUrl } from '../src/config/payment';
+import { HOLIDAY_OFFERS, MOCK_REPORT_OFFER, PAID_OFFERS, buyCta, canonicalPaymentMemo, paidOffer, paymentHref, paymentQrUrl } from '../src/config/payment';
 import { payStatusSource } from '../src/lib/payStatus';
 import { createHolidaySetJsonLd } from '../src/lib/structuredData';
 import { holidaySetPaypalHref } from '../src/lib/holidaySetLinks';
@@ -72,7 +72,7 @@ test('the sets change no existing product, price or id, and are not products', (
     assert.match(set.prefix, /^PR[A-Z0-9]{2}$/);
   }
   // Every payment prefix (products, Story Club, Baseline, 1-to-1, Live Check, the two sets) is unique.
-  const all = [...PAID_OFFERS.map((o) => o.prefix), ...HOLIDAY_OFFERS.map((o) => o.prefix), 'LC'];
+  const all = [...PAID_OFFERS.map((o) => o.prefix), ...HOLIDAY_OFFERS.map((o) => o.prefix), 'LC', MOCK_REPORT_OFFER.prefix];
   assert.equal(new Set(all).size, all.length, 'every payment prefix is unique');
   // The six items keep their approved usual prices.
   const prices: Record<string, number> = { 'parent-pack-l1': 249_000, 'holiday-reading-challenge': 149_000, 'word-fossil-flashcards-l1': 190_000, 'teacher-pack-l1': 690_000, 'thinking-cycle-set': 490_000, 'reasoning-assessment-kit': 390_000 };

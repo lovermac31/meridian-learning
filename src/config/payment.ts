@@ -83,12 +83,23 @@ export const LIVE_CHECK_OFFER = {
   title: { en: { title: '30-minute Live Speaking Check' }, vi: { title: 'Kiểm tra Nói trực tiếp 30 phút' } },
 } as const;
 export const LIVE_CHECK_PATH = '/live-speaking-check';
+// IELTS Mock Tests: Full Report pass (jurassicielts.com mock exams, Jay's price decision 28 Nov 2026: 237.000₫). Unlisted like the Live Check:
+// not a PRODUCTS entry (no card, no sitemap URL, no llms catalogue line, no Product JSON-LD). Prefix 'PR1L' is the next free one: PR03-PR1D are
+// products, PR1E/PR1F the holiday sets, PR1G-PR1K the draft starters tests. (PR0M is the Reasoning Assessment Kit's, so it must NOT be used.)
+// The jurassicielts.com mock-exam function redeems a confirmed PR1L code; the AI Speaking app's offer table (mvp/lib/je-pay-codes.ts) must carry
+// the same prefix and amount in the same release, or its status check answers unknown_code and the buyer is never unlocked.
+export const MOCK_REPORT_OFFER = {
+  id: 'ielts-mock-report',
+  amount: 237_000,
+  prefix: 'PR1L',
+  title: { en: { title: 'IELTS Mock Tests: Full Report pass' }, vi: { title: 'Bài thi thử IELTS: gói Báo cáo đầy đủ' } },
+} as const;
 // Holiday sets (28 Nov to 6 Dec 2026, Jay 25 Nov 2026): two dated bundles. Like the Live Check they are NOT PRODUCTS entries, so
 // they never reach the sitemap, the llms catalogue, the Product JSON-LD or the price lists. Their amount is the sale price;
 // the window itself is enforced by src/config/holidaySets.ts (the page after load, api/sample-pack.ts on the server).
 export const HOLIDAY_OFFERS = HOLIDAY_SETS.map(set => ({ id: set.id, amount: set.saleVnd, prefix: set.prefix, title: HOLIDAY_OFFER_TITLES[set.id] }));
 type OfferLike = { id: string; amount: number; prefix: string; title: Record<'en' | 'vi', { title: string }> };
-export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
+export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : id === MOCK_REPORT_OFFER.id ? MOCK_REPORT_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
 export const paymentHref = (id: string, locale: Locale) => id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
 export const paymentAmount = (amount: number, locale: Locale) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US').format(amount)}₫`;
 export const reserveCta = (locale: Locale) => locale === 'vi' ? 'Đặt chỗ Story Club' : 'Reserve Story Club';
@@ -111,7 +122,7 @@ export function paymentQrUrl(amount: number, memo: string, config = BANK_CONFIG)
 export function canonicalPaymentMemo(content: unknown): string | null {
   if (typeof content !== 'string' || content.length > 2000) return null;
   // Set prefixes are recognised even after the window: a late transfer must still read as a set payment (manual review).
-  const prefixes = [...PAID_OFFERS.map(offer => offer.prefix), ...HOLIDAY_OFFERS.map(offer => offer.prefix), LIVE_CHECK_OFFER.prefix].join('|');
+  const prefixes = [...PAID_OFFERS.map(offer => offer.prefix), ...HOLIDAY_OFFERS.map(offer => offer.prefix), LIVE_CHECK_OFFER.prefix, MOCK_REPORT_OFFER.prefix].join('|');
   const match = new RegExp(`(?:^|[^A-Z0-9])(${prefixes})[-\\s]?([A-Z0-9]{6})(?![A-Z0-9])`, 'i').exec(content);
   return match ? `${match[1].toUpperCase()}-${match[2].toUpperCase()}` : null;
 }

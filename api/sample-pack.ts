@@ -76,6 +76,8 @@ const PRODUCT_MAP: Record<string, { prefix: string; amount: number }> = {
   'thinking-expeditions-l2': { prefix: 'PR1D', amount: 190000 },
   // Unlisted 30-minute Live Speaking Check (mirrors LIVE_CHECK_OFFER in src/config/payment.ts).
   'live-speaking-check': { prefix: 'LC', amount: 250000 },
+  // Unlisted IELTS Mock Tests Full Report pass (mirrors MOCK_REPORT_OFFER in src/config/payment.ts; 237.000₫, Jay 28 Nov 2026).
+  'ielts-mock-report': { prefix: 'PR1L', amount: 237000 },
   // Holiday sets (28 Nov to 6 Dec 2026, Jay 25 Nov 2026): the sale price. src/config/holidaySets.ts is pure and import-safe here;
   // holidaySetClosedAt() below refuses a payment code or an order outside the window, so the price cannot outlive it.
   ...Object.fromEntries(HOLIDAY_SETS.map((set) => [set.id, { prefix: set.prefix, amount: set.saleVnd }])),
