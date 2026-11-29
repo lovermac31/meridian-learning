@@ -1191,6 +1191,76 @@
       "permanent": true
     },
     {
+      "source": "/solutions",
+      "destination": "https://jurassicielts.com/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/",
+      "destination": "https://jurassicielts.com/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/solutions",
+      "destination": "https://jurassicielts.com/vi/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/solutions/",
+      "destination": "https://jurassicielts.com/vi/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/baseline",
+      "destination": "https://jurassicielts.com/solutions/speaking-baseline/",
+      "permanent": true
+    },
+    {
+      "source": "/baseline/",
+      "destination": "https://jurassicielts.com/solutions/speaking-baseline/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/sample",
+      "destination": "https://jurassicielts.com/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/sample/",
+      "destination": "https://jurassicielts.com/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/practice",
+      "destination": "https://jurassicielts.com/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/writing/practice/",
+      "destination": "https://jurassicielts.com/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/writing/sample",
+      "destination": "https://jurassicielts.com/vi/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/writing/sample/",
+      "destination": "https://jurassicielts.com/vi/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/exam",
+      "destination": "https://jurassicielts.com/ai-speaking/vi/exam",
+      "permanent": true
+    },
+    {
+      "source": "/vi/exam/",
+      "destination": "https://jurassicielts.com/ai-speaking/vi/exam",
+      "permanent": true
+    },
+    {
       "source": "/ai-speaking/writing/:page(buy|photo){/}?",
       "destination": "https://jurassicielts.com/ai-speaking/writing",
       "permanent": true
