@@ -565,6 +565,15 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     canonicalPath: '/plans-pricing-access',
     shouldIndex: false,
   },
+  // Unlisted school demo request (Ali's Pakistan schools trip, drafted 29 Nov 2026): reached from a printed QR code or a
+  // partner's link only. noindex, no canonical or alternates, out of the sitemap, no price anywhere in the page.
+  '/schools/demo-request': {
+    title: 'Request a school demo | Jurassic English™',
+    description:
+      'Request a demonstration of the Jurassic English coursebooks and phonics books for your school.',
+    canonicalPath: '/schools/demo-request',
+    shouldIndex: false,
+  },
   '/live-speaking-check': {
     title: 'Live Speaking Check, 30 Min, 250.000₫ | Jurassic English™',
     description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250.000₫; counts toward the Baseline if you book within 14 days.',

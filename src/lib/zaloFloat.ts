@@ -40,6 +40,8 @@ export function isZaloFloatHidden(pathname: string, search = '') {
   const path = stripLocale(pathname);
   if (path === '/story-club/reserve') return true;
   if (path.startsWith('/products/') && new URLSearchParams(search).get('checkout') === '1') return true;
+  // The unlisted school demo request page is for schools outside Vietnam: one form, no Vietnamese chat button.
+  if (path === '/schools/demo-request') return true;
   if (path === '/internal' || path.startsWith('/internal/')) return true;
   if (path === '/external' || path.startsWith('/external/')) return true;
   return false;

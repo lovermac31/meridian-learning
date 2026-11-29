@@ -1,0 +1,2 @@
+visit_id,visit_date,country,region,city,school_name,school_type,contact_role,contact_channel,students_estimate,grade_levels,products_shown,demo_given,sample_left,outcome,next_step,next_step_date,referrer_code,demo_request_submission_id,notes
+EXAMPLE-0001,2027-01-05,Examplestan,Example Province,Exampleville,Example Grammar School (synthetic row: delete),private_single_campus,principal,whatsapp,400,nursery_prep;grade_1_2,coursebooks;teacher_kit,yes,pdf_excerpt,interested,send quote,2027-01-12,ALI-EX1,,Synthetic example row. Delete before use.

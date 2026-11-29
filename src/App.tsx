@@ -86,6 +86,9 @@ const LegalPage = lazy(() =>
 const PlansPricingAccessPage = lazy(() =>
   import('./components/PlansPricingAccessPage').then(m => ({ default: m.PlansPricingAccessPage }))
 );
+const SchoolDemoRequestPage = lazy(() =>
+  import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
+);
 const LiveSpeakingCheckPage = lazy(() =>
   import('./components/LiveSpeakingCheckPage').then(m => ({ default: m.LiveSpeakingCheckPage }))
 );
@@ -217,6 +220,7 @@ function App() {
   const isInsightsView = routePathname === '/insights' || routePathname.startsWith('/insights/') || routePathname === '/about/nathaniel-jay-adams' || isInternationalMarketPath(routePathname);
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
   const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
+  const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
   const isInternalPilotRequestsView = routePathname === '/internal/pilot-requests';
   // `/pilot/<id>` — a single non-empty segment after /pilot/. Matches the
@@ -272,6 +276,7 @@ function App() {
     isCompaniesView ||
     isPlansPricingAccessView ||
     isLiveSpeakingCheckView ||
+    isSchoolDemoRequestView ||
     isExternalPilotPortalView ||
     isInternalPilotRequestsView ||
     isPilotHoldingView ||
@@ -296,7 +301,7 @@ function App() {
     isLegalView;
   // The unlisted centre-licence page (shared in Zalo) has one call to action, so it renders without the site
   // header, footer and contact launcher, like the internal operator page.
-  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isZhPreviewView;
+  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isSchoolDemoRequestView || isZhPreviewView;
   const isUnknownRouteView = !isSubpageView && routePathname !== '/';
   const isHomeView = !isSubpageView && !isUnknownRouteView;
 
@@ -590,6 +595,8 @@ function App() {
         />
       ) : isPlansPricingAccessView ? (
         <PlansPricingAccessPage onBack={() => navigateTo('/')} />
+      ) : isSchoolDemoRequestView ? (
+        <SchoolDemoRequestPage />
       ) : isLiveSpeakingCheckView ? (
         <LiveSpeakingCheckPage />
       ) : isExternalPilotPortalView ? (
