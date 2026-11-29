@@ -135,7 +135,7 @@ Built as a draft pull request. Not merged, not deployed, no migration applied, n
 
 ## 7. Questions for Ali and Uzma (everything here is UNKNOWN)
 
-I state no fact about Pakistani payment systems, regulations or school procurement. Please get answers in the words of someone who has done it.
+I state no fact about Pakistani payment systems, regulations or school procurement. Please get answers in the words of someone who has done it. These questions, plus Ali's needs and terms wishes, are built as an intake package in `onboarding/` (a 13-question quick round, a 47-question form, a text version and a decision map). Drafted, not sent.
 
 **Money and paperwork**
 1. How do private schools there normally pay a supplier abroad? Bank transfer, card, PayPal, a local agent paying on their behalf, cash on delivery from a local party? Which of these have you personally seen work?
