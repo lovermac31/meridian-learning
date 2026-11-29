@@ -170,12 +170,24 @@ I state no fact about Pakistani payment systems, regulations or school procureme
 |---|---|---|
 | D1 | Approve the minimum kit (section 3) as the 1 Jan scope and park Matt's wish list. | **Yes.** |
 | D2 | Phonics Books 1-5 in Ali's kit? The brief says yes; the 24 Nov rule says storybooks only; the 8 Nov audit says rights unresolved; Books 1-2 are on sale. | **Take coursebooks 1A-6B first. Phonics goes into the Pakistan kit only once the lawyer review of one finished Phonics book is recorded, by 18 Dec; otherwise drop it from this trip.** |
-| D3 | Prices. USD chosen; no figures. Show prices on the public site or only on Ali's price sheet? For reference only, not a proposal: at the 14 Oct rate of US$1 = 25,897 VND, 169,000 is about US$6.5, 99,000 about US$3.8 and 338,000 about US$13.1. | **Ali's price sheet only, no public price page. Set figures only after Ali and Uzma say what comparable schools pay (target Fri 11 Dec). Until then the schools page says "ask for a quote".** |
+| D3 | Prices. Jay chose USD as the currency on 29 Nov (typed "USD"); **currency only, no USD figures are set.** Which figures, and where they show: see section 8a. | **Ali's price sheet only, no public price page. Choose the figures after Ali and Uzma say what comparable schools pay (target Fri 11 Dec). Until then the schools page says "ask for a quote".** |
 | D4 | Ali's terms. | **One-page written agreement: a share of cleared school payments only, paid after funds clear, Pakistan only, non-exclusive, to 30 Jun 2027 then review, reviewed by your accountant. Not the Student Academy ladder. I draft it after Ali and Uzma answer Q14-Q16, and nothing goes to Ali before your typed go.** |
 | D5 | Payment path for 1 Jan. | **Manual USD invoice and bank transfer confirmed by you by hand; no school checkout. Switch on PayPal only if Q1 and Q2 show schools prefer it (needs your own L5 login steps).** |
 | D6 | School licence wording. | **Adapt the Centre Licence: one campus, one school year, all that campus's teachers, no resale or upload, "Licensed to ..." footer, teacher kit included. You approve the wording; ask Ali or Uzma whether Pakistan principals expect more.** |
 | D7 | Where the visit log lives. | **A Google Sheet owned by you, shared with Ali and Uzma to edit (works offline in the phone app), with weekly counts copied to Notion. Alternative: a Notion database if Ali is happy to use Notion on the road.** |
 | D8 | Slice 1: review and, when ready, merge and apply the migration. | **Review by Fri 4 Dec. Two separate typed go's from you: one to merge, one to apply the migration. Nothing before.** |
+
+### 8a. D3 detail: USD figure options for Jay (none is set, none is published or hard-coded)
+
+Jay's VND figures (169,000 per half-year book, 99,000 per Phonics book, teacher kit free) are for the Vietnam school deck and are **not converted** anywhere in the kit. What Pakistani schools plausibly pay is **UNKNOWN**: it is the first question to Ali and Uzma (section 7, questions 4 and 9). The options below are arithmetic and reasoning only, at the 14 Oct rate of US$1 = 25,897 VND, and must be tested against their answers before any is chosen. Per student; half-year book = Student Book plus Workbook; a year of A plus B is two half-year books.
+
+| Option | Half-year book | Phonics book | Year A+B | Reasoning | Weakness |
+|---|---|---|---|---|---|
+| **A. Parity** | US$6.50 | US$3.80 | US$13.00 | Straight conversion of the Vietnam price. Simple to explain; no second price list to defend. | Ignores the market it is sold in, and leaves nothing for a partner share, bank charges or print. |
+| **B. Margin for a partner** | US$8 | US$4.50 | US$16 | If a partner share of 20% were agreed (an illustration only; the rate is undecided, D4), Jay keeps about US$6.40 and US$3.60, close to the Vietnam net. Round numbers read well on a price sheet. | If local schools pay less than this, Ali loses sales on price. Needs Ali and Uzma's market view. |
+| **C. List plus volume break** | US$8 list; US$6.50 from a school-size threshold (for example 500 students) | US$4.50 list; US$3.80 at the same threshold | US$16 list | Gives chains and large schools parity pricing and rewards size, while a single small school pays list. Also reduces the cost of many small transfers. | Two prices to explain; the threshold is a guess until Ali and Uzma say how school sizes look. |
+
+Things that change every option and are UNKNOWN: whether the price is for a digital licence the school prints itself or for physical books (printing and shipping would add cost); bank or payment charges on each transfer (fixed charges favour larger orders, so a **minimum order** may be needed); whether teacher kits stay free on small orders; whether the partner's share comes out of this price. **My lean:** B as an internal planning number only, kept off every public page and printed material until Jay's typed go and the Ali and Uzma answers are in; C if their answers show large chains are the main buyers.
 
 ---
 

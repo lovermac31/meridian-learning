@@ -27,7 +27,7 @@ Code for the minimum kit is about 10-12 builder-days; Matt's full wish list is a
 ## Eight decisions, my recommendation first
 1. **Cut line:** minimum kit only, wish list parked. Yes.
 2. **Phonics in the trip kit?** Coursebooks first; Phonics only after the lawyer review of one book is recorded by 18 Dec.
-3. **Prices:** on Ali's price sheet only, none on the public site; set figures by 11 Dec after Ali and Uzma say what schools pay.
+3. **Prices:** USD chosen (currency only). Ali's price sheet only, none public; three figure options in `PLAN.md` 8a (parity about US$6.50 per half-year book, margin-for-partner US$8, or US$8 with a volume break), all untested against the Pakistan market. Choose by 11 Dec after Ali and Uzma answer.
 4. **Ali's terms:** one page, share of cleared school payments only, Pakistan non-exclusive, to 30 Jun 2027, accountant-reviewed.
 5. **Payment:** manual USD invoice and bank transfer; no school checkout.
 6. **School licence:** adapt the Centre Licence (one campus, one year, all that campus's teachers).
