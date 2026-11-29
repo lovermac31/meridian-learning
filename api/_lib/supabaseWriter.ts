@@ -23,6 +23,7 @@
 import type { NormalizedPricingRegistration } from '../../src/lib/pricingRegistrationSchema.js';
 import type { NormalizedGetStartedSubmission } from '../../src/lib/getStartedSchema.js';
 import type { NormalizedStudentAcademyRegistration } from '../../src/lib/studentAcademyRegistrationSchema.js';
+import type { NormalizedSchoolDemoRequest } from '../../src/lib/schoolDemoRequestSchema.js';
 import {
   normaliseBuyerType,
   normaliseMAOI,
@@ -566,4 +567,74 @@ export async function markStudentAcademyRegistrationEmailSent(
       error: String(err),
     });
   }
+}
+
+/**
+ * Persist a school demo request (unlisted page /schools/demo-request, drafted 29 Nov 2026).
+ * Same conventions as the writers above: never throws, never logs the contact's email, phone or message.
+ * The table (je_school_demo_requests) comes from a draft migration that is NOT applied until Jay says so;
+ * until then PostgREST answers 404 and the caller reports storage_unavailable.
+ */
+export async function writeSupabaseSchoolDemoRequest(
+  request: NormalizedSchoolDemoRequest,
+): Promise<SupabaseWriteResult> {
+  const config = resolveConfig();
+  if (!config) return { ok: false, reason: 'not_configured' };
+
+  const row = {
+    submission_id:     request.submissionId,
+    submitted_at:      request.submittedAt,
+    school_name:       request.schoolName,
+    city:              request.city,
+    region:            request.region,
+    country:           request.country,
+    contact_name:      request.contactName,
+    contact_role:      request.contactRole,
+    contact_email:     request.contactEmail,
+    contact_phone:     request.contactPhone,
+    student_count:     request.studentCount,
+    grade_levels:      request.gradeLevels,
+    products_interest: request.productsInterest,
+    message:           request.message,
+    referrer_code:     request.referrerCode,
+    utm_source:        request.utmSource,
+    utm_medium:        request.utmMedium,
+    utm_campaign:      request.utmCampaign,
+    utm_content:       request.utmContent,
+    consent_contact:   request.consentContact,
+    status:            'new',
+  };
+
+  let res: Response;
+  try {
+    res = await fetch(`${config.url}/rest/v1/je_school_demo_requests`, {
+      method:  'POST',
+      headers: supabaseHeaders(config.writeKey),
+      body:    JSON.stringify(row),
+      signal:  AbortSignal.timeout(7_000),
+    });
+  } catch (err) {
+    console.error('[supabase] je_school_demo_requests insert threw (network error)', {
+      submissionId: request.submissionId,
+      error: String(err),
+    });
+    logEvent({ event: 'supabase_write_failed', table: 'je_school_demo_requests', reason: 'network_error', submissionId: request.submissionId });
+    return { ok: false, reason: 'network_error' };
+  }
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '(unreadable)');
+    console.error('[supabase] je_school_demo_requests insert failed', {
+      status:       res.status,
+      submissionId: request.submissionId,
+      response:     errText.slice(0, 300),
+    });
+    logEvent({ event: 'supabase_write_failed', table: 'je_school_demo_requests', status: res.status, reason: `api_${res.status}`, submissionId: request.submissionId });
+    return { ok: false, reason: `api_${res.status}` };
+  }
+
+  const rows = await res.json() as Array<{ id: string }>;
+  const id = rows[0]?.id ?? '';
+  logEvent({ event: 'supabase_write_succeeded', table: 'je_school_demo_requests', reason: 'created', submissionId: request.submissionId });
+  return { ok: true, id, reason: 'created' };
 }
