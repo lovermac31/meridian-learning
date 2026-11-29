@@ -89,6 +89,9 @@ const PlansPricingAccessPage = lazy(() =>
 const SchoolDemoRequestPage = lazy(() =>
   import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
 );
+const MockReportPassPage = lazy(() =>
+  import('./components/MockReportPassPage').then(m => ({ default: m.MockReportPassPage }))
+);
 const LiveSpeakingCheckPage = lazy(() =>
   import('./components/LiveSpeakingCheckPage').then(m => ({ default: m.LiveSpeakingCheckPage }))
 );
@@ -220,6 +223,7 @@ function App() {
   const isInsightsView = routePathname === '/insights' || routePathname.startsWith('/insights/') || routePathname === '/about/nathaniel-jay-adams' || isInternationalMarketPath(routePathname);
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
   const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
+  const isMockReportPassView = routePathname === '/mock-report-pass';
   const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
   const isInternalPilotRequestsView = routePathname === '/internal/pilot-requests';
@@ -276,6 +280,7 @@ function App() {
     isCompaniesView ||
     isPlansPricingAccessView ||
     isLiveSpeakingCheckView ||
+    isMockReportPassView ||
     isSchoolDemoRequestView ||
     isExternalPilotPortalView ||
     isInternalPilotRequestsView ||
@@ -599,6 +604,8 @@ function App() {
         <SchoolDemoRequestPage />
       ) : isLiveSpeakingCheckView ? (
         <LiveSpeakingCheckPage />
+      ) : isMockReportPassView ? (
+        <MockReportPassPage />
       ) : isExternalPilotPortalView ? (
         <ExternalPilotPortalPage
           onBack={() => navigateTo('/')}

@@ -48,6 +48,7 @@ const NON_LOCALIZED_PATHS = new Set([
   '/plans-pricing-access',
   '/schools/demo-request',
   '/live-speaking-check',
+  '/mock-report-pass',
   '/external/pilot',
   '/internal/pilot-requests',
 ]);

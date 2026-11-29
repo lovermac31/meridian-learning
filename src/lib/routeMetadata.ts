@@ -579,6 +579,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250.000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
+  '/mock-report-pass': {
+    title: 'Payment step | Jurassic English™',
+    description: 'Payment step for a jurassicielts.com purchase. This page is not intended for search indexing.',
+    canonicalPath: '/mock-report-pass',
+    shouldIndex: false,
+  },
   '/external/pilot': {
     title: 'External Pilot Resource Portal | Jurassic English™',
     description:

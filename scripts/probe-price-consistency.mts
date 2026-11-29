@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { PRODUCTS } from '../src/i18n/content/products.js';
-import { PAID_OFFERS, paymentQrUrl, LIVE_CHECK_OFFER } from '../src/config/payment.js';
+import { PAID_OFFERS, paymentQrUrl, LIVE_CHECK_OFFER, MOCK_REPORT_OFFER } from '../src/config/payment.js';
 import { createProductJsonLd } from '../src/lib/structuredData.js';
 import { usdFromVnd } from '../src/lib/paypal.js';
 
@@ -47,6 +47,9 @@ for (const p of PRODUCTS.filter((x) => x.live)) {
 const lc = server.get(LIVE_CHECK_OFFER.id);
 if (!lc || lc.amount !== LIVE_CHECK_OFFER.amount) fail(LIVE_CHECK_OFFER.id, `live check ${LIVE_CHECK_OFFER.amount} vs server ${lc?.amount}`);
 else rows.push(`ok ${LIVE_CHECK_OFFER.id.padEnd(30)} ${String(lc.amount).padStart(9)} VND`);
+const mock = server.get(MOCK_REPORT_OFFER.id);
+if (!mock || mock.amount !== MOCK_REPORT_OFFER.amount || mock.prefix !== MOCK_REPORT_OFFER.prefix) fail(MOCK_REPORT_OFFER.id, `mock report ${MOCK_REPORT_OFFER.amount} ${MOCK_REPORT_OFFER.prefix} vs server ${mock?.amount} ${mock?.prefix}`);
+else rows.push(`ok ${MOCK_REPORT_OFFER.id.padEnd(30)} ${String(mock.amount).padStart(9)} VND`);
 console.log(rows.join('\n'));
 console.log(bad ? `\nPROBE FAILED: ${bad} mismatch(es)` : `\nPROBE PASSED: ${rows.filter((r) => r.startsWith('ok')).length} products, displayed = QR = server = JSON-LD`);
 process.exit(bad ? 1 : 0);

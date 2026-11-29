@@ -174,3 +174,27 @@ test('/products/one-to-one checkout: no polling, the by-hand line after the QR',
   expect(seen.sc).toEqual([]);
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
 });
+
+test('/mock-report-pass: payment-only page for the jurassicielts.com Full Report pass; after the transfer it points back to the mock tests, not Zalo', async ({ page }) => {
+  let paid = false;
+  const seen = await setup(page, { memo: 'PR1L-AB12CD', product: 'ielts-mock-report', ais: () => paid ? 'received' : 'waiting' });
+  await open(page, '/mock-report-pass');
+  await expect(page.locator('[data-mock-report-terms]')).toContainText('237,000₫');
+  await expect(page.locator('[data-payment-amount]')).toHaveText('237,000₫');
+  await expect(page.locator('[data-mock-tests-link]')).toHaveAttribute('href', 'https://jurassicielts.com/practice/studio/mock/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('[data-pay-status]')).toHaveText(COPY.en.waiting);
+  await expect.poll(() => seen.ais.length, { timeout: 5_000 }).toBeGreaterThan(0);
+  expect(seen.ais[0]).toBe('PR1L-AB12CD');
+  paid = true;
+  await expect(page.locator('[data-pay-next]')).toContainText('mock tests on jurassicielts.com');
+  await expect(page.locator('[data-pay-status]')).not.toContainText('Zalo');
+  await expect(page.locator('[data-payment-qr]')).toHaveCount(0);
+});
+
+test('/mock-report-pass?lang=vi: Vietnamese copy and the Vietnamese mock tests link', async ({ page }) => {
+  await setup(page, { memo: 'PR1L-AB12CD', product: 'ielts-mock-report', ais: () => 'waiting' });
+  await open(page, '/mock-report-pass?lang=vi');
+  await expect(page.locator('[data-mock-report-terms]')).toContainText('237.000₫');
+  await expect(page.locator('[data-mock-tests-link]')).toHaveAttribute('href', 'https://jurassicielts.com/vi/practice/studio/mock/');
+});
