@@ -177,6 +177,8 @@ I state no fact about Pakistani payment systems, regulations or school procureme
 | D7 | Where the visit log lives. | **A Google Sheet owned by you, shared with Ali and Uzma to edit (works offline in the phone app), with weekly counts copied to Notion. Alternative: a Notion database if Ali is happy to use Notion on the road.** |
 | D8 | Slice 1: review and, when ready, merge and apply the migration. | **Review by Fri 4 Dec. Two separate typed go's from you: one to merge, one to apply the migration. Nothing before.** |
 
+**D4 and D6 legal package (drafted 29 Nov, not reviewed by a lawyer, not sent):** `legal/` holds a Confidentiality and Non-Disclosure Agreement, an Independent Sales Partner Agreement with the commission schedule, the commission measurement and payment process, a lawyer and accountant review brief and a co-owner stopgap, each with the logo as Word and PDF. Start with `legal/00-READ-FIRST-Decision-Memo.md` (decisions L1 to L8). Two findings gate everything: no registered company to sign, and no signed ownership agreement with the co-author.
+
 ### 8a. D3 detail: USD figure options for Jay (none is set, none is published or hard-coded)
 
 Jay's VND figures (169,000 per half-year book, 99,000 per Phonics book, teacher kit free) are for the Vietnam school deck and are **not converted** anywhere in the kit. What Pakistani schools plausibly pay is **UNKNOWN**: it is the first question to Ali and Uzma (section 7, questions 4 and 9). The options below are arithmetic and reasoning only, at the 14 Oct rate of US$1 = 25,897 VND, and must be tested against their answers before any is chosen. Per student; half-year book = Student Book plus Workbook; a year of A plus B is two half-year books.
