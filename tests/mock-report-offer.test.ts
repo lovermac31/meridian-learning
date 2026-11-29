@@ -30,3 +30,31 @@ test('Mock report pass: server memo, QR amount and bank-stripped reconciliation 
   assert.equal(canonicalPaymentMemo('PR0M-ABC123'), 'PR0M-ABC123', 'the Reasoning Assessment Kit code still parses as itself');
   assert.equal(canonicalPaymentMemo('BL1A2B3C'), 'BL-1A2B3C', 'Baseline memos still parse as BL');
 });
+
+test('Mock report pass page: payment-only, noindex, not in the sitemap, not localised, and no IELTS-moved redirect applies to it', async () => {
+  const { MOCK_REPORT_PATH, paymentHref } = await import('../src/config/payment');
+  const { resolveRouteMetadata, getExpectedPublicIndexableRoutes } = await import('../src/lib/routeMetadata');
+  const vercel = (await import('../vercel.json', { with: { type: 'json' } })).default as { redirects: { source: string }[] };
+  assert.equal(MOCK_REPORT_PATH, '/mock-report-pass');
+  assert.doesNotMatch(MOCK_REPORT_PATH, /ielts/i, 'a neutral path: IELTS pages were moved to jurassicielts.com');
+  assert.match(resolveRouteMetadata(MOCK_REPORT_PATH).robots ?? '', /noindex/);
+  assert.ok(!getExpectedPublicIndexableRoutes().includes(MOCK_REPORT_PATH), 'not in the sitemap list');
+  assert.ok(!vercel.redirects.some((r) => r.source.replace(/\/$/, '') === MOCK_REPORT_PATH), 'no redirect sends it away');
+  assert.equal(paymentHref(MOCK_REPORT_OFFER.id, 'en'), '/mock-report-pass');
+  assert.equal(paymentHref(MOCK_REPORT_OFFER.id, 'vi'), '/mock-report-pass?lang=vi');
+});
+
+test('Mock report pass: PR1L polls the AI Speaking status route and gets its own next-step wording (never the Zalo files line), EN and VI', async () => {
+  const { payStatusSource, AIS_STATUS_PATH } = await import('../src/lib/payStatus');
+  const { PAY_STATUS_COPY } = await import('../src/components/PayStep');
+  const source = payStatusSource('PR1L-AB12CD');
+  assert.equal(source.kind, 'auto');
+  if (source.kind === 'auto') { assert.equal(source.family, 'mock-report'); assert.ok(source.url.startsWith(`${AIS_STATUS_PATH}?code=PR1L-AB12CD`)); }
+  assert.equal((payStatusSource('PR0M-AB12CD') as { family?: string }).family, 'product', 'the Reasoning Assessment Kit is unchanged');
+  for (const locale of ['en', 'vi'] as const) {
+    const next = PAY_STATUS_COPY[locale].next['mock-report'];
+    assert.equal(next.zalo, null);
+    assert.match(next.sent, /jurassicielts\.com/);
+    assert.doesNotMatch(next.sent + next.form, /Zalo/);
+  }
+});

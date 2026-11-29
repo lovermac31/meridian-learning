@@ -88,6 +88,7 @@ export const LIVE_CHECK_PATH = '/live-speaking-check';
 // products, PR1E/PR1F the holiday sets, PR1G-PR1K the draft starters tests. (PR0M is the Reasoning Assessment Kit's, so it must NOT be used.)
 // The jurassicielts.com mock-exam function redeems a confirmed PR1L code; the AI Speaking app's offer table (mvp/lib/je-pay-codes.ts) must carry
 // the same prefix and amount in the same release, or its status check answers unknown_code and the buyer is never unlocked.
+export const MOCK_REPORT_PATH = '/mock-report-pass';
 export const MOCK_REPORT_OFFER = {
   id: 'ielts-mock-report',
   amount: 237_000,
@@ -100,7 +101,7 @@ export const MOCK_REPORT_OFFER = {
 export const HOLIDAY_OFFERS = HOLIDAY_SETS.map(set => ({ id: set.id, amount: set.saleVnd, prefix: set.prefix, title: HOLIDAY_OFFER_TITLES[set.id] }));
 type OfferLike = { id: string; amount: number; prefix: string; title: Record<'en' | 'vi', { title: string }> };
 export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : id === MOCK_REPORT_OFFER.id ? MOCK_REPORT_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
-export const paymentHref = (id: string, locale: Locale) => id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
+export const paymentHref = (id: string, locale: Locale) => id === MOCK_REPORT_OFFER.id ? `${MOCK_REPORT_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
 export const paymentAmount = (amount: number, locale: Locale) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US').format(amount)}₫`;
 export const reserveCta = (locale: Locale) => locale === 'vi' ? 'Đặt chỗ Story Club' : 'Reserve Story Club';
 export const buyCta = (id: string, locale: Locale) => id === 'story-club' ? reserveCta(locale) : `${locale === 'vi' ? 'Đặt ngay' : 'Buy now'} · ${paymentAmount(paidOffer(id)!.amount, locale)}${id === 'one-to-one' ? (locale === 'vi' ? ' · 8 buổi' : ' · 8 lessons') : ''}`;

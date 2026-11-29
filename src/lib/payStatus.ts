@@ -28,7 +28,7 @@ export const AIS_STATUS_PATH = '/ai-speaking/api/pay/status';
 export const STORY_CLUB_STATUS_PATH = '/api/story-club/status';
 
 export type PayStatusSource =
-  | { kind: 'auto'; family: 'product' | 'live-check' | 'story-club'; url: string }
+  | { kind: 'auto'; family: 'product' | 'live-check' | 'story-club' | 'mock-report'; url: string }
   | { kind: 'manual' }
   | { kind: 'none' };
 
@@ -38,6 +38,8 @@ export function payStatusSource(memo: unknown): PayStatusSource {
   const query = `?${new URLSearchParams({ code: memo })}`;
   if (/^PR1[GHJK]-[A-Z0-9]{6}$/.test(memo)) return { kind: 'manual' };
   if (HOLIDAY_SET_MEMO.test(memo)) return { kind: 'none' };
+  // IELTS Mock Tests Full Report pass (PR1L): confirmed by the same AI Speaking status route, but the next step is on jurassicielts.com.
+  if (/^PR1L-[A-Z0-9]{6}$/.test(memo)) return { kind: 'auto', family: 'mock-report', url: AIS_STATUS_PATH + query };
   if (/^PR[A-Z0-9]{2}-[A-Z0-9]{6}$/.test(memo)) return { kind: 'auto', family: 'product', url: AIS_STATUS_PATH + query };
   if (/^LC-[A-Z0-9]{6}$/.test(memo)) return { kind: 'auto', family: 'live-check', url: AIS_STATUS_PATH + query };
   if (/^SC-[A-Z0-9]{6}$/.test(memo)) return { kind: 'auto', family: 'story-club', url: STORY_CLUB_STATUS_PATH + query };
