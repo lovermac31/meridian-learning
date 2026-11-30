@@ -99,16 +99,14 @@ test('unknown reservation is acknowledged; transient RPC failure is retryable; f
 
 // Story Club launch offer (src/config/storyClubOffer.ts): the minimum is the dated price at the transfer time, Vietnam time,
 // with a 30-minute grace after each cut-off. Receipt time is pinned to 5 seconds after the transfer stamp.
-test('launch-offer tiers and grace: short or late money goes to manual review, never auto-confirm', async () => {
+test('no offer tier (deleted 30 Nov 2026): only the list price is accepted; short money goes to manual review, never auto-confirm', async () => {
   const cases: Array<[string, string, number, boolean]> = [
     ['the expired 295000 tier is gone (deleted 25 Nov 2026): 295000 is short', '2026-11-12 12:00:00', 295000, false],
-    ['the offer tier is open now: 440000 accepted', '2026-11-25 12:00:00', 440000, true],
-    ['offer tier, one second before its cut-off', '2026-11-28 12:59:59', 440000, true],
-    ['offer tier, short by 1₫', '2026-11-28 12:59:59', 439999, false],
-    ['one second after the cut-off: grace keeps 440000', '2026-11-28 13:00:01', 440000, true],
-    ['last second of the 30-minute grace', '2026-11-28 13:29:55', 440000, true],
-    ['after the grace the list price is needed', '2026-11-28 13:30:01', 440000, false],
-    ['list price after the offer', '2026-11-28 13:30:01', 590000, true],
+    ['the expired 440000 tier is gone (deleted 30 Nov 2026): 440000 is short', '2026-11-25 12:00:00', 440000, false],
+    ['list price accepted before the old cut-off', '2026-11-28 12:59:59', 590000, true],
+    ['list price, short by 1₫', '2026-11-28 12:59:59', 589999, false],
+    ['440000 just after the old cut-off is short', '2026-11-28 13:00:01', 440000, false],
+    ['list price after the old cut-off', '2026-11-28 13:30:01', 590000, true],
   ];
   for (const [label, date, amount, paid] of cases) {
     const result = await request({ date, amount });

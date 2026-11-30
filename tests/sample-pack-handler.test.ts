@@ -339,9 +339,8 @@ test('audit fix 6: prepare_payment has its own rate-limit key with a higher ceil
   assert.equal(form.statusCode, 200, 'the free-sample form still has its own allowance');
 });
 
-// Review fix 4 (12 Nov 2026): the amount the server returns for the Story Club QR, with literal expectations at each tier.
+// Review fix 4 (12 Nov 2026): the amount the server returns for the Story Club QR, with a literal expectation at the list price (the 440000 offer tier was deleted on 30 Nov 2026).
 for (const [label, now, expected] of [
-  ['offer tier', '2026-11-25T12:00:00+07:00', 440000],
   ['list price', '2026-11-28T13:00:01+07:00', 590000],
 ] as const) {
   test(`prepare_payment returns the Story Club amount for the ${label}: ${expected}`, async () => {
