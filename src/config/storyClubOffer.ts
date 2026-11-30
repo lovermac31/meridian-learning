@@ -14,6 +14,8 @@
  * Moved again on 25 Nov 2026 (Jay chose "Start Sat 5 Dec" in chat; no child had paid for 21 Nov): first paid session
  * Saturday 5 Dec 2026, 13:00. The expired 295.000₫ tier (until Sat 21 Nov) is deleted; 440.000₫ stays until Sat 28 Nov 13:00,
  * then the list price. No transfer at 295.000₫ is on record (Fossil Ledger 24 Nov: Story Club 0 paid), so nothing is lost.
+ * 30 Nov 2026 (Jay: fix the stale offer): the 440.000₫ tier ended Sat 28 Nov 13:00 and is deleted, so the pages (and the static
+ * prerendered HTML, which printed the expired offer) state the list price 590.000₫ only. No transfer was made at 440.000₫.
  * After the last end date, delete the tiers and the pages return to the list price on their own.
  */
 export const STORY_CLUB_LIST_PRICE_VND = 590_000;
@@ -33,9 +35,7 @@ export type StoryClubOfferTier = {
   priceVnd: number;
 };
 
-export const STORY_CLUB_OFFER_TIERS: readonly StoryClubOfferTier[] = [
-  { id: 'launch-second', until: '2026-11-28T13:00:00+07:00', untilLabel: { en: 'Saturday 28 November, 13:00', vi: 'Thứ Bảy 28/11, 13:00' }, priceVnd: 440_000 },
-];
+export const STORY_CLUB_OFFER_TIERS: readonly StoryClubOfferTier[] = [];
 
 export type StoryClubQuote = { priceVnd: number; tier: StoryClubOfferTier | null; listPriceVnd: number };
 
