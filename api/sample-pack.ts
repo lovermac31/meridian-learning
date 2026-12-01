@@ -7,6 +7,7 @@ import { createStoryClubReservation } from './_lib/supabaseWriter.js';
 import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
 import { storyClubPriceAt } from '../src/config/storyClubOffer.js';
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
+import { isAutomatedRequest } from './_lib/automation.js';
 
 // Reserved memo prefixes of the Starters Practice Tests (27 Nov 2026): manual order path only (Zalo, then VietQR sent by Jay, or PayPal),
 // so these are deliberately excluded from PRODUCT_MAP and paidOffer: the site mints no payment code and no QR for them.
@@ -91,12 +92,17 @@ export const PAUSED_PRODUCTS = new Set<string>();
 // Audit fix 6 (11 Nov 2026): payment codes are made only when a buyer presses "Get my payment code", and that click has
 // its own rate-limit key with a higher ceiling, because Vietnamese mobile carriers put many buyers behind one IP. The
 // free-sample and contact forms keep the strict 5-per-10-minutes key.
+// Story Club alone writes a durable reservation row for each code (public.story_club_reservations), and a class holds at most
+// six children, so its code click gets a tighter ceiling than the other products (bot guard, 1 Dec 2026): 6 codes per IP per 10 minutes.
 export const RATE_LIMITS = {
   form: { key: 'sample-pack', windowMs: 10 * 60 * 1000, max: 5 },
   preparePayment: { key: 'prepare-payment', windowMs: 10 * 60 * 1000, max: 30 },
+  prepareStoryClub: { key: 'prepare-payment-story-club', windowMs: 10 * 60 * 1000, max: 6 },
 } as const;
-export const rateLimitFor = (body: unknown) =>
-  body && typeof body === 'object' && (body as { intent?: unknown }).intent === 'prepare_payment' ? RATE_LIMITS.preparePayment : RATE_LIMITS.form;
+export const rateLimitFor = (body: unknown) => {
+  if (!body || typeof body !== 'object' || (body as { intent?: unknown }).intent !== 'prepare_payment') return RATE_LIMITS.form;
+  return (body as { product?: unknown }).product === 'story-club' ? RATE_LIMITS.prepareStoryClub : RATE_LIMITS.preparePayment;
+};
 
 function paidOffer(id: string) {
   const entry = PRODUCT_MAP[id];
@@ -105,6 +111,8 @@ function paidOffer(id: string) {
 
 const MIN_SUBMISSION_DELAY_MS = 30_000;
 const MIN_RESERVE_SUBMISSION_DELAY_MS = 1_500;
+// A person reads the Story Club summary before pressing "Get my payment code"; a script that posts or clicks at once does not.
+const MIN_STORY_CLUB_CODE_DELAY_MS = 3_000;
 const MAX_SUBMISSION_AGE_MS = 1000 * 60 * 60 * 8;
 const RESEND_TIMEOUT_MS = 8_000;
 const NOTION_TIMEOUT_MS = 4_000;
@@ -189,6 +197,27 @@ function isSpam(startedAt: string, website: string, product: string, intent?: st
   if (Number.isNaN(started)) return true;
   const elapsed = Date.now() - started;
   return elapsed < (product ? MIN_RESERVE_SUBMISSION_DELAY_MS : MIN_SUBMISSION_DELAY_MS) || elapsed > MAX_SUBMISSION_AGE_MS;
+}
+
+/**
+ * Bot guard for the Story Club payment-code click only (1 Dec 2026). Returns why the request is refused, or null for a person.
+ * - 'automated_client': no User-Agent, a headless browser, crawler or HTTP library, or the repo's own test header (api/_lib/automation.ts).
+ * - 'submission_timing': no page-load time, or the click came under 3 seconds after the page loaded.
+ * `startedAt` is the page-load time the browser sends. A phone whose clock runs ahead gives a negative age and is let through,
+ * so a wrong clock never blocks a parent; the check only stops scripts that post or click immediately. Rows already stored are never touched.
+ */
+export function storyClubCodeRefusal(
+  input: Pick<Input, 'intent' | 'product' | 'startedAt'>,
+  headers: Parameters<typeof isAutomatedRequest>[0],
+  method: string | undefined,
+  nowMs = Date.now(),
+): 'automated_client' | 'submission_timing' | null {
+  if (input.intent !== 'prepare_payment' || input.product !== 'story-club') return null;
+  if (isAutomatedRequest(headers, method)) return 'automated_client';
+  const started = new Date(input.startedAt).getTime();
+  if (!input.startedAt || Number.isNaN(started)) return 'submission_timing';
+  const elapsed = nowMs - started;
+  return elapsed >= 0 && elapsed < MIN_STORY_CLUB_CODE_DELAY_MS ? 'submission_timing' : null;
 }
 
 export function toSampleLead(input: Input, now = new Date()): SampleLead | { error: 'contact' | 'phone' | 'email' | 'consent' | 'name' | 'age' | 'group' | 'product' | 'submission' | 'offer_closed' } {
@@ -331,6 +360,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const input = coerceSampleInput(req.body);
   if (isSpam(input.startedAt, input.website, input.product, input.intent)) {
     logEvent({ event: 'spam_rejected', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), reason: input.website.trim() ? 'honeypot_filled' : 'submission_timing' });
+    return res.status(400).json({ ok: false, error: 'Submission could not be accepted.' });
+  }
+
+  const codeRefusal = storyClubCodeRefusal(input, req.headers, req.method);
+  if (codeRefusal) {
+    logEvent({ event: 'spam_rejected', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), reason: codeRefusal });
     return res.status(400).json({ ok: false, error: 'Submission could not be accepted.' });
   }
 

@@ -15,7 +15,7 @@ const schema = {
 
 type MockNotion = { ids: Set<string> };
 
-async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down' } = {}) {
+async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down'; userAgent?: string | null } = {}) {
   const originalFetch = globalThis.fetch;
   const originalEnv = {
     token: process.env.NOTION_TOKEN,
@@ -90,7 +90,7 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
   try {
     await handler({
       method: 'POST',
-      headers: { 'x-forwarded-for': ip, 'content-type': 'application/json' },
+      headers: { 'x-forwarded-for': ip, 'content-type': 'application/json', ...(options.userAgent === null ? {} : { 'user-agent': options.userAgent ?? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1' }) },
       body: { consent: true, locale: 'en', placement: 'home', startedAt: new Date(Date.now() - 31_000).toISOString(), ...(body.product && body.intent !== 'prepare_payment' ? { email: 'parent@example.test', location: 'VN' } : {}), ...body },
     } as never, res as never);
     return { statusCode, responseBody: responseBody as Record<string, unknown> | undefined, writes, logs, database, emailCalls, reservationCalls };
@@ -360,4 +360,53 @@ test('prepare_payment for other products still returns no discounted amount chan
   const prepare = await submit({ intent: 'prepare_payment', product: 'baseline', submissionKey: '77777777-7777-4777-8777-777777777777', website: '' }, '198.51.100.77');
   assert.equal(prepare.statusCode, 200);
   assert.equal(prepare.responseBody?.amount, 690000);
+});
+
+const SC_KEY = '88888888-8888-4888-8888-88888888888';
+
+test('bot guard: a Story Club payment code is refused for scripts and instant clicks, and no reservation row or Notion lead is made', async () => {
+  // Earlier tests leave an unawaited Notion write (api/sample-pack.ts `void safeNotion`) that lands on the next mock; let it finish first.
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  const cases: Array<[string, Record<string, unknown>, { userAgent?: string | null }]> = [
+    ['no User-Agent', {}, { userAgent: null }],
+    ['curl', {}, { userAgent: 'curl/8.4.0' }],
+    ['headless Chrome', {}, { userAgent: 'Mozilla/5.0 HeadlessChrome/120.0 Safari/537.36' }],
+    ['no page-load time', { startedAt: '' }, {}],
+    ['garbled page-load time', { startedAt: 'not-a-date' }, {}],
+    ['click 200 ms after load', { startedAt: new Date(Date.now() - 200).toISOString() }, {}],
+    ['filled honeypot', { website: 'https://spam.example' }, {}],
+  ];
+  for (const [index, [label, extra, options]] of cases.entries()) {
+    const result = await submit({ intent: 'prepare_payment', product: 'story-club', submissionKey: `${SC_KEY}${index}`, website: '', ...extra }, `198.51.100.${150 + index}`, options);
+    assert.equal(result.statusCode, 400, label);
+    assert.equal(result.reservationCalls, 0, `${label}: no reservation row`);
+    assert.equal(result.writes.length, 0, `${label}: no Notion lead`);
+  }
+});
+
+test('bot guard: a parent on a normal phone gets a Story Club code, including a phone whose clock runs ahead', async () => {
+  for (const [index, startedAt] of [new Date(Date.now() - 20_000).toISOString(), new Date(Date.now() + 90_000).toISOString(), new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString()].entries()) {
+    const result = await submit({ intent: 'prepare_payment', product: 'story-club', submissionKey: `${SC_KEY}${index}`, website: '', startedAt }, `198.51.100.${170 + index}`);
+    assert.equal(result.statusCode, 200);
+    assert.match(String(result.responseBody?.memo), /^SC-[A-Z0-9]{6}$/);
+    assert.equal(result.reservationCalls, 1);
+  }
+});
+
+test('bot guard: the guard applies to Story Club only; other products keep their old rules', async () => {
+  const result = await submit({ intent: 'prepare_payment', product: 'baseline', submissionKey: '99999999-9999-4999-8999-999999999999', website: '', startedAt: '' }, '198.51.100.180', { userAgent: null });
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.reservationCalls, 0);
+});
+
+test('bot guard: storyClubCodeRefusal is pure and names the reason', async () => {
+  const { storyClubCodeRefusal } = await import('../api/sample-pack');
+  const ua = { 'user-agent': 'Mozilla/5.0 (Linux; Android 14) Mobile Safari/537.36' };
+  const now = Date.parse('2026-12-01T10:00:00Z');
+  const ok = { intent: 'prepare_payment', product: 'story-club', startedAt: '2026-12-01T09:59:50Z' };
+  assert.equal(storyClubCodeRefusal(ok, ua, 'POST', now), null);
+  assert.equal(storyClubCodeRefusal({ ...ok, startedAt: '2026-12-01T09:59:58Z' }, ua, 'POST', now), 'submission_timing');
+  assert.equal(storyClubCodeRefusal(ok, {}, 'POST', now), 'automated_client');
+  assert.equal(storyClubCodeRefusal({ ...ok, product: 'baseline', startedAt: '' }, {}, 'POST', now), null);
+  assert.equal(storyClubCodeRefusal({ ...ok, intent: 'contact' }, {}, 'POST', now), null);
 });
