@@ -1,7 +1,7 @@
 /**
  * /story-club — "Story Club with Mr. Jay": a small weekly story group for ages 5–8.
  *
- * 4 Nov 2026 (Jay, final): the page leads with a FREE 30-minute Story Time for new families (postponed, new date to be announced) and
+ * 4 Nov 2026 (Jay, final): the page leads with a FREE 30-minute Story Time for new families (date to be announced) and
  * registration on Zalo; the paid round (4 weeks, 590.000₫, from Sat 21 Nov) comes after, with the refund rule stated.
  * The try-it and refund facts are shared with /story-club/reserve in storyClubTryIt.ts. Payment is by bank transfer
  * (VietQR) on the reserve page, after its written summary. Policies restate the site's existing rules (under-18 sessions
@@ -41,7 +41,7 @@ const en: StoryClubCopy = {
   eyebrow: 'Ages 5–8 · Small group · Online',
   title: 'Story Club with Mr. Jay',
   lead:
-    'Try a free 30-minute Story Time first, on Google Meet, for new families. The date is postponed and will be announced soon. Then, if you like it, a small group of children meets Mr. Jay once a week for an original Jurassic English story, and Mr. Jay replies personally to one small piece of work from your child. Paid sessions run on Saturdays at 13:00 Vietnam time (dates and prices below); you can also ask Mr. Jay on Zalo first.',
+    'Try a free 30-minute Story Time first, on Google Meet, for new families. The date will be announced soon. Then, if you like it, a small group of children meets Mr. Jay once a week for an original Jurassic English story, and Mr. Jay replies personally to one small piece of work from your child. Paid sessions run on Saturdays at 13:00 Vietnam time (dates and prices below); you can also ask Mr. Jay on Zalo first.',
   price: {
     heading: 'The paid round',
     amount: '590.000₫',
@@ -96,7 +96,7 @@ const en: StoryClubCopy = {
   join: {
     heading: 'How to join',
     steps: [
-      { title: '1. Register for the free Story Time on Zalo', body: 'Message Mr. Jay on Zalo with your child’s age and you will hear the new date first. The free try-it is postponed because Mr. Jay is unwell, and we send the Google Meet link to registered parents on the morning of the session.' },
+      { title: '1. Register for the free Story Time on Zalo', body: 'Message Mr. Jay on Zalo with your child’s age and you will hear the date first. We send the Google Meet link to registered parents on the morning of the session.' },
       { title: '2. Try it with your child', body: 'A parent sits beside the child for 30 minutes. Nothing is recorded and nothing is paid.' },
       { title: '3. Decide, then reserve', body: 'If you want the paid 4-week round, the reserve page shows the written summary first, then the VietQR code. Full refund on request before the first paid session, within 24 hours of paying.' },
     ],
@@ -110,7 +110,7 @@ const en: StoryClubCopy = {
       { q: 'What if my child misses a session?', a: 'The story and the task are sent on Zalo the same day, so your child can still do the task and get a reply.' },
       { q: 'Does my child need to speak English well?', a: 'No. Some words and simple sentences are enough. Mr. Jay keeps the language simple and uses pictures.' },
       { q: 'Is this the same as a 1-to-1 lesson?', a: 'No. Story Club is a small group with a personal reply each week. For a full lesson with only your child, see the 1-to-1 options.' },
-      { q: 'Is Story Club free to try?', a: 'The free Story Time (new date coming soon) is free for new families: 30 minutes on Google Meet, with a parent beside the child. The paid round is separate: it meets on Saturdays at 13:00 Vietnam time (dates and prices are above).' },
+      { q: 'Is Story Club free to try?', a: 'The free Story Time (date to be announced soon) is free for new families: 30 minutes on Google Meet, with a parent beside the child. The paid round is separate: it meets on Saturdays at 13:00 Vietnam time (dates and prices are above).' },
       { q: 'What if fewer than 2 children register?', a: 'Then the try-it waits until enough children have registered. We message every registered parent on Zalo.' },
       { q: 'Can I get my money back?', a: 'Yes. You can ask for a full refund before the first paid session, within 24 hours of paying. If Mr. Jay cancels a session, we make it up or return a quarter of what you paid for that session.' },
       { q: 'How do I pay?', a: 'By bank transfer with VietQR on the reserve page, after the written summary there. There is no card payment for Story Club.' },
@@ -118,7 +118,7 @@ const en: StoryClubCopy = {
   },
   closing: {
     heading: 'Places are limited to 6 children per group.',
-    body: 'Message Mr. Jay on Zalo to hear the new date of the free Story Time first. We do not promise exam scores or results.',
+    body: 'Message Mr. Jay on Zalo to hear the date of the free Story Time first. We do not promise exam scores or results.',
     cta: 'Register for the free Story Time on Zalo',
   },
 };
@@ -127,7 +127,7 @@ const vi: StoryClubCopy = {
   eyebrow: '5–8 tuổi · Nhóm nhỏ · Trực tuyến',
   title: 'Câu lạc bộ Truyện cùng thầy Jay',
   lead:
-    'Hãy cho bé học thử giờ kể chuyện miễn phí 30 phút trước, qua Google Meet, dành cho gia đình mới. Buổi học thử tạm hoãn và sẽ báo ngày mới sớm. Sau đó, nếu bé thích, một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic English sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Các buổi có phí diễn ra vào thứ Bảy lúc 13:00 giờ Việt Nam (ngày và giá ở bên dưới); bạn cũng có thể hỏi thầy Jay qua Zalo trước.',
+    'Hãy cho bé học thử giờ kể chuyện miễn phí 30 phút trước, qua Google Meet, dành cho gia đình mới. Ngày của buổi học thử sẽ được báo sớm. Sau đó, nếu bé thích, một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic English sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Các buổi có phí diễn ra vào thứ Bảy lúc 13:00 giờ Việt Nam (ngày và giá ở bên dưới); bạn cũng có thể hỏi thầy Jay qua Zalo trước.',
   price: {
     heading: 'Vòng học có phí',
     amount: '590.000₫',
@@ -181,7 +181,7 @@ const vi: StoryClubCopy = {
   join: {
     heading: 'Cách đăng ký',
     steps: [
-      { title: '1. Đăng ký giờ kể chuyện miễn phí qua Zalo', body: 'Nhắn thầy Jay qua Zalo kèm tuổi của bé để được báo ngày mới đầu tiên. Buổi học thử miễn phí tạm hoãn vì thầy Jay đang không khỏe, và chúng tôi gửi đường dẫn Google Meet cho phụ huynh đã đăng ký vào sáng ngày học.' },
+      { title: '1. Đăng ký giờ kể chuyện miễn phí qua Zalo', body: 'Nhắn thầy Jay qua Zalo kèm tuổi của bé để được báo ngày đầu tiên. Chúng tôi gửi đường dẫn Google Meet cho phụ huynh đã đăng ký vào sáng ngày học.' },
       { title: '2. Cho bé học thử', body: 'Phụ huynh ngồi cạnh bé trong 30 phút. Không ghi âm, ghi hình và không mất phí.' },
       { title: '3. Quyết định, rồi đặt chỗ', body: 'Nếu muốn tham gia vòng học có phí 4 tuần, trang đặt chỗ hiển thị bản tóm tắt bằng văn bản trước, sau đó mới đến mã VietQR. Hoàn tiền đầy đủ nếu bạn yêu cầu trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán.' },
     ],
@@ -195,7 +195,7 @@ const vi: StoryClubCopy = {
       { q: 'Nếu con vắng một buổi thì sao?', a: 'Câu chuyện và bài nhỏ được gửi qua Zalo ngay trong ngày, nên con vẫn làm bài và nhận phản hồi.' },
       { q: 'Con có cần nói tiếng Anh giỏi không?', a: 'Không. Biết một số từ và câu đơn giản là đủ. Thầy Jay dùng ngôn ngữ đơn giản và nhiều tranh minh hoạ.' },
       { q: 'Câu lạc bộ có giống học 1 kèm 1 không?', a: 'Không. Câu lạc bộ là nhóm nhỏ, mỗi tuần con có phản hồi riêng. Nếu muốn buổi học chỉ riêng con, hãy xem các lựa chọn học 1 kèm 1.' },
-      { q: 'Học thử có miễn phí không?', a: 'Giờ kể chuyện miễn phí (ngày mới sẽ báo sớm) dành cho gia đình mới: 30 phút qua Google Meet, có phụ huynh ngồi cạnh bé. Vòng học có phí là phần riêng: học vào thứ Bảy lúc 13:00 giờ Việt Nam (ngày và giá ở phía trên).' },
+      { q: 'Học thử có miễn phí không?', a: 'Giờ kể chuyện miễn phí (ngày sẽ được báo sớm) dành cho gia đình mới: 30 phút qua Google Meet, có phụ huynh ngồi cạnh bé. Vòng học có phí là phần riêng: học vào thứ Bảy lúc 13:00 giờ Việt Nam (ngày và giá ở phía trên).' },
       { q: 'Nếu có ít hơn 2 bé đăng ký thì sao?', a: 'Khi đó buổi học thử sẽ chờ đến khi đủ bé đăng ký. Chúng tôi sẽ nhắn từng phụ huynh đã đăng ký qua Zalo.' },
       { q: 'Tôi có được hoàn tiền không?', a: 'Có. Bạn có thể yêu cầu hoàn tiền đầy đủ trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán. Nếu thầy Jay hủy một buổi, buổi đó sẽ được học bù hoặc hoàn lại một phần tư số tiền bạn đã trả cho buổi đó.' },
       { q: 'Thanh toán như thế nào?', a: 'Chuyển khoản bằng VietQR trên trang đặt chỗ, sau bản tóm tắt bằng văn bản ở đó. Câu lạc bộ không nhận thanh toán bằng thẻ.' },
@@ -203,7 +203,7 @@ const vi: StoryClubCopy = {
   },
   closing: {
     heading: 'Mỗi nhóm chỉ có tối đa 6 bạn nhỏ.',
-    body: 'Nhắn thầy Jay qua Zalo để được báo ngày mới của giờ kể chuyện miễn phí. Chúng tôi không hứa trước điểm thi hay kết quả.',
+    body: 'Nhắn thầy Jay qua Zalo để được báo ngày của giờ kể chuyện miễn phí. Chúng tôi không hứa trước điểm thi hay kết quả.',
     cta: 'Đăng ký giờ kể chuyện miễn phí qua Zalo',
   },
 };
