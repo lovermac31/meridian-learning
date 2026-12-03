@@ -100,8 +100,8 @@ test('fix 6: /story-club and /vi/story-club state the day, time, length, Google 
     const html = (await renderRoute(route)).replaceAll('&#x27;', '’');
     assert.equal((html.match(/data-story-club-schedule/g) ?? []).length, 2, `${route}: hero and price card`);
     assert.ok(html.includes(line), `${route}: ${line}`);
-    // 4 Nov 2026: the hero line now states the free try-it; the price card keeps the paid-round schedule line above.
-    assert.ok(html.includes(storyClubTryItContent[route === '/vi/story-club' ? 'vi' : 'en'].heroLine), `${route}: hero states the free try-it`);
+    // 4 Nov 2026: the hero line now states the first session (2 Dec 2026: no free try-it); the price card keeps the paid-round schedule line above.
+    assert.ok(html.includes(storyClubTryItContent[route === '/vi/story-club' ? 'vi' : 'en'].heroLine), `${route}: hero states the first session`);
   }
   // The facts come from the Story Club product entry: Saturdays 13:00 (12 Nov 2026), 30 minutes, Google Meet, up to 6, ages 5–8.
   const storyClub = PRODUCTS.find((p) => p.id === 'story-club')!;
