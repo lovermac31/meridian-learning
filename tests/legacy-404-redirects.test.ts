@@ -13,6 +13,8 @@ const LEGACY: ReadonlyArray<readonly [string, string]> = [
   ['/writing/practice', 'https://jurassicielts.com/writing/'],
   ['/vi/writing/sample', 'https://jurassicielts.com/vi/writing/'],
   ['/vi/exam', 'https://jurassicielts.com/ai-speaking/vi/exam'],
+  ['/vi/writing/practice', 'https://jurassicielts.com/vi/writing/'],
+  ['/exam', 'https://jurassicielts.com/ai-speaking/exam'],
 ];
 
 type Rule = { source: string; destination: string; permanent?: boolean; has?: unknown[] };

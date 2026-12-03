@@ -1261,6 +1261,26 @@
       "permanent": true
     },
     {
+      "source": "/vi/writing/practice",
+      "destination": "https://jurassicielts.com/vi/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/vi/writing/practice/",
+      "destination": "https://jurassicielts.com/vi/writing/",
+      "permanent": true
+    },
+    {
+      "source": "/exam",
+      "destination": "https://jurassicielts.com/ai-speaking/exam",
+      "permanent": true
+    },
+    {
+      "source": "/exam/",
+      "destination": "https://jurassicielts.com/ai-speaking/exam",
+      "permanent": true
+    },
+    {
       "source": "/ai-speaking/writing/:page(buy|photo){/}?",
       "destination": "https://jurassicielts.com/ai-speaking/writing",
       "permanent": true
