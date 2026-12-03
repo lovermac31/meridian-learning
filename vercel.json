@@ -16,6 +16,16 @@
   ],
   "redirects": [
     {
+      "source": "/vi/story-club/reserve",
+      "destination": "/story-club/reserve",
+      "permanent": true
+    },
+    {
+      "source": "/vi/story-club/reserve/",
+      "destination": "/story-club/reserve",
+      "permanent": true
+    },
+    {
       "source": "/ielts-speaking-online",
       "destination": "https://jurassicielts.com/speaking/online/",
       "permanent": true
