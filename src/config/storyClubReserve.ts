@@ -1,10 +1,10 @@
 import { STORY_CLUB_LIST_PRICE_VND } from './storyClubOffer';
 
-/** The internal group id 'sat-0900' is a database key (supabase check constraint); only its label changed to 13:00. */
+/** The internal group id 'sat-0900' is a database key (supabase check constraint); only its label changed to 09:00. */
 /** Schedule configuration for the reserve page; change this value when the next cohort is confirmed. */
 export const STORY_CLUB_NEXT_GROUP = {
-  en: 'Sat 13:00',
-  vi: 'Thứ Bảy 13:00',
+  en: 'Sat 09:00',
+  vi: 'Thứ Bảy 09:00',
 } as const;
 
 export const STORY_CLUB_GROUPS = [
