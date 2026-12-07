@@ -56,8 +56,8 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
     ? 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi.'
     : 'Online story groups for children aged 5–8.';
   const schedule = locale === 'vi'
-    ? 'Thứ Bảy 13:00 · Google Meet · Tối đa 6 bé'
-    : 'Saturdays 13:00 · Google Meet · Up to 6 children';
+    ? 'Thứ Bảy 09:00 · Google Meet · Tối đa 6 bé'
+    : 'Saturdays 09:00 · Google Meet · Up to 6 children';
   // One existing purchase block, promoted only for Story Club. Other product DOM order stays unchanged.
   const purchase = card.paused ? <>
           <CreditLine card={card} />
@@ -194,7 +194,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           </dl>
           <CardLink card={card} locale={locale} />
           {card.video ? <ProductVideo slug={card.video} locale={locale} id={PRODUCT_VIDEO_ANCHOR} fallbackTitle={card.title} /> : null}
-          {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học hiện diễn ra vào thứ Bảy lúc 13:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions now run on Saturdays at 13:00 Vietnam time.'}</p> : null}
+          {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học diễn ra vào sáng thứ Bảy, lúc 09:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions run on Saturday mornings, at 09:00 Vietnam time.'}</p> : null}
           <Sample card={card} copy={c.sample} onOpen={() => setViewer(true)} />
           <PhonicsSample card={card} copy={c.phonicsBand} />
           {!isStoryClub ? purchase : null}

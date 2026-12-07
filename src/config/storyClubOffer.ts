@@ -17,12 +17,13 @@
  * 30 Nov 2026 (Jay: fix the stale offer): the 440.000₫ tier ended Sat 28 Nov 13:00 and is deleted, so the pages (and the static
  * prerendered HTML, which printed the expired offer) state the list price 590.000₫ only. No transfer was made at 440.000₫.
  * After the last end date, delete the tiers and the pages return to the list price on their own.
+ * 7 Dec 2026 (Jay, chat): first session moved to Saturday 12 Dec 2026, 09:00 Vietnam time; weekly time is now Saturdays 09:00.
  */
 export const STORY_CLUB_LIST_PRICE_VND = 590_000;
 export const STORY_CLUB_SESSIONS = 4;
 
-export const STORY_CLUB_FIRST_SESSION = { isoDate: '2026-12-05', time: '13:00', label: { en: 'Saturday 5 December 2026', vi: 'Thứ Bảy 5/12/2026' } } as const;
-export const STORY_CLUB_WEEKLY_TIME = '13:00';
+export const STORY_CLUB_FIRST_SESSION = { isoDate: '2026-12-12', time: '09:00', label: { en: 'Saturday 12 December 2026', vi: 'Thứ Bảy 12/12/2026' } } as const;
+export const STORY_CLUB_WEEKLY_TIME = '09:00';
 /** A transfer that reaches the bank up to this long after a cut-off is still accepted at the price the QR carried (review fix 2, 12 Nov 2026). */
 export const STORY_CLUB_GRACE_MINUTES = 30;
 export const STORY_CLUB_TIME_ZONE_LABEL = { en: 'Vietnam time (GMT+7)', vi: 'giờ Việt Nam (GMT+7)' } as const;
