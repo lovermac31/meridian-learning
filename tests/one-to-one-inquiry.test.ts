@@ -15,6 +15,7 @@ test('vi page: one primary CTA "Hỏi lịch học 1 kèm 1", service-vs-Jurassi
   assert.equal(html.split('insights-button-primary').length - 1, 1, 'exactly one primary button');
   assert.match(html, /insights-button-primary"[^>]*href="\/go\/zalo\/one-to-one\?[^"]*utm_content=one-to-one-inquiry[^"]*"[^>]*>Hỏi lịch học 1 kèm 1</);
   assert.match(html, /data-service-note="one-to-one"[^>]*>[^<]*Jurassic English[^<]*JurassicIELTS/);
+  assert.ok(html.includes("Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng."));
   assert.match(html, /800\.000₫/); assert.match(html, /5\.600\.000₫/);
   assert.match(html, /data-buy-now="one-to-one"/, 'existing payment link is still there');
 });

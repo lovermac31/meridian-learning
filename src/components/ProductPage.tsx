@@ -25,7 +25,7 @@ const COPY: Record<Locale, { home: string; products: string; faq: string; relate
 // as a quiet text link. Prices and payment config are untouched. UTM first touch rides on the /go/zalo link.
 const ONE_TO_ONE: Record<Locale, { inquiry: string; note: string }> = {
   en: { inquiry: 'Ask about 1-to-1 lesson times', note: 'This is Jurassic English teaching with Mr. Jay. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
-  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', note: 'Đây là dịch vụ giảng dạy của Jurassic English với thầy Jay. Các bài kiểm tra chẩn đoán IELTS là sản phẩm riêng, JurassicIELTS.' },
+  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', note: 'Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng.' },
 };
 
 export const toCard = (product: Product, locale: Locale): ProductCard => {
