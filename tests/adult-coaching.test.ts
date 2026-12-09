@@ -46,7 +46,7 @@ test('CTAs are crawlable, untracked and do not fabricate commercial terms', () =
   for (const [href, label] of [
     ['https://jurassicielts.com/practice/one-change/', 'Try the free One Change practice challenge'],
     ['/ai-speaking/baseline', 'Review the paid live Speaking Baseline and booking details'],
-    ['/ai-speaking/solutions', 'Review one-to-one coaching options and booking details'],
+    ['https://jurassicielts.com/ai-speaking/solutions', 'Review one-to-one coaching options and booking details'],
   ]) assert.ok(html.includes(`<a href="${href}">${label}</a>`));
   assert.doesNotMatch(html, /utm_|onclick=|\b(?:PayPal|Stripe|Visa|Mastercard)\b|\d[\d,.]*\s*(?:₫|VND|USD)|\$\d/i);
   assert.doesNotMatch(html, /free (?:live )?baseline|certified IELTS examiner|guaranteed band \d|available (?:today|24\/7)/i);
