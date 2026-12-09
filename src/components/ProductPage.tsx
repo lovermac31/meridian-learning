@@ -21,6 +21,13 @@ const COPY: Record<Locale, { home: string; products: string; faq: string; relate
   vi: { home: 'Trang chủ', products: 'Sản phẩm', faq: 'Câu hỏi thường gặp', related: 'Có thể bạn cũng cần', all: 'Tất cả sản phẩm và học phí' },
 };
 
+// One-to-one (P1, 9 Dec 2026): one primary action, a Zalo inquiry about lesson times. The existing payment link stays,
+// as a quiet text link. Prices and payment config are untouched. UTM first touch rides on the /go/zalo link.
+const ONE_TO_ONE: Record<Locale, { inquiry: string; note: string }> = {
+  en: { inquiry: 'Ask about 1-to-1 lesson times', note: 'This is Jurassic English teaching with Mr. Jay. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
+  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', note: 'Đây là dịch vụ giảng dạy của Jurassic English với thầy Jay. Các bài kiểm tra chẩn đoán IELTS là sản phẩm riêng, JurassicIELTS.' },
+};
+
 export const toCard = (product: Product, locale: Locale): ProductCard => {
   const { id, price, href, delivery, image, sample, paypal, video, group, category, books, paused, credit, licence, deliveryLine, usd, orderOnly, reader, clip } = product;
   return { id, price, href, delivery, image, sample, paypal: paused ? undefined : paypal, video, group, category, books, paused, credit: credit?.[locale], licence: licence?.[locale], deliveryLine: deliveryLine?.[locale], usd, orderOnly, reader, clip, link: cardLink(product, locale), ...product[locale] };
@@ -59,7 +66,31 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
     ? 'Thứ Bảy 09:00 · Google Meet · Tối đa 6 bé'
     : 'Saturdays 09:00 · Google Meet · Up to 6 children';
   // One existing purchase block, promoted only for Story Club. Other product DOM order stays unchanged.
-  const purchase = card.paused ? <>
+  const isOneToOne = product.id === 'one-to-one' && !card.paused;
+  const o2o = ONE_TO_ONE[locale];
+  const inquiryHref = withFirstTouch(`/go/zalo/${product.id}?utm_source=${source ?? 'products'}&utm_content=one-to-one-inquiry&locale=${locale}`, touch);
+  const purchase = isOneToOne ? <>
+          <p className="mt-4 text-2xl font-bold" data-price={card.id}>
+            {card.price} <span className="text-base font-semibold">{card.unit}</span>
+          </p>
+          <div className="story-cta mt-3 flex flex-wrap items-center gap-3">
+            <a
+              className="insights-button-primary"
+              href={inquiryHref}
+              data-cta={`product-page-${card.id}`}
+              data-inquiry="one-to-one"
+              onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
+              {o2o.inquiry}
+            </a>
+          </div>
+          <p className="mt-3 text-sm" data-service-note={card.id}>{o2o.note}</p>
+          <p className="mt-2 text-sm">
+            <a className="underline underline-offset-4" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a>
+          </p>
+  </> : card.paused ? <>
           <CreditLine card={card} />
           <LicenceLine card={card} />
           <p className="mt-4 text-2xl font-bold" data-price={card.id}>
@@ -129,7 +160,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           <p className="mt-2 text-sm font-semibold" data-story-club-first-session><StoryClubLiveLine locale={locale} kind="schedule" /></p>
           <p className="mt-1 text-sm" data-story-club-offer><StoryClubLiveLine locale={locale} kind="offer" /></p>
           {purchase}
-        </div> : null}
+        </div> : isOneToOne ? <div data-one-to-one-first-screen>{purchase}</div> : null}
       </ToolHero>
       <div className="ielts-tool-content mx-auto max-w-3xl space-y-10 px-5 py-14">
         <nav aria-label="Breadcrumb">
@@ -197,7 +228,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học diễn ra vào sáng thứ Bảy, lúc 09:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions run on Saturday mornings, at 09:00 Vietnam time.'}</p> : null}
           <Sample card={card} copy={c.sample} onOpen={() => setViewer(true)} />
           <PhonicsSample card={card} copy={c.phonicsBand} />
-          {!isStoryClub ? purchase : null}
+          {!isStoryClub && !isOneToOne ? purchase : null}
         </section>
         <section aria-labelledby="product-faq-h">
           <h2 id="product-faq-h" className="text-2xl font-bold">{t.faq}</h2>
