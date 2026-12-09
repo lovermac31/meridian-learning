@@ -79,7 +79,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
               href={inquiryHref}
               data-cta={`product-page-${card.id}`}
               data-inquiry="one-to-one"
-              onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+              // No client-side event here: /go/zalo records a server-side zalo_click (product_id, utm_*), keeping inquiries apart from checkout counts.
               target="_blank"
               rel="noopener noreferrer nofollow"
             >

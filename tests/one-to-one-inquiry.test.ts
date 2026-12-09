@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -39,4 +40,13 @@ test('first-touch utm_source, utm_campaign and utm_content ride on the inquiry l
   assert.equal(q.get('utm_source'), 'facebook'); assert.equal(q.get('utm_campaign'), 'je-1to1-dec'); assert.equal(q.get('utm_content'), 'variant-b'); assert.equal(q.get('locale'), 'vi');
   const none = withFirstTouch('/go/zalo/one-to-one?utm_source=products&utm_content=one-to-one-inquiry&locale=vi', {});
   assert.match(none, /utm_content=one-to-one-inquiry/);
+});
+
+test('inquiry link never records checkout_start; it is counted server-side as zalo_click by /go/zalo', () => {
+  const src = readFileSync(new URL('../src/components/ProductPage.tsx', import.meta.url), 'utf8');
+  const start = src.indexOf('data-inquiry="one-to-one"');
+  const block = src.slice(src.lastIndexOf('<a', start), src.indexOf('</a>', start));
+  assert.doesNotMatch(block, /checkout_start|recordClientEvent/);
+  const api = readFileSync(new URL('../api/go/zalo.ts', import.meta.url), 'utf8');
+  assert.match(api, /event: 'zalo_click'[\s\S]*product_id: product[\s\S]*utm_campaign: utmCampaign/);
 });
