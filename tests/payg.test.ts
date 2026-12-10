@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PAYG_LANGS, chooseLang, isAllowedPath, isLive } from '../src/lib/payg';
+import { PAYG_LANGS, chooseLang, isAllowedPath, isLive, priceFor } from '../src/lib/payg';
 import { PAYG } from '../src/lib/paygConfig';
 
 const range = { start: '2026-12-15T00:00:00+07:00', end: '2026-12-20T00:00:00+07:00' };
@@ -39,4 +39,11 @@ test('every language has every line; non-English offer pages are announced', () 
     assert.equal(points.length, 2, lang);
     assert.equal(english === '', lang === 'en' || lang === 'vi', lang);
   }
+});
+
+test('price follows the market: dong in Vietnam, yuan for Chinese, US dollars elsewhere', () => {
+  assert.equal(priceFor(PAYG.amount, 'en', 'Asia/Ho_Chi_Minh'), '800,000 VND');
+  assert.equal(priceFor(PAYG.amount, 'vi', 'America/New_York'), PAYG.amount.vi);
+  assert.equal(priceFor(PAYG.amount, 'zh', 'Asia/Shanghai'), '约 ¥207（US$31）');
+  for (const lang of ['en', 'es', 'th', 'ar'] as const) assert.equal(priceFor(PAYG.amount, lang, 'Asia/Dubai'), 'US$31');
 });

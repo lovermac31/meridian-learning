@@ -13,6 +13,16 @@ export type PaygCopy = {
   points: readonly string[];
 };
 type Localised = {default: string; vi: string};
+/** vnd and vi are the price charged in Vietnam; usd is shown elsewhere; cny is an approximate yuan figure beside the dollar price. */
+export type PaygAmount = {vnd: string; vi: string; usd: string; cny: string};
+const VIETNAM_ZONES: readonly string[] = ['Asia/Ho_Chi_Minh', 'Asia/Saigon', 'Asia/Hanoi'];
+
+/** Vietnamese reads dong, Chinese reads yuan, a visitor in Vietnam reads dong, everyone else reads US dollars. */
+export function priceFor(amount: PaygAmount, lang: PaygLang, timeZone: string): string {
+  if (lang === 'vi') return amount.vi;
+  if (lang === 'zh') return amount.cny;
+  return VIETNAM_ZONES.includes(timeZone) ? amount.vnd : amount.usd;
+}
 export type PaygConfig = {
   id: string;
   start: string; // ISO time with offset. Empty = the pop-up never renders.
@@ -21,7 +31,7 @@ export type PaygConfig = {
   routes: readonly string[]; // paths (without /vi) where the pop-up may open
   routePattern?: RegExp; // further allowed paths, such as country landing pages
   brand: string;
-  amount: Localised;
+  amount: PaygAmount;
   href: Localised;
   copy: Record<PaygLang, PaygCopy>;
 };
@@ -163,7 +173,7 @@ export function mountPayg(config: PaygConfig, pageLang: string, onEvent: (action
       select.setAttribute('aria-label', copy.language);
       select.value = lang;
       title.textContent = copy.headline;
-      amount.textContent = config.amount[local];
+      amount.textContent = priceFor(config.amount, lang, Intl.DateTimeFormat().resolvedOptions().timeZone || '');
       unit.textContent = copy.unit;
       summary.textContent = copy.summary;
       points.replaceChildren(...copy.points.map(point => el('li', '', point)));
