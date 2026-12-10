@@ -1,0 +1,26 @@
+/* Pay-as-you-go pop-up: navy #14213D, gold #E9D8A6, crimson #A4161A, cream #F4EBD6 */
+dialog.payg{position:fixed;padding:0;border:0;margin:auto;inset:0;width:min(440px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border-radius:16px;background:#F4EBD6;color:#14213D;box-shadow:0 18px 60px rgba(20,33,61,.4);z-index:2147483000}
+dialog.payg::backdrop{background:rgba(20,33,61,.6)}
+dialog.payg .payg-card{position:relative;border-top:6px solid #E9D8A6}
+dialog.payg .payg-image{display:block;width:100%;height:auto}
+dialog.payg .payg-body{padding:18px 24px 22px;text-align:left}
+dialog.payg p{margin:0;padding:0;color:#14213D;max-width:none}
+dialog.payg .payg-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A4161A;line-height:1.4;padding-right:44px}
+dialog.payg .payg-title{margin:6px 0 10px;padding:0;font-size:24px;line-height:1.25;color:#14213D;text-align:left}
+dialog.payg .payg-price{font-size:16px;font-weight:700;line-height:1.4}
+dialog.payg .payg-closes{margin-top:4px;font-size:13px;line-height:1.4}
+dialog.payg .payg-actions{display:flex;gap:10px;margin-top:16px}
+dialog.payg .payg-cta,dialog.payg .payg-later{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+dialog.payg .payg-cta{flex:1;background:#A4161A;border:2px solid #A4161A;color:#fff}
+dialog.payg .payg-later{background:transparent;border:2px solid #14213D;color:#14213D}
+dialog.payg .payg-x{position:absolute;top:4px;right:4px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:#14213D;color:#F4EBD6;font-size:24px;line-height:1;cursor:pointer;z-index:1}
+dialog.payg :focus-visible{outline:3px solid #A4161A;outline-offset:2px}
+@media (max-width:767px){
+  dialog.payg{inset:auto 0 0 0;margin:0;width:100%;max-height:35vh;max-height:35dvh;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(20,33,61,.35)}
+  dialog.payg .payg-body{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  dialog.payg .payg-eyebrow{font-size:11px}
+  dialog.payg .payg-title{margin:4px 0 4px;font-size:17px;padding-right:44px}
+  dialog.payg .payg-price{font-size:14px}
+  dialog.payg .payg-closes{margin-top:2px;font-size:12px}
+  dialog.payg .payg-actions{margin-top:8px}
+}

@@ -31,6 +31,11 @@ export function trackEngaged(trigger: EngagedTrigger) {
   });
 }
 
+/** Campaign pop-up: shown, dismissed (how) or its button clicked. */
+export function trackPromo(action: 'view' | 'dismiss' | 'click', id: string, language: string, method?: string) {
+  track(`promo_${action}`, { id, language, method, page: window.location.pathname });
+}
+
 /** The "view this page in Vietnamese" line on English pages: the visitor accepted it or dismissed it. */
 export function trackLanguageBanner(action: 'accept' | 'dismiss') {
   track('language_banner', { action, page: window.location.pathname });
