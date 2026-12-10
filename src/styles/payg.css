@@ -1,25 +1,50 @@
 /* Pay-as-you-go pop-up: navy #14213D, gold #E9D8A6, crimson #A4161A, cream #F4EBD6 */
-dialog.payg{position:fixed;padding:0;border:0;margin:auto;inset:0;width:min(720px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border-radius:16px;background:#F4EBD6;color:#14213D;box-shadow:0 18px 60px rgba(20,33,61,.4);z-index:2147483000}
-dialog.payg::backdrop{background:rgba(20,33,61,.6)}
-dialog.payg .payg-card{position:relative;border-top:6px solid #E9D8A6}
-dialog.payg .payg-image{display:block;width:100%;height:100%;object-fit:cover}
-@media (min-width:768px){dialog.payg .payg-card{display:grid;grid-template-columns:320px 1fr;align-items:center;min-height:320px}dialog.payg .payg-image{align-self:stretch}}
-dialog.payg .payg-body{padding:18px 24px 22px;text-align:left}
-dialog.payg p{margin:0;padding:0;color:#14213D;max-width:none}
-dialog.payg .payg-title{margin:0 0 10px;padding:0 40px 0 0;font-size:24px;line-height:1.25;color:#14213D;text-align:left}
-dialog.payg .payg-price{font-size:16px;font-weight:700;line-height:1.4}
-dialog.payg .payg-line{margin-top:4px;font-size:13px;line-height:1.4}
-dialog.payg .payg-actions{display:flex;gap:10px;margin-top:16px}
-dialog.payg .payg-cta,dialog.payg .payg-later{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
-dialog.payg .payg-cta{flex:1;background:#A4161A;border:2px solid #A4161A;color:#fff}
-dialog.payg .payg-later{background:transparent;border:2px solid #14213D;color:#14213D}
-dialog.payg .payg-x{position:absolute;top:4px;right:4px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:#14213D;color:#F4EBD6;font-size:24px;line-height:1;cursor:pointer;z-index:1}
-dialog.payg :focus-visible{outline:3px solid #A4161A;outline-offset:2px}
-@media (max-width:767px){
-  dialog.payg{inset:auto 0 0 0;margin:0;width:100%;max-height:35vh;max-height:35dvh;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(20,33,61,.35)}
-  dialog.payg .payg-body{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
-  dialog.payg .payg-title{min-height:34px;margin:0 0 6px;font-size:18px}
-  dialog.payg .payg-price{font-size:14px}
-  dialog.payg .payg-line{margin-top:2px;font-size:12px}
-  dialog.payg .payg-actions{margin-top:8px}
+dialog.payg{position:fixed;padding:0;border:0;margin:auto;inset:0;width:min(780px,calc(100vw - 32px));max-width:none;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;background:#FCF9F1;color:#14213D;box-shadow:0 24px 70px rgba(20,33,61,.38);z-index:2147483000;text-align:start}
+dialog.payg::backdrop{background:rgba(20,33,61,.62)}
+dialog.payg *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+dialog.payg .payg-image{display:block;width:100%;height:100%;object-fit:cover;background:#14213D}
+dialog.payg .payg-body{min-width:0;padding:18px 28px 22px}
+dialog.payg p,dialog.payg ul{margin:0;padding:0;max-width:none;color:#14213D;text-align:start}
+dialog.payg .payg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+dialog.payg .payg-brand{font-size:13px;font-weight:700;line-height:1.3;color:#6B5A1E}
+dialog.payg .payg-tools{display:flex;align-items:center;gap:6px}
+dialog.payg .payg-lang{width:auto;max-width:150px;min-height:44px;margin:0;padding:0 8px;border:1px solid #D9CDA6;border-radius:10px;background:#fff;color:#14213D;font:inherit;font-size:13px;cursor:pointer}
+dialog.payg .payg-x{flex:none;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:#F1E9D2;color:#14213D;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
+dialog.payg .payg-title{margin:6px 0 8px;padding:0;font-size:28px;line-height:1.25;color:#14213D;text-align:start}
+dialog.payg .payg-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;margin-bottom:8px}
+dialog.payg .payg-amount{font-size:30px;font-weight:800;line-height:1.2;color:#A4161A}
+dialog.payg .payg-unit{font-size:15px;font-weight:600;line-height:1.4}
+dialog.payg .payg-summary{font-size:15px;line-height:1.5}
+dialog.payg .payg-points{margin-top:10px;list-style:none}
+dialog.payg .payg-points li{position:relative;margin:4px 0 0;padding:0;padding-inline-start:24px;font-size:14px;line-height:1.45;color:#14213D;list-style:none}
+dialog.payg .payg-points li::before{content:'✓';position:absolute;inset-inline-start:0;top:0;font-weight:800;color:#2F6B45}
+dialog.payg .payg-assure{margin-top:10px;font-size:14px;font-weight:700;line-height:1.45}
+dialog.payg .payg-actions{display:flex;gap:10px;margin-top:14px}
+dialog.payg .payg-cta,dialog.payg .payg-later{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:0;border-radius:12px;font:inherit;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+dialog.payg .payg-cta{flex:1;padding:8px 18px;border:2px solid #A4161A;background:#A4161A;color:#fff;font-size:16px}
+dialog.payg .payg-cta:hover{background:#861015;border-color:#861015}
+dialog.payg .payg-later{padding:8px 12px;border:2px solid transparent;background:transparent;color:#14213D;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+dialog.payg .payg-closes{margin-top:10px;font-size:12.5px;line-height:1.45;color:#46506A}
+dialog.payg .payg-english{margin-top:2px;font-size:12.5px;line-height:1.45;color:#46506A}
+dialog.payg :focus-visible{outline:3px solid #14213D;outline-offset:2px}
+@media (min-width:768px){
+  dialog.payg .payg-card{display:grid;grid-template-columns:300px minmax(0,1fr)}
+  dialog.payg .payg-image{min-height:100%;height:0}
 }
+@media (max-width:767px){
+  dialog.payg{inset:auto 0 0 0;margin:0;width:100%;max-height:35vh;max-height:35dvh;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(20,33,61,.3)}
+  dialog.payg .payg-body{padding:6px 14px calc(8px + env(safe-area-inset-bottom))}
+  dialog.payg .payg-brand{font-size:12px}
+  dialog.payg .payg-lang{max-width:118px}
+  dialog.payg .payg-title{margin:5px 0 2px;font-size:17px}
+  dialog.payg .payg-head{margin-bottom:0}
+  dialog.payg .payg-price{margin-bottom:0;column-gap:6px}
+  dialog.payg .payg-amount{font-size:21px}
+  dialog.payg .payg-unit{font-size:13px}
+  dialog.payg .payg-summary,dialog.payg .payg-points,dialog.payg .payg-english{display:none}
+  dialog.payg .payg-assure{margin-top:2px;font-size:12px;line-height:1.35}
+  dialog.payg .payg-actions{margin-top:6px;gap:6px}
+  dialog.payg .payg-cta,dialog.payg .payg-later{min-height:44px;padding:4px 10px;font-size:13.5px}
+  dialog.payg .payg-closes{margin-top:4px;font-size:11.5px;line-height:1.35}
+}
+@media (max-width:359px){dialog.payg .payg-assure{display:none}}
