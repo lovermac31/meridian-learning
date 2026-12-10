@@ -59,9 +59,9 @@ test('tier for a quoted amount (for the valid-until line)', () => {
 test('lines drop what has passed, with no deploy: schedule after the first session, offers after each cut-off', () => {
   for (const locale of ['en', 'vi'] as const) {
     const whole = `${storyClubScheduleLine(locale)} ${storyClubOfferLine(locale)}`;
-    assert.ok(whole.includes(locale === 'en' ? '12 December 2026' : '12/12/2026') && !whole.includes('295') && !whole.includes('440') && !whole.includes('21 November') && !whole.includes('21/11'), `${locale} prerendered: the whole plan, no expired dates or tiers`);
-    const afterFirstSession = at('2026-12-12T10:00:00+07:00');
-    assert.ok(!storyClubScheduleLine(locale, afterFirstSession).includes(locale === 'en' ? 'December' : '12/12'), `${locale}: no first-session date after it happened`);
+    assert.ok(whole.includes(locale === 'en' ? '19 December 2026' : '19/12/2026') && !whole.includes('295') && !whole.includes('440') && !whole.includes('21 November') && !whole.includes('21/11'), `${locale} prerendered: the whole plan, no expired dates or tiers`);
+    const afterFirstSession = at('2026-12-19T10:00:00+07:00');
+    assert.ok(!storyClubScheduleLine(locale, afterFirstSession).includes(locale === 'en' ? 'December' : '19/12'), `${locale}: no first-session date after it happened`);
     assert.ok(storyClubScheduleLine(locale, afterFirstSession).includes('09:00'), `${locale}: the weekly time stays`);
     const between = storyClubOfferLine(locale, at('2026-11-22T00:00:00+07:00'));
     assert.ok(!between.includes('295') && !between.includes('440') && between.includes('590'), `${locale}: no offer tier is left, only the list price`);
@@ -74,7 +74,7 @@ test('lines drop what has passed, with no deploy: schedule after the first sessi
 test('copy states end dates and amounts, never a percentage or a countdown, never "Founding price"', () => {
   for (const locale of ['en', 'vi'] as const) {
     const text = `${storyClubOfferLine(locale)} ${storyClubScheduleLine(locale)}`;
-    for (const needle of ['590', '09:00', locale === 'en' ? '12 December' : '12/12']) assert.ok(text.includes(needle), `${locale}: ${needle}`);
+    for (const needle of ['590', '09:00', locale === 'en' ? '19 December' : '19/12']) assert.ok(text.includes(needle), `${locale}: ${needle}`);
     assert.ok(!text.includes('295') && !text.includes('440') && !text.includes('21 November') && !text.includes('21/11'), `${locale}: no expired tier or date`);
     assert.ok(!/%|founding|countdown|giá ưu đãi cho nhóm/i.test(text), locale);
   }
