@@ -18,7 +18,9 @@ test('only the listed routes open it, in both languages', () => {
     assert.equal(isAllowedPath(PAYG.routes, path), false, path);
 });
 
-test('it ships hidden: no dates in the committed config', () => {
-  assert.equal(PAYG.start, '');
-  assert.equal(PAYG.end, '');
+test('the committed window is 14 to 20 December, Vietnam time', () => {
+  assert.equal(isLive(PAYG, Date.parse('2026-12-13T23:59:59+07:00')), false);
+  assert.equal(isLive(PAYG, Date.parse('2026-12-14T00:00:00+07:00')), true);
+  assert.equal(isLive(PAYG, Date.parse('2026-12-20T23:59:59+07:00')), true);
+  assert.equal(isLive(PAYG, Date.parse('2026-12-21T00:00:00+07:00')), false);
 });

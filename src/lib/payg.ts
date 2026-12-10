@@ -1,14 +1,13 @@
 // Pay-as-you-go campaign pop-up (WWL-PAYG-20261210-01). Framework-free: the site passes its config and analytics hook.
 export type PaygLang = 'en' | 'vi';
 export type PaygCopy = {
-  eyebrow: string; headline: string; price: string;
-  closes: string; // {date} is replaced with the end date
+  headline: string; price: string; scarcity: string; closes: string;
   cta: string; href: string; later: string; close: string;
 };
 export type PaygConfig = {
   id: string;
   start: string; // ISO time with offset. Empty = the pop-up never renders.
-  end: string;
+  end: string; // first moment it is no longer shown
   image: string; // self-hosted, text-free WebP, 120 KB at most
   routes: readonly string[]; // paths (without /vi) where the pop-up may open
   copy: Record<PaygLang, PaygCopy>;
@@ -96,21 +95,19 @@ export function mountPayg(config: PaygConfig, lang: PaygLang, onEvent: (action: 
       const image = el('img', 'payg-image');
       image.src = config.image;
       image.alt = '';
-      image.width = 640;
-      image.height = 320;
+      image.width = 600;
+      image.height = 600;
       card.append(image);
     }
     const title = el('h2', 'payg-title', copy.headline);
     title.id = 'payg-title';
-    const date = new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh'})
-      .format(Date.parse(config.end) - 1);
     const cta = el('a', 'payg-cta', copy.cta);
     cta.href = copy.href;
     cta.addEventListener('click', () => onEvent('click'));
     const actions = el('div', 'payg-actions');
     actions.append(cta, button('payg-later', copy.later, 'later'));
     const body = el('div', 'payg-body');
-    body.append(el('p', 'payg-eyebrow', copy.eyebrow), title, el('p', 'payg-price', copy.price), el('p', 'payg-closes', copy.closes.replace('{date}', date)), actions);
+    body.append(title, el('p', 'payg-price', copy.price), el('p', 'payg-line', copy.scarcity), el('p', 'payg-line', copy.closes), actions);
     card.append(body);
     box.append(card);
     box.addEventListener('click', event => { if (event.target === box) dismiss('backdrop'); });

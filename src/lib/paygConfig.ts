@@ -1,32 +1,32 @@
 // Pay-as-you-go campaign (WWL-PAYG-20261210-01). Edit here only.
-// HIDDEN BY DEFAULT: the pop-up renders only when both start and end are set, e.g. '2026-12-15T00:00:00+07:00'.
-// Copy and image are placeholders until the Revenue Desk supplies the final versions; the Vietnamese needs review.
+// Window approved 10 Dec 2026: 14 Dec 00:00 to 20 Dec 23:59 Vietnam time. Empty start or end = never shown.
+// Copy and image: Revenue Desk pack PAYG-AD-PACK-2026-12-10.
 import type {PaygConfig} from './payg';
 
 export const PAYG: PaygConfig = {
   id: 'wwl-payg-20261210-01',
-  start: '',
-  end: '',
-  image: '/images/payg/placeholder.webp',
+  start: '2026-12-14T00:00:00+07:00',
+  end: '2026-12-21T00:00:00+07:00',
+  image: '/images/payg/hero.webp',
   routes: ['/', '/products', '/story-club', '/free-stories'],
   copy: {
     en: {
-      eyebrow: 'Pay as you go',
-      headline: 'Your English. Your schedule. Your choice.',
-      price: '60-minute 1-to-1 lesson with Mr. Jay: 800,000 VND.',
-      closes: 'Booking window closes on {date}. First come, first served.',
-      cta: 'Book one session',
-      href: 'https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single&utm_source=jurassicenglish&utm_medium=popup&utm_campaign=payg',
+      headline: 'Pay as you go',
+      price: '1-to-1 English with Mr. Jay: 800,000₫ per 60-minute lesson',
+      scarcity: 'Lesson times are first come, first served.',
+      closes: 'Booking window closes 20 December.',
+      cta: 'Ask about one lesson',
+      href: '/products/one-to-one',
       later: 'Not now',
       close: 'Close',
     },
     vi: {
-      eyebrow: 'Học buổi nào, trả buổi đó',
-      headline: 'Tiếng Anh của bạn. Lịch của bạn. Lựa chọn của bạn.',
-      price: 'Buổi học 1 kèm 1 60 phút với thầy Jay: 800.000₫.',
-      closes: 'Đợt đặt lịch kết thúc ngày {date}. Ai đặt trước được xếp trước.',
-      cta: 'Đặt một buổi',
-      href: 'https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single&utm_source=jurassicenglish&utm_medium=popup&utm_campaign=payg',
+      headline: 'Học buổi nào, trả buổi đó',
+      price: 'Học 1 kèm 1 với thầy Jay: 800.000₫ một buổi 60 phút',
+      scarcity: 'Ai đặt giờ trước được xếp trước.',
+      closes: 'Nhận đặt lịch đến hết ngày 20/12.',
+      cta: 'Hỏi lịch học một buổi',
+      href: '/vi/products/one-to-one',
       later: 'Để sau',
       close: 'Đóng',
     },
