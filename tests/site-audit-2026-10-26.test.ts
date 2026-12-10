@@ -37,7 +37,11 @@ test('home pricing shows one starting price per path; the ongoing options are fo
     assert.doesNotMatch(pricing, /<details class="group mt-4[^"]*" open/, path);
     const visible = pricing.replace(/<details\b[\s\S]*?<\/details>/g, '');
     assert.ok(visible.includes('690.000₫'), path);
-    for (const folded of ['5.600.000₫', '30.000.000₫', '55.200.000₫', '2.900.000₫']) {
+    // Owner decision (10 Dec 2026): the 6-month and annual plans are not listed publicly.
+    for (const gone of ['30.000.000₫', '55.200.000₫']) {
+      assert.ok(!pricing.includes(gone), `${path}: ${gone} should not be on the home page`);
+    }
+    for (const folded of ['5.600.000₫', '2.900.000₫']) {
       assert.ok(!visible.includes(folded), `${path}: ${folded} should be folded`);
       assert.ok(pricing.includes(folded), `${path}: ${folded} should stay in the page`);
     }

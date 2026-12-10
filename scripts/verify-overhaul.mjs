@@ -58,7 +58,7 @@ const OLD_NAV_LABELS = ['AI Speaking Mocks', 'Ages 9–18', '>Pricing<', 'Thi th
 const RECORDING_PROMISES = /recorded speaking (portfolio|clip)s?|recorded portfolio|recorded speaking clips/i;
 const POLICY = { en: /sessions with learners under 18 are never recorded/i, vi: /dưới 18 tuổi không bao giờ được ghi âm/i };
 const SCOPE = [/does not assess pronunciation|không đánh giá phát âm/i, /limited beta|beta giới hạn/i, /synthetic|tổng hợp/i];
-const TOTALS = ['5.600.000₫', '30.000.000₫', '55.200.000₫'];
+const TOTALS = ['5.600.000₫'];
 const RATES = ['700.000₫', '625.000₫', '575.000₫'];
 
 // route, site, ceiling (EN only; VI is reported, not gated — Vietnamese runs longer).
