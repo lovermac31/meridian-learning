@@ -77,7 +77,7 @@ test('reserve page before payment is prepared: summary visible, no Pay now yet, 
 test('the summary states the decided facts: dates, free try-it, 4 weeks, cap 6, refund and make-up rule, no promised results', () => {
   const en = storyClubTryItContent.en;
   const enText = JSON.stringify(en);
-  for (const needle of ['30 minutes', 'Google Meet', 'morning of the session', 'ask about a place', 'Saturday 12 December 2026, 09:00', '590,000₫', 'within 24 hours of paying', 'We do not promise exam scores or results', 'not recorded']) {
+  for (const needle of ['30 minutes', 'Google Meet', 'morning of the session', 'ask about a place', 'Saturday 19 December 2026, 09:00', '590,000₫', 'within 24 hours of paying', 'We do not promise exam scores or results', 'not recorded']) {
     assert.ok(enText.toLowerCase().includes(needle.toLowerCase()), `EN: ${needle}`);
   }
   assert.match(enText, /up to 6 children/i);

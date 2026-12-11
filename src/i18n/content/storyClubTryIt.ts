@@ -7,7 +7,7 @@
  * trying. No promised scores or results.
  *
  * UPDATE 2 Dec 2026 (master decision): no free try-it is scheduled, so the block now describes a paid session (facts the page
- * already stated: first session Sat 12 Dec 2026 09:00, 30 minutes on Google Meet, up to 6 children, parent beside the child,
+ * already stated: first session Sat 19 Dec 2026 09:00, 30 minutes on Google Meet, up to 6 children, parent beside the child,
  * never recorded). The export names (tryIt, STORY_CLUB_TRY_IT_ZALO_HREF) stay so the Zalo click tracking is unchanged.
  *
  * THE DATES BELOW ARE TIME-BOUND. After the first paid round starts, replace them with the next cohort's dates
@@ -42,7 +42,7 @@ export type StoryClubTryItCopy = {
 
 export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
   en: {
-    heroLine: 'First session Saturday 12 December 2026, 09:00 · 30 minutes · Google Meet · never recorded',
+    heroLine: 'First session Saturday 19 December 2026, 09:00 · 30 minutes · Google Meet · never recorded',
     tryIt: {
       heading: 'How a Story Club session works',
       facts: [
@@ -81,7 +81,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
     },
   },
   vi: {
-    heroLine: 'Buổi đầu tiên Thứ Bảy 12/12/2026, 09:00 · 30 phút · Google Meet · không bao giờ ghi âm, ghi hình',
+    heroLine: 'Buổi đầu tiên Thứ Bảy 19/12/2026, 09:00 · 30 phút · Google Meet · không bao giờ ghi âm, ghi hình',
     tryIt: {
       heading: 'Một buổi Câu lạc bộ Truyện diễn ra thế nào',
       facts: [
