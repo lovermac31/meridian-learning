@@ -16,7 +16,7 @@ export const enUi = {
       about: 'About',
       framework: 'Framework',
       series: 'Series',
-      studio: 'Student Academy',
+      studio: 'Kids Academy',
       services: 'Services',
       contact: 'Contact',
       worldwise: 'Education Affiliate Program',
@@ -89,7 +89,7 @@ export const enUi = {
       aiSpeaking: 'AI Speaking Practice',
       baseline: 'Live Speaking Baseline',
       writing: 'New: Writing Practice (coming soon)',
-      studentAcademy: 'Student Academy',
+      studentAcademy: 'Kids Academy',
       interactiveDemo: 'Interactive Demo',
       bookDiagnostic: 'Book a Diagnostic',
       schoolFramework: 'School Framework',
@@ -106,6 +106,12 @@ export const enUi = {
     body:
       'This section encountered an unexpected error. The rest of the site continues to work normally.',
     retry: 'Try Again',
+  },
+  languageBanner: {
+    ariaLabel: 'Offer to read this page in Vietnamese',
+    message: 'View this page in Vietnamese',
+    action: 'View',
+    dismiss: 'Dismiss',
   },
   languageSwitcher: {
     ariaLabel: 'Language switcher',

@@ -1,20 +1,40 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { getOverhaulContent } from '../i18n/content/overhaul';
+import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT, PRODUCTS_NEW_HREF } from '../i18n/content/overhaul';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import { getCurrentLocale } from '../i18n/routing';
+import { headerCta } from '../lib/headerCta';
+import { getCurrentPathname } from '../lib/ssrLocation';
 import { getUiString } from '../i18n/ui';
 import { trackCtaClick } from '../lib/analytics';
 
 const ROOT_MOBILE_NAV_ID = 'root-mobile-nav';
+// A header door. Option A (15 Nov 2026): `aria` overrides the accessible name (IELTS · JurassicIELTS.com).
+type NavLink = { key: string; label: string; desc: string; href: string; kind: 'route' | 'native'; short?: string; aria?: string };
 
 // Light storybook header (10/10 overhaul). Two-line door links: age + what it is.
 const NAV_LINK =
-  'whitespace-nowrap rounded-xl px-1 py-1.5 text-[0.95rem] font-semibold text-sb-forest transition hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
+  'whitespace-nowrap rounded-xl px-0.5 py-1.5 text-[0.95rem] font-semibold text-sb-forest transition hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
 // White text only on #B45309 (5.0:1) or forest #1E4D3B (9.4:1), never on #D97706.
 const NAV_CTA =
   'inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-sb-amber-deep px-4 py-2 text-[13px] font-bold text-white shadow-warm transition hover:bg-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
+
+// The desktop row drops a bracketed suffix (e.g. "Products & prices" shows "Products"): the header
+// is width-capped, and the full label pushes Pricing under the language switch at every width
+// (measured 1280 and 1440, EN and VI). The mobile menu, aria-label and title keep the full label.
+function DesktopNavLabel({ label, short }: { label: string; short?: string }) {
+  // "Products & prices" shows "Products" in the desktop row (website assessment, 27 Oct 2026: six links must fit).
+  if (short && label.startsWith(short)) return <>{short}<span className="sr-only">{label.slice(short.length)}</span></>;
+  const match = label.match(/^(.*?)\s(\(.+\))$/);
+  if (!match) return <>{label}</>;
+  return (
+    <>
+      {match[1]}
+      <span className="sr-only"> {match[2]}</span>
+    </>
+  );
+}
 
 type NavbarProps = {
   onGetStarted: () => void;
@@ -128,19 +148,36 @@ export const Navbar = ({
   // pages served outside the SPA (static YL page, AI Speaking app rewrite) or
   // homepage anchors, so they must be real document navigations.
   const overhaul = getOverhaulContent(locale);
-  const navItems = overhaul.nav.items;
-  // "Book Baseline · 690k₫" → the Live Speaking Baseline booking page (AI Speaking app, native navigation).
-  const bookHref = getLocalizedHref(overhaul.nav.ctaHref, locale);
-  const bookLabel = overhaul.nav.cta;
-  // "New" / "Mới" badge on the IELTS Writing link; the accessible name starts with the visible text (WCAG 2.5.3).
-  const badgeFor = (key: string) => (key === 'writing' ? overhaul.nav.newBadge : null);
+  // Phonics launch (Jay, 15 Nov 2026, D3/D4): for four weeks Products carries the "New" badge and links straight to the
+  // Phonics tile, as a full page load so the #phonics anchor opens the tile. PRODUCTS_NEW_HIGHLIGHT = false undoes it all.
+  const navItems: NavLink[] = (overhaul.nav.items as readonly NavLink[]).map((item) =>
+    PRODUCTS_NEW_HIGHLIGHT && item.key === 'products' ? { ...item, href: PRODUCTS_NEW_HREF, kind: 'native' as const } : item);
+  const productsItem = navItems.find((item) => item.key === 'products');
+  // The header button is the page's own next step (website assessment, 27 Oct 2026): the free sample pack on parent
+  // pages, the Live Speaking Baseline booking page on IELTS pages (US$ on country pages). See lib/headerCta.
+  const cta = headerCta(getCurrentPathname(), locale, overhaul.nav);
+  const bookHref = cta.href;
+  const bookLabel = cta.label;
+  // "New" / "Mới" badge: on Books & Prices during the Phonics launch, otherwise on IELTS (Option A: one badge at a time,
+  // never on a removed door). The accessible name starts with the visible text (WCAG 2.5.3).
+  const badgeFor = (key: string) => (key === (PRODUCTS_NEW_HIGHLIGHT ? 'products' : 'ielts') ? overhaul.nav.newBadge : null);
+  const newInProducts = `${overhaul.nav.newBadge}: ${productsItem?.label ?? ''}`;
+  const trackProductsNew = () => {
+    if (!PRODUCTS_NEW_HIGHLIGHT) return;
+    try {
+      trackCtaClick({ label: 'header_products_new_click', type: 'secondary', segment: 'parent_student' });
+    } catch {
+      /* Measurement must not block navigation. */
+    }
+  };
   const NEW_BADGE = 'ml-1.5 inline-block rounded-full bg-sb-amber-deep px-1.5 align-[1px] text-[11px] font-bold leading-4 text-white';
 
   const handleNavItemClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
-    item: (typeof navItems)[number],
+    item: NavLink,
   ) => {
     setIsMobileMenuOpen(false);
+    if (item.key === 'products') trackProductsNew();
     if (item.kind === 'native') return;
     event.preventDefault();
     onNavigate(item.href);
@@ -150,7 +187,7 @@ export const Navbar = ({
     setIsMobileMenuOpen(false);
     try {
       trackCtaClick({
-        label: placement === 'desktop' ? 'header_book_baseline_click' : 'header_book_baseline_mobile_click',
+        label: `header_${cta.kind === 'sample' ? 'sample_pack' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
         type: 'primary',
         segment: 'parent_student',
       });
@@ -163,65 +200,88 @@ export const Navbar = ({
 
   return (
     <nav className={`fixed top-0 w-full z-50 border-b transition-shadow duration-300 bg-sb-cream/95 backdrop-blur-md ${isSolidNav ? 'border-sb-border shadow-warm' : 'border-transparent'}`}>
-      {/* Two balanced clusters on one 72px row, never wrapping: [logo + doors] … [EN | Tiếng Việt + Baseline CTA]. */}
-      <div className="max-w-7xl mx-auto h-[72px] px-3 min-[360px]:px-4 sm:px-6 flex flex-nowrap justify-between items-center gap-1.5 min-[360px]:gap-3">
-        <div className="flex min-w-0 flex-nowrap items-center gap-6">
-        {/* Below 430px the wordmark wraps to two lines (min-content width) so the Baseline CTA never covers it; the row stays one 72px line. */}
+      {/* Two balanced clusters on one 72px row: [logo + doors] … [language + CTA]. */}
+      <div className="max-w-[1600px] mx-auto h-[72px] px-3 min-[360px]:px-4 sm:px-6 flex flex-nowrap justify-between items-center gap-1.5 sm:gap-3">
+        <div className="flex min-w-0 flex-nowrap items-center gap-4 2xl:gap-4">
+        {/* Below 480px the wordmark wraps to two lines (min-content width) so the Products link and Baseline CTA never cover it; the row stays one 72px line.
+            At 430px the one-line wordmark touched Products (EN) and overlapped it (VI, wider CTA), so the wrap runs to 479px. */}
         <button
           type="button"
           onClick={() => {
             setIsMobileMenuOpen(false);
             onNavigateHome();
           }}
-          className="shrink-0 whitespace-nowrap max-[429px]:w-min max-[429px]:whitespace-normal rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+          className="shrink-0 whitespace-nowrap max-[479px]:w-min max-[479px]:whitespace-normal rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
           dir="ltr"
           aria-label={getUiString(locale, 'navbar.brandAriaLabel')}
         >
           Jurassic English<sup className="text-sb-amber-deep">™</sup>
         </button>
 
-        {/* Desktop (>= xl): the four age doors sit beside the logo. */}
-        <div className="hidden xl:flex flex-nowrap items-center gap-6">
+        {/* Show the full link row only when the logo, links, language control and CTA fit. */}
+        <div className="hidden 2xl:flex flex-nowrap items-center gap-2 2xl:gap-3">
           {navItems.map((item) => (
             <a
               key={item.key}
               href={getLocalizedHref(item.href, locale)}
               onClick={(event) => handleNavItemClick(event, item)}
               className={NAV_LINK}
-              aria-label={`${badgeFor(item.key) ? `${item.label} ${badgeFor(item.key)}` : item.label} · ${item.desc}`}
-              title={item.desc}
+              aria-label={item.aria
+                ? (badgeFor(item.key) ? item.aria.replace(item.label, `${item.label} ${badgeFor(item.key)}`) : item.aria)
+                : [badgeFor(item.key) ? `${item.label} ${badgeFor(item.key)}` : item.label, item.desc].filter(Boolean).join(' · ')}
+              title={item.aria ?? [item.label, item.desc].filter(Boolean).join(' · ')}
             >
-              {item.label}
+              <DesktopNavLabel label={item.label} short={item.short} />
               {badgeFor(item.key) ? <>{' '}<span className={NEW_BADGE}>{badgeFor(item.key)}</span></> : null}
             </a>
           ))}
         </div>
         </div>
-        <div className="flex shrink-0 flex-nowrap items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
-          <div className="hidden xl:block">{languageSwitcher}</div>
+        <div className="flex shrink-0 flex-nowrap items-center gap-1 sm:gap-3">
+          <div className="hidden 2xl:block">{languageSwitcher}</div>
+          {productsItem ? (
+            // Products stays one tap away at every width (4 Nov 2026, owner: "click, click, sales"): beside the
+            // CTA on phones, tablets and laptops; the full link row takes over from 2xl.
+            <a
+              href={getLocalizedHref(productsItem.href, locale)}
+              onClick={(event) => handleNavItemClick(event, productsItem)}
+              className={`${NAV_LINK} inline-flex min-h-11 min-w-11 items-center justify-center px-1 max-[639px]:text-sm sm:px-2 2xl:hidden`}
+              data-testid="header-products-link"
+            >
+              {/* Below 768 px the short label (Jay, 15 Nov 2026: "Short label: Products"), so it clears the logo at 360 px.
+                  Only one span is displayed at a time, so the accessible name is always the visible text. */}
+              {productsItem.short ? <span className="md:hidden">{productsItem.short}</span> : null}
+              <span className={productsItem.short ? 'max-md:hidden' : undefined}>{productsItem.label}</span>
+            </a>
+          ) : null}
           <a
             href={bookHref}
             onClick={() => handleBookClick('desktop')}
-            className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5`}
+            className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5 max-[639px]:max-w-[6.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]`}
           >
+            {/* Below 640px the label may wrap to two lines so the Products link keeps its place in the bar. */}
             <span className="hidden sm:inline">{bookLabel}</span>
-            <span className="sm:hidden">{overhaul.nav.ctaMobile}</span>
-            <ArrowRight aria-hidden="true" className="hidden h-4 w-4 min-[360px]:block" />
+            <span className="sm:hidden">{cta.mobileLabel}</span>
+            <ArrowRight aria-hidden="true" className="hidden h-4 w-4 sm:block" />
           </a>
           <button
             ref={triggerRef}
             type="button"
-            className="xl:hidden shrink-0 text-sb-forest inline-flex h-11 w-11 items-center justify-center rounded-full border border-sb-border bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+            className="relative 2xl:hidden shrink-0 text-sb-forest inline-flex h-11 w-11 items-center justify-center rounded-full border border-sb-border bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={
               isMobileMenuOpen
                 ? getUiString(locale, 'navbar.closeMenu')
-                : getUiString(locale, 'navbar.openMenu')
+                : PRODUCTS_NEW_HIGHLIGHT
+                  ? `${getUiString(locale, 'navbar.openMenu')} · ${newInProducts}`
+                  : getUiString(locale, 'navbar.openMenu')
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls={ROOT_MOBILE_NAV_ID}
           >
             {isMobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {/* Below 2xl the menu row is hidden, so an 8 px amber dot says there is something new inside (Phonics launch). */}
+            {PRODUCTS_NEW_HIGHLIGHT && !isMobileMenuOpen ? <span className="pointer-events-none absolute right-1 top-1 h-2 w-2 rounded-full bg-sb-amber-deep ring-2 ring-white" aria-hidden="true" data-testid="menu-new-dot" /> : null}
           </button>
         </div>
       </div>
@@ -239,7 +299,7 @@ export const Navbar = ({
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain bg-sb-cream border-b border-sb-border py-5 px-5 flex flex-col gap-3 xl:hidden shadow-warm"
+            className="absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain bg-sb-cream border-b border-sb-border py-5 px-5 flex flex-col gap-3 2xl:hidden shadow-warm"
           >
             <a
               href={bookHref}
@@ -260,7 +320,7 @@ export const Navbar = ({
                   {item.label}
                   {badgeFor(item.key) ? <>{' '}<span className={NEW_BADGE}>{badgeFor(item.key)}</span></> : null}
                 </span>
-                <span className="block text-sm text-sb-ink">{item.desc}</span>
+                {item.desc ? <span className="block text-sm text-sb-ink">{item.desc}</span> : null}
               </a>
             ))}
             {languageSwitcher ? (

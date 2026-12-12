@@ -1,0 +1,122 @@
+/**
+ * Story Club: the free try-it and the paid round, as one set of facts shared by /story-club and /story-club/reserve.
+ *
+ * Decided by Jay on 4 Nov 2026 (final): Saturday 7 Nov 2026, 9:00 Hanoi time, is a FREE 30-minute Story Time for new
+ * families. Registration is a Zalo message before Friday 6 Nov, 20:00. With fewer than 2 children registered, the try-it
+ * moves to Saturday 14 Nov. The paid round is 4 weekly sessions at 590.000 VND from Saturday 21 Nov; parents decide after
+ * trying. No promised scores or results.
+ *
+ * UPDATE 2 Dec 2026 (master decision): no free try-it is scheduled, so the block now describes a paid session (facts the page
+ * already stated: first session Sat 19 Dec 2026 09:00, 30 minutes on Google Meet, up to 6 children, parent beside the child,
+ * never recorded). The export names (tryIt, STORY_CLUB_TRY_IT_ZALO_HREF) stay so the Zalo click tracking is unchanged.
+ *
+ * THE DATES BELOW ARE TIME-BOUND. After the first paid round starts, replace them with the next cohort's dates
+ * (or remove the try-it block). The Vietnamese is AI-written and waits for Jay's read.
+ */
+import type { Locale } from '../locales';
+import { STORY_CLUB_PRICE_VND } from '../../config/storyClubReserve';
+import { storyClubOfferLine, storyClubScheduleLine } from '../../config/storyClubOffer';
+
+export const STORY_CLUB_SESSIONS = 4;
+export const STORY_CLUB_SESSION_VND = STORY_CLUB_PRICE_VND / STORY_CLUB_SESSIONS; // 147.500 VND, the per-session make-up/return amount
+export const STORY_CLUB_MAX_CHILDREN = 6;
+export const STORY_CLUB_MIN_CHILDREN_FOR_TRY_IT = 2;
+
+/** The existing Zalo link mechanism (api/go/zalo.ts counts the click as `zalo_click`); only the utm_content is new. */
+export const STORY_CLUB_TRY_IT_ZALO_HREF = '/go/zalo?utm_source=story-club&utm_content=try-it-register';
+export const STORY_CLUB_TRY_IT_ZALO_HREF_RESERVE = '/go/zalo?utm_source=reserve&utm_content=try-it-register';
+
+/** `live` facts re-render in the browser without the dates that have passed (StoryClubLiveLine); `suffix` follows the live text. */
+type Fact = { label: string; value: string; live?: 'offer' | 'schedule'; suffix?: string };
+
+export type StoryClubTryItCopy = {
+  /** One line for the hero of /story-club. */
+  heroLine: string;
+  tryIt: { heading: string; facts: Fact[]; cta: string; note: string };
+  paid: { heading: string; facts: Fact[] };
+  refund: { heading: string; points: string[] };
+  /** Reserve page only: the written summary that comes before any payment instruction. */
+  summary: { heading: string; intro: string; readFirst: string; beforePaying: string };
+};
+
+
+export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
+  en: {
+    heroLine: 'First session Saturday 19 December 2026, 09:00 · 30 minutes · Google Meet · never recorded',
+    tryIt: {
+      heading: 'How a Story Club session works',
+      facts: [
+        { label: 'When', value: `${storyClubScheduleLine('en')}`, live: 'schedule' },
+        { label: 'How long', value: '30 minutes.' },
+        { label: 'Where', value: 'Google Meet. We send the link to registered parents on the morning of the session.' },
+        { label: 'Who', value: `Children aged 5–8, at most ${STORY_CLUB_MAX_CHILDREN} children. A parent sits beside the child.` },
+        { label: 'Rules', value: 'The session is not recorded.' },
+        { label: 'Questions', value: 'Message Mr. Jay on Zalo to ask about a place before you pay.' },
+      ],
+      cta: 'Message Mr. Jay on Zalo to ask about a place',
+      note: 'You can ask Mr. Jay on Zalo before paying.',
+    },
+    paid: {
+      heading: 'The paid round: 4 weeks',
+      facts: [
+        { label: 'Price', value: storyClubOfferLine('en'), live: 'offer' },
+        { label: 'When', value: `${storyClubScheduleLine('en')} 30 minutes on Google Meet.`, live: 'schedule', suffix: ' 30 minutes on Google Meet.' },
+        { label: 'Who', value: `Children aged 5–8, up to ${STORY_CLUB_MAX_CHILDREN} children per group.` },
+        { label: 'Before you pay', value: 'You can join the paid round now, or ask Mr. Jay on Zalo first. There is no pressure to pay.' },
+        { label: 'What it is', value: 'Story time, speaking practice and a personal reply from Mr. Jay. We do not promise exam scores or results.' },
+      ],
+    },
+    refund: {
+      heading: 'Refunds and cancelled sessions',
+      points: [
+        'Full refund on request before the first paid session, within 24 hours of paying.',
+        'If Mr. Jay cancels a session, we make it up or return a quarter of what you paid for that session.',
+      ],
+    },
+    summary: {
+      heading: 'Summary: read this before you pay',
+      intro: 'Here is what Story Club is, when it meets, who it is for, the rules and the refund rule. The payment details come after this summary.',
+      readFirst: 'Please read this summary, and ask Mr. Jay on Zalo if you have a question before you pay.',
+      beforePaying: 'By paying you accept the rules and the refund rule in this summary.',
+    },
+  },
+  vi: {
+    heroLine: 'Buổi đầu tiên Thứ Bảy 19/12/2026, 09:00 · 30 phút · Google Meet · không bao giờ ghi âm, ghi hình',
+    tryIt: {
+      heading: 'Một buổi Câu lạc bộ Truyện diễn ra thế nào',
+      facts: [
+        { label: 'Khi nào', value: `${storyClubScheduleLine('vi')}`, live: 'schedule' },
+        { label: 'Thời lượng', value: '30 phút.' },
+        { label: 'Ở đâu', value: 'Google Meet. Chúng tôi gửi đường dẫn cho phụ huynh đã đăng ký vào sáng ngày học.' },
+        { label: 'Dành cho ai', value: `Bé 5–8 tuổi, tối đa ${STORY_CLUB_MAX_CHILDREN} bé. Phụ huynh ngồi cạnh bé.` },
+        { label: 'Quy định', value: 'Buổi học không được ghi âm, ghi hình.' },
+        { label: 'Câu hỏi', value: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ trước khi thanh toán.' },
+      ],
+      cta: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ',
+      note: 'Bạn có thể hỏi thầy Jay qua Zalo trước khi thanh toán.',
+    },
+    paid: {
+      heading: 'Vòng học có phí: 4 tuần',
+      facts: [
+        { label: 'Học phí', value: storyClubOfferLine('vi'), live: 'offer' },
+        { label: 'Khi nào', value: `${storyClubScheduleLine('vi')} 30 phút qua Google Meet.`, live: 'schedule', suffix: ' 30 phút qua Google Meet.' },
+        { label: 'Dành cho ai', value: `Bé 5–8 tuổi, tối đa ${STORY_CLUB_MAX_CHILDREN} bé mỗi nhóm.` },
+        { label: 'Trước khi thanh toán', value: 'Bạn có thể tham gia vòng học có phí ngay, hoặc hỏi thầy Jay qua Zalo trước. Không có áp lực phải thanh toán.' },
+        { label: 'Nội dung', value: 'Nghe kể chuyện, thực hành nói và phản hồi riêng từ thầy Jay. Chúng tôi không hứa trước điểm thi hay kết quả.' },
+      ],
+    },
+    refund: {
+      heading: 'Hoàn tiền và buổi học bị hủy',
+      points: [
+        'Hoàn tiền đầy đủ nếu bạn yêu cầu trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán.',
+        'Nếu thầy Jay hủy một buổi, buổi đó sẽ được học bù hoặc hoàn lại một phần tư số tiền bạn đã trả cho buổi đó.',
+      ],
+    },
+    summary: {
+      heading: 'Tóm tắt: vui lòng đọc trước khi thanh toán',
+      intro: 'Dưới đây là Câu lạc bộ Truyện là gì, học khi nào, dành cho ai, các quy định và quy định hoàn tiền. Thông tin thanh toán nằm sau bản tóm tắt này.',
+      readFirst: 'Vui lòng đọc bản tóm tắt này, và hỏi thầy Jay qua Zalo nếu bạn có câu hỏi trước khi thanh toán.',
+      beforePaying: 'Khi thanh toán, bạn đồng ý với các quy định và quy định hoàn tiền trong bản tóm tắt này.',
+    },
+  },
+};

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "productId": "student-workbook-l1",
+  "sampleStem": "student-workbook-l1-v2",
+  "pageCount": 6,
+  "source": {
+    "file": "student-workbook-l1-v2-sample.pdf",
+    "sha256": "3a6fa79d168bc962fccf747fb556893ad75c4b1e66a2a1e018a26f1307b53dfb"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "student-workbook-l1-v2-pg01.webp",
+      "imageSha256": "7ce24ab92c4dcf59c75284f43676e6a5038e9089966dfca7c00058ff948e45f4",
+      "text": "JE Level 1\n                   Student Workbook\n         The activity book for Level 1 Foundation, a page for every lesson. Dig\n          for Word Fossils, weigh a choice, say because, draw it and link it to\n                   nature, with ten original Jurassic English stories.\n\n\n\n       Level 1 Foundation        Ages 4–8   One page per lesson         40 lesson pages\n\n\n\n\nEdition 2.0 · 13 November 2026                               Licensed edition · single-buyer licence",
+      "textSha256": "db34c5612bf98ef4b1308f5dbb9b0dcbba38d8a1bb389a11c6d9511dc7929b8d",
+      "method": "pdf-text"
+    },
+    {
+      "page": 2,
+      "image": "student-workbook-l1-v2-pg02.webp",
+      "imageSha256": "97179ee6eabde6ce28144149289c237281381fca28d733006b726c20bc77728a",
+      "text": "JE LEVEL 1 STUDENT WORKBOOK\n\n\nContents\nWhat you get in this pack                                                                                                          3\n\nPART A · START HERE                                                                                                                4\n\nWelcome, Thinking Paleontologist                                                                                                   5\nFor teachers and parents                                                                                                           6\nYour Thinking Tools                                                                                                                7\nMy Thinking Passport                                                                                                              8\n\nPART B · THE STORIES                                                                                                               9\n\nStory 1: Mina and the Midnight Drum (Lessons 1–4)                                                                                 10\nStory 2: Kim and the Thunder Inside (Lessons 5–8)                                                                                 15\nStory 3: The Lantern With Two Handles (Lessons 9–10)                                                                              20\nStory 4: The Song Across the Lake (Lessons 11–14)                                                                                 23\nStory 5: Not Now, Rosa! (Lessons 15–18)                                                                                           28\nStory 6: Ivy and the Big Umbrella (Lessons 19–22)                                                                                 33\nStory 7: Tess Tells Tales (Lessons 23–26)                                                                                         38\nStory 8: Skip and the Red Roof (Lessons 27–30)                                                                                    43\nStory 9: The Wind, the Sun and the Yellow Coat (Lessons 31–34)                                                                    48\nStory 10: Grandpa’s Sunflowers (Lessons 35–38)                                                                                    53\n\nPART C · THE END OF THE YEAR                                                                                                      58\n\nThe Year Review: ten dig sites                                                                                                    59\nMy Year Word Wall                                                                                                                 62\nThinking Paleontologist Certificate                                                                                               63\n\n\n\n\nLicensed for one learner (class sets: one class). © 2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning.    2",
+      "textSha256": "188a41754c94079831e322c424f62e0f7d37872c5d29758f1bba17c6a851503f",
+      "method": "pdf-text"
+    },
+    {
+      "page": 3,
+      "image": "student-workbook-l1-v2-pg03.webp",
+      "imageSha256": "3846b6556a9dc769a8ba9fab3bdfef127a2635799c7857c25918bd2c051693c3",
+      "text": "JE LEVEL 1 STUDENT WORKBOOK\n\n\nWhat you get in this pack\nThe student-facing book that follows the forty lessons of the Level 1 Teacher Pack: Word\nFossil pages, Thinking Cycle pages, and drawing and writing space for ages 4 to 8.\n\n                         printable A4 pages\n       63                This PDF, with a contents page, ready to print and staple.\n\n\n                         lesson pages\n       40                One page for each lesson: Dig, Weigh, Because and Show, in the order of\n                         the Teacher Pack.\n\n\n                         story opener pages\n        10               A story map, the book’s own Word Fossils and a Butterfly Hug check for\n                         each story.\n\n\n                         keepsake pages\n          4              Thinking Tools, Thinking Passport, Year Word Wall and a Thinking\n                         Paleontologist certificate.\n\n\n    The ten stories are original Jurassic English storybooks. Each one has six\n    pages and its own printed Jurassic English storybook workbook, the student edition.\n    No other book is needed.\n\n\n    Licence. One learner. Printable for that learner only. A class set covers ten learners.\n    No resale, sharing, uploading or redistribution. © 2026 WorldWise Learning. Jurassic\n    English is a brand of WorldWise Learning.\n\n\n\n\nLicensed for one learner (class sets: one class). © 2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning.   3",
+      "textSha256": "747f7d595d361389e435304b3982f21fdcc607ddbc8953ba56021e06e1ae51df",
+      "method": "pdf-text"
+    },
+    {
+      "page": 4,
+      "image": "student-workbook-l1-v2-pg04.webp",
+      "imageSha256": "e966c6b855b1fdb459859076f9072a849415ef8e37d4b7e11924403afe8a8031",
+      "text": "JE LEVEL 1 STUDENT WORKBOOK\n\n\nYour Thinking Tools\nMy name                                                                                             Date\n1. The Butterfly Hug\n\n 1. Cross your arms over your chest, like butterfly wings.\n 2. Tap left, right, left, right, slowly.\n 3. Breathe in slowly, breathe out slowly.\n 4. Keep going for one minute. Now your brain is in the Green Zone.\n\n        I can do the Butterfly Hug by myself.\n\n2. The Talking Stone. Only the person holding the stone speaks. When you are not\nholding it, you listen. Pass the stone when you are finished.\n\n        I can listen while someone else holds the stone.\n\n3. Hands for my idea. Open hands for my idea. Hands together for my because.\nDraw your open hands                                                         Draw your hands together\n\n\n\n\n    I think                 because                                                  . This is the sentence you will use all\n    year. Every page helps you build it.\n\n\n\n\nLicensed for one learner (class sets: one class). © 2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning.   7",
+      "textSha256": "b1f87f2e3a1f3a90aefbebb8a9b772087e78173773f5e8302adefe69fabc97f4",
+      "method": "pdf-text"
+    },
+    {
+      "page": 5,
+      "image": "student-workbook-l1-v2-pg05.webp",
+      "imageSha256": "e48cedba94eda0a0d9a6f5a2404ffc9380937c5384931bd0c7fb419d225f49f2",
+      "text": "JE LEVEL 1 STUDENT WORKBOOK\n\n\nStory 1: Mina and the Midnight Drum\nMy name                                                                                             Date\nLessons 1 to 4. Your teacher reads this story aloud from your printed Jurassic English\nstorybook.\n\n    The big idea. Big and small sounds; wanting more; knowing when it is enough.\n\nWho is in the story? Mina, Sami, Auntie. Listen for this line: “Mina has a small drum.”\n(chapter 1)\nMy story map\nWhere?                                             Who?                                                What changed?\n\n\n\n\nThe book’s Word Fossils\n\n  Word                                               What it means\n\n  drum                                               You hit it to make music.\n\n  ears                                               You hear with your ears.\n\n  loud                                               A big, strong sound.\n\n  soft                                               Gentle and quiet.\n\n  tired                                              You need to rest or sleep.\n\n  tomorrow                                           The day after today.\n\n        I did my Butterfly Hug before we started.\n\n\n\n\nLicensed for one learner (class sets: one class). © 2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning.   10",
+      "textSha256": "d4b8b64df475019da7a3dd85224f8645343a8f55ed60c11e2d73d3126cf1c3f9",
+      "method": "pdf-text"
+    },
+    {
+      "page": 6,
+      "image": "student-workbook-l1-v2-pg06.webp",
+      "imageSha256": "dfe044754d69429d23935621de346a3981028eb75915dc6c084fc0375619b961",
+      "text": "JE LEVEL 1 STUDENT WORKBOOK\n\n\nLesson 1 · Dig: find the Word Fossils\nMy name                                                                                             Date\nListen to the story. When you hear a feeling word, touch your nose. Then copy the word and\ndraw the face that fits.\n\n            happy                                  loud                                    sad                                    soft\n  copy it                                copy it                               copy it                                copy it\n\n\n\n\n      Draw the face                          Draw the face                         Draw the face                          Draw the face\n\n\n\n\nWords from the book. Tick the ones you heard.\n\n       drum                 ears              loud               soft             tired               tomorrow\n\nFind the clue. How do you know the sound is too big for Sami? Find the clue on this page.\n\n       He puts his hands over his ears.                              He plays the big drum.                         He goes to sleep.\n\nMy best Word Fossil today:\n\n\n\nGrown-up: ask the child to say each word, show the face, and tell you when they felt it.\n\n\nLicensed for one learner (class sets: one class). © 2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning.           11",
+      "textSha256": "43deaea535378997eea771fa24feb719051c4e15211a95bcf27c0958e479f6eb",
+      "method": "pdf-text"
+    }
+  ]
+}

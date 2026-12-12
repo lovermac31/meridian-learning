@@ -1,3 +1,4 @@
+import { ieltsCalculatorFaqs } from './ieltsToolsFaq';
 import { legalDocuments } from './legalContent';
 import { getSeriesLevelByPath, seriesLevels } from './seriesContent';
 import { getSyllabusByRoutePath, syllabusData } from './syllabusContent';
@@ -15,6 +16,11 @@ import { getLocalizedThinkingCycleStageByPath } from '../i18n/content/thinkingCy
 import { getLocalizedLegalDocument } from '../i18n/content/legal';
 import { getPublishedInsightArticles, INSIGHTS_BASE_PATH } from './insightsContent';
 import marketPricing from '../content/marketPricing.json';
+import { PAGE_PRODUCTS, PRODUCT_PAGE_PATHS, PRODUCT_SEO, productFaq, productPath } from '../i18n/content/productSeo';
+import { HOLIDAY_SETS, holidaySetPath } from '../config/holidaySets';
+import { holidayPageSeo } from '../i18n/content/holidaySets';
+import { createVideoJsonLd, productPageVideo, storyClubVideos, videoId } from './videoSeo';
+import { getZhPreviewPage, zhPreviewPaths } from '../i18n/content/zhPreview';
 import { getSeoPageMeta as getSeoPage, seoPagePaths, seoEnglishPaths, isInternationalMarketPath, getInternationalAlternates } from './seoPageMeta';
 import {
   createBreadcrumbJsonLd,
@@ -22,15 +28,39 @@ import {
   createFaqJsonLd,
   createOrganizationJsonLd,
   createServiceJsonLd,
+  createWebPageJsonLd,
   createWebsiteJsonLd,
   createArticleJsonLd,
+  createProductListJsonLd,
+  createProductJsonLd,
   type JsonLd,
 } from './structuredData';
 
 const SITE_URL = 'https://jurassicenglish.com';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero-compass-960.webp`;
-const DEFAULT_OG_IMAGE_WIDTH = 960;
-const DEFAULT_OG_IMAGE_HEIGHT = 640;
+
+// Google documents ProfilePage.dateModified as a DateTime. Our content
+// manifest intentionally stores editorial dates as YYYY-MM-DD for sitemap
+// and display use, so add the site's local midnight only at the schema
+// boundary rather than changing the source-of-truth date format.
+const toProfileDateTime = (date: string): string =>
+  date.includes('T') ? date : `${date}T00:00:00+07:00`;
+const DEFAULT_OG_IMAGE_WIDTH = 1200;
+const DEFAULT_OG_IMAGE_HEIGHT = 630;
+const shareImageFor = (url: string): string => {
+  const path = new URL(url, SITE_URL).pathname.replace(/^\/vi(?=\/|$)/, '') || '/';
+  if (path.startsWith('/products/')) {
+    if (path === '/products/one-to-one') return 'one-to-one';
+    if (path === '/products/story-club') return 'story-club';
+    if (path === '/products/printable-pack') return 'printable-pack';
+    if (path.startsWith('/products/story-workbooks')) return 'story-workbooks';
+    return 'products';
+  }
+  if (path === '/products') return 'products';
+  if (path.startsWith('/series/')) return 'series';
+  if (path === '/story-club' || path === '/story-club/reserve') return 'story-club';
+  if (path === '/ve-thay-jay-adams') return 'jay-adams';
+  return 'home';
+};
 const SITE_NAME = 'Jurassic English™';
 
 type BaseMetadata = {
@@ -51,6 +81,7 @@ export type RouteMetadata = BaseMetadata & {
     image: string;
     imageWidth: number;
     imageHeight: number;
+    imageAlt: string;
     type: string;
     siteName: string;
     locale: string;
@@ -70,17 +101,16 @@ type StaticRouteDefinition = {
   shouldIndex?: boolean;
   breadcrumbs?: Array<{ name: string; path: string }>;
   jsonLd?: JsonLd[];
+  // JSON-LD built for the page language (used instead of `jsonLd`).
+  jsonLdFor?: (locale: Locale) => JsonLd[];
   localized?: Partial<Record<Locale, Pick<StaticRouteDefinition, 'title' | 'description' | 'breadcrumbs'> & { faqJsonLd?: JsonLd }>>;
 };
 
-// P1 — widened homepage positioning. The previous title scoped the brand
-// to "Schools" only, but the live site already serves three audiences
-// (parents arriving from social, schools, and IELTS-Speaking families).
-// The widened title + description and the FAQ/Service JSON-LD below give
-// search engines and the FB crawler clearer audience signals.
-const homeTitle = 'Jurassic English™ | Critical Thinking, Academic English & IELTS Speaking';
+// Search discovery follows the live general-English catalogue. IELTS destination
+// pages remain on JurassicIELTS; no country-specific availability is implied.
+const homeTitle = 'English Tutors, Storybooks & Workbooks | Jurassic English™';
 const homeDescription =
-  'Jurassic English™ helps students, parents, schools, and learning centers build academic English, critical thinking, literature-based reasoning, and IELTS-aligned speaking confidence.';
+  'Explore online English tutoring, original storybooks, printable workbooks and literature-based learning with Mr. Jay for children, families and teachers.';
 
 // FAQPage must mirror the FAQ visible on the page (human-centered overhaul,
 // Oct 2026): the homepage's six-section layout ends with three questions in
@@ -90,23 +120,23 @@ const homeFaqEntries = (locale: Locale) =>
 
 const staticRoutes: Record<string, StaticRouteDefinition> = {
   '/tools/ielts-band-score-calculator': {
-    title: 'IELTS Band Score Calculator (Overall Band)',
-    description: 'Calculate your IELTS overall band from Listening, Reading, Writing and Speaking using the official rounding rule.',
+    title: 'IELTS Score Calculator: Free Overall Band Calculator',
+    description: 'Free IELTS band calculator: enter your Listening, Reading, Writing and Speaking bands to get the overall score. See how .25 rounds up to .5 and .75 up to 1.0.',
     canonicalPath: '/tools/ielts-band-score-calculator',
-    localized: { vi: { title: 'Tính điểm IELTS overall: công cụ quy đổi band', description: 'Tính điểm IELTS overall từ bốn kỹ năng theo quy tắc làm tròn của IELTS.' } },
+    localized: { vi: { title: 'Cách làm tròn điểm IELTS Overall: công cụ tính điểm', description: 'Điểm IELTS làm tròn thế nào? Trung bình ,25 làm tròn lên 0,5 và ,75 lên 1,0 (6,25 → 6,5; 6,75 → 7,0). Nhập 4 điểm kỹ năng để tính overall ngay.' } },
   },
   '/tools/ielts-speaking-part-2-timer': {
-    title: 'IELTS Speaking Part 2 Timer | Jurassic English™',
-    description: 'Practice with one minute to prepare, two minutes to speak, original cue cards and optional private, on-device recording.',
+    title: 'IELTS Speaking Part 2 Timer, 1 + 2 Min | Jurassic English™',
+    description: 'Free IELTS Speaking Part 2 timer: one minute to prepare, two minutes to speak, original practice cue cards and optional private, on-device recording.',
     canonicalPath: '/tools/ielts-speaking-part-2-timer',
-    localized: { vi: { title: 'Đồng hồ IELTS Speaking Part 2 | Jurassic English™', description: 'Luyện nói với một phút chuẩn bị, hai phút trình bày và ghi âm tùy chọn chỉ trên thiết bị.' } },
+    localized: { vi: { title: 'Đồng hồ IELTS Speaking Part 2 | Jurassic English™', description: 'Đồng hồ miễn phí cho IELTS Speaking Part 2: 1 phút chuẩn bị, 2 phút nói, thẻ chủ đề luyện tập tự soạn và ghi âm tùy chọn chỉ trên thiết bị.' } },
   },
   '/insights': {
-    title: 'IELTS Speaking and English Learning Resources | Jurassic English™',
-    description: 'Evidence-led guidance on IELTS Speaking practice, typed feedback and one-to-one learning from Jurassic English™.',
+    title: 'IELTS Speaking & English Resources | Jurassic English™',
+    description: 'Evidence-led guidance on IELTS Speaking practice, typed feedback and one-to-one learning from Mr. Jay at Jurassic English™: what to fix first and how to choose your next step.',
     canonicalPath: '/insights',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Learning resources', path: '/insights' }],
-    localized: { vi: { title: 'Tài liệu luyện IELTS Speaking | Jurassic English™', description: 'Hướng dẫn luyện IELTS Speaking, hiểu phản hồi và chọn bước tiếp theo từ Jurassic English™.', breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tài liệu học tập', path: '/insights' }] } },
+    localized: { vi: { title: 'Tài liệu luyện IELTS Speaking | Jurassic English™', description: 'Hướng dẫn luyện IELTS Speaking dựa trên bằng chứng từ thầy Jay tại Jurassic English™: hiểu phản hồi, biết nên sửa gì trước và chọn bước học tiếp theo.', breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tài liệu học tập', path: '/insights' }] } },
   },
   '/about/nathaniel-jay-adams': {
     title: 'Nathaniel Jay Adams | Jurassic English & WorldWise Learning',
@@ -125,12 +155,56 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     }],
   },
   ...Object.fromEntries(getPublishedInsightArticles().map((article) => [`${INSIGHTS_BASE_PATH}/${article.slug}`, {
-    title: `${article.title} | Jurassic English™`,
+    title: `${article.seoTitle ?? article.title} | Jurassic English™`,
     description: article.description ?? article.deck,
     canonicalPath: `${INSIGHTS_BASE_PATH}/${article.slug}`,
     jsonLd: [createArticleJsonLd({ headline: article.title, description: article.description ?? article.deck, slug: article.slug, datePublished: article.datePublished, dateModified: article.dateModified, image: article.heroImage, authorName: article.authorName, authorType: 'Organization', section: article.section })],
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Learning resources', path: '/insights' }, { name: article.section, path: `${INSIGHTS_BASE_PATH}/${article.slug}` }],
   } as StaticRouteDefinition])),
+  // One page per live product (Jay, 27 Oct 2026): its own title and description (productSeo.ts), Product + Offer
+  // (VND, and USD where PayPal is offered), the FAQ shown on the page, and Home → Products → product breadcrumbs.
+  ...Object.fromEntries(PAGE_PRODUCTS.map((product) => {
+    const path = productPath(product.id);
+    const seo = PRODUCT_SEO[product.id];
+    return [path, {
+      title: seo.en.title,
+      description: seo.en.description,
+      canonicalPath: path,
+      jsonLdFor: (locale: Locale) => {
+        const video = productPageVideo(product, locale);
+        return [
+          createProductJsonLd(product, locale, video ? videoId(video) : undefined),
+          ...(video ? [createVideoJsonLd(video)] : []),
+          createFaqJsonLd(productFaq(product, locale)),
+        ];
+      },
+      // Phonics (blueprint 6.2): Home → Products → Phonics → Book N. Practice tests (27 Nov 2026): Home → Products → Practice tests → Test N.
+      breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, ...(product.category === 'phonics' ? [{ name: 'Phonics', path: '/products#phonics' }] : []), ...(product.category === 'practice-tests' ? [{ name: 'Practice tests', path: '/products#practice-tests' }] : []), { name: product.en.title, path }],
+      // Shared links show the product (image studio, 27 Oct 2026), not the site's generic compass image.
+      localized: {
+        vi: {
+          title: seo.vi.title,
+          description: seo.vi.description,
+          breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Sản phẩm', path: '/products' }, ...(product.category === 'phonics' ? [{ name: 'Phonics', path: '/products#phonics' }] : []), ...(product.category === 'practice-tests' ? [{ name: 'Bài luyện tập', path: '/products#practice-tests' }] : []), { name: product.vi.title, path }],
+        },
+      },
+    } as StaticRouteDefinition];
+  })),
+  // Holiday sets (28 Nov to 6 Dec 2026): dated, temporary pages. shouldIndex false means robots noindex, no canonical, no hreflang,
+  // no JSON-LD in the head, and (because only indexable routes are listed) no sitemap entry. vercel.json adds X-Robots-Tag too.
+  ...Object.fromEntries(HOLIDAY_SETS.map((set) => {
+    const path = holidaySetPath(set.id);
+    const en = holidayPageSeo(set.id, 'en');
+    const vi = holidayPageSeo(set.id, 'vi');
+    return [path, {
+      title: en.title,
+      description: en.description,
+      canonicalPath: path,
+      shouldIndex: false,
+      ogImage: { url: `${SITE_URL}/images/products/${set.image}.webp`, width: 800, height: 800 },
+      localized: { vi: { title: vi.title, description: vi.description } },
+    } as StaticRouteDefinition];
+  })),
   '/': {
     title: homeTitle,
     description: homeDescription,
@@ -146,7 +220,8 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
         name: 'IELTS Speaking Coaching for Ages 9-18',
         description:
           'IELTS-aligned 1-to-1 and small-group speaking coaching for young learners ages 9-18, built around the public IELTS Speaking criteria, starting with a Live Speaking Baseline (690.000₫) for new families.',
-        url: `${SITE_URL}/young-learners-speaking/`,
+        // P10b (23 Nov 2026): the page moved to jurassicielts.com (308 from the old address); the structured data names its new home.
+        url: 'https://jurassicielts.com/young-learners-speaking/',
         serviceType: 'IELTS Speaking coaching, English speaking evaluation, young-learner speaking coaching',
         areaServed: 'Vietnam, Asia, Online',
         audienceRole: 'student',
@@ -156,15 +231,74 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     localized: {
       vi: {
         title:
-          'Jurassic English™ | Tư duy phản biện, tiếng Anh học thuật & luyện nói IELTS',
+          'Truyện, sách bài tập & học tiếng Anh | Jurassic English™',
         description:
-          'Jurassic English™ giúp học sinh, phụ huynh, nhà trường và trung tâm đào tạo phát triển tiếng Anh học thuật, tư duy phản biện, lập luận dựa trên văn học và sự tự tin khi nói theo chuẩn IELTS.',
+          'Khám phá truyện tiếng Anh, sách bài tập PDF, tài liệu giáo viên và lớp học trực tuyến cùng thầy Jay, dành cho trẻ em, gia đình và nhà trường.',
         faqJsonLd: createFaqJsonLd(homeFaqEntries('vi')),
       },
     },
   },
+  '/products': {
+    title: 'English Workbooks, Storybooks & Lessons | Jurassic English™',
+    description:
+      'Browse English storybooks, reading workbooks, phonics, Level 1–5 teacher resources and online lessons. Compare ages, formats, prices and licences.',
+    canonicalPath: '/products',
+    // Product + Offer (VND) for every card on the page, in the page language.
+    jsonLdFor: (locale) => [createProductListJsonLd(locale)],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+    ],
+    localized: {
+      vi: {
+        title: 'Sách bài tập, truyện & lớp tiếng Anh | Jurassic English™',
+        description:
+          'Xem truyện tiếng Anh, sách bài tập PDF, phonics, tài liệu giáo viên Level 1–5 và lớp học trực tuyến. So sánh độ tuổi, định dạng, giá và giấy phép.',
+        breadcrumbs: [
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Sản phẩm', path: '/products' },
+        ],
+      },
+    },
+  },
+  '/story-club': {
+    title: 'Story Club with Mr. Jay, Ages 5–8 | Jurassic English™',
+    description:
+      'A small online story group for children aged 5–8: a 30-minute live story time each week, one small task at home and a personal reply from Mr. Jay. Up to 6 children per group.',
+    canonicalPath: '/story-club',
+    // The three Story Club films shown on the page (video SEO, 27 Oct 2026).
+    jsonLdFor: (locale) => storyClubVideos(locale).map(createVideoJsonLd),
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Story Club', path: '/story-club' },
+    ],
+    localized: {
+      vi: {
+        title: 'Câu lạc bộ Truyện thầy Jay, bé 5–8 tuổi | Jurassic English™',
+        description:
+          'Nhóm nhỏ trực tuyến cho bé 5–8 tuổi: mỗi tuần 30 phút kể chuyện trực tiếp, một bài nhỏ ở nhà và phản hồi riêng từ thầy Jay. Tối đa 6 bạn mỗi nhóm.',
+        breadcrumbs: [
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Câu lạc bộ Truyện', path: '/story-club' },
+        ],
+      },
+    },
+  },
+  '/story-club/reserve': {
+    title: 'Reserve a Story Club seat — Jurassic English™',
+    description: 'Reserve a Story Club place with Mr. Jay for ages 5–8. Review the small online group, booking summary and refund rule before you pay.',
+    canonicalPath: '/story-club/reserve',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Story Club', path: '/story-club' }, { name: 'Reserve a seat', path: '/story-club/reserve' }],
+    localized: {
+      vi: {
+        title: 'Đặt chỗ Câu lạc bộ Truyện — Jurassic English™',
+        description: 'Đặt chỗ Câu lạc bộ Truyện cùng thầy Jay cho trẻ 5–8 tuổi. Xem thông tin nhóm học trực tuyến và quy định hoàn tiền trước khi thanh toán.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Câu lạc bộ Truyện', path: '/story-club' }, { name: 'Đặt chỗ', path: '/story-club/reserve' }],
+      },
+    },
+  },
   '/framework': {
-    title: 'Literature-Based Critical Thinking Framework | Jurassic English™',
+    title: 'Critical Thinking Framework | Jurassic English™',
     description:
       'The Jurassic English™ framework integrates the Jurassic Thinking Cycle, CEFR progression, and ecocentric pedagogy into a structured school curriculum from Pre-A1 to C1.',
     canonicalPath: '/framework',
@@ -185,7 +319,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/get-started': {
-    title: 'Get Started — Teacher Training, School Licensing & Family Enquiries | Jurassic English™',
+    title: 'Get Started: Schools, Teachers, Families | Jurassic English™',
     description:
       'Get started with Jurassic English™: teacher training, school licensing, curriculum review, academic consulting, and family enquiries about academic English and IELTS-aligned speaking coaching for ages 9-18.',
     canonicalPath: '/get-started',
@@ -195,7 +329,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
     localized: {
       vi: {
-        title: 'Liên hệ về đào tạo giáo viên và cấp phép cho trường | Jurassic English™',
+        title: 'Đào tạo giáo viên và cấp phép trường | Jurassic English™',
         description:
           'Liên hệ Jurassic English™ để trao đổi về đào tạo giáo viên, cấp phép cho trường, rà soát chương trình hoặc tư vấn học thuật phù hợp với bối cảnh của bạn.',
         breadcrumbs: [
@@ -206,7 +340,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/knowledge': {
-    title: 'Ask / Knowledge Hub — Framework, Methodology, CEFR & IELTS Speaking | Jurassic English™',
+    title: 'Knowledge Hub: CEFR and IELTS Speaking | Jurassic English™',
     description:
       'One place for the depth on demand: the Jurassic English™ framework, methodology, CEFR alignment, teacher standards, the Jurassic Thinking Cycle™, and parent answers on reading, diagnostics, progress, and IELTS-aligned speaking for ages 9-18.',
     canonicalPath: '/knowledge',
@@ -233,7 +367,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     shouldIndex: false,
   },
   '/series/compare': {
-    title: 'Compare Jurassic English™ Curriculum Levels | Jurassic English™',
+    title: 'Compare Curriculum Levels | Jurassic English™',
     description:
       'Compare all five Jurassic English™ curriculum levels — ages 4–14+, Pre-A1 to C1 — by age band, CEFR range, text complexity, and reasoning expectations.',
     canonicalPath: '/series/compare',
@@ -243,7 +377,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
     localized: {
       vi: {
-        title: 'So sánh các cấp độ chương trình Jurassic English™ | Jurassic English™',
+        title: 'So sánh các cấp độ chương trình | Jurassic English™',
         description:
           'So sánh toàn bộ năm cấp độ chương trình Jurassic English™ theo độ tuổi, dải CEFR, độ phức tạp văn bản và kỳ vọng về tư duy học thuật.',
         breadcrumbs: [
@@ -254,7 +388,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/thinking-cycle/compare': {
-    title: 'The Jurassic Thinking Cycle™ — All Four Stages | Jurassic English™',
+    title: 'Thinking Cycle: All Four Stages | Jurassic English™',
     description:
       'Compare the Analyze, Evaluate, Justify, and Reflect stages of the Jurassic Thinking Cycle™ and see how structured reasoning develops across every lesson.',
     canonicalPath: '/thinking-cycle/compare',
@@ -264,7 +398,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
     localized: {
       vi: {
-        title: 'Jurassic Thinking Cycle™ — So sánh cả bốn giai đoạn | Jurassic English™',
+        title: 'Thinking Cycle: so sánh bốn giai đoạn | Jurassic English™',
         description:
           'So sánh bốn giai đoạn Analyze, Evaluate, Justify và Reflect của Jurassic Thinking Cycle™ để thấy cách lập luận có cấu trúc phát triển qua từng bài học.',
         breadcrumbs: [
@@ -275,7 +409,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/teacher-standards': {
-    title: 'Teacher Quality, iPGCE Standards and Methodology Fidelity | Jurassic English™',
+    title: 'Teacher Quality and iPGCE Standards | Jurassic English™',
     description:
       'Why teacher quality must be structural, not personality-dependent. iPGCE and PGCE qualification standards, Jurassic Thinking Cycle™ methodology preparation, and the delivery governance architecture that makes classroom consistency possible at scale.',
     canonicalPath: '/teacher-standards',
@@ -286,9 +420,9 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
   },
   '/cefr-alignment': {
-    title: 'CEFR Alignment, CEFR-V and MOET 2030 — Curriculum Standards Architecture | Jurassic English™',
+    title: 'CEFR, CEFR-V and MOET 2030 Alignment | Jurassic English™',
     description:
-      'How Jurassic English™ and WorldWise Learning map to CEFR, CEFR-V, and MOET 2030 national standards. A standards-facing companion to the methodology page — for institutional procurement, accreditation, and compliance review.',
+      'How Jurassic English™ and WorldWise Learning map to CEFR, CEFR-V and MOET 2030 national standards, for procurement, accreditation and compliance review.',
     canonicalPath: '/cefr-alignment',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -352,9 +486,9 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
   },
   '/companies': {
-    title: 'Business & Technical English for Tech Teams | Jurassic English™',
+    title: 'Business and Technical English for Teams | Jurassic English™',
     description:
-      "AI-assisted business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi). Client-ready communication for engineers, measured in CEFR/IELTS gains and built on the public assessment criteria. Book a scoping call.",
+      "AI-assisted business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi), measured in CEFR/IELTS gains. Book a scoping call.",
     canonicalPath: '/companies',
     jsonLd: [
       createServiceJsonLd({
@@ -373,9 +507,9 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
   },
   '/pilot-programme': {
-    title: 'Jurassic English™ Pilot Programme — 6-8 Week Institutional Evaluation',
+    title: 'Pilot Programme: 6–8 Week Evaluation | Jurassic English™',
     description:
-      'A structured 6-8 week Jurassic English™ pilot pathway for schools, academies, and training centres. Measure student reasoning evidence, teacher fidelity, progression fit, and implementation readiness before wider rollout.',
+      'A structured 6-8 week Jurassic English™ pilot for schools, academies and training centres. Measure reasoning evidence and readiness before rollout.',
     canonicalPath: '/pilot-programme',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -384,7 +518,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     ],
   },
   '/worldwise': {
-    title: 'WorldWise Learning — Institutional Curriculum Architecture | Jurassic English™',
+    title: 'WorldWise Learning Curriculum | Jurassic English™',
     description:
       'WorldWise Learning provides the structural foundation for high-quality English instruction — standards alignment, methodology governance, and implementation architecture for schools, training centres, and institutional partners.',
     canonicalPath: '/worldwise',
@@ -393,11 +527,62 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       { name: 'WorldWise Learning', path: '/worldwise' },
     ],
   },
+  // Unlisted sales page for centre owners, shared only in Zalo: noindex, no canonical or alternates, out of the
+  // sitemap. The description carries no price (the number lives in the written order summary only).
+  '/centres/level-1': {
+    title: 'Level 1 Centre Licence for Ages 4–8 | Jurassic English™',
+    description:
+      'A full school year of thinking-English for ages 4–8: 40 lessons scripted minute by minute, teacher training and three original Jurassic English storybooks, licensed per campus.',
+    canonicalPath: '/centres/level-1',
+    shouldIndex: false,
+    localized: {
+      vi: {
+        title: 'Giấy phép trung tâm Level 1, bé 4–8 tuổi | Jurassic English™',
+        description:
+          'Trọn một năm “tiếng Anh tư duy” cho bé 4–8 tuổi: 40 giáo án soạn sẵn từng phút, đào tạo giáo viên và ba truyện tranh gốc của Jurassic English, cấp phép theo từng cơ sở.',
+      },
+    },
+  },
+  // Free stories (DRAFT preview, 15 Nov 2026): unlisted and noindex until Jay approves; out of the sitemap, no canonical or alternates.
+  '/free-stories': {
+    title: 'Free stories | Jurassic English™',
+    description: 'Preview free Jurassic English story samples and check PDF availability. Each sample includes half a story and three activity pages.',
+    canonicalPath: '/free-stories',
+    shouldIndex: false,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Free stories', path: '/free-stories' }],
+    localized: {
+      vi: {
+        title: 'Truyện miễn phí | Jurassic English™',
+        description: 'Xem trước các bản đọc thử miễn phí của Jurassic English và kiểm tra bản PDF đã có hay chưa. Mỗi bản có nửa đầu truyện và ba trang hoạt động.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Truyện miễn phí', path: '/free-stories' }],
+      },
+    },
+  },
   '/plans-pricing-access': {
     title: 'Private Plans and Pricing Access | Jurassic English™',
     description:
       'Private access route for approved Jurassic English™ plans and pricing review. This page is not intended for search indexing.',
     canonicalPath: '/plans-pricing-access',
+    shouldIndex: false,
+  },
+  // Unlisted school demo request (Ali's Pakistan schools trip, drafted 29 Nov 2026): reached from a printed QR code or a
+  // partner's link only. noindex, no canonical or alternates, out of the sitemap, no price anywhere in the page.
+  '/schools/demo-request': {
+    title: 'Request a school demo | Jurassic English™',
+    description:
+      'Request a demonstration of the Jurassic English coursebooks and phonics books for your school.',
+    canonicalPath: '/schools/demo-request',
+    shouldIndex: false,
+  },
+  '/live-speaking-check': {
+    title: 'Live Speaking Check, 30 Min, 250.000₫ | Jurassic English™',
+    description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250.000₫; counts toward the Baseline if you book within 14 days.',
+    canonicalPath: '/live-speaking-check',
+  },
+  '/mock-report-pass': {
+    title: 'Payment step | Jurassic English™',
+    description: 'Payment step for a jurassicielts.com purchase. This page is not intended for search indexing.',
+    canonicalPath: '/mock-report-pass',
     shouldIndex: false,
   },
   '/external/pilot': {
@@ -464,6 +649,27 @@ function normalizeDescription(text: string) {
   return text.replace(/\s+/g, ' ').trim();
 }
 
+/** Search results show about 160 characters; longer descriptions are cut mid-word. Keep whole sentences where possible (audit 4 Nov 2026). */
+const META_DESCRIPTION_MAX = 160;
+// A sentence cut shorter than this leaves a thin snippet (audit 11 Nov 2026: nine pages came out at 99-108 characters).
+const META_DESCRIPTION_MIN_SENTENCE = 120;
+
+export function fitMetaDescription(text: string): string {
+  if (text.length <= META_DESCRIPTION_MAX) {
+    return text;
+  }
+  const window = text.slice(0, META_DESCRIPTION_MAX + 1);
+  let cut = -1;
+  for (const match of window.matchAll(/(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\bNo)[.!?](?=\s|$)/g)) {
+    cut = (match.index ?? -1) + 1;
+  }
+  if (cut >= META_DESCRIPTION_MIN_SENTENCE && cut <= META_DESCRIPTION_MAX) {
+    return text.slice(0, cut);
+  }
+  const lastSpace = text.lastIndexOf(' ', META_DESCRIPTION_MAX - 2);
+  return `${text.slice(0, lastSpace).replace(/[\s,;:—–-]+$/, '')}…`;
+}
+
 function localizeAgeBand(ageBand: string, locale: Locale) {
   if (locale !== 'vi') {
     return ageBand;
@@ -487,12 +693,15 @@ function createMetadata({
   ogTitle?: string;
   ogDescription?: string;
   ogUrl?: string;
-  locale?: Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn';
+  locale?: Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn' | 'zh-Hans' | 'zh-Hant';
 }): RouteMetadata {
-  const normalizedDescription = normalizeDescription(description);
+  const normalizedDescription = fitMetaDescription(normalizeDescription(description));
   const socialTitle = ogTitle ?? title;
   const socialDescription = normalizeDescription(ogDescription ?? normalizedDescription);
   const socialUrl = ogUrl ?? canonical ?? SITE_URL;
+  const shareName = shareImageFor(socialUrl);
+  const shareImage = `${SITE_URL}/images/og/${shareName}.jpg`;
+  const shareAlt = `Jurassic English ${shareName.replaceAll('-', ' ')} artwork and logo`;
 
   return {
     htmlLang: locale in { en: 1, vi: 1 } ? getLocaleDefinition(locale as Locale).htmlLang : locale,
@@ -506,18 +715,19 @@ function createMetadata({
       title: socialTitle,
       description: socialDescription,
       url: socialUrl,
-      image: DEFAULT_OG_IMAGE,
+      image: shareImage,
       imageWidth: DEFAULT_OG_IMAGE_WIDTH,
       imageHeight: DEFAULT_OG_IMAGE_HEIGHT,
+      imageAlt: shareAlt,
       type: 'website',
       siteName: SITE_NAME,
-      locale: ({ es: 'es_ES', 'pt-BR': 'pt_BR', id: 'id_ID', ms: 'ms_MY', th: 'th_TH', ar: 'ar_AR', ur: 'ur_PK', bn: 'bn_BD' } as Record<string, string>)[locale] ?? getLocaleDefinition(locale as Locale).ogLocale,
+      locale: ({ es: 'es_ES', 'pt-BR': 'pt_BR', id: 'id_ID', ms: 'ms_MY', th: 'th_TH', ar: 'ar_AR', ur: 'ur_PK', bn: 'bn_BD', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' } as Record<string, string>)[locale] ?? getLocaleDefinition(locale as Locale).ogLocale,
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description: socialDescription,
-      image: DEFAULT_OG_IMAGE,
+      image: shareImage,
     },
   };
 }
@@ -546,9 +756,11 @@ function resolveStaticRoute(pathname: string, locale: Locale): RouteMetadata | n
   const localizedRoute = route.localized?.[locale];
   // A localized FAQPage replaces the default one so the markup matches the visible FAQ.
   const localizedFaq = localizedRoute?.faqJsonLd;
-  const routeJsonLd = route.jsonLd && localizedFaq
-    ? route.jsonLd.map((block) => ((block as { '@type'?: string })['@type'] === 'FAQPage' ? localizedFaq : block))
-    : route.jsonLd;
+  const routeJsonLd = route.jsonLdFor
+    ? route.jsonLdFor(locale)
+    : route.jsonLd && localizedFaq
+      ? route.jsonLd.map((block) => ((block as { '@type'?: string })['@type'] === 'FAQPage' ? localizedFaq : block))
+      : route.jsonLd;
   const isReleasedLocale = isPublicContentReleased(pathname, locale);
   const shouldIndex = (route.shouldIndex ?? true) && isReleasedLocale;
   const canonical = shouldIndex
@@ -564,15 +776,7 @@ function resolveStaticRoute(pathname: string, locale: Locale): RouteMetadata | n
   const toolName = pathname.includes('band-score')
     ? locale === 'vi' ? 'Tính điểm IELTS overall' : 'IELTS Band Score Calculator'
     : locale === 'vi' ? 'Đồng hồ IELTS Speaking Part 2' : 'IELTS Speaking Part 2 Timer';
-  const toolFaqs = locale === 'vi' ? [
-    ['Điểm IELTS overall được tính thế nào?', 'Cộng điểm Listening, Reading, Writing và Speaking, chia cho bốn, rồi làm tròn theo quy tắc IELTS.'],
-    ['6,25 có được làm tròn thành 6,5 không?', 'Có. IELTS làm tròn trung bình kết thúc bằng ,25 lên nửa band tiếp theo; ,75 lên band nguyên tiếp theo.'],
-    ['Đây có phải điểm IELTS chính thức không?', 'Không. Chỉ kỳ thi IELTS được ủy quyền mới cấp điểm chính thức. Công cụ này ước tính từ điểm bạn nhập.'],
-  ] : [
-    ['How is my IELTS overall band calculated?', 'Add Listening, Reading, Writing and Speaking bands, divide by four, then round to the nearest half or whole band using IELTS rules.'],
-    ['Does 6.25 round to 6.5?', 'Yes. IELTS rounds an average ending in .25 to the next half band. An average ending in .75 rounds to the next whole band.'],
-    ['Is this an official IELTS result?', 'No. Only an authorised IELTS test can issue an official score. This tool calculates an estimate from the bands you enter.'],
-  ];
+  const toolFaqs = ieltsCalculatorFaqs[locale];
   const toolJsonLd: JsonLd[] = pathname.startsWith('/tools/') ? [{
     '@context': 'https://schema.org', '@type': 'WebApplication',
     name: toolName, url: canonical, applicationCategory: 'EducationalApplication',
@@ -614,15 +818,15 @@ const seriesLevelSeoDescriptions: Record<string, string> = {
 
 const viSeriesLevelSeoDescriptions: Record<string, string> = {
   'level-1-foundation':
-    'Jurassic English™ Cấp độ 1 phát triển tư duy phản biện cho độ tuổi 4–8 thông qua sách tranh, lập luận có hướng dẫn và những bài viết học thuật đầu tiên. Hỗ trợ tiến trình CEFR từ Pre-A1 đến A1.',
+    'Jurassic English™ Cấp độ 1 cho trẻ 4–8 tuổi: sách tranh, lập luận có hướng dẫn và bài viết đầu tiên. Hỗ trợ CEFR từ Pre-A1 đến A1.',
   'level-2-development':
-    'Jurassic English™ Cấp độ 2 xây dựng lập luận có cấu trúc cho độ tuổi 8–10 thông qua truyện chương hồi đầu cấp, viết dựa trên bằng chứng và đối thoại Socratic. Hỗ trợ tiến trình CEFR từ A1 đến A2.',
+    'Jurassic English™ Cấp độ 2 xây dựng lập luận có cấu trúc cho 8–10 qua truyện chương hồi đầu cấp, viết dựa trên bằng chứng và đối thoại Socratic. CEFR từ A1 đến A2.',
   'level-3-expansion':
-    'Jurassic English™ Cấp độ 3 phát triển Literacy Pivot cho độ tuổi 10–12, dùng văn bản phức hợp để xây dựng lập luận học thuật và viết CEIW. Hỗ trợ tiến trình CEFR từ A2 đến B1.',
+    'Jurassic English™ Cấp độ 3 phát triển Literacy Pivot cho 10–12, dùng văn bản phức hợp để xây dựng lập luận học thuật và viết CEIW. CEFR từ A2 đến B1.',
   'level-4-mastery':
-    'Jurassic English™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho độ tuổi 12–14 thông qua văn bản đa nghĩa và bài luận nhiều đoạn. Hỗ trợ tiến trình CEFR từ B1 đến B2.',
+    'Jurassic English™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho 12–14 qua văn bản đa nghĩa và bài luận nhiều đoạn. CEFR từ B1 đến B2.',
   'level-5-advanced':
-    'Jurassic English™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho độ tuổi 14+ thông qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2 đến C1 và chuẩn bị cho IB/Cambridge.',
+    'Jurassic English™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho 14+ qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2 đến C1 và chuẩn bị cho IB/Cambridge.',
 };
 
 function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | null {
@@ -635,7 +839,7 @@ function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | n
 
   const title =
     locale === 'vi'
-      ? `${localizedLevel.title} — Độ tuổi ${localizeAgeBand(localizedLevel.ageBand, locale)} | Jurassic English™`
+      ? `${localizedLevel.title}, ${localizeAgeBand(localizedLevel.ageBand, locale)} | Jurassic English™`
       : `${localizedLevel.title} — Ages ${localizedLevel.ageBand} | Jurassic English™`;
   const description =
     locale === 'vi'
@@ -685,12 +889,12 @@ function resolveThinkingCycleRoute(pathname: string, locale: Locale): RouteMetad
 
   const title =
     locale === 'vi'
-      ? `${stage.title} — Hướng dẫn giai đoạn của Jurassic Thinking Cycle™ | Jurassic English™`
-      : `${stage.title} — Jurassic Thinking Cycle™ Stage Guide | Jurassic English™`;
+      ? `${stage.title}: Giai đoạn Thinking Cycle™ | Jurassic English™`
+      : `${stage.title}: Jurassic Thinking Cycle™ Stage | Jurassic English™`;
   const description =
     locale === 'vi'
-      ? `Giai đoạn ${stage.title} của Jurassic Thinking Cycle™: ${stage.line} Một khung lập luận có cấu trúc để định hướng giáo viên và học sinh làm việc với văn học ở mọi cấp độ.`
-      : `The ${stage.title} stage of the Jurassic Thinking Cycle™: ${stage.line} A structured reasoning framework to guide teachers and students through literature at every level.`;
+      ? `Giai đoạn ${stage.title} của Jurassic Thinking Cycle™, khung lập luận có cấu trúc. ${stage.line}`
+      : `${stage.title}: a structured reasoning framework stage of the Jurassic Thinking Cycle™. ${stage.line}`;
 
   const isReleasedLocale = isPublicContentReleased(pathname, locale);
 
@@ -727,12 +931,12 @@ function resolveSyllabusRoute(pathname: string, locale: Locale): RouteMetadata |
 
   const title =
     locale === 'vi'
-      ? `Đề cương ${localizedLevel.title} — Độ tuổi ${localizeAgeBand(localizedLevel.ageBand, locale)} | Jurassic English™`
-      : `${localizedLevel.title} Syllabus — Ages ${localizedLevel.ageBand} | Jurassic English™`;
+      ? `Đề cương ${localizedLevel.title}, ${localizeAgeBand(localizedLevel.ageBand, locale).replace(/\s*tuổi$/, '')} | Jurassic English™`
+      : `${localizedLevel.title} Syllabus, Ages ${localizedLevel.ageBand.replace(/\s*years?$/i, '')} | Jurassic English™`;
   const description =
     locale === 'vi'
-      ? `Đề cương đầy đủ của ${localizedLevel.title} trong chương trình Jurassic English™ cho độ tuổi ${localizeAgeBand(localizedLevel.ageBand, locale)}. Bao gồm văn bản cốt lõi, phân bổ học kỳ, phương pháp đánh giá, mạch tư duy sinh thái và tiến trình CEFR (${localizedLevel.cefrRange}).`
-      : `The full Jurassic English™ ${localizedLevel.title} curriculum syllabus for ages ${localizedLevel.ageBand}. Core texts, term breakdown, assessment methods, eco-reasoning strand, and CEFR progression (${localizedLevel.cefrRange}).`;
+      ? `Đề cương ${localizedLevel.title} cho ${localizeAgeBand(localizedLevel.ageBand, locale)}: văn bản cốt lõi, học kỳ, đánh giá, tư duy sinh thái và CEFR ${localizedLevel.cefrRange}. Xem nội dung từng học kỳ.`
+      : `Full ${localizedLevel.title} syllabus for ages ${localizedLevel.ageBand}: core texts, terms, assessment, eco-reasoning and CEFR ${localizedLevel.cefrRange}. See what each term covers.`;
   const isReleasedLocale = isPublicContentReleased(pathname, locale);
   const canonicalUrl = isReleasedLocale
     ? toAbsoluteUrl(getCanonicalPath(pathname, locale))
@@ -744,12 +948,15 @@ function resolveSyllabusRoute(pathname: string, locale: Locale): RouteMetadata |
     canonical: canonicalUrl,
     robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
     alternates: createAlternates(pathname, locale),
-    jsonLd: isReleasedLocale ? createBreadcrumbs([
+    jsonLd: isReleasedLocale ? [...(createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
       { name: locale === 'vi' ? 'So sánh chuỗi cấp độ' : 'Series Comparison', path: '/series/compare' },
       { name: localizedLevel.title, path: levelPath },
       { name: locale === 'vi' ? 'Đề cương' : 'Syllabus', path: pathname },
-    ], locale) : undefined,
+    ], locale) ?? []), createCourseJsonLd({ name: localizedLevel.title, description,
+      educationalLevel: localizedLevel.cefrRange, typicalAgeRange: localizedLevel.ageBand,
+      url: canonicalUrl, locale,
+    })] : undefined,
     ogUrl: toAbsoluteUrl(getCanonicalPath(pathname, locale)),
     locale,
   });
@@ -780,7 +987,7 @@ const legalDescriptionsVi: Record<string, string> = {
   '/legal/privacy':
     'Thông tin về quyền riêng tư cho người truy cập website, yêu cầu liên hệ, biểu mẫu, trao đổi và tương tác dịch vụ giáo dục Jurassic English™.',
   '/legal/cookies':
-    'Chính sách cookie của website Jurassic English™, các loại cookie được sử dụng và cách bạn có thể quản lý tùy chọn.',
+    'Chính sách cookie của website Jurassic English™, các loại cookie được sử dụng và cách bạn có thể quản lý tùy chọn trong trình duyệt của mình.',
   '/legal/accessibility':
     'Tuyên bố về khả năng tiếp cận của website Jurassic English™, các tiêu chuẩn được áp dụng và cách yêu cầu hỗ trợ tiếp cận.',
   '/legal/disclaimer':
@@ -860,7 +1067,35 @@ function resolveFallbackRoute(locale: Locale): RouteMetadata {
   });
 }
 
+/**
+ * Every indexable route carries structured data (audit 10 Nov 2026, finding 16): a route that resolved with no
+ * JSON-LD of its own gets a plain WebPage node (name, description, canonical URL, share image) so crawlers see
+ * the same entity graph everywhere. Noindex routes and routes with their own markup are left unchanged.
+ */
 export function resolveRouteMetadata(pathname: string): RouteMetadata {
+  const metadata = resolveRouteMetadataBase(pathname);
+  const indexable = Boolean(metadata.canonical) && (metadata.robots ?? '').startsWith('index');
+  if (!indexable || (metadata.jsonLd && metadata.jsonLd.length > 0)) {
+    return metadata;
+  }
+  return {
+    ...metadata,
+    jsonLd: [createWebPageJsonLd({
+      name: metadata.title,
+      description: metadata.description,
+      url: metadata.canonical as string,
+      image: metadata.og.image,
+      locale: metadata.htmlLang,
+    })],
+  };
+}
+
+function resolveRouteMetadataBase(pathname: string): RouteMetadata {
+  // Unlisted Chinese previews: noindex, no canonical or alternates, out of the sitemap (no native review yet).
+  const zhPreview = getZhPreviewPage(pathname);
+  if (zhPreview) {
+    return createMetadata({ title: zhPreview.title, description: zhPreview.description, robots: 'noindex, nofollow', locale: zhPreview.script, ogUrl: toAbsoluteUrl(zhPreview.path) });
+  }
   if (pathname.startsWith('/vi/') && seoEnglishPaths.some(path => `/vi${path}` === pathname) && !getSeoPage(pathname)) {
     return resolveFallbackRoute('vi');
   }
@@ -918,10 +1153,16 @@ export function resolveRouteMetadata(pathname: string): RouteMetadata {
     }, {
       '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical,
       inLanguage: seoPage.locale, mainEntity: { '@id': `${SITE_URL}/#jay-adams` },
-      dateModified: seoPage.dateModified, isPartOf: { '@id': `${SITE_URL}/#website` },
+      dateModified: toProfileDateTime(seoPage.dateModified), isPartOf: { '@id': `${SITE_URL}/#website` },
     }];
     jsonLd.push(createFaqJsonLd(seoPage.faq.map(item => ({ question: item.question, answer: item.answer }))));
-    jsonLd.push(createBreadcrumbJsonLd(seoPage.path.includes('/insights/') ? [
+    const answerHub = (seoPage as { hub?: { name: string; path: string } }).hub;
+    jsonLd.push(createBreadcrumbJsonLd(answerHub ? [
+      { name: 'Home', path: '/' },
+      { name: 'IELTS Speaking online', path: '/ielts-speaking-online' },
+      { name: answerHub.name, path: answerHub.path },
+      { name: seoPage.h1, path: seoPage.path },
+    ] : seoPage.path.includes('/insights/') ? [
       { name: seoPage.locale === 'vi' ? 'Trang chủ' : 'Home', path: seoPage.locale === 'vi' ? '/vi' : '/' },
       { name: 'Insights', path: seoPage.locale === 'vi' ? '/vi/insights' : '/insights' },
       { name: seoPage.h1, path: seoPage.path },
@@ -931,7 +1172,13 @@ export function resolveRouteMetadata(pathname: string): RouteMetadata {
     ]));
     return createMetadata({ title: seoPage.title, description: seoPage.description, canonical,
       robots: 'index, follow', locale: seoPage.locale as Locale, jsonLd, ogUrl: canonical,
-      alternates: [
+      // A real translation gets the full pair. An English-only page (alternatePath === path) declares only its
+      // own address plus x-default, the same as every other English-only page (e.g. /methodology): a true
+      // self-reference, never a link to a page that does not exist.
+      alternates: seoPage.alternatePath === seoPage.path ? (seoPage.locale === 'en' ? [
+        { hrefLang: 'en', href: toAbsoluteUrl(enPath) },
+        { hrefLang: 'x-default', href: toAbsoluteUrl(enPath) },
+      ] : [{ hrefLang: 'vi', href: toAbsoluteUrl(viPath) }]) : [
         { hrefLang: 'vi', href: toAbsoluteUrl(viPath) },
         { hrefLang: 'en', href: toAbsoluteUrl(enPath) },
         { hrefLang: 'x-default', href: toAbsoluteUrl(enPath) },
@@ -988,6 +1235,8 @@ export function resolveRouteMetadata(pathname: string): RouteMetadata {
  */
 const REWRITE_SERVED_ROUTES = [
   '/student-academy',
+  // Family Rewards (ecosystem app, FAMILY_REWARDS_ENABLED=1 in production).
+  '/student-academy/referrals',
   '/school-framework',
   '/digital-reasoning-engine',
   '/interactive-demo',
@@ -1057,6 +1306,11 @@ export function getExpectedPublicIndexableRoutes(): string[] {
         '/methodology',
         '/cefr-alignment',
         '/teacher-standards',
+        '/story-club',
+        '/story-club/reserve',
+        '/live-speaking-check',
+        '/products',
+        ...PRODUCT_PAGE_PATHS,
         '/series/compare',
         '/thinking-cycle/compare',
         '/tools/ielts-band-score-calculator',
@@ -1082,6 +1336,10 @@ export function getExpectedPublicIndexableRoutes(): string[] {
 }
 
 export function getPrivateOrNonIndexableRoutes(): string[] {
+  return [...zhPreviewPaths, ...getStaticNonIndexableRoutes()];
+}
+
+function getStaticNonIndexableRoutes(): string[] {
   return Object.entries(staticRoutes).flatMap(([pathname, route]) => {
     if (route.shouldIndex !== false) {
       return [];

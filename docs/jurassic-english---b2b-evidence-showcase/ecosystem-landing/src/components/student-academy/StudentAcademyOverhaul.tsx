@@ -1,4 +1,7 @@
-import { ArrowRight, ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { AssetNextStep } from './AssetNextStep';
+import { ArrowRight, ArrowUpRight, Gift, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { REWARD, ROUTE as FAMILY_REWARDS_ROUTE } from "@/lib/familyRewards/terms";
+import { levelHref } from "@/lib/academy/levelBooks";
 
 // Student Academy (human-centered overhaul, revised spec §3 Page B).
 // Plain-language copy for parents. Every image is a storybook illustration
@@ -8,9 +11,11 @@ import { ArrowRight, ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "luci
 // White text only on #1E4D3B or #B45309; #D97706 is decorative.
 
 const IMG = "/images/overhaul";
-const STORY_QUEST = "https://worldwise-story-quest.vercel.app/#home";
+const STORY_QUEST = "https://story-quest.jurassicenglish.com/#home";
 const EMAIL = "mailto:info@jurassicenglish.com?subject=Reading%20%26%20Thinking%20Placement%20Consultation";
 const ZALO = "https://zalo.me/84396085076";
+// Products and prices hub on the main site (P-1, Jay 27 Oct 2026): one compact card link, nothing else added.
+const PRODUCTS = "/products?utm_source=academy";
 
 const PRIMARY =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#B45309] px-5 py-2.5 text-center text-sm font-extrabold text-white transition hover:bg-[#1E4D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2";
@@ -33,11 +38,11 @@ const COACHED = [
 ];
 
 const LEVELS = [
-  { level: "Level 1 · Foundation", world: "Mistwood Harbor", cefr: "Pre-A1 / A1", image: "world-01-mistwood-harbor", body: "Picture-rich stories, speaking in full sentences without fear, and linking an opinion to a story detail with a “Because Bridge.”" },
-  { level: "Level 2 · Early Reasoner", world: "Whispering Woods", cefr: "A1 / A2", image: "world-02-whispering-woods", body: "Explaining why characters make tough choices, Word Fossil notebooks, and clear 3–4 sentence story responses." },
-  { level: "Level 3 · Developing Analyst", world: "The Grand Archive", cefr: "A2 / B1", image: "world-03-grand-archive", body: "Leading small-group discussions, comparing two viewpoints, and analytical paragraphs backed by quotes." },
-  { level: "Level 4 · Academic Builder", world: "Cloudpeak Observatory", cefr: "B1 / B2", image: "world-04-cloudpeak-observatory", body: "Multi-paragraph essays with clear principles, academic vocabulary and seminar-style debate." },
-  { level: "Level 5 · Advanced Thinker", world: "University & Exam Bridge", cefr: "B2 / C1", image: "", body: "Handling counter-arguments and carrying reasoning into IELTS, IB, IGCSE and Cambridge essays and interviews." },
+  { n: 1, level: "Level 1 · Foundation", world: "Mistwood Harbor", cefr: "Pre-A1 / A1", image: "world-01-mistwood-harbor", body: "Picture-rich stories, speaking in full sentences without fear, and linking an opinion to a story detail with a “Because Bridge.”" },
+  { n: 2, level: "Level 2 · Early Reasoner", world: "Whispering Woods", cefr: "A1 / A2", image: "world-02-whispering-woods", body: "Explaining why characters make tough choices, Word Fossil notebooks, and clear 3–4 sentence story responses." },
+  { n: 3, level: "Level 3 · Developing Analyst", world: "The Grand Archive", cefr: "A2 / B1", image: "world-03-grand-archive", body: "Leading small-group discussions, comparing two viewpoints, and analytical paragraphs backed by quotes." },
+  { n: 4, level: "Level 4 · Academic Builder", world: "Cloudpeak Observatory", cefr: "B1 / B2", image: "world-04-cloudpeak-observatory", body: "Multi-paragraph essays with clear principles, academic vocabulary and seminar-style debate." },
+  { n: 5, level: "Level 5 · Advanced Thinker", world: "University & Exam Bridge", cefr: "B2 / C1", image: "", body: "Handling counter-arguments and carrying reasoning into IELTS, IB, IGCSE and Cambridge essays and interviews." },
 ];
 
 // Smaller width variants live in /images/overhaul/w/<name>-<width>.webp; the
@@ -58,7 +63,7 @@ function Illustration({ src, alt, className, eager = false, width, height, sizes
   );
 }
 
-export function StudentAcademyOverhaul() {
+export function StudentAcademyOverhaul({ familyRewards = false }: { familyRewards?: boolean }) {
   return (
     <div className="bg-[#FAF7F2] text-[#1C2526]">
       {/* Hero */}
@@ -78,7 +83,7 @@ export function StudentAcademyOverhaul() {
               <a href="#diagnostic" className={PRIMARY}>
                 Request a Reading Placement Consultation <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </a>
-              <a href={STORY_QUEST} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+              <a href={STORY_QUEST} target="_blank" rel="noopener" className={SECONDARY}>
                 Play the Free 2-Min Story Quest (ages 6–12) <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
             </div>
@@ -166,7 +171,7 @@ export function StudentAcademyOverhaul() {
           </div>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {LEVELS.map((lv) => (
-              <li key={lv.level} className="overflow-hidden rounded-[1.25rem] border border-[#E6DEC8] bg-[#FAF7F2]">
+              <li key={lv.level} className="flex flex-col overflow-hidden rounded-[1.25rem] border border-[#E6DEC8] bg-[#FAF7F2]">
                 {lv.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={`${IMG}/${lv.image}.webp`} srcSet={srcSetFor(lv.image, [480, 800], 1200)} sizes={WORLD_SIZES} alt={`Storybook illustration of ${lv.world}`} width={1200} height={676} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
@@ -179,11 +184,16 @@ export function StudentAcademyOverhaul() {
                   <p className="mt-1 inline-flex rounded-full bg-[#E6F4EA] px-2.5 py-0.5 text-xs font-bold text-[#137333]">{lv.cefr}</p>
                   <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">{lv.body}</p>
                 </div>
+                <a href={levelHref(lv.n)} className={`${PRIMARY} mx-4 mb-4 mt-auto`}>
+                  Open Level {lv.n} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      <AssetNextStep pathname="/student-academy" />
 
       {/* Placement consultation */}
       <section id="diagnostic" className="scroll-mt-24 px-4 py-14 sm:px-6" aria-labelledby="diagnostic-heading">
@@ -199,20 +209,43 @@ export function StudentAcademyOverhaul() {
             <a href={EMAIL} className={PRIMARY}>
               <Mail aria-hidden="true" className="h-4 w-4" /> Request by email
             </a>
-            <a href={ZALO} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+            <a href={ZALO} target="_blank" rel="noopener" className={SECONDARY}>
               <MessageCircle aria-hidden="true" className="h-4 w-4" /> Message on Zalo (+84 396 085 076)
             </a>
           </div>
           <p className="mt-4 text-sm text-[#4A5568]">
             Want to try first?{" "}
-            <a href={STORY_QUEST} target="_blank" rel="noopener noreferrer" className="font-bold text-[#1E4D3B] underline underline-offset-4">
+            <a href={STORY_QUEST} target="_blank" rel="noopener" className="font-bold text-[#1E4D3B] underline underline-offset-4">
               Play the free 2-minute Story Quest
             </a>{" "}
             (ages 6–12). Is your child already a confident reader who is quiet out loud?{" "}
-            <a href="/young-learners-speaking/" className="font-bold text-[#1E4D3B] underline underline-offset-4">See Speaking Confidence &amp; Teen IELTS</a>.
+            <a href="https://jurassicielts.com/young-learners-speaking/" className="font-bold text-[#1E4D3B] underline underline-offset-4">See Speaking Confidence &amp; Teen IELTS</a>.
           </p>
+          <a href={PRODUCTS} className={`${SECONDARY} mt-5`} data-link="academy-products">
+            See all products and prices <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
         </div>
       </section>
+
+      {/* Family Rewards: deliberately compact (the page has a 550-word
+          ceiling in scripts/verify-overhaul.mjs). All terms live on the
+          referrals page. Rendered only while the release gate is open. */}
+      {familyRewards ? (
+        <section className="px-4 pb-14 sm:px-6" aria-labelledby="family-rewards-heading">
+          <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-[1.25rem] border border-[#E6DEC8] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <Gift aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-[#B45309]" />
+              <div>
+                <h2 id="family-rewards-heading" className="font-extrabold text-[#1E4D3B]">Family Rewards</h2>
+                <p className="mt-1 text-sm text-[#4A5568]">Introduce a new family; earn {REWARD} tuition credit.</p>
+              </div>
+            </div>
+            <a href={FAMILY_REWARDS_ROUTE} className={`${SECONDARY} flex-none`}>
+              How it works <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

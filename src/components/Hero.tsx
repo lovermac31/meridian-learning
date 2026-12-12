@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getHomeContent } from '../i18n/content/home';
+import { STORY_QUEST_URL } from '../i18n/content/overhaul';
 import { getCurrentLocale } from '../i18n/routing';
 import { getUiString } from '../i18n/ui';
 import { AudienceFork } from './AudienceFork';
 import { HeroTeacherPanel } from './HeroTeacherPanel';
 import { WorldWiseLink } from './WorldWiseLink';
+import { RouteLink } from './RouteLink';
 
 type HeroProps = {
   onNavigate: (path: string) => void;
@@ -89,10 +91,10 @@ export const Hero = ({ onNavigate }: HeroProps) => {
               {hero.body}
             </p>
 
-            {/* Story Quest — WorldWise literature app for ages 6–12 (external, new tab). */}
+            {/* Story Quest — WorldWise literature app for ages 6–12 (own subdomain on Jay's server, new tab). */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="https://worldwise-story-quest.vercel.app/#home"
+                href={STORY_QUEST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-jurassic-accent hover:bg-[#f97b38] px-7 py-3.5 text-base font-extrabold text-jurassic-dark shadow-[0_12px_30px_-10px_rgba(249,87,12,0.6)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
@@ -113,9 +115,9 @@ export const Hero = ({ onNavigate }: HeroProps) => {
 
           {/* Compact B2B discovery strip — secondary to the fork, links to /companies.
               Deliberately NOT a fourth fork door and NOT in the top nav. */}
-          <button
-            type="button"
-            onClick={() => onNavigate('/companies')}
+          <RouteLink
+            to={'/companies'}
+            onNavigate={onNavigate}
             className="group mt-4 flex w-full flex-col items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.03] px-6 py-4 text-left transition hover:border-jurassic-accent/40 hover:bg-white/[0.06] sm:flex-row sm:items-center sm:justify-between sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
           >
             <span className="min-w-0">
@@ -129,7 +131,7 @@ export const Hero = ({ onNavigate }: HeroProps) => {
               {hero.companiesStrip.cta}
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
-          </button>
+          </RouteLink>
 
           <div className="mt-10 pt-6 border-t border-white/5 flex flex-wrap gap-x-6 gap-y-3 items-center">
             <div className="text-white/55 text-xs uppercase tracking-widest font-semibold">{hero.publishedBy}</div>

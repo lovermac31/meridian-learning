@@ -14,50 +14,42 @@
     <meta property="og:title" content="Jurassic English™ | Critical Thinking, Academic English & IELTS Speaking" />
     <meta property="og:description" content="Jurassic English™ helps students, parents, schools, and learning centers build academic English, critical thinking, literature-based reasoning, and IELTS-aligned speaking confidence." />
     <meta property="og:url" content="https://jurassicenglish.com" />
-    <meta property="og:image" content="https://jurassicenglish.com/images/hero-compass-960.webp" />
-    <meta property="og:image:width" content="960" />
-    <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Jurassic English™ — Critical Thinking Through Literature" />
-    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image" content="https://jurassicenglish.com/images/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jurassic English branded artwork and logo" />
+    <meta property="og:image:type" content="image/jpeg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jurassic English™ | Critical Thinking, Academic English & IELTS Speaking" />
     <meta name="twitter:description" content="Academic English, critical thinking, literature-based reasoning, and IELTS-aligned speaking for ages 9-18." />
-    <meta name="twitter:image" content="https://jurassicenglish.com/images/hero-compass-960.webp" />
-    <meta name="twitter:image:alt" content="Jurassic English™ — Critical Thinking Through Literature" />
+    <meta name="twitter:image" content="https://jurassicenglish.com/images/og/home.jpg" />
+    <meta name="twitter:image:alt" content="Jurassic English branded artwork and logo" />
 
-    <!-- LCP hero image — preload the same responsive WebP candidates used by the hero. -->
-    <link
-      rel="preload"
-      as="image"
-      href="/images/hero-compass-960.webp"
-      type="image/webp"
-      imagesrcset="/images/hero-compass-640.webp 640w, /images/hero-compass-960.webp 960w"
-      imagesizes="100vw"
-      fetchpriority="high"
-    />
+    <!-- LCP hero image preloads are per route: scripts/prerender-route-metadata.mjs
+         adds the homepage hero's preload on / and /vi, and the compass backdrop's
+         two media-matched preloads on routes whose body shows it. -->
 
     <!-- Display font (Neuland-Inline) for the hero h1 — the page's LCP element.
          The previous async-CSS pattern cost two SEQUENTIAL third-party round trips
          (stylesheet, then font file) before the h1 could take its final paint; a
          late font swap re-stamps text LCP, which is what Speed Insights measured
          (Desktop LCP 5.24s P75). The @font-face now lives inline (CC BY 4.0 —
-         font served by and credited to www.OnlineWebFonts.Com) and the woff2 is
-         preloaded, so the fetch starts at HTML parse and normally lands before
+         font credited to www.OnlineWebFonts.Com, self-hosted under /fonts/ since
+         12 Nov 2026 so mainland-China visitors are not waiting on a third-party
+         host) and the woff2 is preloaded, so the fetch starts at HTML parse and normally lands before
          React's first render — the h1 first-paints in its final font. -->
-    <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.woff2"
+      href="/fonts/neuland-inline.woff2"
       crossorigin
     />
 
     <!-- Favicon & touch icons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -75,8 +67,8 @@
       html,body{background:#101820;margin:0}#root{min-height:100vh}
       @font-face{
         font-family:"Neuland-Inline";
-        src:url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.woff2")format("woff2"),
-            url("https://db.onlinewebfonts.com/t/3000a0539c78d3cf6ab2d94db856f5ef.woff")format("woff");
+        src:url("/fonts/neuland-inline.woff2")format("woff2"),
+            url("/fonts/neuland-inline.woff")format("woff");
         font-weight:normal;
         font-style:normal;
         font-display:swap;
@@ -108,7 +100,7 @@
           <ul style="list-style:none;padding:0;margin:0;line-height:1.9;">
             <li><a href="/student-academy" style="color:#1E4D3B;">Reading &amp; Story Adventures (ages 6–14)</a></li>
             <li><a href="/young-learners-speaking/" style="color:#1E4D3B;">Speaking Confidence &amp; Teen IELTS (ages 9–18)</a></li>
-            <li><a href="/ai-speaking" style="color:#1E4D3B;">Adult IELTS Practice (18+)</a></li>
+            <li><a href="https://jurassicielts.com/?utm_source=jurassicenglish&amp;utm_medium=fallback&amp;utm_campaign=ielts-move" style="color:#1E4D3B;">IELTS: JurassicIELTS</a></li>
             <li><a href="/#pricing-options" style="color:#1E4D3B;">Meet Mr. Jay &amp; Pricing</a></li>
           </ul>
         </div>

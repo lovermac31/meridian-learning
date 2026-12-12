@@ -23,6 +23,7 @@
 import type { NormalizedPricingRegistration } from '../../src/lib/pricingRegistrationSchema.js';
 import type { NormalizedGetStartedSubmission } from '../../src/lib/getStartedSchema.js';
 import type { NormalizedStudentAcademyRegistration } from '../../src/lib/studentAcademyRegistrationSchema.js';
+import type { NormalizedSchoolDemoRequest } from '../../src/lib/schoolDemoRequestSchema.js';
 import {
   normaliseBuyerType,
   normaliseMAOI,
@@ -35,6 +36,18 @@ import { logEvent } from './observability.js';
 export type SupabaseWriteResult =
   | { ok: true;  id: string; reason: 'created' | 'duplicate_skipped' }
   | { ok: false; reason: string };
+
+export type StoryClubReservationResult =
+  | { ok: true; memo: string; reason: 'created' | 'duplicate' }
+  | { ok: false; reason: string };
+
+export type StoryClubPaidResult =
+  | { ok: true; status: 'paid' | 'already_paid'; paidAt: string }
+  | { ok: false; reason: 'not_configured' | 'network_error' | 'api_error' | 'invalid_response' | 'not_found' };
+
+export type StoryClubPaymentStatusResult =
+  | { ok: true; paid: boolean }
+  | { ok: false; reason: 'not_configured' | 'network_error' | 'api_error' | 'invalid_response' };
 
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
@@ -100,6 +113,64 @@ function supabaseHeaders(writeKey: SupabaseWriteKey): Record<string, string> {
   }
 
   return headers;
+}
+
+async function callStoryClubRpc<T>(name: string, body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: string }> {
+  const config = resolveConfig();
+  if (!config) return { ok: false, reason: 'not_configured' };
+  try {
+    const response = await fetch(`${config.url}/rest/v1/rpc/${name}`, {
+      method: 'POST', headers: supabaseHeaders(config.writeKey), body: JSON.stringify(body),
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!response.ok) {
+      console.error('[supabase] Story Club RPC failed', { rpc: name, status: response.status });
+      return { ok: false, reason: `api_${response.status}` };
+    }
+    return { ok: true, data: await response.json() as T };
+  } catch (error) {
+    const reason = error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'network_error';
+    console.error('[supabase] Story Club RPC request failed', { rpc: name, reason });
+    return { ok: false, reason };
+  }
+}
+
+/** Persist a privacy-minimal Story Club reservation and return its canonical memo. */
+export async function createStoryClubReservation(submissionId: string, group: 'sat-0900' | 'flexible'): Promise<StoryClubReservationResult> {
+  const result = await callStoryClubRpc<{ memo?: unknown; created?: unknown }>('create_story_club_reservation', {
+    p_submission_id: submissionId, p_group: group,
+  });
+  if (result.ok === false) return { ok: false, reason: result.reason };
+  const memo = result.data?.memo;
+  if (typeof memo !== 'string' || !/^SC-[A-Z0-9]{6}$/.test(memo)) return { ok: false, reason: 'invalid_response' };
+  return { ok: true, memo, reason: result.data.created === false ? 'duplicate' : 'created' };
+}
+
+/** Mark a matching synthetic or real memo paid; database RPC is atomic and idempotent. */
+export async function markStoryClubReservationPaid(memo: string): Promise<StoryClubPaidResult> {
+  const result = await callStoryClubRpc<{ status?: unknown; paid_at?: unknown }>('mark_story_club_paid', { p_memo: memo });
+  if (result.ok === false) return { ok: false, reason: result.reason === 'not_configured' ? 'not_configured' : result.reason === 'network_error' || result.reason === 'timeout' ? 'network_error' : 'api_error' };
+  const status = result.data?.status;
+  const paidAt = result.data?.paid_at;
+  if (status === 'not_found') return { ok: false, reason: 'not_found' };
+  if ((status !== 'paid' && status !== 'already_paid') || typeof paidAt !== 'string' || Number.isNaN(Date.parse(paidAt))) {
+    return { ok: false, reason: 'invalid_response' };
+  }
+  return { ok: true, status, paidAt };
+}
+
+/** Read only the payment boolean for a single canonical memo using the server-only key. */
+export async function getStoryClubPaymentStatus(memo: string): Promise<StoryClubPaymentStatusResult> {
+  // Through a definer RPC: service_role has no table privileges on story_club_reservations (20261029000002),
+  // so a direct REST read answers 403. The RPC returns only {status: paid|unpaid|not_found}.
+  const result = await callStoryClubRpc<{ status?: unknown }>('story_club_payment_status', { p_memo: memo });
+  if (result.ok === false) return { ok: false, reason: result.reason === 'not_configured' ? 'not_configured' : result.reason === 'network_error' || result.reason === 'timeout' ? 'network_error' : 'api_error' };
+  const status = result.data?.status;
+  if (status !== 'paid' && status !== 'unpaid' && status !== 'not_found') {
+    console.error('[supabase] Story Club payment status response invalid');
+    return { ok: false, reason: 'invalid_response' };
+  }
+  return { ok: true, paid: status === 'paid' };
 }
 
 function resolveConfig(): SupabaseConfig | null {
@@ -496,4 +567,74 @@ export async function markStudentAcademyRegistrationEmailSent(
       error: String(err),
     });
   }
+}
+
+/**
+ * Persist a school demo request (unlisted page /schools/demo-request, drafted 29 Nov 2026).
+ * Same conventions as the writers above: never throws, never logs the contact's email, phone or message.
+ * The table (je_school_demo_requests) comes from a draft migration that is NOT applied until Jay says so;
+ * until then PostgREST answers 404 and the caller reports storage_unavailable.
+ */
+export async function writeSupabaseSchoolDemoRequest(
+  request: NormalizedSchoolDemoRequest,
+): Promise<SupabaseWriteResult> {
+  const config = resolveConfig();
+  if (!config) return { ok: false, reason: 'not_configured' };
+
+  const row = {
+    submission_id:     request.submissionId,
+    submitted_at:      request.submittedAt,
+    school_name:       request.schoolName,
+    city:              request.city,
+    region:            request.region,
+    country:           request.country,
+    contact_name:      request.contactName,
+    contact_role:      request.contactRole,
+    contact_email:     request.contactEmail,
+    contact_phone:     request.contactPhone,
+    student_count:     request.studentCount,
+    grade_levels:      request.gradeLevels,
+    products_interest: request.productsInterest,
+    message:           request.message,
+    referrer_code:     request.referrerCode,
+    utm_source:        request.utmSource,
+    utm_medium:        request.utmMedium,
+    utm_campaign:      request.utmCampaign,
+    utm_content:       request.utmContent,
+    consent_contact:   request.consentContact,
+    status:            'new',
+  };
+
+  let res: Response;
+  try {
+    res = await fetch(`${config.url}/rest/v1/je_school_demo_requests`, {
+      method:  'POST',
+      headers: supabaseHeaders(config.writeKey),
+      body:    JSON.stringify(row),
+      signal:  AbortSignal.timeout(7_000),
+    });
+  } catch (err) {
+    console.error('[supabase] je_school_demo_requests insert threw (network error)', {
+      submissionId: request.submissionId,
+      error: String(err),
+    });
+    logEvent({ event: 'supabase_write_failed', table: 'je_school_demo_requests', reason: 'network_error', submissionId: request.submissionId });
+    return { ok: false, reason: 'network_error' };
+  }
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '(unreadable)');
+    console.error('[supabase] je_school_demo_requests insert failed', {
+      status:       res.status,
+      submissionId: request.submissionId,
+      response:     errText.slice(0, 300),
+    });
+    logEvent({ event: 'supabase_write_failed', table: 'je_school_demo_requests', status: res.status, reason: `api_${res.status}`, submissionId: request.submissionId });
+    return { ok: false, reason: `api_${res.status}` };
+  }
+
+  const rows = await res.json() as Array<{ id: string }>;
+  const id = rows[0]?.id ?? '';
+  logEvent({ event: 'supabase_write_succeeded', table: 'je_school_demo_requests', reason: 'created', submissionId: request.submissionId });
+  return { ok: true, id, reason: 'created' };
 }

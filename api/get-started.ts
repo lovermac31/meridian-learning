@@ -17,6 +17,8 @@ import { logEvent } from './_lib/observability.js';
 // is delegated to a helper under api/_lib/ — that file is intentionally
 // NOT a serverless function (it lives under _lib/ which Vercel skips).
 import { handleStudentAcademyRegistration } from './_lib/studentAcademyRegistration.js';
+// Same pattern for the unlisted school demo request (drafted 29 Nov 2026): a helper, not another function.
+import { handleSchoolDemoRequest } from './_lib/schoolDemoRequest.js';
 import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
 
 const MIN_SUBMISSION_DELAY_MS = 1500;
@@ -551,6 +553,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       (rawBody as { source?: unknown }).source === 'student-academy'
     ) {
       return handleStudentAcademyRegistration(req, res, rawBody as Record<string, unknown>);
+    }
+    if (
+      rawBody &&
+      typeof rawBody === 'object' &&
+      (rawBody as { source?: unknown }).source === 'school-demo'
+    ) {
+      return handleSchoolDemoRequest(req, res, rawBody as Record<string, unknown>);
     }
   }
 

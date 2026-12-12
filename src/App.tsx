@@ -1,6 +1,14 @@
+import { installConversionEvents } from './lib/conversionEvents';
+import { CrawlResources } from './components/CrawlResources';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
+import { OptionalAnalytics } from './components/PrivacyControls';
 import { GlobalContactPanel } from './components/GlobalContactPanel';
+import { ZaloFloat } from './components/ZaloFloat';
+import { PaygPopup } from './components/PaygPopup';
+import { VietnameseBanner } from './components/VietnameseBanner';
+import { isZaloFloatHidden } from './lib/zaloFloat';
+import { captureFirstTouchFromLocation } from './lib/utmFirstTouch';
+import { recordPageView } from './lib/tracker';
 import { Navbar } from './components/Navbar';
 import { HomeOverhaul } from './components/HomeOverhaul';
 import { AiSpeakingLaunch } from './components/AiSpeakingLaunch';
@@ -29,6 +37,17 @@ import { getUiString } from './i18n/ui';
 import { isPublicContentReleased } from './i18n/content';
 import { getLocalizedSyllabusByRoutePath } from './i18n/content/syllabus';
 import { IeltsBandCalculatorPage, IeltsSpeakingTimerPage } from './components/IeltsToolsPage';
+import { StoryClubPage } from './components/StoryClubPage';
+import { CentreLicencePage } from './components/CentreLicencePage';
+import { FreeStoriesPage } from './components/FreeStoriesPage';
+import { ZhPreviewPage } from './components/ZhPreviewPage';
+import { getZhPreviewPage } from './i18n/content/zhPreview';
+import { StoryClubReservePage } from './components/StoryClubReservePage';
+import { ProductsPage } from './components/ProductsPage';
+import { ProductPage } from './components/ProductPage';
+import { HolidaySetPage } from './components/HolidaySetPage';
+import { getHolidaySetByPath } from './config/holidaySets';
+import { getProductByPath } from './i18n/content/productSeo';
 import { isInternationalMarketPath } from './lib/seoPageMeta';
 import { getCurrentLocation } from './lib/ssrLocation';
 
@@ -68,6 +87,15 @@ const LegalPage = lazy(() =>
 );
 const PlansPricingAccessPage = lazy(() =>
   import('./components/PlansPricingAccessPage').then(m => ({ default: m.PlansPricingAccessPage }))
+);
+const SchoolDemoRequestPage = lazy(() =>
+  import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
+);
+const MockReportPassPage = lazy(() =>
+  import('./components/MockReportPassPage').then(m => ({ default: m.MockReportPassPage }))
+);
+const LiveSpeakingCheckPage = lazy(() =>
+  import('./components/LiveSpeakingCheckPage').then(m => ({ default: m.LiveSpeakingCheckPage }))
 );
 const ExternalPilotPortalPage = lazy(() =>
   import('./components/ExternalPilotPortalPage').then(m => ({ default: m.ExternalPilotPortalPage }))
@@ -181,8 +209,24 @@ function App() {
   const isKnowledgeView = routePathname === '/knowledge';
   const isBandToolView = routePathname === '/tools/ielts-band-score-calculator';
   const isTimerToolView = routePathname === '/tools/ielts-speaking-part-2-timer';
+  const isStoryClubView = routePathname === '/story-club';
+  const isCentreLicenceView = routePathname === '/centres/level-1';
+  const isFreeStoriesView = routePathname === '/free-stories';
+  // Unlisted Chinese preview pages (noindex): see src/i18n/content/zhPreview.ts.
+  const isZhPreviewView = getZhPreviewPage(pathname) !== undefined;
+  const isStoryClubReserveView = routePathname === '/story-club/reserve';
+  const isProductsView = routePathname === '/products';
+  // /products/<id> for a live product; any other id falls through to the 404 view.
+  const productPageProduct = getProductByPath(routePathname, locale);
+  const isProductPageView = productPageProduct !== null;
+  // Holiday sets (28 Nov to 6 Dec 2026): /products/<set id>, noindex, dated on the page and on the server.
+  const holidaySetPage = getHolidaySetByPath(routePathname);
+  const isHolidaySetView = holidaySetPage !== null;
   const isInsightsView = routePathname === '/insights' || routePathname.startsWith('/insights/') || routePathname === '/about/nathaniel-jay-adams' || isInternationalMarketPath(routePathname);
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
+  const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
+  const isMockReportPassView = routePathname === '/mock-report-pass';
+  const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
   const isInternalPilotRequestsView = routePathname === '/internal/pilot-requests';
   // `/pilot/<id>` — a single non-empty segment after /pilot/. Matches the
@@ -217,7 +261,13 @@ function App() {
     isKnowledgeView ||
     isInsightsView ||
     isBandToolView ||
-    isTimerToolView;
+    isTimerToolView ||
+    isStoryClubView ||
+    isFreeStoriesView ||
+    isStoryClubReserveView ||
+    isProductsView ||
+    isProductPageView ||
+    isHolidaySetView;
   const isBotUIPilotVisible = isBotUIRouteAllowed(pathname) && !isPricingModalOpen && !isComingSoonOpen;
   const isSubpageView =
     isGetStartedView ||
@@ -231,6 +281,9 @@ function App() {
     isTeacherStandardsView ||
     isCompaniesView ||
     isPlansPricingAccessView ||
+    isLiveSpeakingCheckView ||
+    isMockReportPassView ||
+    isSchoolDemoRequestView ||
     isExternalPilotPortalView ||
     isInternalPilotRequestsView ||
     isPilotHoldingView ||
@@ -239,14 +292,28 @@ function App() {
     isInsightsView ||
     isBandToolView ||
     isTimerToolView ||
+    isStoryClubView ||
+    isFreeStoriesView ||
+    isCentreLicenceView ||
+    isZhPreviewView ||
+    isStoryClubReserveView ||
+    isProductsView ||
+    isProductPageView ||
+    isHolidaySetView ||
     isSeriesView ||
     isSyllabusView ||
     isSeriesComparisonView ||
     isThinkingCycleView ||
     isThinkingCycleComparisonView ||
     isLegalView;
+  // The unlisted centre-licence page (shared in Zalo) has one call to action, so it renders without the site
+  // header, footer and contact launcher, like the internal operator page.
+  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isSchoolDemoRequestView || isZhPreviewView;
   const isUnknownRouteView = !isSubpageView && routePathname !== '/';
   const isHomeView = !isSubpageView && !isUnknownRouteView;
+
+  // Money-path analytics (reserve, Zalo, buy clicks), consent permitting.
+  useEffect(() => installConversionEvents(), []);
 
   // Phase 0 — Redirect malformed paths containing the Unicode replacement character (U+FFFD)
   // These appear in server logs from mangled links (e.g. /%EF%BF%BDContact) and should
@@ -256,6 +323,16 @@ function App() {
       window.history.replaceState({}, '', '/');
       setRoute('/');
     }
+  }, [pathname]);
+
+  // First-touch utm_* for the visit (funnel audit fix 2): kept once per page load, before any link is clicked.
+  useEffect(() => {
+    captureFirstTouchFromLocation();
+  }, []);
+
+  // Page-view event (13 Nov 2026): one per route view, after the first touch is kept so its utm_* set is attached.
+  useEffect(() => {
+    recordPageView();
   }, [pathname]);
 
   useEffect(() => {
@@ -415,7 +492,7 @@ function App() {
       >
         {getUiString(locale, 'common.skipToContent')}
       </a>
-      {!isInternalPilotRequestsView ? (
+      {!hideSiteChrome ? (
         <Navbar
           onGetStarted={() => navigateTo('/get-started')}
           onNavigateHome={() => navigateTo('/')}
@@ -433,6 +510,22 @@ function App() {
         <IeltsBandCalculatorPage locale={locale} />
       ) : isTimerToolView ? (
         <IeltsSpeakingTimerPage locale={locale} />
+      ) : isStoryClubView ? (
+        <StoryClubPage locale={locale} />
+      ) : isFreeStoriesView ? (
+        <FreeStoriesPage locale={locale} />
+      ) : isCentreLicenceView ? (
+        <CentreLicencePage locale={locale} />
+      ) : isZhPreviewView ? (
+        <ZhPreviewPage pathname={pathname} />
+      ) : isStoryClubReserveView ? (
+        <StoryClubReservePage locale={locale} />
+      ) : isProductsView ? (
+        <ProductsPage locale={locale} />
+      ) : productPageProduct ? (
+        <ProductPage product={productPageProduct} locale={locale} />
+      ) : holidaySetPage ? (
+        <HolidaySetPage set={holidaySetPage} locale={locale} />
       ) : isInsightsView ? (
         <SearchInsightsPage pathname={pathname} onNavigate={navigateTo} />
       ) : isUnknownRouteView ? (
@@ -509,6 +602,12 @@ function App() {
         />
       ) : isPlansPricingAccessView ? (
         <PlansPricingAccessPage onBack={() => navigateTo('/')} />
+      ) : isSchoolDemoRequestView ? (
+        <SchoolDemoRequestPage />
+      ) : isLiveSpeakingCheckView ? (
+        <LiveSpeakingCheckPage />
+      ) : isMockReportPassView ? (
+        <MockReportPassPage />
       ) : isExternalPilotPortalView ? (
         <ExternalPilotPortalPage
           onBack={() => navigateTo('/')}
@@ -577,11 +676,12 @@ function App() {
         <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {/* 10/10 overhaul homepage: hero + 3 age doors, Before/After, Meet Mr. Jay. */}
           <HomeOverhaul onNavigate={navigateTo} />
+          <CrawlResources context="home" />
         </main>
       )}
       </Suspense>
       </div>
-      {!isInternalPilotRequestsView ? (
+      {!hideSiteChrome ? (
         <Footer
           onNavigate={navigateTo}
           onPricingClick={() => setIsPricingModalOpen(true)}
@@ -591,7 +691,12 @@ function App() {
       {/* One launcher per page (owner decision, 11 Oct 2026): the assistant, which carries the direct channels, wherever it
           runs; the Contact button only where the assistant does not (Vietnamese pages and routes outside its allowlist). */}
       {/* Contact button on every page (owner, 14 Oct 2026); the assistant keeps its own direct-channels row too. */}
-      {!isInternalPilotRequestsView ? <GlobalContactPanel /> : null}
+      {!hideSiteChrome ? <GlobalContactPanel /> : null}
+      {/* Floating Zalo button, bottom-right on every public page (owner, 1 Nov 2026). Off on checkout pay steps, where it
+          would cover the VietQR, and on the private portals; it keeps clear of the assistant launcher and the privacy banner. */}
+      <ZaloFloat locale={locale} hidden={isZaloFloatHidden(routePathname, getCurrentLocation().search)} />
+      {!hideSiteChrome ? <PaygPopup locale={locale} pathname={pathname} /> : null}
+      {!hideSiteChrome ? <VietnameseBanner route={route} onNavigate={pushRoute} /> : null}
       {isBotUIPilotVisible ? (
         <Suspense fallback={null}>
           <BotUIChat currentPathname={pathname} onNavigate={navigateTo} />
@@ -610,7 +715,7 @@ function App() {
           onNavigate={navigateTo}
         />
       </Suspense>
-      <SpeedInsights route={speedInsightsRoute} />
+      <OptionalAnalytics route={speedInsightsRoute} />
     </div>
   );
 }

@@ -128,15 +128,15 @@ test('resolver returns route-specific public metadata', () => {
   const stage = resolveRouteMetadata('/thinking-cycle/justify');
   const legal = resolveRouteMetadata('/legal/privacy');
 
-  assert.equal(home.title, 'Jurassic English™ | Critical Thinking, Academic English & IELTS Speaking');
+  assert.equal(home.title, 'English Tutors, Storybooks & Workbooks | Jurassic English™');
   assert.equal(home.canonical, 'https://jurassicenglish.com');
   assert.equal(home.robots, 'index, follow');
   // P1 — homepage JSON-LD = EducationalOrganization + WebSite + Service
   // (IELTS Speaking) + FAQPage (parent questions). Was 2 before the P1
   // SEO + bounce-rate pass; now 4.
   assert.equal(home.jsonLd?.length, 4);
-  assert.equal(home.og.imageWidth, 960);
-  assert.equal(home.og.imageHeight, 640);
+  assert.equal(home.og.imageWidth, 1200);
+  assert.equal(home.og.imageHeight, 630);
 
   assert.equal(framework.canonical, 'https://jurassicenglish.com/framework');
   assert.match(framework.description, /jurassic english™ framework integrates/i);
@@ -347,7 +347,7 @@ test('head manager replaces stale public metadata when navigating to a private r
   applyHeadMetadata(resolveRouteMetadata('/framework'));
 
   assert.equal(document.documentElement.lang, 'en');
-  assert.equal(document.title, 'Literature-Based Critical Thinking Framework | Jurassic English™');
+  assert.equal(document.title, 'Critical Thinking Framework | Jurassic English™');
   assert.equal(
     document.head.querySelector<FakeElement>('link[rel="canonical"]')?.href,
     'https://jurassicenglish.com/framework',
@@ -388,4 +388,17 @@ test('head manager stays idempotent for controlled tags', () => {
     document.head.querySelectorAll('script[type="application/ld+json"][data-seo-controlled="json-ld"]').length,
     1,
   );
+});
+
+test('fitMetaDescription keeps descriptions within 160 characters and avoids cutting after "Mr."', async () => {
+  const { fitMetaDescription } = await import('../src/lib/routeMetadata');
+  const short = 'A short description under the limit.';
+  assert.equal(fitMetaDescription(short), short);
+  const long = 'A small online story group with Mr. Jay for children aged 5–8, with a live story time each week and one task at home. Up to 6 children per group, and every family gets a personal reply and a written note.';
+  const fitted = fitMetaDescription(long);
+  assert.ok(fitted.length <= 160, `length ${fitted.length}`);
+  assert.ok(!/Mr\.?$/.test(fitted), fitted);
+  const noSentence = 'word '.repeat(60).trim();
+  assert.ok(fitMetaDescription(noSentence).length <= 160);
+  assert.ok(fitMetaDescription(noSentence).endsWith('…'));
 });

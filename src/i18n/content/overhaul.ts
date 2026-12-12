@@ -5,7 +5,7 @@
  *
  * Rules this copy follows (spec §0.1):
  * - Prices are the live VND prices, unchanged. USD figures are approximate,
- *   at the owner's reference rate 1 USD ≈ 25.400₫, rounded.
+ *   at the checkout rate 1 USD ≈ 25.897₫ (VND_PER_USD in src/lib/paypal.ts), rounded up.
  * - Under-18 sessions are never recorded; no recorded portfolios are promised.
  * - AI Speaking scope is stated beside the offer (typed mode live, no
  *   pronunciation; spoken mode limited beta; sample audio is synthetic).
@@ -16,42 +16,83 @@
  */
 import type { Locale } from '../locales';
 
-export const STORY_QUEST_URL = 'https://worldwise-story-quest.vercel.app/#home';
+// Served from Jay's own server (Oct 2026), never a vercel.app address: tests/no-vercel-app-links.test.ts.
+export const STORY_QUEST_URL = 'https://story-quest.jurassicenglish.com/#home';
 export const WORLDWISE_URL = 'https://www.worldwiselearning.app/';
 export const CONTACT_EMAIL = 'info@jurassicenglish.com';
-export const ZALO_URL = 'https://zalo.me/84396085076';
+export const ZALO_URL = '/go/zalo';
 export const IMG = '/images/overhaul';
+/**
+ * The Phonics launch highlight (Jay, 15 Nov 2026, D3/D4: four weeks, 15 Nov to 13 Dec 2026): the "New" badge on Products in
+ * the header (it moves from IELTS Writing), the amber dot on the menu button below 2xl, the "New" chips on the Phonics tiles
+ * and the header Products link to /products?utm_source=header-new#phonics. Setting this to false removes all of them and
+ * puts the badge back on IELTS Writing.
+ */
+export const PRODUCTS_NEW_HIGHLIGHT = true;
+export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
+/**
+ * Which home main-button option is live (audit fix 2, 11 Nov 2026). Jay picks; swapping is this one line.
+ * 'C' (28 Nov 2026, Jay): the free sample pack first, in line with "a sample before a price"; Try Mango (A) moves to the second button.
+ * 'A' is the earlier live choice (Try Mango), 'B' the other option (Level 1 workbooks).
+ */
+export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' = 'C';
+/** IELTS migration P10: the one door from jurassicenglish.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
+const jiDoor = (locale: 'en' | 'vi', medium: string) =>
+  `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassicenglish&utm_medium=${medium}&utm_campaign=ielts-move`;
+export const JI_FOOTER_HREF = { en: jiDoor('en', 'footer'), vi: jiDoor('vi', 'footer') } as const;
+export const JI_HOME_HREF = { en: jiDoor('en', 'home'), vi: jiDoor('vi', 'home') } as const;
 export const UNDER_18_POLICY_EN = 'Sessions with learners under 18 are never recorded.';
 
 const en = {
   nav: {
     items: [
-      // Header symmetry (Oct 2026): short age labels on screen; `desc` names the door (accessible name + mobile drawer).
-      { key: 'reading', label: 'Ages 6–12', desc: 'Reading & Story Adventures', href: '/student-academy', kind: 'route' },
-      { key: 'speaking', label: 'Ages 9–18', desc: 'Speaking Confidence & Teen IELTS', href: '/young-learners-speaking/', kind: 'native' },
-      { key: 'writing', label: 'IELTS Writing', desc: 'IELTS Writing Task 2: introduction & demo', href: '/ai-speaking/writing', kind: 'native' },
-      { key: 'adults', label: 'AI Speaking Mocks', desc: 'Adult IELTS Speaking practice (18+)', href: '/ai-speaking', kind: 'native' },
-      { key: 'jay', label: 'Pricing', desc: 'Mr. Jay, plans and pricing', href: '/#pricing-options', kind: 'native' },
+      // Header wording Option A (Jay, 15 Nov 2026, brief WW-20261115-03): Kids Academy · Speaking 9–18 · IELTS · Story Club ·
+      // Books & Prices. `desc` names the door (accessible name suffix + mobile drawer). IELTS is one plain link to
+      // JurassicIELTS.com (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"), same tab; `aria` is its accessible name.
+      // Pricing is gone: /products lists the lessons, the Baseline and Story Club.
+      { key: 'reading', label: 'Kids Academy', desc: 'Reading & Story Adventures', href: '/student-academy', kind: 'route' },
+      { key: 'speaking', label: 'Speaking 9–18', desc: 'Speaking Confidence & Teen IELTS', href: '/young-learners-speaking/', kind: 'native' },
+      { key: 'ielts', label: 'IELTS', aria: 'IELTS · JurassicIELTS.com', desc: 'IELTS Writing and Speaking on JurassicIELTS.com', href: 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move', kind: 'native' },
+      { key: 'storyclub', label: 'Story Club', desc: 'Online story groups for children aged 5–8', href: '/story-club', kind: 'route' },
+      // Products in the main menu (website assessment, 27 Oct 2026, fix 3: Jay wants easy access; supersedes footer-only).
+      // `short`: the standalone link beside the header button below 768 px (Jay, 15 Nov 2026: "Short label: Products").
+      { key: 'products', label: 'Books & Prices', short: 'Products', desc: '', href: '/products', kind: 'route' },
     ],
-    // Small badge after the IELTS Writing link (owner, Oct 2026).
+    // Small badge: on Books & Prices while PRODUCTS_NEW_HIGHLIGHT is on, otherwise on IELTS (Navbar badgeFor).
     newBadge: 'New',
     cta: 'Book Baseline · 690k₫',
     ctaMobile: 'Baseline · 690k₫',
     ctaHref: '/ai-speaking/baseline',
+    // Parent pages: the header offers the free sample pack (fix 2).
+    sampleCta: 'Free sample pack',
   },
   footer: {
     navLabel: 'Footer',
     links: [
       { label: 'Reading & Story Adventures', href: '/student-academy' },
+      { label: 'Story Club (ages 5–8)', href: '/story-club' },
       { label: 'Speaking & Teen IELTS', href: '/young-learners-speaking/' },
-      { label: 'Adult IELTS Practice', href: '/ai-speaking' },
-      { label: 'IELTS Writing Task 2 (Coming Soon)', href: '/ai-speaking/writing' },
-      { label: 'Live Speaking Baseline', href: '/ai-speaking/baseline' },
+      // IELTS migration P10: one IELTS door. Every IELTS page lives on JurassicIELTS.com, a sister brand of World Wise Learning.
+      { label: 'IELTS → JurassicIELTS', aria: 'IELTS → JurassicIELTS · JurassicIELTS.com', href: JI_FOOTER_HREF.en },
+      { label: 'Live Speaking Baseline', href: '/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
       { label: 'Academic Framework', href: '/framework' },
+      { label: 'Products & prices', href: '/products' },
       { label: 'Privacy', href: '/legal/privacy' },
       { label: 'Terms', href: '/legal/terms' },
       { label: 'Contact', href: '/get-started' },
     ],
+    // Crawlable entry points to the school & curriculum pages (SEO internal links, Oct 2026).
+    schools: {
+      label: 'For schools',
+      links: [
+        { label: 'Knowledge Hub', href: '/knowledge' },
+        { label: 'Curriculum Series', href: '/series/compare' },
+        { label: 'Thinking Cycle', href: '/thinking-cycle/compare' },
+        { label: 'School Framework', href: '/school-framework' },
+        { label: 'Digital Reasoning Engine', href: '/digital-reasoning-engine' },
+        { label: 'For Companies', href: '/companies' },
+      ],
+    },
     legalLabel: 'Legal & privacy requests:',
     institutionalLead: 'Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit',
     institutionalName: 'WorldWise Learning',
@@ -64,15 +105,49 @@ const en = {
       title: 'English your child can use—not just memorise.',
       body: 'Story-led lessons that help children and teens explain ideas using details from real books, speak confidently out loud, and write clearly—plus evidence-based IELTS practice for older teens and adults.',
       primary: 'Explore Learning Paths',
-      secondary: 'Try the Free 2-Min Story Quest Activity (Ages 6–12)',
+      // The main button (audit fix 2, 11 Nov 2026): lead with what can be bought today, not the postponed Story Club
+      // try-out. Two options under 8 words go to Jay; HOME_PRIMARY_OPTION picks the live one (one-line swap).
+      primaryOptions: {
+        A: { label: 'Try Mango, a story workbook · 49,000₫', href: '/products/mango-l2?utm_source=home-hero', track: 'home_hero_mango' },
+        B: { label: 'See Level 1 Story Workbooks · 290,000₫', href: '/products/story-workbooks-l1?utm_source=home-hero', track: 'home_hero_workbooks_l1' },
+        // Same wording as the header button; the form is further down this same page (#free-sample-pack).
+        C: { label: 'Free sample pack', href: '#free-sample-pack', track: 'home_hero_sample' },
+      },
+      // One clear secondary button to the products (master, 27 Oct 2026: a clean path from home to /products).
+      secondary: 'See all products',
       imageAlt: 'Storybook illustration: Professor Rex and young explorers gathered around an illustrated map of story worlds',
       artLabel: 'Illustration',
       rexAlt: 'Illustration of Professor Rex, the Jurassic English storybook guide',
     },
+    // IELTS app feature (Jay + CEO, 2 Nov 2026): one strip directly under the hero for https://app.jurassicielts.com.
+    // Wording as given by Jay; practice only, no score or band promise. The image is the app's Practice screen (QA capture, 2 Nov).
+    ieltsApp: {
+      eyebrow: 'Free IELTS Speaking practice',
+      title: 'Practise with an AI examiner. 2 free attempts.',
+      body: 'Your report quotes your own words and shows the one change that matters next. Practice only, not an official score.',
+      primary: 'Try it free',
+      secondary: 'See IELTS Speaking packs',
+      imageAlt: 'Practice screen of the IELTS Speaking app',
+      banner: 'Free IELTS Speaking practice: 2 attempts',
+      adults: 'Adults 18+',
+    },
+    // "Find what you need" (master, 27 Oct 2026): one strip under the hero, a tile per /products section with its
+    // starting price and the image of the product at that price. Promise lines are the /products section intros.
+    find: {
+      heading: 'Find what you need',
+      tiles: [
+        { anchor: 'families', title: 'For families', promise: 'Live classes with Mr. Jay, and printables for home.', from: 'from 49.000₫', image: 'printable-pack-l1' },
+        // Phonics (Jay, 15 Nov 2026, D2): second, with a "New" chip while PRODUCTS_NEW_HIGHLIGHT is on.
+        { anchor: 'phonics', title: 'Phonics', promise: 'Learn to read with Dane and Kate: books with audio for ages 4–7.', from: 'from 79.000₫', image: 'phonics-b1', isNew: true },
+        { anchor: 'story-workbooks', title: 'Story Workbooks', promise: 'Print-ready storybook workbooks for Levels 1–5, with an answer key and a teacher guide.', from: 'from 49.000₫', image: 'story-workbooks-l1' },
+        { anchor: 'teachers', title: 'For teachers', promise: 'Ready-to-use materials for teachers and tutors.', from: 'from 149.000₫', image: 'student-workbook-l1' },
+        { anchor: 'centres', title: 'For centres', promise: 'Programmes and materials for schools and centres.', from: 'from 290.000₫', image: 'curriculum-overview' },
+      ],
+    },
     paths: {
       heading: "Choose the path that fits your learner's goal",
       helper:
-        'Not sure whether to start with Reading or Speaking for a 9–14 year old? Choose Path 1 (Reading & Story Adventures) if your child needs richer vocabulary, reading comprehension and structured paragraph writing. Choose Path 2 (Speaking Confidence & Teen IELTS) if your child already reads well on paper but hesitates to speak out loud.',
+        'Ages 6–14: start with stories. Ages 9–18: start with speaking.',
       bestFor: 'Best for',
       purpose: 'Clear purpose',
       cards: [
@@ -85,7 +160,7 @@ const en = {
           noteTitle: 'Guided by Professor Rex',
           note: 'Four illustrated Story Worlds:',
           worlds: ['Mistwood Harbor', 'Whispering Woods', 'Grand Archive', 'Cloudpeak Observatory'],
-          primary: { label: 'Explore Student Academy', href: '/student-academy', kind: 'route' },
+          primary: { label: 'Explore Kids Academy', href: '/student-academy', kind: 'route' },
           secondary: { label: 'Try Free Story Quest', href: STORY_QUEST_URL, kind: 'external' },
         },
         {
@@ -101,16 +176,16 @@ const en = {
           secondary: { label: 'Book 15–20 Min Live Baseline (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
         },
         {
-          key: 'adults',
+          key: 'ielts',
           label: 'Path 3',
-          title: 'Adult IELTS Practice & Coaching',
-          bestFor: 'Adults 18+: university applicants, graduates & professionals',
-          purpose: 'Independent IELTS Speaking practice reports and optional 1-to-1 coaching with clear criterion feedback.',
-          noteTitle: 'Product scope notice',
-          note: 'Typed practice mode is live now and does not assess pronunciation; spoken audio mode is in limited beta. The sample audio on the AI Speaking page is a synthetic demonstration. The Live Speaking Baseline (690.000₫) is a separate, human-assessed Google Meet session.',
+          title: 'IELTS on JurassicIELTS',
+          bestFor: 'Adults 18+, and older teens preparing for the IELTS test',
+          purpose: 'IELTS Speaking, Writing, Reading and Listening practice, guides and 1-to-1 coaching now live on JurassicIELTS.com, a sister brand of World Wise Learning.',
+          noteTitle: 'Independent practice',
+          note: 'Practice feedback only, never an official IELTS score. Jurassic English stays focused on children and schools.',
           worlds: [],
-          primary: { label: 'Explore Adult IELTS Practice', href: '/ai-speaking', kind: 'native' },
-          secondary: { label: 'See Credit Packs (from 79.000₫)', href: '/ai-speaking/pricing', kind: 'native' },
+          primary: { label: 'Go to JurassicIELTS', href: JI_HOME_HREF.en, kind: 'native' },
+          secondary: { label: 'Try free Speaking practice', href: 'https://app.jurassicielts.com/?utm_source=jurassicenglish&utm_medium=home&utm_campaign=ielts-move', kind: 'external' },
         },
       ],
     },
@@ -152,7 +227,7 @@ const en = {
     pricing: {
       heading: 'Clear starting options & transparent pricing',
       disclosure:
-        'All VietQR and online-checkout payments are billed in Vietnamese Đồng (VND ₫). Approximate US Dollar (~$) figures use 1 USD ≈ 25.400₫ for international reference; families outside Vietnam can also pay set US$ amounts by PayPal on the Speaking page. Live online sessions run across GMT+3 to GMT+8 (Hanoi is GMT+7).',
+        'Prices in VND. USD is approximate.',
       entryLabel: 'Start here',
       ongoingLabel: 'Ongoing options & full commitment totals',
       rows: [
@@ -165,7 +240,7 @@ const en = {
             { name: '45-min Reading & Thinking Placement Consultation', price: '', note: 'Request by email or Zalo: we review a short reading & writing sample and send a written Level 1–5 placement note.' },
           ],
           ongoing: [
-            { name: 'Small-group & 1-to-1 Student Academy tuition', price: '', note: 'Placed by readiness (Levels 1–5) after your placement consultation.' },
+            { name: 'Small-group & 1-to-1 Kids Academy tuition', price: '', note: 'Placed by readiness (Levels 1–5) after your placement consultation.' },
           ],
           cta: { label: 'Request a Reading Placement Consultation', href: '/student-academy#diagnostic' },
         },
@@ -177,27 +252,12 @@ const en = {
             { name: '15–20 min human-assessed Live Speaking Baseline (Google Meet)', price: '690.000₫ (~$27)', note: 'Written 4-criterion band estimate (fluency, vocabulary, grammar, pronunciation), overall band estimate and your #1 next lesson priority. Under-18 sessions are never recorded.' },
           ],
           ongoing: [
-            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2.900.000₫ total (~$114)', note: '' },
+            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2.900.000₫ total (~$112)', note: '' },
             { name: 'Self-Study Speaking Toolkit', price: '990.000₫ (~$39)', note: '' },
-            { name: '1-to-1 coaching, 60 min · single trial lesson', price: '800.000₫ (~$31)', note: '' },
-            { name: 'Monthly plan · 8 lessons · 700.000₫/lesson', price: '5.600.000₫ total (~$220)', note: '' },
-            { name: '6-month plan · 48 lessons · 625.000₫/lesson', price: '30.000.000₫ total (~$1,180)', note: '' },
-            { name: 'Annual plan · 96 lessons · 575.000₫/lesson', price: '55.200.000₫ total (~$2,170)', note: '' },
+            { name: '1-to-1 coaching, 60 min · single lesson, pay as you go', price: '800.000₫ (~$31)', note: '' },
+            { name: '8-lesson package · one payment, used within 35 days · 700.000₫/lesson', price: '5.600.000₫ total (~$217)', note: '' },
           ],
           cta: { label: 'Book Live Speaking Baseline (690.000₫)', href: '/ai-speaking/baseline' },
-        },
-        {
-          key: 'adults',
-          title: '3. Adult IELTS AI Practice',
-          ages: 'Ages 18+',
-          entry: [
-            { name: '1-credit Starter Practice Report', price: '79.000₫ · US$4 by PayPal', note: '1 Basic Practice Report quoting your response and naming your #1 priority fix. Typed mode is live now (does not assess pronunciation); spoken audio mode is in limited beta.' },
-          ],
-          ongoing: [
-            { name: '3-credit Diagnostic Pack', price: '199.000₫ total · US$8 by PayPal', note: '~66.300₫/credit: 1 Advanced Report with a 4-week study plan, or 3 Basic reports.' },
-            { name: '10-credit Practice Pack', price: '549.000₫ total · US$22 by PayPal', note: '~54.900₫/credit, valid 12 months.' },
-          ],
-          cta: { label: 'Explore Adult AI Speaking & Limitations', href: '/ai-speaking' },
         },
       ],
     },
@@ -205,7 +265,7 @@ const en = {
       heading: 'Questions families and learners ask',
       items: [
         { q: 'Are live sessions with children recorded?', a: 'No. Sessions with learners under 18 are never recorded. Parents receive written teacher observation notes, spoken examples noted live during the lesson, and annotated writing drafts.' },
-        { q: 'Does the Adult AI Speaking tool score pronunciation right now?', a: 'Typed practice mode is available today and evaluates the flow of ideas, vocabulary and grammar; it does not assess pronunciation. Spoken audio mode is in limited beta, and the audio player on the AI Speaking page is a synthetic demonstration. For a full 4-criterion assessment including pronunciation today, book the human-assessed 15–20 minute Live Speaking Baseline (690.000₫) on Google Meet.' },
+        { q: 'Where do I find IELTS practice?', a: 'On JurassicIELTS.com, a sister brand of World Wise Learning. Jurassic English focuses on children and schools; for a human-assessed 15–20 minute Live Speaking Baseline for ages 9–18, see the Speaking 9–18 page.' },
         { q: 'Which currency do I pay in?', a: 'VietQR and online checkout are billed in Vietnamese Đồng (VND ₫). Approximate USD figures are listed for reference; families outside Vietnam can pay set US$ amounts by PayPal for the Baseline and 1-to-1 lessons.' },
       ],
     },
@@ -217,30 +277,44 @@ type OverhaulContent = typeof en;
 const vi: OverhaulContent = {
   nav: {
     items: [
-      { key: 'reading', label: '6–12 tuổi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy', kind: 'route' },
-      { key: 'speaking', label: '9–18 tuổi', desc: 'Tự tin nói & IELTS cho teen', href: '/young-learners-speaking/', kind: 'native' },
-      { key: 'writing', label: 'IELTS Writing', desc: 'IELTS Writing Task 2: giới thiệu & bản demo', href: '/ai-speaking/writing', kind: 'native' },
-      { key: 'adults', label: 'Thi thử Nói AI', desc: 'Luyện Nói IELTS cho người lớn (18+)', href: '/ai-speaking', kind: 'native' },
-      { key: 'jay', label: 'Học phí', desc: 'Thầy Jay, gói học và học phí', href: '/#pricing-options', kind: 'native' },
+      // Option A, Vietnamese (master's proposal, 15 Nov 2026): needs a native read before merge.
+      { key: 'reading', label: 'Học viện Thiếu nhi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy', kind: 'route' },
+      { key: 'speaking', label: 'Luyện nói 9–18', desc: 'Tự tin nói & IELTS cho teen', href: '/young-learners-speaking/', kind: 'native' },
+      { key: 'ielts', label: 'IELTS', aria: 'IELTS · JurassicIELTS.com', desc: 'IELTS Writing và Speaking trên JurassicIELTS.com', href: 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move', kind: 'native' },
+      { key: 'storyclub', label: 'Câu lạc bộ Truyện', desc: 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi', href: '/story-club', kind: 'route' },
+      { key: 'products', label: 'Sách & Bảng giá', short: 'Sản phẩm', desc: '', href: '/products', kind: 'route' },
     ],
     newBadge: 'Mới',
     cta: 'Đặt Đánh giá · 690k₫',
     ctaMobile: 'Đánh giá · 690k₫',
     ctaHref: '/ai-speaking/baseline',
+    sampleCta: 'Nhận bộ mẫu miễn phí',
   },
   footer: {
     navLabel: 'Chân trang',
     links: [
       { label: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy' },
+      { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
       { label: 'Luyện nói & IELTS cho teen', href: '/young-learners-speaking/' },
-      { label: 'Luyện IELTS cho người lớn', href: '/ai-speaking' },
-      { label: 'IELTS Writing Task 2 (Sắp ra mắt)', href: '/ai-speaking/writing' },
-      { label: 'Đánh giá Nói trực tiếp', href: '/ai-speaking/baseline' },
+      { label: 'IELTS → JurassicIELTS', aria: 'IELTS → JurassicIELTS · JurassicIELTS.com', href: JI_FOOTER_HREF.vi },
+      { label: 'Đánh giá Nói trực tiếp', href: '/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
       { label: 'Khung học thuật', href: '/framework' },
+      { label: 'Sản phẩm & bảng giá', href: '/products' },
       { label: 'Quyền riêng tư', href: '/legal/privacy' },
       { label: 'Điều khoản', href: '/legal/terms' },
       { label: 'Liên hệ', href: '/get-started' },
     ],
+    schools: {
+      label: 'Dành cho trường học',
+      links: [
+        { label: 'Trung tâm kiến thức', href: '/knowledge' },
+        { label: 'Bộ giáo trình', href: '/series/compare' },
+        { label: 'Thinking Cycle', href: '/thinking-cycle/compare' },
+        { label: 'Khung chương trình cho trường', href: '/school-framework' },
+        { label: 'Digital Reasoning Engine', href: '/digital-reasoning-engine' },
+        { label: 'Cho doanh nghiệp', href: '/companies' },
+      ],
+    },
     legalLabel: 'Yêu cầu pháp lý & quyền riêng tư:',
     institutionalLead: 'Bạn đang tìm giải pháp quản trị AI cho trường đại học, chuẩn bị theo Thông tư 54 hay cấp phép chương trình cho trường học? Mời bạn ghé',
     institutionalName: 'WorldWise Learning',
@@ -253,15 +327,41 @@ const vi: OverhaulContent = {
       title: 'Tiếng Anh con dùng được—không chỉ học thuộc.',
       body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật, tự tin nói thành lời và viết mạch lạc—cùng phần luyện IELTS dựa trên bằng chứng cho học sinh lớn và người lớn.',
       primary: 'Xem các lộ trình học',
-      secondary: 'Chơi thử Story Quest 2 phút miễn phí (6–12 tuổi)',
+      primaryOptions: {
+        A: { label: 'Thử sách truyện Mango · 49.000₫', href: '/products/mango-l2?utm_source=home-hero', track: 'home_hero_mango' },
+        B: { label: 'Sách truyện Level 1 · 290.000₫', href: '/products/story-workbooks-l1?utm_source=home-hero', track: 'home_hero_workbooks_l1' },
+        C: { label: 'Nhận bộ mẫu miễn phí', href: '#free-sample-pack', track: 'home_hero_sample' },
+      },
+      secondary: 'Xem tất cả sản phẩm',
       imageAlt: 'Tranh minh hoạ truyện: Giáo sư Rex và các nhà thám hiểm nhỏ quây quanh tấm bản đồ các thế giới truyện',
       artLabel: 'Tranh minh hoạ',
       rexAlt: 'Tranh minh hoạ Giáo sư Rex, người dẫn đường trong truyện của Jurassic English',
     },
+    // Machine-drafted VI (2 Nov 2026); needs a native read.
+    ieltsApp: {
+      eyebrow: 'Luyện IELTS Speaking miễn phí',
+      title: 'Luyện nói với giám khảo AI. 2 lượt thử miễn phí.',
+      body: 'Báo cáo trích đúng lời bạn nói và chỉ ra một thay đổi quan trọng nhất cần làm tiếp. Chỉ để luyện tập, không phải điểm thi chính thức.',
+      primary: 'Dùng thử miễn phí',
+      secondary: 'Xem các gói IELTS Speaking',
+      imageAlt: 'Màn hình luyện tập của ứng dụng IELTS Speaking',
+      banner: 'Luyện IELTS Speaking miễn phí: 2 lượt thử',
+      adults: 'Người lớn 18+',
+    },
+    find: {
+      heading: 'Tìm đúng thứ bạn cần',
+      tiles: [
+        { anchor: 'families', title: 'Dành cho gia đình', promise: 'Lớp học trực tiếp cùng thầy Jay, và tài liệu in để học ở nhà.', from: 'từ 49.000₫', image: 'printable-pack-l1' },
+        { anchor: 'phonics', title: 'Phonics', promise: 'Học đọc cùng Dane và Kate: sách có âm thanh cho bé 4–7 tuổi.', from: 'từ 79.000₫', image: 'phonics-b1', isNew: true },
+        { anchor: 'story-workbooks', title: 'Sách truyện bài tập', promise: 'Sách truyện bài tập in sẵn cho Level 1–5, có đáp án và hướng dẫn cho giáo viên.', from: 'từ 49.000₫', image: 'story-workbooks-l1' },
+        { anchor: 'teachers', title: 'Dành cho giáo viên', promise: 'Tài liệu dùng ngay cho giáo viên và gia sư.', from: 'từ 149.000₫', image: 'student-workbook-l1' },
+        { anchor: 'centres', title: 'Dành cho trung tâm', promise: 'Chương trình và tài liệu cho trường học và trung tâm.', from: 'từ 290.000₫', image: 'curriculum-overview' },
+      ],
+    },
     paths: {
       heading: 'Chọn lộ trình phù hợp với mục tiêu của người học',
       helper:
-        'Chưa biết nên cho con 9–14 tuổi bắt đầu với Đọc hay Nói? Hãy chọn Lộ trình 1 (Đọc sách & Phiêu lưu truyện) nếu con cần vốn từ phong phú hơn, đọc hiểu tốt hơn và viết đoạn văn có cấu trúc. Hãy chọn Lộ trình 2 (Tự tin nói & IELTS cho teen) nếu con đã đọc tốt trên giấy nhưng còn ngại nói thành lời.',
+        '6–14 tuổi: bắt đầu với truyện. 9–18 tuổi: bắt đầu với nói.',
       bestFor: 'Phù hợp nhất',
       purpose: 'Mục tiêu rõ ràng',
       cards: [
@@ -274,7 +374,7 @@ const vi: OverhaulContent = {
           noteTitle: 'Đồng hành cùng Giáo sư Rex',
           note: 'Bốn Thế giới truyện minh hoạ:',
           worlds: ['Mistwood Harbor', 'Whispering Woods', 'Grand Archive', 'Cloudpeak Observatory'],
-          primary: { label: 'Xem Học viện Học sinh', href: '/student-academy', kind: 'route' },
+          primary: { label: 'Xem Học viện Thiếu nhi', href: '/student-academy', kind: 'route' },
           secondary: { label: 'Chơi thử Story Quest miễn phí', href: STORY_QUEST_URL, kind: 'external' },
         },
         {
@@ -290,16 +390,16 @@ const vi: OverhaulContent = {
           secondary: { label: 'Đặt buổi Đánh giá trực tiếp 15–20 phút (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
         },
         {
-          key: 'adults',
+          key: 'ielts',
           label: 'Lộ trình 3',
-          title: 'Luyện IELTS & Huấn luyện cho người lớn',
-          bestFor: 'Người lớn 18+: người chuẩn bị vào đại học, sinh viên tốt nghiệp & người đi làm',
-          purpose: 'Báo cáo luyện IELTS Speaking tự học và tuỳ chọn huấn luyện 1 kèm 1 với nhận xét rõ ràng theo từng tiêu chí.',
-          noteTitle: 'Phạm vi sản phẩm',
-          note: 'Chế độ luyện bằng cách đánh máy đã hoạt động và không đánh giá phát âm; chế độ nói bằng giọng đang ở giai đoạn beta giới hạn. Đoạn âm thanh mẫu trên trang AI Speaking là bản minh hoạ bằng giọng tổng hợp. Buổi Đánh giá Nói trực tiếp (690.000₫) là buổi riêng qua Google Meet do giáo viên đánh giá.',
+          title: 'IELTS tại JurassicIELTS',
+          bestFor: 'Người lớn 18+ và teen lớn đang chuẩn bị thi IELTS',
+          purpose: 'Luyện IELTS Speaking, Writing, Reading và Listening, bài hướng dẫn và huấn luyện 1 kèm 1 hiện ở JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning.',
+          noteTitle: 'Luyện tập độc lập',
+          note: 'Chỉ là nhận xét để luyện tập, không phải điểm IELTS chính thức. Jurassic English tập trung vào trẻ em và trường học.',
           worlds: [],
-          primary: { label: 'Xem chương trình luyện IELTS cho người lớn', href: '/ai-speaking', kind: 'native' },
-          secondary: { label: 'Xem gói lượt (từ 79.000₫)', href: '/ai-speaking/pricing', kind: 'native' },
+          primary: { label: 'Đến JurassicIELTS', href: JI_HOME_HREF.vi, kind: 'native' },
+          secondary: { label: 'Luyện Speaking miễn phí', href: 'https://app.jurassicielts.com/?utm_source=jurassicenglish&utm_medium=home&utm_campaign=ielts-move&lang=vi', kind: 'external' },
         },
       ],
     },
@@ -341,7 +441,7 @@ const vi: OverhaulContent = {
     pricing: {
       heading: 'Lựa chọn bắt đầu rõ ràng & học phí minh bạch',
       disclosure:
-        'Mọi khoản thanh toán qua VietQR và thanh toán trực tuyến đều tính bằng Việt Nam Đồng (VND ₫). Giá USD (~$) chỉ để tham khảo, quy đổi theo 1 USD ≈ 25.400₫; gia đình ở nước ngoài cũng có thể trả các khoản USD cố định qua PayPal trên trang Luyện nói. Các buổi học trực tuyến diễn ra trong khung GMT+3 đến GMT+8 (Hà Nội là GMT+7).',
+        'Giá tính bằng VND. USD chỉ tham khảo.',
       entryLabel: 'Bắt đầu tại đây',
       ongoingLabel: 'Lựa chọn tiếp theo & tổng chi phí cam kết',
       rows: [
@@ -366,27 +466,12 @@ const vi: OverhaulContent = {
             { name: 'Buổi Đánh giá Nói trực tiếp 15–20 phút do giáo viên chấm (Google Meet)', price: '690.000₫ (~$27)', note: 'Ước tính band theo 4 tiêu chí bằng văn bản (trôi chảy, từ vựng, ngữ pháp, phát âm), band tổng và ưu tiên số 1 cho buổi tiếp theo. Buổi học với học viên dưới 18 tuổi không bao giờ được ghi âm, ghi hình.' },
           ],
           ongoing: [
-            { name: 'Lớp Luyện nói nhóm nhỏ (9–14 tuổi, tối đa 6 bạn, 6 tuần)', price: 'Tổng 2.900.000₫ (~$114)', note: '' },
+            { name: 'Lớp Luyện nói nhóm nhỏ (9–14 tuổi, tối đa 6 bạn, 6 tuần)', price: 'Tổng 2.900.000₫ (~$112)', note: '' },
             { name: 'Bộ công cụ tự học Nói', price: '990.000₫ (~$39)', note: '' },
-            { name: 'Học 1 kèm 1, 60 phút · buổi học thử', price: '800.000₫ (~$31)', note: '' },
-            { name: 'Gói tháng · 8 buổi · 700.000₫/buổi', price: 'Tổng 5.600.000₫ (~$220)', note: '' },
-            { name: 'Gói 6 tháng · 48 buổi · 625.000₫/buổi', price: 'Tổng 30.000.000₫ (~$1,180)', note: '' },
-            { name: 'Gói 1 năm · 96 buổi · 575.000₫/buổi', price: 'Tổng 55.200.000₫ (~$2,170)', note: '' },
+            { name: 'Học 1 kèm 1, 60 phút · buổi lẻ, trả theo buổi', price: '800.000₫ (~$31)', note: '' },
+            { name: 'Gói 8 buổi · thanh toán một lần, dùng trong 35 ngày · 700.000₫/buổi', price: 'Tổng 5.600.000₫ (~$217)', note: '' },
           ],
           cta: { label: 'Đặt buổi Đánh giá Nói (690.000₫)', href: '/ai-speaking/baseline' },
-        },
-        {
-          key: 'adults',
-          title: '3. Luyện IELTS với AI cho người lớn',
-          ages: '18+ tuổi',
-          entry: [
-            { name: 'Báo cáo luyện tập khởi đầu (1 lượt)', price: '79.000₫ · US$4 qua PayPal', note: '1 Báo cáo cơ bản trích nguyên văn câu trả lời của bạn và chỉ ra ưu tiên số 1 cần sửa. Chế độ đánh máy đã hoạt động (không đánh giá phát âm); chế độ nói bằng giọng đang ở giai đoạn beta giới hạn.' },
-          ],
-          ongoing: [
-            { name: 'Gói Chẩn đoán 3 lượt', price: 'Tổng 199.000₫ · US$8 qua PayPal', note: '~66.300₫/lượt: 1 Báo cáo nâng cao kèm kế hoạch học 4 tuần, hoặc 3 Báo cáo cơ bản.' },
-            { name: 'Gói Luyện tập 10 lượt', price: 'Tổng 549.000₫ · US$22 qua PayPal', note: '~54.900₫/lượt, dùng trong 12 tháng.' },
-          ],
-          cta: { label: 'Xem AI Speaking & giới hạn của sản phẩm', href: '/ai-speaking' },
         },
       ],
     },
@@ -394,7 +479,7 @@ const vi: OverhaulContent = {
       heading: 'Câu hỏi phụ huynh và người học thường hỏi',
       items: [
         { q: 'Các buổi học trực tiếp với trẻ có được ghi âm không?', a: 'Không. Các buổi học với học viên dưới 18 tuổi không bao giờ được ghi âm, ghi hình. Phụ huynh nhận nhận xét quan sát bằng văn bản của giáo viên, các câu con nói được ghi lại trực tiếp trong buổi học và bản viết có chú thích.' },
-        { q: 'Công cụ AI Speaking cho người lớn hiện có chấm phát âm không?', a: 'Chế độ đánh máy đã có và đánh giá mạch ý, từ vựng, ngữ pháp; chế độ này không đánh giá phát âm. Chế độ nói bằng giọng đang ở giai đoạn beta giới hạn, và đoạn âm thanh trên trang AI Speaking là bản minh hoạ bằng giọng tổng hợp. Nếu bạn cần đánh giá đủ 4 tiêu chí, kể cả phát âm, ngay hôm nay, hãy đặt buổi Đánh giá Nói trực tiếp 15–20 phút (690.000₫) qua Google Meet.' },
+        { q: 'Tôi tìm phần luyện IELTS ở đâu?', a: 'Tại JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning. Jurassic English tập trung vào trẻ em và trường học; nếu cần buổi Đánh giá Nói trực tiếp 15–20 phút do giáo viên đánh giá cho độ tuổi 9–18, hãy xem trang Luyện nói 9–18.' },
         { q: 'Tôi thanh toán bằng loại tiền nào?', a: 'VietQR và thanh toán trực tuyến tính bằng Việt Nam Đồng (VND ₫). Giá USD chỉ để tham khảo; gia đình ở nước ngoài có thể trả các khoản USD cố định qua PayPal cho buổi Đánh giá và các buổi 1 kèm 1.' },
       ],
     },

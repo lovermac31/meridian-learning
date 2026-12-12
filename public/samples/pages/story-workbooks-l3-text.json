@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "productId": "story-workbooks-l3",
+  "sampleStem": "story-workbooks-l3-v2",
+  "pageCount": 6,
+  "source": {
+    "file": "story-workbooks-l3-v2-sample.pdf",
+    "sha256": "aeeafa3986bf446cbf9b039d6befd4099aae45c1e40a0b9923acfa7ea5260fd0"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "story-workbooks-l3-v2-pg01.webp",
+      "imageSha256": "f9a7f638689aaabd88fa8fe9413fe19cc3b9ee3cc634ccd13e14aca157ee98d9",
+      "text": "AN ORIGINAL JURASSIC ENGLISH STORY\n\n  The Song They Took Out\n\n\nLevel 3 · Expansion       Ages 10–12         Story + Workbook\n\n\n\n\n        JurassicEnglish.com · Storybook workbook edition",
+      "textSha256": "4705398e6449edfabc3720cf5cf3d6a6b63607aa5eeb8db5291ef21ac2f3cbcb",
+      "method": "pdf-text"
+    },
+    {
+      "page": 2,
+      "image": "story-workbooks-l3-v2-pg02.webp",
+      "imageSha256": "f0dbe9a25ca5f8dd671a2f23d8241b89b478013d6d9d59d854535d730e509a63",
+      "text": "Chapter 1\n\n\n1       The tidiest town\n\n\n\n\nIn Fairhollow, nobody ever cried at the cinema, because there was\nnothing sad to see. Every song and story went to the Calm Office first. The\nOffice edited them, taking out storms, goodbyes and angry words.\nEven the river was tidy. Every Monday, workers cut its reeds, so the water\nlay flat and still like glass.\nThat spring, Nora’s school sent her to help at the Calm Office after school.\n‘You will keep people happy,’ said her mother proudly.\nNora felt proud too. She liked things neat. She did not know yet what neat\ncould cost.\n\n\nRead and circle\nWhat did workers do to the river every Monday?\n\n           A. They cut its reeds.\n\n           B. They cleaned its fish.\n\n           C. They built a new bridge.\n\n\n    4   © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Illustrations AI-generated. Licensed for one learner.",
+      "textSha256": "f1a7c10bb5a96127988a6a9859f1a9be1b3b232b219cfdaf58c01d0149b80d53",
+      "method": "pdf-text"
+    },
+    {
+      "page": 3,
+      "image": "story-workbooks-l3-v2-pg03.webp",
+      "imageSha256": "8711b32b8fc0bb24dcd486278b83cd65bd502af272334df6309759907d55ddbc",
+      "text": "Chapter 1 workbook\n\n\n1       The tidiest town: my workbook page\n\n1 · Fill the gaps\n    goodbyes                nobody                nothing               story\n\nIn Fairhollow, nobody ever cried at the cinema, because there was\n\n                      sad to see.\nEvery song and                                         went to the Calm Office first.\n\nThe Office edited them, taking out storms,                                                                  and angry words.\n\n\n2 · Think about it\nWhat does ‘She did not know yet what neat could cost’ suggest?\n\n           A. Nora will soon want to leave her job at the Office.\n\n           B. Nora will have to pay to work there.\n\n           C. Keeping things neat has a hidden price.\n\n\n\n3 · Write it\nWould you like to live in a town with nothing sad in it? What might be missing?\n\n\n\n\n4 · Draw it\nDraw one thing from this chapter. Add a label.\n\n\n\n\n    5   © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Illustrations AI-generated. Licensed for one learner.",
+      "textSha256": "0453553c3f1c6ad00515f70d8cc08f7fa4a1ac549c48ac7fb9e98c4a656f23a1",
+      "method": "pdf-text"
+    },
+    {
+      "page": 4,
+      "image": "story-workbooks-l3-v2-pg04.webp",
+      "imageSha256": "0b9dbc60538f9814769098fedaa8791a010d802e122a489500dce1fbb350ae69",
+      "text": "A JURASSIC ENGLISH STORY\n\n The Last Clue on Lantern Street\n\n\n\nLevel 3 · Expansion       Ages 10–12         Story + Workbook\n\n\n\n\n        JurassicEnglish.com · Storybook workbook edition",
+      "textSha256": "1c4e6cc9db768a13d360392c044cf37cba718eccc700516856fd9514d59703dc",
+      "method": "pdf-text"
+    },
+    {
+      "page": 5,
+      "image": "story-workbooks-l3-v2-pg05.webp",
+      "imageSha256": "ed1ae0119f847ec521896e43a6d314f53cbec36cf627b8d7c8b43ff895335c2a",
+      "text": "AN ORIGINAL JURASSIC ENGLISH STORY\n\n The Last Seat on the Night Ferry\n\n\n\nLevel 3 · Expansion       Ages 10–12         Story + Workbook\n\n\n\n\n        JurassicEnglish.com · Storybook workbook edition",
+      "textSha256": "667cf12ceeafaa38d48ef4f830216d5ac9a782b9d083763189f8b02c11f10ec9",
+      "method": "pdf-text"
+    },
+    {
+      "page": 6,
+      "image": "story-workbooks-l3-v2-pg06.webp",
+      "imageSha256": "24c0c8920561a5c529ca222d1cfc9f0d1bde196ddbc75dbe01e74fca0d0d6e99",
+      "text": "AN ORIGINAL JURASSIC ENGLISH STORY\n\n    Kit and the Invisible Line\n\n\nLevel 3 · Expansion       Ages 10–12         Story + Workbook\n\n\n\n\n        JurassicEnglish.com · Storybook workbook edition",
+      "textSha256": "b30861cc4afa1da619456fca7632cf38b23e98ba573b3ba58c69456c4c936a5e",
+      "method": "pdf-text"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Your needs and requirements for the schools trip",
+    "deadlineLabel": "Wednesday 9 December",
+    "minutes": "about 30 minutes in 6 short sittings of 4 to 6 minutes",
+    "evidenceOptions": ["I have seen this myself", "Other people told me", "I am guessing", "I do not know"]
+  },
+  "sittings": [
+    {
+      "id": "A",
+      "title": "Your trip",
+      "minutes": 4,
+      "intro": "So we plan the kit and the support around your real route and dates.",
+      "questions": [
+        {"id": "A1", "star": true, "type": "text", "q": "When do you leave, and when do you come back?", "why": "Sets the date every kit item must be ready by.", "decides": "Schedule (PLAN section 4); question 17"},
+        {"id": "A2", "star": true, "type": "long", "q": "Which cities and regions will you visit, and in what order?", "why": "The visit log counts schools by region, and printed material may differ by region.", "decides": "Visit log regions; kit planning; question 8 and 17"},
+        {"id": "A3", "type": "text", "q": "How many schools do you plan to visit in total, and how many can you realistically see in one day?", "why": "Decides how many QR cards, brochures and samples to prepare.", "decides": "Quantity of printed kit; D1"},
+        {"id": "A4", "type": "long", "q": "Who will help you on the ground (a driver, a local contact, Uzma by phone), and what will each person do?", "why": "Shows who needs the same information as you.", "decides": "Who receives the kit and the log"},
+        {"id": "A5", "type": "choice", "q": "Which language will you pitch in, and which languages must the printed material be in?", "options": ["English only", "English and Urdu", "English and another language (tell us which)", "Not sure yet"], "comment": true, "why": "Translation is a cost and takes time.", "decides": "Scope of the brochure and deck (question 12)"}
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Schools and who decides",
+      "minutes": 6,
+      "intro": "Short answers are fine. Say what you have seen yourself, and mark a guess as a guess.",
+      "questions": [
+        {"id": "B1", "star": true, "type": "multi", "q": "Which kinds of school should you visit first?", "options": ["Single-campus private schools", "Private chains or school groups", "Schools using an international curriculum", "Government schools", "Tuition or coaching centres", "Other (tell us which)"], "comment": true, "evidence": true, "why": "Decides the deck, the quote form and the order of the route.", "decides": "Target list; question 8"},
+        {"id": "B2", "type": "text", "q": "How many students does a typical school in that group have?", "evidence": true, "why": "Sets order size, which affects payment method and any minimum order.", "decides": "D3 (price structure); D5 (payment)"},
+        {"id": "B3", "star": true, "type": "long", "q": "Who decides to buy books: the owner, the principal, the head of primary, a committee, a head office? Who else can say no?", "evidence": true, "why": "Tells you who the demo must convince.", "decides": "Demo and deck design; question 6"},
+        {"id": "B4", "type": "long", "q": "What usually happens between the first visit and a yes? How many visits, how many weeks, who else must see the books?", "evidence": true, "why": "Decides the follow-up steps and the visit log's next-step field.", "decides": "Follow-up process; question 6"},
+        {"id": "B5", "type": "text", "q": "In which months do schools in your target group decide on books for the next year?", "evidence": true, "why": "Decides whether 1 January is a good time to visit at all.", "decides": "Timing of the trip; question 7"},
+        {"id": "B6", "type": "long", "q": "Which English books do these schools use now?", "evidence": true, "why": "Shows what we are replacing and what we must be better than.", "decides": "Positioning; question 9"},
+        {"id": "B7", "star": true, "type": "text", "q": "Roughly what do they pay per student per year for English books now? Give the number in whatever currency you know.", "evidence": true, "why": "The most important input to our price decision. We will not set a price without it.", "decides": "D3 (USD figure options A, B or C); question 4 and 9"},
+        {"id": "B8", "type": "multi", "q": "What would make a principal switch to a new English book series?", "options": ["Lower price", "Better exam results", "Teacher support and training", "A strong sample", "Another school recommends it", "Online resources", "Other (tell us which)"], "comment": true, "why": "Decides what we show first.", "decides": "Demo order; deck"},
+        {"id": "B9", "type": "multi", "q": "Which grade bands matter most?", "options": ["Nursery, KG or prep", "Grades 1 to 2", "Grades 3 to 4", "Grades 5 to 6", "Grades 7 to 8", "Other (tell us which)"], "why": "Decides which books lead the sample and the form.", "decides": "Which books go in the kit first"}
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Money and paperwork",
+      "minutes": 6,
+      "intro": "We know nothing about this and will not guess. 'I do not know' and 'who could we ask' are both useful answers.",
+      "questions": [
+        {"id": "C1", "star": true, "type": "multi", "q": "How do schools there normally pay a supplier in another country?", "options": ["Bank transfer", "Card online", "PayPal or a similar service", "Through a local agent or partner", "Cash", "Cheque", "I do not know"], "comment": true, "evidence": true, "why": "A school that says yes must be able to pay. Today our payment methods work inside Vietnam only.", "decides": "D5 (payment path); question 1"},
+        {"id": "C2", "star": true, "type": "choice", "q": "Can a school pay in US dollars, or must the invoice and the payment be in rupees?", "options": ["Dollars are fine", "Rupees only", "Either", "I do not know"], "comment": true, "evidence": true, "why": "Jay chose USD for quotes. This tests whether that works in practice.", "decides": "D3 and D5; question 2"},
+        {"id": "C3", "star": true, "type": "long", "q": "Does a school need anything from the seller before it can pay: a tax number, a registration, an invoice in a local format, a stamp, a contract? Name what you know.", "evidence": true, "why": "Missing paperwork stops payment. It also tells our accountant what to prepare.", "decides": "Quote and order form; accountant brief; question 2"},
+        {"id": "C4", "type": "long", "q": "Would paying a seller in Vietnam cause any problem or delay? Who would know for sure?", "evidence": true, "why": "The seller is in Vietnam, so we need to know if that adds a step.", "decides": "D5; question 3"},
+        {"id": "C5", "type": "choice", "q": "Do schools usually pay before delivery, after delivery, or in instalments?", "options": ["Before delivery", "After delivery", "In instalments", "Depends on the school", "I do not know"], "evidence": true, "why": "Decides when we can safely release material.", "decides": "Order form terms; question 5"},
+        {"id": "C6", "type": "choice", "q": "Is a deposit or a cheque on the day of the visit normal?", "options": ["Yes, normal", "Sometimes", "No", "I do not know"], "evidence": true, "why": "Decides whether you can close on the day or only start the process.", "decides": "Visit process; question 5"},
+        {"id": "C7", "type": "text", "q": "What is the smallest school you would still visit, in number of students?", "why": "Many small transfers cost more in fees than they earn.", "decides": "Whether a minimum order is needed; D3"},
+        {"id": "C8", "type": "long", "q": "Does anyone collect money locally for you, or would every payment go straight to Jay?", "why": "Decides who touches the money and how it is recorded.", "decides": "D4 (terms) and the commission ledger"},
+        {"id": "C9", "type": "choice", "q": "How do schools prefer to buy?", "options": ["Per student", "Per class", "Per year for the whole school", "One price per school", "Depends on the school"], "evidence": true, "why": "Decides the shape of the price sheet.", "decides": "D3 (price structure); question 4"}
+      ]
+    },
+    {
+      "id": "D",
+      "title": "The books and the demo",
+      "minutes": 5,
+      "intro": "What schools expect to see and receive.",
+      "questions": [
+        {"id": "D1", "star": true, "type": "choice", "q": "Do schools want printed books delivered, or a digital licence they print themselves?", "options": ["Printed books", "A digital licence they print", "Both are acceptable", "It depends on the school"], "comment": true, "evidence": true, "why": "This changes the product, the cost and the delivery. It could change the price.", "decides": "D3, D6 (licence); question 10"},
+        {"id": "D2", "type": "long", "q": "If printed books are needed, who prints and delivers them in Pakistan, how long does it take and what does it cost? Any import or customs problems?", "evidence": true, "why": "We have print-ready files. We have no local printing or shipping answer.", "decides": "Delivery plan; price; question 10"},
+        {"id": "D3", "type": "multi", "q": "What should you be able to show on the day?", "options": ["A physical sample book", "A PDF excerpt on a phone", "A short video", "A live online demo", "A printed deck", "Other (tell us which)"], "comment": true, "why": "Decides what goes in your bag and what we prepare first.", "decides": "Kit and demo plan (PLAN section 3, item 7); question 11"},
+        {"id": "D4", "type": "choice", "q": "How reliable is the internet in the schools you plan to visit?", "options": ["Reliable", "Sometimes", "Poor", "I do not know"], "comment": true, "evidence": true, "why": "An online demo that fails in front of a principal costs a sale.", "decides": "Whether the demo works offline; question 11"},
+        {"id": "D5", "type": "choice", "q": "Will schools want teacher training or a teacher guide in the first term?", "options": ["Yes, important", "A little", "No", "I do not know"], "evidence": true, "why": "Teacher kit is included with every order in the Vietnam offer. We need to know if it is a selling point there.", "decides": "Scope of the offer"},
+        {"id": "D6", "type": "long", "q": "What kind of licence would make a principal feel comfortable? For example, one campus for one year. Say what you think they would expect.", "why": "Retail terms forbid classroom use, so schools need their own licence.", "decides": "D6 (school licence); question 13"},
+        {"id": "D7", "type": "choice", "q": "Are schools worried about copying and photocopying?", "options": ["Yes, a lot", "A little", "No", "I do not know"], "comment": true, "evidence": true, "why": "Decides how protective the licence and the demo must be.", "decides": "Licence; locked demo (PLAN item c); question 13"},
+        {"id": "D8", "type": "long", "q": "Which exams or levels do parents and principals there ask about?", "evidence": true, "why": "We do not claim any exam approval. We need to know what they ask so we can answer truthfully.", "decides": "Wording of the brochure (PLAN section 2, note 5)"}
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Your needs, and how you want to work",
+      "minutes": 6,
+      "intro": "Here you tell us what you need, what worries you, and what you want in writing.",
+      "questions": [
+        {"id": "E1", "star": false, "type": "multi", "q": "What must be in your bag before you go?", "options": ["Adapted school deck", "One-page price sheet", "Brochure", "Quote and order form", "QR cards", "Physical samples", "Demo video", "Referral card with your code", "Other (tell us which)"], "comment": true, "why": "Decides what we build first.", "decides": "Build order (PLAN section 3)"},
+        {"id": "E2", "type": "text", "q": "Which phone, tablet or laptop will you carry, and do you need everything to work offline?", "why": "Decides the file formats.", "decides": "Formats of the kit and the log"},
+        {"id": "E3", "type": "choice", "q": "How do you want to record each visit?", "options": ["A sheet on my phone", "Voice notes", "Messages to Jay", "Paper, typed up later", "Other (tell us how)"], "why": "The log must be easy enough to keep up on a busy day.", "decides": "D7 (visit log)"},
+        {"id": "E4", "type": "choice", "q": "How often do you want to talk to Jay during the trip?", "options": ["Every day", "Twice a week", "Once a week", "Only when something comes up"], "comment": true, "why": "Sets the rhythm so nobody is chasing anyone.", "decides": "Support plan"},
+        {"id": "E5", "type": "long", "q": "When a school asks a question you cannot answer, who should you ask: Jay, Matt, Uzma? How fast do you need an answer?", "why": "Decides who must be reachable during the trip.", "decides": "Support plan"},
+        {"id": "E6", "star": true, "type": "long", "q": "What would stop you from doing this, or make it not worth your time? List your top three.", "why": "The risks we do not hear about are the ones that sink a plan.", "decides": "All decisions; go or no-go on the trip"},
+        {"id": "E7", "type": "long", "q": "What worries you most about the product or about selling it?", "why": "We would rather fix a real concern than discover it on the road.", "decides": "Product and kit priorities"}
+      ]
+    },
+    {
+      "id": "F",
+      "title": "How you would like to work with Jay",
+      "minutes": 5,
+      "intro": "This is not an offer and nothing is signed. Jay decides the terms. Your answers tell us what to draft, and your accountant or Jay's can review it.",
+      "questions": [
+        {"id": "F1", "star": true, "type": "choice", "q": "How would you like to be paid for introducing and selling to schools?", "options": ["A share of what schools pay", "A fixed fee for each school that buys", "An amount per student", "Something else (tell us)"], "comment": true, "why": "Decides the structure of the one-page agreement.", "decides": "D4 (Ali's terms); question 14"},
+        {"id": "F2", "type": "choice", "q": "When would you like to be paid?", "options": ["After each school's payment has cleared", "Once a month", "At the end of the trip", "Something else (tell us)"], "comment": true, "why": "Commission is only due on money that has actually arrived.", "decides": "D4; commission ledger"},
+        {"id": "F3", "type": "text", "q": "Which area should the agreement cover?", "why": "Defines territory.", "decides": "D4; question 15"},
+        {"id": "F4", "type": "text", "q": "How long would you like it to run before you and Jay review it together?", "why": "Defines the term and the review date.", "decides": "D4; question 15"},
+        {"id": "F5", "star": true, "type": "choice", "q": "Does Uzma's role at SIS, or any contract either of you has, affect helping, introducing schools or being paid?", "options": ["No, nothing", "Yes, we need to check", "Not sure"], "comment": true, "why": "A question for Uzma to answer, not an assumption. It avoids a problem for both of you later.", "decides": "D4; question 16"},
+        {"id": "F6", "type": "long", "q": "Which costs will you have (travel, printing samples, local help)? Who do you expect to pay each one?", "why": "Costs left unsaid become disputes later.", "decides": "D4 and the trip budget"},
+        {"id": "F7", "type": "long", "q": "Is there anything else you want agreed in writing before you start?", "why": "Better now than after your first month on the road.", "decides": "D4"}
+      ]
+    }
+  ],
+  "closing": [
+    {"id": "H1", "type": "consent", "q": "I agree that Jay may keep my answers to plan the trip and to draft terms. This form is not an agreement.", "star": true},
+    {"id": "H2", "type": "text", "q": "What is the best way to reach you, and in which hours?"}
+  ]
+}

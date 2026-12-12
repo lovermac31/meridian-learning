@@ -40,11 +40,13 @@ test('adult buyer guide has an explicit SSR body and an honest ordered acquisiti
 });
 
 test('CTAs are crawlable, untracked and do not fabricate commercial terms', () => {
-  const html = body(render());
+  // The article's own CTAs stay untracked. The IELTS app entrance card above the article (2 Nov 2026) is site
+  // chrome with its own entrance tag, so it is set aside here.
+  const html = body(render()).replace(/<section class="ielts-app-entrance"[\s\S]*?<\/section>/, '');
   for (const [href, label] of [
-    ['/challenges/one-change', 'Try the free One Change practice challenge'],
+    ['https://jurassicielts.com/practice/one-change/', 'Try the free One Change practice challenge'],
     ['/ai-speaking/baseline', 'Review the paid live Speaking Baseline and booking details'],
-    ['/ai-speaking/solutions', 'Review one-to-one coaching options and booking details'],
+    ['https://jurassicielts.com/ai-speaking/solutions', 'Review one-to-one coaching options and booking details'],
   ]) assert.ok(html.includes(`<a href="${href}">${label}</a>`));
   assert.doesNotMatch(html, /utm_|onclick=|\b(?:PayPal|Stripe|Visa|Mastercard)\b|\d[\d,.]*\s*(?:₫|VND|USD)|\$\d/i);
   assert.doesNotMatch(html, /free (?:live )?baseline|certified IELTS examiner|guaranteed band \d|available (?:today|24\/7)/i);
@@ -84,7 +86,8 @@ test('adult route inherits English canonical, description, Article schema and pr
   assert.ok(getExpectedPublicIndexableRoutes().includes(route));
   assert.ok(getPrerenderRoutes().includes(route));
   const metadata = resolveRouteMetadata(route);
-  assert.equal(metadata.title, `${article.title} | Jurassic English™`);
+  assert.equal(metadata.title, `${article.seoTitle} | Jurassic English™`);
+  assert.ok(metadata.title.length <= 60, 'title fits in a search result');
   assert.equal(metadata.description, article.description);
   assert.equal(metadata.canonical, `https://jurassicenglish.com${route}`);
   assert.equal(metadata.robots, 'index, follow');
@@ -102,7 +105,9 @@ test('adult route inherits English canonical, description, Article schema and pr
 
 test('insights index discovers adult guide with bounded repeated-card styling', () => {
   const html = render('/insights');
-  assert.match(html, /href="\/insights\/online-ielts-speaking-coaching"/);
+  // The adult guide moved to jurassicielts.com (PR #295): the index links straight to it, with no redirect hop.
+  assert.match(html, /href="https:\/\/jurassicielts\.com\/speaking\/articles\/online-ielts-speaking-coaching\/"/);
+  assert.doesNotMatch(html, /href="\/insights\/online-ielts-speaking-coaching"/);
   assert.match(html, /rounded-lg/);
   assert.doesNotMatch(html, /rounded-2xl/);
   assert.match(render(), /class="insights-title font-display"/);

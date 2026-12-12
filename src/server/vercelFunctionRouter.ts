@@ -1,7 +1,6 @@
 import express from 'express';
 import type { IRouter, Request, Response, NextFunction } from 'express';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import generateImage from '../../api/generate-image.js';
 import generatePricingAccessLink from '../../api/generate-pricing-access-link.js';
 import getStarted from '../../api/get-started.js';
 import health from '../../api/health.js';
@@ -13,10 +12,18 @@ import verifyPricingAccess from '../../api/verify-pricing-access.js';
 import pilotQueue from '../../api/internal/pilot-requests.js';
 import pilotDetail from '../../api/internal/pilot-requests/[submissionId].js';
 import pilotAction from '../../api/internal/pilot-requests/[submissionId]/[action].js';
+import event from '../../api/event.js';
+import go from '../../api/go.js';
+import goZalo from '../../api/go/zalo.js';
+import lemonsqueezyWebhook from '../../api/lemonsqueezy-webhook.js';
+import samplePack from '../../api/sample-pack.js';
+import sepayWebhook from '../../api/sepay-webhook.js';
+import storyClubPaid from '../../api/story-club-paid.js';
+import storyClubStatus from '../../api/story-club/status.js';
 
 type VercelHandler = (req: VercelRequest, res: VercelResponse) => unknown;
 
-export const vercelFunctionRoutes: ReadonlyArray<{ path: string; handler: VercelHandler }> = [
+export const vercelFunctionRoutes: ReadonlyArray<{ path: string; handler: VercelHandler; rawBody?: boolean }> = [
   { path: '/api/health', handler: health },
   { path: '/api/verify-pricing-access', handler: verifyPricingAccess },
   { path: '/api/verify-external-portal-access', handler: verifyExternalPortalAccess },
@@ -28,7 +35,14 @@ export const vercelFunctionRoutes: ReadonlyArray<{ path: string; handler: Vercel
   { path: '/api/pricing-registration', handler: pricingRegistration },
   { path: '/api/inspect-notion-lead', handler: inspectNotionLead },
   { path: '/api/update-notion-je-leads-schema', handler: updateNotionSchema },
-  { path: '/api/generate-image', handler: generateImage },
+  { path: '/api/event', handler: event },
+  { path: '/api/go', handler: go },
+  { path: '/api/go/zalo', handler: goZalo },
+  { path: '/api/lemonsqueezy-webhook', handler: lemonsqueezyWebhook, rawBody: true },
+  { path: '/api/sample-pack', handler: samplePack },
+  { path: '/api/sepay-webhook', handler: sepayWebhook },
+  { path: '/api/story-club-paid', handler: storyClubPaid },
+  { path: '/api/story-club/status', handler: storyClubStatus },
 ];
 
 function asVercelRequest(req: Request): VercelRequest {
@@ -48,7 +62,9 @@ const parseForm = express.urlencoded({ extended: false, limit: '1mb' });
 
 export function mountVercelApiFunctions(app: IRouter) {
   for (const route of vercelFunctionRoutes) {
-    app.all(route.path, parseJson, parseForm, (req: Request, res: Response, next: NextFunction) => {
+    // rawBody mirrors the function's `config.api.bodyParser = false`: it verifies a signature over the stream.
+    const parsers = route.rawBody ? [] : [parseJson, parseForm];
+    app.all(route.path, ...parsers, (req: Request, res: Response, next: NextFunction) => {
       Promise.resolve(route.handler(asVercelRequest(req), asVercelResponse(res))).catch(next);
     });
   }

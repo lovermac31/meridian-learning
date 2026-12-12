@@ -7,6 +7,7 @@
  * injects into dist/<route>/index.html — so this checks what ships, without
  * needing a build (CI runs `npm test` before `npm run build`).
  */
+import { HOLIDAY_SET_PATHS } from '../src/config/holidaySets';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
@@ -50,6 +51,7 @@ const VI_EQUIVALENTS: Record<string, string> = {
   '/ai-speaking/writing': '/ai-speaking/vi/writing',
   '/ai-speaking/solutions': '/ai-speaking/vi/solutions',
   '/ai-speaking/writing/demo': '/ai-speaking/vi/writing/demo',
+  '/ai-speaking/lessons': '/ai-speaking/vi/lessons',
 };
 
 function hrefsIn(html: string) {
@@ -65,8 +67,20 @@ function pathOf(href: string) {
   return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }
 
+// The unlisted centre-licence page renders without the site navbar by design (one call to action); its slim
+// footer is its only chrome.
+const ROUTES_WITHOUT_SITE_NAVBAR = new Set(['/centres/level-1', '/vi/centres/level-1']);
+
+// Real Vietnamese pages served outside the SPA: the static YL page and the Student Academy story collections
+// (ecosystem app, vercel.json rewrite).
+const REWRITE_SERVED_VI = new Set(['/vi/luyen-noi-ielts', '/vi/student-academy/stories', '/vi/so-do-trang']);
+
 /** Navbar (the app's first <nav>) + Footer markup of a rendered route. */
 function chromeOf(html: string, route: string) {
+  if (ROUTES_WITHOUT_SITE_NAVBAR.has(route)) {
+    assert.ok(!html.includes('<nav'), `${route}: renders without the site navbar`);
+    return html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  }
   const navStart = html.indexOf('<nav');
   const navEnd = html.indexOf('</nav>', navStart);
   const footerStart = html.indexOf('<footer');
@@ -125,8 +139,14 @@ test('(b) no link on a Vietnamese page points to a noindex placeholder or a miss
     const chromeHrefs = new Set(hrefsIn(chromeOf(html, route)));
     for (const href of hrefsIn(html).filter(isInternal)) {
       const path = pathOf(href);
+      // The unlisted centre-licence page's language switch links its own noindex twin.
+      if (ROUTES_WITHOUT_SITE_NAVBAR.has(route) && ROUTES_WITHOUT_SITE_NAVBAR.has(path)) continue;
+      // The draft free-stories page is noindex too; its language switch links its own EN twin (draft, 15 Nov 2026).
+      if (route === '/vi/free-stories' && path === '/free-stories') continue;
+      // The holiday-set pages (28 Nov to 6 Dec 2026) are noindex too; each language switch links its own EN twin.
+      if (HOLIDAY_SET_PATHS.includes(path) && route === `/vi${path}`) continue;
       const isViPath = path === '/vi' || path.startsWith('/vi/');
-      const isPlaceholder = NOINDEX_PLACEHOLDERS.has(path) || (isViPath && !INDEXABLE.has(path) && path !== '/vi/luyen-noi-ielts');
+      const isPlaceholder = NOINDEX_PLACEHOLDERS.has(path) || (isViPath && !INDEXABLE.has(path) && !REWRITE_SERVED_VI.has(path));
       if (isPlaceholder && (chromeHrefs.has(href) || !KNOWN_CONTENT_PLACEHOLDER_LINK.test(href))) {
         bad.push(`${route}: ${href}`);
       }
@@ -150,9 +170,13 @@ test('English pages keep their English hrefs', () => {
     ].join('');
     const hrefs = hrefsIn(markup).filter(isInternal);
     assert.deepEqual(hrefs.filter((href) => pathOf(href).startsWith('/vi')), [], route);
-    for (const href of ['/young-learners-speaking/', '/ai-speaking', '/ai-speaking/baseline', '/framework', '/get-started']) {
+    for (const href of ['/young-learners-speaking/', '/framework', '/get-started']) {
       assert.ok(hrefs.includes(href), `${route}: ${href}`);
     }
+    // IELTS migration P7: the AI Speaking home is a moved page (vercel.json redirect), so the footer links it straight
+    // (and the Baseline link) to jurassicielts.com (src/config/movedToJurassicielts.ts) instead of the JE address.
+    // IELTS migration P10: the footer has one IELTS door (jurassicielts.com home, tagged footer) and the Baseline link; no AI Speaking home link.
+    for (const href of ['https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move', 'https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
   }
   setServerLocation('/');
 });

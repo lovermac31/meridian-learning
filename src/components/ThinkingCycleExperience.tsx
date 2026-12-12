@@ -1,5 +1,6 @@
+import { GscEditorial } from './GscEditorial';
 import { motion } from 'motion/react';
-import { ArrowLeft, ChevronRight, ClipboardList, Download, Leaf, LibraryBig, MessagesSquare } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ClipboardList, Leaf, LibraryBig, MessagesSquare } from 'lucide-react';
 import { type ThinkingCycleStageDetail } from '../lib/thinkingCycleContent';
 import { getCurrentLocale } from '../i18n/routing';
 import {
@@ -7,6 +8,8 @@ import {
   getLocalizedThinkingCycleStages,
   getThinkingCycleDetailPageContent,
 } from '../i18n/content/thinkingCycle';
+import { RouteLink } from './RouteLink';
+import { ProductCardLink } from './ProductCardLink';
 
 type ThinkingCycleExperienceProps = {
   stage: ThinkingCycleStageDetail;
@@ -59,9 +62,10 @@ export const ThinkingCycleExperience = ({
 
           <div className="mt-12 flex flex-wrap gap-3">
             {localizedStages.map((item) => (
-              <button
+              <RouteLink
                 key={item.slug}
-                onClick={() => onSelectStage(item.path)}
+                to={item.path}
+                onNavigate={onSelectStage}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   item.slug === stage.slug
                     ? 'border-jurassic-accent bg-jurassic-accent text-white'
@@ -69,31 +73,16 @@ export const ThinkingCycleExperience = ({
                 }`}
               >
                 {item.title}
-              </button>
+              </RouteLink>
             ))}
-            <a
-              href={stage.studentManualPath}
-              download={stage.studentManualFileName}
-              className="inline-flex items-center gap-2 rounded-full border border-jurassic-gold/30 bg-jurassic-gold/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-jurassic-gold/20"
-            >
-              <Download className="w-4 h-4" />
-              {pageContent.hero.studentManual}
-            </a>
-            <a
-              href={stage.teacherManualPath}
-              download={stage.teacherManualFileName}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              <Download className="w-4 h-4" />
-              {pageContent.hero.teacherManual}
-            </a>
-            <button
-              onClick={onCompareStages}
+            <RouteLink
+              to="/thinking-cycle/compare"
+              onNavigate={() => onCompareStages()}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               {pageContent.hero.compareAllStages}
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </RouteLink>
           </div>
         </div>
       </section>
@@ -101,7 +90,7 @@ export const ThinkingCycleExperience = ({
       <section className="py-24 bg-jurassic-soft/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.glance.eyebrow}</span>
+            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.glance.eyebrow}</span>
             <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.glance.title}</h2>
           </div>
 
@@ -116,7 +105,7 @@ export const ThinkingCycleExperience = ({
                 key={item.label}
                 className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium"
               >
-                <p className="text-xs uppercase tracking-widest text-gray-400 font-bold mb-3">
+                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
                   {item.label}
                 </p>
                 <p className="text-lg font-semibold text-jurassic-dark leading-relaxed">{item.value}</p>
@@ -129,7 +118,7 @@ export const ThinkingCycleExperience = ({
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.studentExpectations.eyebrow}</span>
+            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.studentExpectations.eyebrow}</span>
             <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.studentExpectations.title}</h2>
           </div>
 
@@ -150,12 +139,12 @@ export const ThinkingCycleExperience = ({
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-8 items-start">
             <div>
-              <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.promptBank.eyebrow}</span>
+              <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.promptBank.eyebrow}</span>
               <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-6">{pageContent.promptBank.title}</h2>
               <div className="space-y-4">
                 {localizedStage.promptBank.map((item) => (
                   <div key={item.type} className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium">
-                    <p className="text-xs uppercase tracking-widest text-gray-400 font-bold mb-2">{item.type}</p>
+                    <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{item.type}</p>
                     <p className="text-gray-700 leading-relaxed">{item.summary}</p>
                   </div>
                 ))}
@@ -163,12 +152,12 @@ export const ThinkingCycleExperience = ({
             </div>
 
             <div>
-              <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.languageBank.eyebrow}</span>
+              <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.languageBank.eyebrow}</span>
               <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-6">{pageContent.languageBank.title}</h2>
               <div className="space-y-4">
                 {localizedStage.languageBank.map((item) => (
                   <div key={item.function} className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium">
-                    <p className="text-xs uppercase tracking-widest text-gray-400 font-bold mb-2">{item.function}</p>
+                    <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{item.function}</p>
                     <p className="text-gray-700 leading-relaxed">{item.frame}</p>
                   </div>
                 ))}
@@ -181,7 +170,7 @@ export const ThinkingCycleExperience = ({
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.practicePrompts.eyebrow}</span>
+            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.practicePrompts.eyebrow}</span>
             <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.practicePrompts.title}</h2>
           </div>
 
@@ -190,7 +179,7 @@ export const ThinkingCycleExperience = ({
               <div key={item.levelBand} className="rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/15 p-6 shadow-premium">
                 <div className="flex items-center gap-3 mb-4">
                   <MessagesSquare className="w-4 h-4 text-jurassic-accent" />
-                  <p className="text-xs uppercase tracking-widest text-gray-400 font-bold">{item.levelBand}</p>
+                  <p className="text-xs uppercase tracking-widest text-gray-600 font-bold">{item.levelBand}</p>
                 </div>
                 <p className="text-gray-700 leading-relaxed">{item.prompt}</p>
               </div>
@@ -237,9 +226,11 @@ export const ThinkingCycleExperience = ({
                 <p className="mt-4 text-white/65 leading-relaxed">{localizedStage.crossStageConnection}</p>
               </div>
             </div>
+            <ProductCardLink id="thinking-cycle-set" source="thinking-cycle" locale={locale} tone="dark" className="mt-10" />
           </div>
         </div>
       </section>
+    <GscEditorial />
     </main>
   );
 };

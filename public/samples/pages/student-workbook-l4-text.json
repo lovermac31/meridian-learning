@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "productId": "student-workbook-l4",
+  "sampleStem": "student-workbook-l4-v2",
+  "pageCount": 6,
+  "source": {
+    "file": "student-workbook-l4-v2-sample.pdf",
+    "sha256": "06b592184bba3beb712c46317f996aa8f3c30030915f3fa3ea3bac7fe4b82688"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "student-workbook-l4-v2-pg01.webp",
+      "imageSha256": "9da21584bdecc8a1f13dcdca54c3a86a4be3623da98acc56be4e912d4da27836",
+      "text": "STUDENT         WORKBOOK           ·   JE   ORIGINALS         EDITION\n\n\n\n Level 4 Student Workbook\nA page for every lesson: excavate evidence, weigh a Big Question, build an\n             argument and link the story to the living world.\n\n\n\n\n   Learner           Ages 13–15 · CEFR B1+ → B2\n   Pages             One page for each of the 40 lessons\n   Stories           10 Jurassic English originals\n   Also inside       Thinking Tools, Thinking Passport, Word Fossil Log,\n                     certificate\n\n\n\n\n                 Level 4 · Mastery · JurassicEnglish.com",
+      "textSha256": "5e4e55288a5e097acdbd51b1349090eb9c1ce03678fcf8c3edffd91615e487ed",
+      "method": "pdf-text"
+    },
+    {
+      "page": 2,
+      "image": "student-workbook-l4-v2-pg02.webp",
+      "imageSha256": "8cfc181f0b8e8b268128750f885205545145e7ac30dbd76e8f9152514ae29307",
+      "text": "Jurassic English · Level 4 Student Workbook\n\n\nContents\nPA RT A · S TA RT H E R E\nWelcome, Thinking Paleontologist                                                                                                                        3\nFor teachers and parents                                                                                                                                4\nYour Thinking Tools                                                                                                                                      5\nMy Thinking Passport                                                                                                                                    6\n\nPA RT B · T H E S TO R I E S\nStory 1: The Reservoir Tokens                                                                                                                            7\nStory 2: The Missing Column                                                                                                                            12\nStory 3: The Night Rota                                                                                                                                17\nStory 4: A Different Beat                                                                                                                             22\nStory 5: The Glass Orchard                                                                                                                             27\nStory 6: The Bridge Committee                                                                                                                         32\nStory 7: The Roof of Small Things                                                                                                                      37\nStory 8: The Coat Between Us                                                                                                                          42\nStory 9: Where the Reeds Bend                                                                                                                          47\nStory 10: Beyond the Blue Markers                                                                                                                      52\n\nPA RT C · T H E E N D O F T H E Y E A R\nMy Word Fossil Log                                                                                                                                     57\nThinking Paleontologist Certificate                                                                                                                   58\n\n\n    Lesson plans, activities and stories: drafted with AI assistance and edited under the editorial oversight of Jurassic English. ©\n    2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning. Rights are reserved in the original protectable\n    content, including its selection, arrangement, editing and design.\n\n    Licence. One learner. Printable for that learner only; a class set covers ten learners. No resale, sharing, uploading or\n    redistribution. Download links may expire; expiry of a link does not end this licence.\n\n\n\n\n2                                                © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "aff747686c06d55452d7d58e7e41dc04ddea722c9264740cfc08447a2039fafe",
+      "method": "pdf-text"
+    },
+    {
+      "page": 3,
+      "image": "student-workbook-l4-v2-pg03.webp",
+      "imageSha256": "78ab9c7385644f23a0439aa3615a01013bd0096f130e29bc73f7a77ec1fdec5e",
+      "text": "Jurassic English · Level 4 Student Workbook\n\nPA R T A · S TA R T H E R E\n\nWelcome, Thinking Paleontologist\n\nRead the six-chapter JE story assigned to each unit. Quote exactly, cite the chapter, name a warrant, test\ncounter-evidence and mark uncertainty. This workbook follows the Teacher Pack one lesson at a time. All\nstories are separate original JE Storybook Workbooks; no published novel is required.\n\n\n\n\n3                                      © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "a81ba55e6ebdce87eef141e4617b98772013001a621c6f8538ad20412ba15e40",
+      "method": "pdf-text"
+    },
+    {
+      "page": 4,
+      "image": "student-workbook-l4-v2-pg04.webp",
+      "imageSha256": "1a3e91d1338ddbf9351d220bea630213cf874cc32cc782f2f6e6492d78973fea",
+      "text": "Jurassic English · Level 4 Student Workbook\n\nPA R T B · T H E S TO R I E S\n\nStory 1: The Reservoir Tokens\n\nLessons 1–4 · Read chapters 1–6 in your JE Storybook Workbook.\nMy prediction:\nWords to track: tokens, essential, commitment, excluded, rationed, evaporation\nReading plan / uncertainty:\n\n    MORE ROOM FOR MY THINKING\n\n\n\n\n7                                     © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "410e1ab9752ee0703c775a7cb9bc0c3f9d1fe057cb1bef567f9918facebbf910",
+      "method": "pdf-text"
+    },
+    {
+      "page": 5,
+      "image": "student-workbook-l4-v2-pg05.webp",
+      "imageSha256": "fb6bfd5dc5ff7a7bccdf92256fe4f5d2d671bac25774a047e2645e335a247e3f",
+      "text": "Jurassic English · Level 4 Student Workbook\n\n\nLesson 3 · Justification — An independent named-warrant argument\n\nCore text: The Reservoir Tokens · Chapters 1–6.\nName:                              Date:\nReadiness: pause / movement / quiet breathing / pass.\nArgument: Oren’s choices or the reward design?\nC · Qualified claim:\nE · Exact quotation + chapter:\nI · Mechanism and significance:\nW · Named transferable principle:\nStrongest counter-evidence and response:\nImpact · Use the unit’s fictional practice case: observation + limit. Optional: a verified real case.\n\n\n☐ Quotation checked ☐ Warrant tested ☐ Limits stated\nNext check or revision:\n\n     MORE ROOM FOR MY THINKING\n\n\n\n\n10                                         © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "e552117517b6744b6c462c61bd592b9d5a3fa6401d0c50ae7a06534d734808af",
+      "method": "pdf-text"
+    },
+    {
+      "page": 6,
+      "image": "student-workbook-l4-v2-pg06.webp",
+      "imageSha256": "d9da7dc6f8ee9a482cb71714f278ccf62b5b073cbd6147f19a20f5969e21c752",
+      "text": "Jurassic English · Level 4 Student Workbook\n\n\nLesson 4 · Impact — Specific consequences and a tested comparison\n\nCore text: The Reservoir Tokens · Chapters 1–6.\nName:                               Date:\nReadiness: pause / movement / quiet breathing / pass.\nSystems probe: Trace how an excluded water use shifts costs onto gardens that ration honestly.\nDecision → immediate effect → who bears cost → later consequence:\n                           →\n                           →\nComparison: use the unit’s fictional practice case. Optional: a verified real case.\nCase title / observation / limit:\nWarrant + bounded Impact:\n\nStrongest objection to my own reading:\nNext check or revision:\n\n     MORE ROOM FOR MY THINKING\n\n\n\n\n11                                          © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "cfd7a008b98e00f96f311358a099e067b78f494ff66abc85bff10c298fdb92c8",
+      "method": "pdf-text"
+    }
+  ]
+}

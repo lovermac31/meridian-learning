@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../src/server/createApp.js';
 import { resolveDistFile, vercelContentType, VERCEL_DEFAULT_CACHE_CONTROL } from '../src/server/vercelEdgeRouter.js';
 import type { VercelEdgeConfig } from '../src/server/vercelEdgeRouter.js';
+import { GO_CAMPAIGNS, GO_SOURCES } from '../api/_lib/goConfig.js';
 
 // A dist tree shaped like the real build output.
 const dist = mkdtempSync(path.join(tmpdir(), 'je-dist-'));
@@ -132,4 +133,41 @@ test('content types match Vercel (lower-case charset, .ico media type)', () => {
   assert.equal(vercelContentType('/sitemap.xml'), 'application/xml');
   assert.equal(vercelContentType('/robots.txt'), 'text/plain; charset=utf-8');
   assert.equal(vercelContentType('/favicon.ico'), 'image/vnd.microsoft.icon');
+});
+
+// The repository's own vercel.json, so the checks below follow production routing as it changes.
+const productionConfig = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as VercelEdgeConfig;
+
+async function withProductionRules(fn: (base: string) => Promise<void>) {
+  const app = createApp({
+    edgeConfig: productionConfig, distPath: dist, staging: true,
+  });
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((r) => server.once('listening', r));
+  try { await fn(`http://127.0.0.1:${(server.address() as AddressInfo).port}`); }
+  finally { await new Promise((r) => server.close(r)); }
+}
+
+test('a query condition gates its redirect', async () => {
+  await withProductionRules(async (base) => {
+    const vi = await fetch(`${base}/live-speaking-check?lang=vi`, { redirect: 'manual' });
+    assert.equal(vi.status, 308);
+    assert.match(vi.headers.get('location') ?? '', /^https:\/\/jurassicielts\.com\/vi\/solutions\/live-speaking-check\//);
+    const plain = await fetch(`${base}/live-speaking-check`, { redirect: 'manual' });
+    assert.doesNotMatch(plain.headers.get('location') ?? '', /\/vi\//);
+  });
+});
+
+test('the /go rewrite reaches the go function with the campaign and the visitor query', async () => {
+  const campaign = GO_CAMPAIGNS[0];
+  await withProductionRules(async (base) => {
+    const response = await fetch(`${base}/go/${campaign}?src=${GO_SOURCES[0]}&campaign=not-a-campaign`, {
+      redirect: 'manual',
+      headers: { 'user-agent': 'curl/8.0' },
+    });
+    assert.equal(response.status, 302);
+    const location = new URL(response.headers.get('location') ?? '');
+    assert.equal(location.searchParams.get('utm_campaign'), campaign);
+    assert.equal(location.searchParams.get('utm_source'), GO_SOURCES[0]);
+  });
 });

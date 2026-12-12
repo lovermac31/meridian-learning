@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "productId": "student-workbook-l2",
+  "sampleStem": "student-workbook-l2-v2",
+  "pageCount": 6,
+  "source": {
+    "file": "student-workbook-l2-v2-sample.pdf",
+    "sha256": "51df23b67d14664ce43aad02199bcd01ea0cdc55ff1b8e02b9fb4814d0c698d8"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "student-workbook-l2-v2-pg01.webp",
+      "imageSha256": "3fa515f4b6f2da238a4d2a257e7f55c1af1c7ebcb2235bd3bf7dee7a1d972df5",
+      "text": "STUDENT           WORKBOOK            ·   JE   ORIGINALS         EDITION\n\n\n\n Level 2 Student Workbook\nA page for every lesson: excavate evidence, weigh a Big Question, build an\n             argument and link the story to the living world.\n\n\n\n\n   Learner              Ages 8–10 · CEFR A1 → A2\n   Pages                One page for each of the 40 lessons\n   Stories              10 Jurassic English originals\n   Also inside          Thinking Tools, Thinking Passport, Word Fossil Log,\n                        certificate\n\n\n\n\n                 Level 2 · Development · JurassicEnglish.com",
+      "textSha256": "855fbb2e354a4e9361e900191c4f71dfa9f838649dfd93616f90a268b61c86e3",
+      "method": "pdf-text"
+    },
+    {
+      "page": 2,
+      "image": "student-workbook-l2-v2-pg02.webp",
+      "imageSha256": "02abf9d13638776c6c161908e0342835e70f7921df143a7d35c3aaaefc5be38b",
+      "text": "Jurassic English · Level 2 Student Workbook\n\n\nContents\nPA RT A · S TA RT H E R E\nWelcome, Thinking Paleontologist                                                                                                                        3\nFor teachers and parents                                                                                                                                4\nYour Thinking Tools                                                                                                                                      5\nMy Thinking Passport                                                                                                                                    6\n\nPA RT B · T H E S TO R I E S\nStory 1: The Bell That Rang Too Early                                                                                                                    7\nStory 2: The Rain on Platform Seven                                                                                                                    12\nStory 3: The River Promise                                                                                                                             17\nStory 4: The New Boy and the Night Sky                                                                                                                22\nStory 5: Mango, the Market Cat                                                                                                                         27\nStory 6: The Kingdom Behind the Bamboo                                                                                                                32\nStory 7: Nia’s New Word                                                                                                                                37\nStory 8: The Paper Bird Shop                                                                                                                          42\nStory 9: The Golden Fig                                                                                                                                47\nStory 10: The Torch on the Harbour Wall                                                                                                                52\n\nPA RT C · T H E E N D O F T H E Y E A R\nMy Word Fossil Log                                                                                                                                     57\nThinking Paleontologist Certificate                                                                                                                   58\n\n\n    Lesson plans, activities and stories: drafted with AI assistance and edited under the editorial oversight of Jurassic English. ©\n    2026 WorldWise Learning. Jurassic English is a brand of WorldWise Learning. Rights are reserved in the original protectable\n    content, including its selection, arrangement, editing and design.\n\n    Licence. One learner. Printable for that learner only; a class set covers ten learners. No resale, sharing, uploading or\n    redistribution. Download links may expire; expiry of a link does not end this licence.\n\n\n\n\n2                                                © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "f230eb46aa22487e2f54743c999525dc7c67e91cda693941d3f6d2ee8d3ec071",
+      "method": "pdf-text"
+    },
+    {
+      "page": 3,
+      "image": "student-workbook-l2-v2-pg03.webp",
+      "imageSha256": "80087379259bce726bbd47040fefb5db9fb8cb1b68a319eae72c0d28a03cb1e0",
+      "text": "Jurassic English · Level 2 Student Workbook\n\nPA R T A · S TA R T H E R E\n\nWelcome, Thinking Paleontologist\n\nMy name:                                 Date:\nThis is your Level 2 workbook (Development, ages 8–10). A paleontologist digs out evidence, reads the layers\nand argues for what it means. You will do the same with ten stories this year.\nEvery story has four lessons. Every lesson has one page. The pages always go in the same order, and they\nmatch the Level 2 Teacher Pack lesson by lesson:\n    Excavation. Find exactly what the story says and what it suggests.\n    Strata. Weigh two sides of a Big Question and take a position.\n    Justification. Build the CEIW argument: Claim, Evidence, Interpretation, Warrant.\n    Impact. Connect the story to the real world and the living world.\n\nYour rule for evidence. Every quotation you write comes from the story, is short, and has a chapter\nnumber. An opinion without evidence is not enough. The warrant, which explains why the evidence proves\nyour claim, is the most important move.\nWord Fossils. Collect strong words as you read. Record them in the Fossil Log at the end of the book.\n\n\n\n\n3                                        © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "43f063c6183f678ea8e0bdcf4367495857d292adcba3502d538efed88a444cee",
+      "method": "pdf-text"
+    },
+    {
+      "page": 4,
+      "image": "student-workbook-l2-v2-pg04.webp",
+      "imageSha256": "e85efa96900b7c716d7403e4b9abad6ba5239c223a7e5e0e6b8ff9cab638d050",
+      "text": "Jurassic English · Level 2 Student Workbook\n\nPA R T B · T H E S TO R I E S\n\nStory 1: The Bell That Rang Too Early\n\nMy name:                                     Date:\nLessons 1 to 4. Read the story in your printed Storybook Workbook, or have it read aloud to you. It has six\nchapters.\nA bell rings before the market is ready. Pavi thinks she knows who did it—but the clues point somewhere\nelse.\nThe big idea. What is someone worth when they are not useful yet, and how do we find out what really\nhappened before we blame?\nBefore I read: what do I predict?\n\n\nWords I will track (my Word Fossils)\n\n\n    awning (a cloth roof that gives shade)        collected (gathered in one                     prove (show with evidence that\n                                                  place)                                         something is true)\n\n    blamed (said someone caused a problem         visitors (people who come to                   answers (replies to a question)\n    before checking)                              see a place)\n\n\nMy reading plan\nChapters I will read: 1 to 6. I will finish by:\nOne question I hope the story will answer:\n☐ I did my regulation routine before I started.\n\n\n      MORE ROOM FOR MY THINKING\n\n\n\n\n7                                            © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "2ebcdcf570c1c023f49b3136813fa791594d2adfa5872042bbc840b831bc133e",
+      "method": "pdf-text"
+    },
+    {
+      "page": 5,
+      "image": "student-workbook-l2-v2-pg05.webp",
+      "imageSha256": "febbb54e25cbbb666a23a21b95759b790781226487c330e6655b617db219e188",
+      "text": "Jurassic English · Level 2 Student Workbook\n\n\nLesson 3 · The Justification: build the CEIW scaffold\n\nMy name:                               Date:\n☐ Butterfly Hug ☐ Cool Down Pass ☐ Bilateral tapping (tick what you used before you started)\nClaim to build on (from your Lesson 2 Claim Strip):\n\n Box                            What to write\n\n CLAIM                          My position, in one sentence.\n\n\n EVIDENCE                       An exact quotation from the story, with its chapter number.\n\n\n INTERPRETATION                 What the quotation means, in my own words.\n\n\n WARRANT                        Use the stem: This evidence supports my claim because                        .\n\n\n\nMY FINISHED PARAGRAPH\n\n\n\n\nGrown-up: quotations are copied from the story. Mark the claim, evidence, interpretation and warrant in\nfour colours.\n\n     MORE ROOM FOR MY THINKING\n\n\n\n\n10                                     © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "baaa31b609c89ba23b0f52da05d6f81ed380970105d272859b0393680b17a5e2",
+      "method": "pdf-text"
+    },
+    {
+      "page": 6,
+      "image": "student-workbook-l2-v2-pg06.webp",
+      "imageSha256": "10a83de4bc1a9e595be4b6bc59d0572be15774e25481f78908313f08c53381c0",
+      "text": "Jurassic English · Level 2 Student Workbook\n\n\nLesson 4 · Impact: Systemic causality and nature\n\nMy name:                                Date:\n☐ Butterfly Hug ☐ Cool Down Pass ☐ Bilateral tapping (tick what you used before you started)\nReflect. Think of an animal or a plant that people value only for what it gives them (a hen for eggs, a tree for\nwood). What happens to the land and to other living things when we count only what is useful?\n\n A human action or natural event        The first effect             The second effect                 What happens to nature\n\n                                        →                            →\n\n\n\n(one thing leads to the next)\nWorked starter from the story: Rain falls on the market awning\nMY REFLECTION: 2 TO 3 COMPLETE SENTENCES. Name a real place. For example, a rainwater bucket,\ntank or pond near your own home or school.\n\n\n\n\nGrown-up: the reflection must name a real system or place. Praise precise vocabulary and honest\nuncertainty.\n\n\n     MORE ROOM FOR MY THINKING\n\n\n\n\n11                                      © 2026 WorldWise Learning (Jurassic English). Text AI-assisted and human-edited. Licensed for one learner.",
+      "textSha256": "056e85c19da41990fb5a455c42d3fa4dbeeb4a9aa8511bd4d57ced735ca68cdb",
+      "method": "pdf-text"
+    }
+  ]
+}

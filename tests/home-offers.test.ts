@@ -27,20 +27,20 @@ const hrefsIn = (html: string) =>
 
 const REVENUE_HREFS = {
   en: [
-    '/ai-speaking/baseline',
+    'https://jurassicielts.com/ai-speaking/baseline',
     '/young-learners-speaking/#pricing',
     '/book-diagnostic',
-    '/ai-speaking',
-    '/ai-speaking/solutions',
-    '/ai-speaking/writing/demo',
+    'https://jurassicielts.com/ai-speaking',
+    'https://jurassicielts.com/ai-speaking/solutions', // moved to JI by G7 (#386)
+    'https://jurassicielts.com/ai-speaking/writing/demo',
   ],
   vi: [
-    '/ai-speaking/baseline?lang=vi',
+    'https://jurassicielts.com/ai-speaking/baseline?lang=vi',
     '/vi/luyen-noi-ielts/#pricing',
     '/book-diagnostic', // no Vietnamese page; the VI copy says the form is in English
-    '/ai-speaking/vi',
-    '/ai-speaking/vi/solutions',
-    '/ai-speaking/vi/writing/demo',
+    'https://jurassicielts.com/ai-speaking/vi',
+    'https://jurassicielts.com/ai-speaking/vi/solutions',
+    'https://jurassicielts.com/ai-speaking/vi/writing/demo',
   ],
 } as const;
 
@@ -95,10 +95,12 @@ test('band prices that live in this repo match the Young Learners checkout page'
 });
 
 // Header (owner, Oct 2026): five links incl. IELTS Writing + the Baseline CTA.
-test('header: five need-first links (incl. IELTS Writing) and the Baseline CTA, in the visitor language', () => {
-  for (const [path, start, speaking, adults, writing] of [
-    ['/', '/#pricing-options', '/young-learners-speaking/', '/ai-speaking', '/ai-speaking/writing'],
-    ['/vi', '/vi#pricing-options', '/vi/luyen-noi-ielts/', '/ai-speaking/vi', '/ai-speaking/vi/writing'],
+// Header wording Option A (Jay, 15 Nov 2026): Kids Academy · Speaking 9–18 · IELTS · Story Club · Books & Prices. IELTS is
+// one link to JurassicIELTS.com ("Move IELTS to jurassicielts.com"); Pricing (/#pricing-options) is no longer a door.
+test('header: Option A doors (IELTS on JurassicIELTS.com, Story Club) in the visitor language', () => {
+  for (const [path, start, speaking, ielts] of [
+    ['/', '/story-club', '/young-learners-speaking/', 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move'],
+    ['/vi', '/vi/story-club', '/vi/luyen-noi-ielts/', 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move'],
   ] as const) {
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Navbar, {
@@ -106,15 +108,18 @@ test('header: five need-first links (incl. IELTS Writing) and the Baseline CTA, 
     }));
     setServerLocation('/');
     const hrefs = hrefsIn(html);
-    for (const href of [start, speaking, adults, writing]) assert.ok(hrefs.includes(href), `${path}: ${href} in ${hrefs.join(' ')}`);
+    for (const href of [start, speaking, ielts]) assert.ok(hrefs.includes(href), `${path}: ${href} in ${hrefs.join(' ')}`);
+    assert.match(html, /aria-label="IELTS · JurassicIELTS\.com"/, `${path}: IELTS accessible name`);
+    assert.doesNotMatch(html, /target="_blank"[^>]*jurassicielts|jurassicielts[^>]*target="_blank"/, `${path}: same tab`);
     assert.ok(hrefs.some((href) => href.endsWith('/student-academy')), `${path}: /student-academy`);
+    assert.ok(!hrefs.some((href) => href.includes('#pricing-options')), `${path}: no Pricing door`);
     assert.doesNotMatch(html, /coming soon|sắp ra mắt/i, path);
   }
 });
 
 test('AiSpeakingLaunch Writing card links the live demo and promises no launch date', () => {
   const src = read('src/components/AiSpeakingLaunch.tsx');
-  assert.match(src, /getLocalizedHref\('\/ai-speaking\/writing\/demo', locale\)\} onClick=\{\(\) => trackCtaClick\(\{ label: 'homepage_writing_intro_click'/);
+  assert.match(src, /href=\{getLocalizedHref\('\/ai-speaking\/writing\/demo', locale\)\} onClick=\{\(\) => trackCtaClick\(\{ label: 'homepage_writing_intro_click'/);
   for (const locale of ['en', 'vi'] as const) {
     const launch = getHomeContent(locale)?.hero.aiSpeakingLaunch;
     assert.ok(launch, locale);

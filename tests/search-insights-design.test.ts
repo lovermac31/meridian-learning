@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderRoute } from '../src/entry-server';
 import { seoPages, isInternationalMarketPath } from '../src/lib/seoPages';
+import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts';
 import pricing from '../src/content/marketPricing.json';
-import { PAYPAL_BUSINESS_ID } from '../src/lib/paypal';
 
+// IELTS migration P7: checkout links go straight to the JI host (src/lib/marketCheckout.ts).
+const JI = 'https://jurassicielts.com';
 const representative = [...seoPages.map(page => page.path), '/vi/insights', '/insights', '/insights/online-ielts-speaking-coaching'];
 
 test('market, editorial, and profile routes use a solid navbar and dark hero', async () => {
@@ -20,6 +22,12 @@ test('paired SEO pages render a two-option accessible hero switcher', async () =
   for (const page of seoPages.filter(item => item.alternatePath !== item.path)) {
     const counterpart = seoPages.find(item => item.path === page.alternatePath);
     if (!counterpart) continue;
+    // Moved EN twins redirect to jurassicielts.com, so their pairing is dropped and no switcher is rendered.
+    if (isMovedToJurassicielts(counterpart.path)) {
+      const moved = await renderRoute(page.path);
+      assert.ok(!moved.includes(`href="${counterpart.path}"`), `${page.path} must not link its moved twin`);
+      continue;
+    }
     const html = await renderRoute(page.path);
     assert.match(html, /role="group" aria-label="[^"]+"/, page.path);
     assert.match(html, /aria-current="true" lang="[^"]+"/, page.path);
@@ -46,12 +54,20 @@ test('every market CTA uses its approved tier and localized chrome', async () =>
     const tier = market ? pricing.markets[market as keyof typeof pricing.markets] : 1;
     const prices = pricing.tiers[String(tier) as keyof typeof pricing.tiers];
     const html = await renderRoute(page.path);
-    // The booking pages charge VND by VietQR, so a USD-priced CTA must open an email request, not a checkout.
+    // Website assessment, 27 Oct 2026, fix 7: on a PayPal market the buttons are the live checkout at the country's US$
+    // price; Pakistan, Bangladesh (no PayPal for residents) and the hubs (no single price) keep the email request.
     const hero = html.match(/<div class="insights-teacher">[\s\S]*?<\/header>/)?.[0] ?? '';
-    const ctaHrefs = [...hero.matchAll(/class="insights-button-(?:primary|secondary)" href="([^"]+)"/g)].map(match => match[1]);
+    const ctaHrefs = [...hero.matchAll(/class="insights-button-(?:primary|secondary)" href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
     assert.equal(ctaHrefs.length, 2, page.path);
-    for (const href of ctaHrefs) assert.match(href, /^mailto:info@jurassicenglish\.com\?subject=/, page.path);
-    assert.match(hero, /class="insights-cta-note"[^>]*>[\s\S]*info@jurassicenglish\.com/, page.path);
+    if (market && market !== 'pakistan' && market !== 'bangladesh') {
+      assert.deepEqual(ctaHrefs, [`${JI}/ai-speaking/baseline?market=${market}`, `${JI}/ai-speaking/lessons?pack=lesson_single&market=${market}`], page.path);
+      assert.match(hero, /class="insights-cta-note"/, page.path);
+      assert.doesNotMatch(hero, /mailto:/, page.path);
+      if (page.locale === 'en') assert.match(hero, new RegExp(`>Book a Speaking Baseline · US\\$${prices.baseline_usd}<`), page.path);
+    } else {
+      for (const href of ctaHrefs) assert.match(href, /^mailto:info@jurassicenglish\.com\?subject=/, page.path);
+      assert.match(hero, /class="insights-cta-note"[^>]*>[\s\S]*info@jurassicenglish\.com/, page.path);
+    }
     assert.ok(html.includes(`US$${prices.baseline_usd}`), page.path);
     assert.ok(html.includes(`US$${prices.lesson_usd}`), page.path);
     if (!market) assert.ok(html.includes(`from US$${prices.baseline_usd}`) || !['en'].includes(page.locale), page.path);
@@ -93,14 +109,17 @@ test('market closing band offers the booking request, AI Speaking and a free too
     const closing = html.match(/<div class="insights-closing"[\s\S]*?<\/main>/)?.[0] ?? '';
     const hrefs = [...closing.matchAll(/class="insights-button-(?:primary|secondary)" href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(hrefs.length, 3, page.path);
-    assert.match(hrefs[0], /^mailto:info@jurassicenglish\.com\?subject=Speaking%20Baseline/, page.path);
-    assert.equal(hrefs[1], '/ai-speaking', page.path);
-    assert.equal(hrefs[2], '/tools/ielts-band-score-calculator', page.path);
+    const slug = page.path.split('/').at(-1)!;
+    const market = slug === 'ielts-speaking-online' ? undefined : slug === 'brasil' ? 'brazil' : slug;
+    if (market && market !== 'pakistan' && market !== 'bangladesh') assert.equal(hrefs[0], `${JI}/ai-speaking/baseline?market=${market}`, page.path);
+    else assert.match(hrefs[0], /^mailto:info@jurassicenglish\.com\?subject=Speaking%20Baseline/, page.path);
+    assert.equal(hrefs[1], '/ai-speaking', page.path); // SearchInsightsPage.tsx still links the JE address (not a P7-JE owned file; it redirects to JI)
+    assert.equal(hrefs[2], page.locale === 'vi' ? 'https://jurassicielts.com/vi/practice/tools/band-score-calculator/' : 'https://jurassicielts.com/practice/tools/band-score-calculator/', page.path);
     if (page.locale !== 'en') assert.doesNotMatch(closing, /See how AI Speaking|Free IELTS band/, page.path);
   }
 });
 
-test('PayPal panel pays the approved tier on every PayPal market, and stays off Pakistan, Bangladesh and hubs', async () => {
+test('PayPal panel shows the approved tier and opens the order-first checkout with ?market= on every PayPal market; off Pakistan, Bangladesh and hubs', async () => {
   for (const page of seoPages.filter(item => isInternationalMarketPath(item.path))) {
     const slug = page.path.split('/').at(-1)!;
     const market = slug === 'ielts-speaking-online' ? undefined : slug === 'brasil' ? 'brazil' : slug;
@@ -113,15 +132,20 @@ test('PayPal panel pays the approved tier on every PayPal market, and stays off 
     }
     assert.ok(panel, page.path);
     const prices = pricing.tiers[String(pricing.markets[market as keyof typeof pricing.markets]) as keyof typeof pricing.tiers];
-    const hrefs = [...panel.matchAll(/class="insights-paypal-option" href="([^"]+)"/g)].map(match => new URL(match[1].replaceAll('&amp;', '&')));
-    assert.deepEqual(hrefs.map(url => url.searchParams.get('amount')), [prices.baseline_usd, prices.lesson_usd, prices.pack8_usd].map(value => value.toFixed(2)), page.path);
-    for (const url of hrefs) {
-      assert.equal(url.origin + url.pathname, 'https://www.paypal.com/cgi-bin/webscr', page.path);
-      assert.equal(url.searchParams.get('business'), PAYPAL_BUSINESS_ID, page.path);
-      assert.equal(url.searchParams.get('currency_code'), 'USD', page.path);
-    }
+    // 21 Oct 2026: automated PayPal in the AI Speaking checkout; ?market= makes it charge this tier's listed price.
+    const hrefs = [...panel.matchAll(/class="insights-paypal-option" href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
+    assert.deepEqual(hrefs, [
+      `${JI}/ai-speaking/baseline?market=${market}`,
+      `${JI}/ai-speaking/lessons?pack=lesson_single&market=${market}`,
+      `${JI}/ai-speaking/lessons?pack=lesson_month&market=${market}`,
+    ], page.path);
+    const shown = [...panel.matchAll(/<strong><bdi dir="ltr">US\$(?:<!-- -->)?(\d+)<\/bdi><\/strong>/g)].map(match => Number(match[1]));
+    assert.deepEqual(shown, [prices.baseline_usd, prices.lesson_usd, prices.pack8_usd], page.path);
+    assert.doesNotMatch(panel, /cgi-bin\/webscr|_xclick/, page.path);
+    assert.match(panel, /confirm|confirma|dikonfirmasi|disahkan|ยืนยัน|تأكيد/i, page.path);
     assert.match(panel, /<img src="https:\/\/www\.paypalobjects\.com\/[^"]+" width="101" height="32" alt="PayPal"/, page.path);
-    assert.match(html, /<a class="insights-paypal-link" href="#pay">/, page.path);
+    // The hero buttons are the checkout itself (fix 7), so the hero note is the checkout note, not a jump to #pay.
+    assert.doesNotMatch(html, /insights-paypal-link/, page.path);
     // The panel follows the key-facts box.
     assert.ok(html.indexOf('</aside>') < html.indexOf('id="pay"'), page.path);
   }

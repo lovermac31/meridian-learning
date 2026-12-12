@@ -4,6 +4,9 @@ import { seriesLevels } from './series';
 import { syllabusData } from './syllabus';
 import { thinkingCycleStages } from './thinkingCycle';
 import { seoEnglishPaths } from '../../lib/seoPageMeta';
+import { getProductByPath } from './productSeo';
+import { isStartersVietnameseHeld } from './startersFlags';
+import { getHolidaySetByPath } from '../../config/holidaySets';
 
 export type PublicContentGroup =
   | 'home'
@@ -19,6 +22,9 @@ export type PublicContentGroup =
   | 'cefrAlignment'
   | 'teacherStandards'
   | 'companies'
+  | 'storyClub'
+  | 'centreLicence'
+  | 'products'
   | 'seriesCompare'
   | 'thinkingCycleCompare'
   | 'series'
@@ -47,6 +53,12 @@ const publicContentReleaseMap: Record<PublicContentGroup, Record<Locale, boolean
   teacherStandards: { en: true, vi: false },
   // B2B tech-workforce hub — EN-only for now; VI mirror is a follow-up.
   companies: { en: true, vi: false },
+  // Story Club with Mr. Jay (Oct 2026): EN + VI written together; price is a proposal until Jay merges.
+  storyClub: { en: true, vi: true },
+  // Unlisted Level 1 Centre Licence page (noindex, Zalo only); VI is machine-drafted, native read before use.
+  centreLicence: { en: true, vi: true },
+  // Products and prices hub (P-1, Oct 2026): EN + VI written together; VI machine-drafted, native read before merge.
+  products: { en: true, vi: true },
   seriesCompare: { en: true, vi: true },
   thinkingCycleCompare: { en: true, vi: true },
   series: { en: true, vi: true },
@@ -76,6 +88,9 @@ export function getPublicContentGroup(pathname: string): PublicContentGroup | nu
   if (pathname === '/cefr-alignment') return 'cefrAlignment';
   if (pathname === '/teacher-standards') return 'teacherStandards';
   if (pathname === '/companies') return 'companies';
+  if (pathname === '/story-club' || pathname === '/story-club/reserve') return 'storyClub';
+  if (pathname === '/centres/level-1') return 'centreLicence';
+  if (pathname === '/products' || pathname === '/live-speaking-check' || pathname === '/mock-report-pass' || getProductByPath(pathname) || getHolidaySetByPath(pathname)) return 'products';
   if (pathname === '/series/compare') return 'seriesCompare';
   if (pathname === '/thinking-cycle/compare') return 'thinkingCycleCompare';
   if (seriesLevels.some((level) => level.path === pathname)) return 'series';
@@ -91,6 +106,9 @@ export function isPublicContentReleased(pathname: string, locale: Locale) {
   if (!group) {
     return false;
   }
+
+  // The Vietnamese Starters pages wait for a native read (startersFlags.ts): not prerendered, not in the sitemap, no hreflang.
+  if (locale === 'vi' && isStartersVietnameseHeld(pathname)) return false;
 
   return publicContentReleaseMap[group][locale];
 }

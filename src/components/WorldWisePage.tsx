@@ -13,6 +13,8 @@ import {
 import { getWorldWisePageContent } from '../i18n/content/worldwise';
 import { LinkifyWorldWise, WorldWiseLink } from './WorldWiseLink';
 import type { Locale } from '../i18n/locales';
+import { FounderFilmLink } from './FounderFilmLink';
+import { RouteLink } from './RouteLink';
 
 type WorldWisePageProps = {
   locale: Locale;
@@ -86,19 +88,18 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
               <button
                 type="button"
                 onClick={onGetStarted}
-                className="inline-flex items-center gap-2 bg-jurassic-accent text-white px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
+                className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
               >
                 {content.hero.primaryCta}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/discovery')}
+              <a rel="nofollow" href="/go/zalo?utm_source=worldwise&utm_content=discovery-call"
                 className="backdrop-blur-md bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all"
               >
                 {content.hero.secondaryCta}
-              </button>
+              </a>
             </motion.div>
+            <motion.div variants={fadeUp}><FounderFilmLink locale={locale} variant="dark" /></motion.div>
           </motion.div>
         </div>
       </section>
@@ -113,7 +114,7 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
               {content.proposition.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
@@ -214,7 +215,7 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
               {content.process.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
@@ -241,7 +242,7 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
                   className="relative rounded-2xl border border-jurassic-dark/8 p-7"
                 >
                   <div className="flex items-start gap-4 mb-5">
-                    <span className="text-3xl font-bold text-jurassic-accent/25 leading-none font-display">
+                    <span className="text-3xl font-bold text-jurassic-accent-ink leading-none font-display">
                       {step.number}
                     </span>
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jurassic-accent/10">
@@ -278,22 +279,22 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
               {content.methodology.body}
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('/framework')}
+              <RouteLink
+                to={'/framework'}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
               >
                 <BookOpen className="w-4 h-4" />
                 {content.methodology.frameworkCta}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/thinking-cycle/compare')}
+              </RouteLink>
+              <RouteLink
+                to={'/thinking-cycle/compare'}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-2 rounded-full border border-jurassic-gold/30 bg-jurassic-gold/8 px-6 py-3 text-sm font-semibold text-jurassic-gold transition hover:bg-jurassic-gold/15"
               >
                 {content.methodology.thinkingCycleCta}
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </RouteLink>
             </motion.div>
           </motion.div>
         </div>
@@ -309,7 +310,7 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
             variants={staggerContainer}
             className="max-w-2xl"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
               {content.cta.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
@@ -322,35 +323,33 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
               <button
                 type="button"
                 onClick={onGetStarted}
-                className="inline-flex items-center gap-2 bg-jurassic-accent text-white px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
+                className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
               >
                 {content.cta.primaryCta}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/discovery')}
+              <a rel="nofollow" href="/go/zalo?utm_source=worldwise&utm_content=discovery-call"
                 className="border border-jurassic-dark/15 text-jurassic-dark px-8 py-4 rounded-full font-bold hover:border-jurassic-dark/30 hover:bg-jurassic-dark/4 transition-all"
               >
                 {content.cta.secondaryCta}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/pilot-programme')}
-                className="border border-jurassic-accent/30 text-jurassic-accent px-8 py-4 rounded-full font-bold hover:border-jurassic-accent/50 hover:bg-jurassic-accent/5 transition-all"
+              </a>
+              <RouteLink
+                to={'/pilot-programme'}
+                onNavigate={onNavigate}
+                className="border border-jurassic-accent/30 text-jurassic-accent-ink px-8 py-4 rounded-full font-bold hover:border-jurassic-accent/50 hover:bg-jurassic-accent/5 transition-all"
               >
                 {content.cta.pilotCta}
-              </button>
+              </RouteLink>
             </motion.div>
             {content.cta.overviewCta && (
               <motion.div variants={fadeUp} className="mb-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/get-started?interest=curriculum_overview&source=worldwise')}
-                  className="text-sm font-semibold text-jurassic-dark/50 hover:text-jurassic-dark transition-colors underline underline-offset-4 decoration-jurassic-dark/20 hover:decoration-jurassic-dark/50"
+                <RouteLink
+                  to={'/get-started?interest=curriculum_overview&source=worldwise'}
+                  onNavigate={onNavigate}
+                  className="text-sm font-semibold text-jurassic-dark/70 hover:text-jurassic-dark transition-colors underline underline-offset-4 decoration-jurassic-dark/20 hover:decoration-jurassic-dark/50"
                 >
                   {content.cta.overviewCta}
-                </button>
+                </RouteLink>
               </motion.div>
             )}
             <motion.div variants={fadeUp} className="mb-4">
@@ -358,7 +357,7 @@ export const WorldWisePage = ({ locale, onBack, onGetStarted, onNavigate }: Worl
                 {content.cta.siteCta}
               </WorldWiseLink>
             </motion.div>
-            <motion.p variants={fadeUp} className="text-xs text-jurassic-dark/45 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-xs text-jurassic-dark/70 leading-relaxed">
               <LinkifyWorldWise text={content.cta.note} />
             </motion.p>
           </motion.div>

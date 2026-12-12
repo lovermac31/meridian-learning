@@ -1,11 +1,45 @@
 /**
  * analytics.ts — JE CTA event schema
  *
- * Wraps Vercel Analytics `track()` with typed, consistent event shapes.
+ * Wraps Vercel Analytics `track()` (mirrored to GA4, src/lib/ga4.ts) with typed, consistent event shapes.
  * Import from this module rather than calling `track()` directly so the
  * full event catalogue stays in one place.
  */
-import { track } from '@vercel/analytics';
+import { track as vercelTrack } from '@vercel/analytics';
+import { ga4Event } from './ga4';
+import { countingAllowed } from './analyticsConsent';
+import type { EngagedTrigger } from './engagement';
+
+/** Every event goes to Vercel Web Analytics (cookie-free) and, only if a visitor opted in earlier, to GA4 (same name and fields). */
+function track(name: string, params: Record<string, string | number | boolean | undefined>) {
+  if (!countingAllowed()) return;
+  vercelTrack(name, params as Record<string, string | number | boolean>);
+  ga4Event(name, params);
+}
+
+/** Money-path events (reserve, Zalo, buy): see conversionEvents.ts. */
+export function trackConversion(name: string, params: Record<string, string>) {
+  track(name, params);
+}
+
+/** One per visit: the visitor scrolled past the middle of a page, stayed 20 seconds, or viewed a second page (see engagement.ts). */
+export function trackEngaged(trigger: EngagedTrigger) {
+  track('engaged', {
+    trigger,
+    page:     window.location.pathname,
+    language: (typeof document !== 'undefined' && document.documentElement.lang) || 'en',
+  });
+}
+
+/** Campaign pop-up: shown, dismissed (how) or its button clicked. */
+export function trackPromo(action: 'view' | 'dismiss' | 'click', id: string, language: string, method?: string) {
+  track(`promo_${action}`, { id, language, method, page: window.location.pathname });
+}
+
+/** The "view this page in Vietnamese" line on English pages: the visitor accepted it or dismissed it. */
+export function trackLanguageBanner(action: 'accept' | 'dismiss') {
+  track('language_banner', { action, page: window.location.pathname });
+}
 
 export type CtaType       = 'primary' | 'secondary' | 'low_friction';
 export type AudienceSegment = 'institutional' | 'institutional_snapshot' | 'parent_student' | 'unknown';

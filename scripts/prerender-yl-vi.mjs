@@ -97,6 +97,9 @@ function localiseHead(html) {
   h = setMeta(h, 'property', 'og:description', VI['meta.ogDescription']);
   h = setMeta(h, 'property', 'og:url', `${SITE}${VI_PATH}`);
   h = setMeta(h, 'property', 'og:locale', 'vi_VN');
+  // Vietnamese display text uses the native sans stack, so the Latin-only hero
+  // font is unused here. Keep the Neuland preload used by the brand wordmark.
+  h = h.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="https:\/\/fonts\.gstatic\.com\/s\/lilitaone\/)[^>]*>\s*/g, '');
   h = setMeta(h, 'name', 'twitter:title', VI['meta.twitterTitle']);
   h = setMeta(h, 'name', 'twitter:description', VI['meta.twitterDescription']);
   return h;
@@ -113,7 +116,13 @@ function localiseToolLinks(html) {
   return html.replaceAll('href="/tools/ielts-band-score-calculator"', 'href="/vi/cong-cu/tinh-diem-ielts"')
     .replaceAll('href="/tools/ielts-speaking-part-2-timer"', 'href="/vi/cong-cu/dong-ho-ielts-speaking-part-2"')
     // IELTS Writing intro (header door + footer): the VI page is live and self-canonical (mirrors LOCALIZED_STATIC_HREFS).
-    .replaceAll('href="/ai-speaking/writing"', 'href="/ai-speaking/vi/writing"');
+    .replaceAll('href="/ai-speaking/writing"', 'href="/ai-speaking/vi/writing"')
+    // Header Products links (door beside the CTA, link row, menu panel) open the Vietnamese catalogue.
+    .replaceAll('href="/products"', 'href="/vi/products"')
+    // Header Story Club door (Option A, 15 Nov 2026): the Vietnamese Story Club page.
+    .replaceAll('href="/story-club"', 'href="/vi/story-club"')
+    // Header IELTS door (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"): the Vietnamese JurassicIELTS home page.
+    .replaceAll('href="https://jurassicielts.com/?utm_source=jurassicenglish&amp;utm_medium=header', 'href="https://jurassicielts.com/vi/?utm_source=jurassicenglish&amp;utm_medium=header');
 }
 
 function localiseLessonLinks(html) {
@@ -126,7 +135,7 @@ function localiseLessonLinks(html) {
  * baselineHref in src/lib/baselineLink.ts). Rewrites href inside each
  * <a ... data-baseline-link ...> tag, whatever the attribute order.
  */
-export const VI_BASELINE_HREF = '/ai-speaking/baseline?lang=vi';
+export const VI_BASELINE_HREF = 'https://jurassicielts.com/ai-speaking/baseline?lang=vi'; // P7: straight to JI (baselineHref)
 function localiseBaselineLinks(html) {
   return html.replace(/<a\b[^>]*\sdata-baseline-link\b[^>]*>/g,
     (tag) => tag.replace(/\shref="[^"]*"/, ` href="${VI_BASELINE_HREF}"`));

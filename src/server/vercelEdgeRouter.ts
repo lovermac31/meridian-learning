@@ -1,16 +1,19 @@
 import express from 'express';
+// The path-to-regexp major Vercel compiles vercel.json sources with (Express 4 pins an older one).
+import { pathToRegexp, type Key } from 'path-to-regexp-updated';
 import type { NextFunction, Request, Response } from 'express';
 import { Readable } from 'node:stream';
 import { statSync } from 'node:fs';
 import path from 'node:path';
 import type { IncomingHttpHeaders } from 'node:http';
+import { parse as parseQuery } from 'node:querystring';
 
 type HeaderRule = { source: string; headers: Array<{ key: string; value: string }> };
 type RedirectRule = {
   source: string;
   destination: string;
   permanent?: boolean;
-  has?: Array<{ type: string; value: string }>;
+  has?: Array<{ type: string; key?: string; value: string }>;
 };
 type RewriteRule = { source: string; destination: string };
 export type VercelEdgeConfig = {
@@ -19,29 +22,27 @@ export type VercelEdgeConfig = {
   rewrites: RewriteRule[];
 };
 
-type CompiledSource = { regex: RegExp; namedGroups: string[] };
+type CompiledSource = { regex: RegExp; keys: Key[] };
 
 export function compileVercelSource(source: string): CompiledSource {
-  const namedGroups: string[] = [];
-  const withOptionalWildcard = source.replace(/\/:([A-Za-z][\w]*)\*/g, (_token, name: string) => {
-    namedGroups.push(name);
-    return `(?:/(?<${name}>.*))?`;
+  const keys: Key[] = [];
+  // Same options as @vercel/routing-utils: a trailing slash is significant and matching is case sensitive.
+  const regex = pathToRegexp(source, keys, { strict: true, sensitive: true, delimiter: '/' });
+  return { regex, keys };
+}
+
+function matchCompiled({ regex, keys }: CompiledSource, pathname: string) {
+  const match = regex.exec(pathname);
+  if (!match) return null;
+  const groups: Record<string, string | undefined> = {};
+  keys.forEach((key, index) => {
+    if (typeof key.name === 'string') groups[key.name] = match[index + 1];
   });
-  const expression = withOptionalWildcard.replace(/:([A-Za-z][\w]*)(?:\(([^)]+)\))?(\*)?/g, (_token, name: string, pattern?: string, star?: string) => {
-    namedGroups.push(name);
-    return `(?<${name}>${pattern ?? (star ? '.*' : '[^/]+')})`;
-  });
-  return { regex: new RegExp(`^${expression}$`), namedGroups };
+  return { groups, numbered: match.slice(1) };
 }
 
 export function matchVercelSource(source: string, pathname: string) {
-  const compiled = compileVercelSource(source);
-  const match = compiled.regex.exec(pathname);
-  if (!match) return null;
-  return {
-    groups: match.groups ?? {},
-    numbered: match.slice(1),
-  };
+  return matchCompiled(compileVercelSource(source), pathname);
 }
 
 export function expandVercelDestination(destination: string, matched: NonNullable<ReturnType<typeof matchVercelSource>>) {
@@ -68,14 +69,24 @@ export function applyVercelHeaders(config: VercelEdgeConfig, staging: boolean) {
   };
 }
 
+// A condition type this host does not evaluate never matches, so its redirect cannot fire unconditionally.
+function conditionMatches(req: Request, condition: NonNullable<RedirectRule['has']>[number]) {
+  if (condition.type === 'host') return req.hostname.toLowerCase() === condition.value.toLowerCase();
+  if (condition.type === 'query' && condition.key) {
+    const query = new URL(req.originalUrl || req.url, 'http://localhost').searchParams;
+    return query.getAll(condition.key).includes(condition.value);
+  }
+  return false;
+}
+
 export function applyVercelRedirects(config: VercelEdgeConfig) {
+  const rules = config.redirects.map((rule) => ({ ...rule, compiled: compileVercelSource(rule.source) }));
   return (req: Request, res: Response, next: NextFunction) => {
     const pathname = pathnameOf(req);
-    for (const rule of config.redirects) {
-      const matched = matchVercelSource(rule.source, pathname);
+    for (const rule of rules) {
+      const matched = matchCompiled(rule.compiled, pathname);
       if (!matched) continue;
-      const hostCondition = rule.has?.find((condition) => condition.type === 'host');
-      if (hostCondition && req.hostname.toLowerCase() !== hostCondition.value.toLowerCase()) continue;
+      if (rule.has && !rule.has.every((condition) => conditionMatches(req, condition))) continue;
       const destination = expandVercelDestination(rule.destination, matched);
       const query = new URL(req.originalUrl || req.url, 'http://localhost').search;
       const location = `${destination}${query}`;
@@ -136,12 +147,9 @@ export function applyVercelRewrites(config: VercelEdgeConfig) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const pathname = pathnameOf(req);
     for (const rule of rules) {
-      const matched = rule.compiled.regex.exec(pathname);
+      const matched = matchCompiled(rule.compiled, pathname);
       if (!matched) continue;
-      const destination = expandVercelDestination(rule.destination, {
-        groups: matched.groups ?? {},
-        numbered: matched.slice(1),
-      });
+      const destination = expandVercelDestination(rule.destination, matched);
       if (/^https?:\/\//i.test(destination)) {
         try {
           await proxyRequest(req, res, destination, rule.source);
@@ -155,9 +163,19 @@ export function applyVercelRewrites(config: VercelEdgeConfig) {
 
       const query = new URL(req.originalUrl || req.url, 'http://localhost').search;
       const rewritten = new URL(destination, 'http://localhost');
-      const targetUrl = `${rewritten.pathname}${rewritten.search || query}`;
-      if (targetUrl === `${pathname}${new URL(req.originalUrl || req.url, 'http://localhost').search}`) continue;
+      // As on Vercel, the visitor's query (utm_* and the like) is kept and the destination's parameters are added.
+      let search = query;
+      if (rewritten.search) {
+        const merged = new URLSearchParams(query);
+        for (const key of rewritten.searchParams.keys()) merged.delete(key);
+        for (const [key, value] of rewritten.searchParams) merged.append(key, value);
+        search = `?${merged}`;
+      }
+      const targetUrl = `${rewritten.pathname}${search}`;
+      if (targetUrl === `${pathname}${query}`) continue;
       req.url = targetUrl;
+      // Express parsed req.query before the rewrite; functions must see the rewritten one.
+      req.query = { ...parseQuery(search.slice(1)) } as Request['query'];
       return next();
     }
     next();

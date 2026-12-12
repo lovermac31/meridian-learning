@@ -25,7 +25,11 @@ for (const page of seoPages) {
     assert.equal(metadata.title, page.title);
     assert.equal(metadata.description, page.description);
     assert.equal(metadata.canonical, `${origin}${page.path}`);
-    assert.deepEqual(metadata.alternates, [
+    // A real translation gets the full pair; an English-only page (alternatePath === path) declares itself + x-default (audit fix 10).
+    assert.deepEqual(metadata.alternates, page.alternatePath === page.path ? [
+      { hrefLang: 'en', href: `${origin}${en}` },
+      { hrefLang: 'x-default', href: `${origin}${en}` },
+    ] : [
       { hrefLang: 'vi', href: `${origin}${vi}` },
       { hrefLang: 'en', href: `${origin}${en}` },
       { hrefLang: 'x-default', href: `${origin}${en}` },

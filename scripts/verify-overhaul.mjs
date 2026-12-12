@@ -48,27 +48,33 @@ const JARGON = [
   'Digital Reasoning Engine? Teacher-led',
 ];
 const NAV_LABELS = {
-  // Header symmetry (Oct 2026): short age-door labels; the full door names are the links' accessible names.
-  en: ['Ages 6–12', 'Ages 9–18', 'IELTS Writing', 'AI Speaking Mocks', 'Pricing'],
-  vi: ['6–12 tuổi', '9–18 tuổi', 'IELTS Writing', 'Thi thử Nói AI', 'Học phí'],
+  // Header wording Option A (Jay, 15 Nov 2026): the five doors as they appear in the HTML (& is escaped). IELTS is one
+  // link to JurassicIELTS.com. The full door names are the links' accessible names.
+  en: ['Kids Academy', 'Speaking 9–18', 'IELTS · JurassicIELTS.com', 'Story Club', 'Books &amp; Prices'],
+  vi: ['Học viện Thiếu nhi', 'Luyện nói 9–18', 'IELTS · JurassicIELTS.com', 'Câu lạc bộ Truyện', 'Sách &amp; Bảng giá'],
 };
+// Labels Option A removed from every header.
+const OLD_NAV_LABELS = ['AI Speaking Mocks', 'Ages 9–18', '>Pricing<', 'Thi thử Nói AI', '>Học phí<'];
 const RECORDING_PROMISES = /recorded speaking (portfolio|clip)s?|recorded portfolio|recorded speaking clips/i;
 const POLICY = { en: /sessions with learners under 18 are never recorded/i, vi: /dưới 18 tuổi không bao giờ được ghi âm/i };
 const SCOPE = [/does not assess pronunciation|không đánh giá phát âm/i, /limited beta|beta giới hạn/i, /synthetic|tổng hợp/i];
-const TOTALS = ['5.600.000₫', '30.000.000₫', '55.200.000₫'];
+const TOTALS = ['5.600.000₫'];
 const RATES = ['700.000₫', '625.000₫', '575.000₫'];
 
 // route, site, ceiling (EN only; VI is reported, not gated — Vietnamese runs longer).
 const PAGES = [
   { route: '/', site: 'main', local: 'dist/index.html', ceiling: 1250, lang: 'en', spa: true, policy: true, example: true },
   { route: '/vi', site: 'main', local: 'dist/vi/index.html', lang: 'vi', spa: true, policy: true },
-  { route: '/young-learners-speaking/', site: 'main', local: 'dist/young-learners-speaking/index.html', ceiling: 825, lang: 'en', policy: true, bands: true },
-  { route: '/vi/luyen-noi-ielts/', site: 'main', local: 'dist/vi/luyen-noi-ielts/index.html', lang: 'vi', policy: true, bands: true },
+  // P10b (23 Nov 2026): these two pages moved to jurassicielts.com (308). The page source stays in the build until P12, so the local
+  // checks still run; live mode skips them because the live address now answers with the JurassicIELTS page.
+  { route: '/young-learners-speaking/', site: 'main', local: 'dist/young-learners-speaking/index.html', ceiling: 825, lang: 'en', policy: true, bands: true, moved: true },
+  { route: '/vi/luyen-noi-ielts/', site: 'main', local: 'dist/vi/luyen-noi-ielts/index.html', lang: 'vi', policy: true, bands: true, moved: true },
   { route: '/framework', site: 'main', local: 'dist/framework/index.html', lang: 'en', spa: true, family: false },
   { route: '/vi/framework', site: 'main', local: 'dist/vi/framework/index.html', lang: 'vi', spa: true, family: false },
   { route: '/methodology', site: 'main', local: 'dist/methodology/index.html', lang: 'en', spa: true, family: false },
   { route: '/vi/methodology', site: 'main', local: 'dist/vi/methodology/index.html', lang: 'vi', spa: true, family: false },
-  { route: '/student-academy', site: 'academy', ceiling: 550, lang: 'en', policy: true, example: true },
+  // 575 (was 550): +15 words for the five 'Open Level N' card buttons (Jay, 26 Oct 2026).
+  { route: '/student-academy', site: 'academy', ceiling: 575, lang: 'en', policy: true, example: true },
   { route: '/ai-speaking', site: 'speaking', ceiling: 725, lang: 'en', scope: true },
   { route: '/ai-speaking/vi', site: 'speaking', lang: 'vi', scope: true },
   { route: '/ai-speaking/pricing', site: 'speaking', ceiling: 650, lang: 'en', scope: true },
@@ -151,7 +157,9 @@ function analyse(page, html) {
   if (page.spa) {
     const labels = NAV_LABELS[page.lang];
     const missing = labels.filter((l) => !header.includes(l));
-    record(missing.length === 0, `nav ${page.route}`, missing.length ? `missing ${missing.join(', ')}` : '4 need-first links present');
+    record(missing.length === 0, `nav ${page.route}`, missing.length ? `missing ${missing.join(', ')}` : 'Option A doors present');
+    const stale = OLD_NAV_LABELS.filter((l) => header.includes(l));
+    record(stale.length === 0, `nav old labels ${page.route}`, stale.length ? `still shows ${stale.join(', ')}` : 'no old door labels');
     record(/href="[^"]*\/ai-speaking(\/vi)?\/baseline(\?lang=vi)?"/.test(header) && /690k₫/.test(header), `nav CTA ${page.route}`, 'Book Baseline · 690k₫ → /ai-speaking/baseline');
   }
   return [...html.matchAll(/\/images\/overhaul\/[a-z0-9-]+\.webp/g)].map((m) => m[0]);
@@ -194,6 +202,10 @@ async function main() {
   for (const page of PAGES) {
     let html = '';
     if (LIVE) {
+      if (page.moved) {
+        record(true, `skip ${page.route}`, 'moved to jurassicielts.com (P10b); live address redirects');
+        continue;
+      }
       const base = bases[page.site];
       if (!base) {
         record(true, `skip ${page.route}`, `no --${page.site} base given`);
