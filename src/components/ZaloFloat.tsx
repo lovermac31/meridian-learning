@@ -103,6 +103,10 @@ export function ZaloFloat({ locale, hidden = false }: ZaloFloatProps) {
         lift = Math.max(lift, Math.ceil(window.innerHeight - box.top) + 8);
       }
       setLift(lift);
+      // Product heroes that carry their own buy/inquiry action: zalo-float.css keeps the float off phones until
+      // the parent has scrolled past that block.
+      const hero = document.querySelector('[data-phonics-first-screen], [data-one-to-one-first-screen]');
+      root.toggleAttribute('data-zf-past-hero', !!hero && hero.getBoundingClientRect().bottom <= 0);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(measure);

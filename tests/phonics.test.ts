@@ -39,8 +39,11 @@ test('AC4 + no Buy now: sample block (thumbnails, clip, reader) before the price
     for (const route of [`/products/${p.id}`, `/vi/products/${p.id}`, '/products', '/vi/products']) {
       const html = amp(await renderRoute(route));
       const at = (marker: string) => html.indexOf(marker);
-      assert.ok(at(`data-sample="${p.id}"`) > 0 && at(`data-sample="${p.id}"`) < at(`data-price="${p.id}"`), `${route} ${p.id}: sample before price`);
-      assert.ok(at(`data-phonics-clip="${p.id}"`) > 0 && at(`data-phonics-clip="${p.id}"`) < at(`data-price="${p.id}"`), `${route} ${p.id}: clip before price`);
+      // Book 1's own page (12 Dec 2026) puts the decision above the cover; see phonics-b1-buy-path.test.ts.
+      if (!(p.id === 'phonics-b1' && route.endsWith('/products/phonics-b1'))) {
+        assert.ok(at(`data-sample="${p.id}"`) > 0 && at(`data-sample="${p.id}"`) < at(`data-price="${p.id}"`), `${route} ${p.id}: sample before price`);
+        assert.ok(at(`data-phonics-clip="${p.id}"`) > 0 && at(`data-phonics-clip="${p.id}"`) < at(`data-price="${p.id}"`), `${route} ${p.id}: clip before price`);
+      }
       const audio = html.match(new RegExp(`<audio[^>]*data-phonics-audio="${p.id}"[^>]*>`))![0];
       assert.doesNotMatch(audio, /autoplay/i, `${route} ${p.id}: no autoplay`);
       assert.match(audio, /preload="none"/, `${route} ${p.id}: nothing downloads before play`);

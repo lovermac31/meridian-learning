@@ -51,3 +51,20 @@ test('inquiry link never records checkout_start; it is counted server-side as za
   const api = readFileSync(new URL('../api/go/zalo.ts', import.meta.url), 'utf8');
   assert.match(api, /event: 'zalo_click'[\s\S]*product_id: product[\s\S]*utm_campaign: utmCampaign/);
 });
+
+test('first screen: hourly price, confirm-before-paying line, no payment link; the 8-lesson package sits below', () => {
+  for (const [locale, price, confirm, bundle] of [
+    ['vi', '800.000₫ / 60 phút · Google Meet', 'Xác nhận lịch với thầy Jay trước khi thanh toán.', 'Gói 8 buổi · 5.600.000₫'],
+    ['en', '₫800,000 / 60 minutes · Google Meet', 'Confirm a time with Mr. Jay before paying.', '8-lesson package · ₫5,600,000'],
+  ] as const) {
+    const html = renderToStaticMarkup(createElement(ProductPage, { product, locale }));
+    const hero = html.slice(html.indexOf('data-one-to-one-first-screen'), html.indexOf('ielts-tool-content'));
+    assert.ok(hero.includes(price) && hero.includes(confirm), `${locale}: price and confirm line in the hero`);
+    assert.doesNotMatch(hero, /data-buy-now|checkout=1/, `${locale}: no payment link in the hero`);
+    assert.doesNotMatch(hero, /href="https?:\/\/[^"]*jurassicielts/i, `${locale}: inquiry area does not send parents away`);
+    const below = html.slice(html.indexOf('ielts-tool-content'));
+    const href = `${locale === 'vi' ? '/vi' : ''}/products/one-to-one?checkout=1`;
+    assert.ok(below.includes(`href="${href}" data-buy-now="one-to-one">${bundle}</a>`), `${locale}: package link, same destination`);
+    assert.equal(html.split('data-buy-now=').length - 1, 1, `${locale}: one payment link`);
+  }
+});

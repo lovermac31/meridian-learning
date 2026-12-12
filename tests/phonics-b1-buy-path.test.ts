@@ -1,0 +1,46 @@
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { PRODUCTS, phonicsReaderHref } from '../src/i18n/content/products';
+import { ProductPage } from '../src/components/ProductPage';
+
+// Buy path (12 Dec 2026): Phonics Book 1's decision sits above the cover. Order-only; no new checkout.
+const product = PRODUCTS.find((p) => p.id === 'phonics-b1')!;
+const amp = (s: string) => s.replace(/&amp;/g, '&');
+const COPY = {
+  vi: ['Bé 4–7 tuổi · PDF để in · 46 tệp MP3 · 79.000₫, mua một lần', 'Đặt mua qua Zalo', 'Xem thử 14 trang miễn phí', 'Xác nhận đơn qua Zalo, rồi thanh toán bằng VietQR. Nhận tài liệu qua Google Drive trong vòng 24 giờ sau khi thanh toán.'],
+  en: ['Ages 4–7 · Printable PDF · 46 MP3 tracks · ₫79,000, one-time', 'Order on Zalo', 'View the free 14-page sample', 'Confirm your order on Zalo, then pay via VietQR. Get the files via Google Drive within 24 hours of payment.'],
+} as const;
+
+test('hero: summary, order, sample, fulfilment line in that order, before the cover', () => {
+  for (const locale of ['vi', 'en'] as const) {
+    const html = amp(renderToStaticMarkup(createElement(ProductPage, { product, locale })));
+    const at = COPY[locale].map((text) => html.indexOf(text));
+    assert.ok(at.every((i) => i > 0), `${locale}: all four present (${at})`);
+    assert.deepEqual([...at].sort((a, b) => a - b), at, `${locale}: order`);
+    assert.ok(at[3] < html.indexOf('ielts-tool-content'), `${locale}: above the content card`);
+    assert.match(html, /insights-button-primary"[^>]*href="\/go\/zalo\/phonics-b1\?utm_source=products"/);
+    assert.ok(html.includes(`class="insights-button-secondary" href="${phonicsReaderHref(product)}"`), `${locale}: 14-page reader sample`);
+  }
+});
+
+test('one order button and one reader link; order code, audio, thumbnails and PayPal stay; no Buy now', () => {
+  for (const locale of ['vi', 'en'] as const) {
+    const html = amp(renderToStaticMarkup(createElement(ProductPage, { product, locale })));
+    const count = (s: string) => html.split(s).length - 1;
+    assert.equal(count('href="/go/zalo/phonics-b1?'), 1, `${locale}: one order button`);
+    assert.equal(count('data-phonics-reader="phonics-b1"'), 1, `${locale}: one reader link`);
+    assert.equal(count('data-price="phonics-b1"'), 1, `${locale}: one price`);
+    for (const marker of ['data-sample="phonics-b1"', 'data-phonics-audio="phonics-b1"', 'PHONICS-B1', '7.99']) assert.ok(html.includes(marker), `${locale}: ${marker}`);
+    assert.doesNotMatch(html, /data-buy-now/);
+  }
+});
+
+test('phone first screen: the floating Zalo button waits until the hero action is scrolled past', () => {
+  const css = readFileSync(new URL('../src/components/search-insights.css', import.meta.url), 'utf8');
+  assert.match(css, /data-phonics-first-screen\], \[data-one-to-one-first-screen\]\) \.zf:not\(\[data-zf-past-hero\]\) \{ visibility: hidden; \}/);
+  const float = readFileSync(new URL('../src/components/ZaloFloat.tsx', import.meta.url), 'utf8');
+  assert.match(float, /toggleAttribute\('data-zf-past-hero'/);
+});
