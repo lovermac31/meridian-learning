@@ -156,6 +156,8 @@ export const Navbar = ({
   // The header button is the page's own next step (website assessment, 27 Oct 2026): the free sample pack on parent
   // pages, the Live Speaking Baseline booking page on IELTS pages (US$ on country pages). See lib/headerCta.
   const cta = headerCta(getCurrentPathname(), locale, overhaul.nav);
+  // Phonics Book 1 pages (12 Dec 2026): below 2xl the sample-pack link stays in the menu only, so the page's own actions lead.
+  const menuOnlySample = cta.kind === 'sample' && /^(\/vi)?\/products\/phonics-b1\/?$/.test(getCurrentPathname());
   const bookHref = cta.href;
   const bookLabel = cta.label;
   // "New" / "Mới" badge: on Books & Prices during the Phonics launch, otherwise on IELTS (Option A: one badge at a time,
@@ -257,7 +259,7 @@ export const Navbar = ({
           <a
             href={bookHref}
             onClick={() => handleBookClick('desktop')}
-            className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5 max-[639px]:max-w-[6.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]`}
+            className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5 max-[639px]:max-w-[6.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]${menuOnlySample ? ' max-2xl:hidden' : ''}`}
           >
             {/* Below 640px the label may wrap to two lines so the Products link keeps its place in the bar. */}
             <span className="hidden sm:inline">{bookLabel}</span>

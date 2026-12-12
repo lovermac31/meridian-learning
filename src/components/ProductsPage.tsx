@@ -172,7 +172,7 @@ export type PhonicsCopy = ReturnType<typeof productsPage>['phonicsBand'];
 
 // Phonics sample block (blueprint 2.2, 15 Nov 2026), above the price: a short clip from Track 01 that plays only when the
 // visitor presses play (preload none, never autoplay), and the public 14-page sample in the storybook reader.
-export function PhonicsSample({ card, copy, compact = false }: { card: ProductCard; copy: PhonicsCopy; compact?: boolean }) {
+export function PhonicsSample({ card, copy, compact = false, showReader = true }: { card: ProductCard; copy: PhonicsCopy; compact?: boolean; showReader?: boolean }) {
   const played = useRef(false);
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -205,7 +205,7 @@ export function PhonicsSample({ card, copy, compact = false }: { card: ProductCa
           <audio ref={audio} preload="none" src={card.clip.src} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} data-phonics-audio={card.id} />
         </div>
       ) : null}
-      {card.reader ? (
+      {card.reader && showReader ? (
         <p className="mt-2 text-sm">
           <a
             href={phonicsReaderHref(card)}

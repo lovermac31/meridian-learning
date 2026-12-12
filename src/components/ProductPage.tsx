@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
 import { getLocalizedHref } from '../i18n/localizedHref';
-import { PRODUCTS_PATH, cardLink, productImageSources, productsPage, type Product, type ProductCard } from '../i18n/content/products';
+import { PRODUCTS_PATH, cardLink, phonicsReaderHref, productImageSources, productsPage, type Product, type ProductCard } from '../i18n/content/products';
 import { PRODUCT_SEO, productFaq, productPath, relatedProducts } from '../i18n/content/productSeo';
 import { ToolHero } from './IeltsToolsPage';
 import { ProductVideo } from './ProductVideo';
@@ -23,9 +23,25 @@ const COPY: Record<Locale, { home: string; products: string; faq: string; relate
 
 // One-to-one (P1, 9 Dec 2026): one primary action, a Zalo inquiry about lesson times. The existing payment link stays,
 // as a quiet text link. Prices and payment config are untouched. UTM first touch rides on the /go/zalo link.
-const ONE_TO_ONE: Record<Locale, { inquiry: string; note: string }> = {
-  en: { inquiry: 'Ask about 1-to-1 lesson times', note: 'This is Jurassic English teaching with Mr. Jay. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
-  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', note: 'Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng.' },
+const ONE_TO_ONE: Record<Locale, { inquiry: string; price: (price: string) => string; confirm: string; bundle: string; note: string }> = {
+  en: { inquiry: 'Ask about 1-to-1 lesson times', price: (price) => `₫${price.replace('₫', '').replaceAll('.', ',')} / 60 minutes · Google Meet`, confirm: 'Confirm a time with Mr. Jay before paying.', bundle: '8-lesson package · ₫5,600,000', note: 'This is Jurassic English teaching with Mr. Jay. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
+  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', price: (price) => `${price} / 60 phút · Google Meet`, confirm: 'Xác nhận lịch với thầy Jay trước khi thanh toán.', bundle: 'Gói 8 buổi · 5.600.000₫', note: 'Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng.' },
+};
+
+// Phonics Book 1 (buy path, 12 Dec 2026): the decision sits above the cover. Order on Zalo, or read the free 14 pages.
+const PHONICS_B1: Record<Locale, { summary: (price: string) => string; order: string; sample: string; how: string }> = {
+  en: {
+    summary: (price) => `Ages 4–7 · Printable PDF · 46 MP3 tracks · ₫${price.replace('₫', '').replaceAll('.', ',')}, one-time`,
+    order: 'Order on Zalo',
+    sample: 'View the free 14-page sample',
+    how: 'Confirm your order on Zalo, then pay via VietQR. Get the files via Google Drive within 24 hours of payment.',
+  },
+  vi: {
+    summary: (price) => `Bé 4–7 tuổi · PDF để in · 46 tệp MP3 · ${price}, mua một lần`,
+    order: 'Đặt mua qua Zalo',
+    sample: 'Xem thử 14 trang miễn phí',
+    how: 'Xác nhận đơn qua Zalo, rồi thanh toán bằng VietQR. Nhận tài liệu qua Google Drive trong vòng 24 giờ sau khi thanh toán.',
+  },
 };
 
 export const toCard = (product: Product, locale: Locale): ProductCard => {
@@ -69,11 +85,11 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
   const isOneToOne = product.id === 'one-to-one' && !card.paused;
   const o2o = ONE_TO_ONE[locale];
   const inquiryHref = withFirstTouch(`/go/zalo/${product.id}?utm_source=${source ?? 'products'}&utm_content=one-to-one-inquiry&locale=${locale}`, touch);
+  const isPhonicsB1 = product.id === 'phonics-b1' && !card.paused;
+  const b1 = PHONICS_B1[locale];
   const purchase = isOneToOne ? <>
-          <p className="mt-4 text-2xl font-bold" data-price={card.id}>
-            {card.price} <span className="text-base font-semibold">{card.unit}</span>
-          </p>
-          <div className="story-cta mt-3 flex flex-wrap items-center gap-3">
+          <p className="mt-3 text-lg font-bold" data-price={card.id}>{o2o.price(card.price)}</p>
+          <div className="story-cta mt-2 flex flex-wrap items-center gap-3">
             <a
               className="insights-button-primary"
               href={inquiryHref}
@@ -86,10 +102,8 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
               {o2o.inquiry}
             </a>
           </div>
+          <p className="mt-2 text-sm font-semibold" data-confirm-first={card.id}>{o2o.confirm}</p>
           <p className="mt-3 text-sm" data-service-note={card.id}>{o2o.note}</p>
-          <p className="mt-2 text-sm">
-            <a className="underline underline-offset-4" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a>
-          </p>
   </> : card.paused ? <>
           <CreditLine card={card} />
           <LicenceLine card={card} />
@@ -100,9 +114,9 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
   </> : <>
           <CreditLine card={card} />
           <LicenceLine card={card} />
-          <p className="mt-4 text-2xl font-bold" data-price={card.id}>
+          {isPhonicsB1 ? null : <p className="mt-4 text-2xl font-bold" data-price={card.id}>
             {card.price} <span className="text-base font-semibold">{card.unit}</span>
-          </p>
+          </p>}
           <div className="story-cta mt-3 flex flex-wrap items-center gap-3">
             {/* Order-only products (Phonics) have no automatic checkout: Zalo or PayPal only. */}
             {card.orderOnly ? null : <a className="insights-button-primary" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a>}
@@ -117,7 +131,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
                 {locale === 'vi' ? 'Mua ngay' : 'Buy'}
               </a>
             ) : null}
-            <a
+            {isPhonicsB1 ? null : <a
               className="insights-button-secondary"
               href={href}
               data-cta={`product-page-${card.id}`}
@@ -129,7 +143,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
               {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}
             >
               {card.cta}
-            </a>
+            </a>}
             {external ? (
               <p className="mt-2 text-sm" data-order-code={card.id}>
                 {code.before} <strong>{orderCode(source, card.id)}</strong>{code.after}
@@ -160,7 +174,32 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           <p className="mt-2 text-sm font-semibold" data-story-club-first-session><StoryClubLiveLine locale={locale} kind="schedule" /></p>
           <p className="mt-1 text-sm" data-story-club-offer><StoryClubLiveLine locale={locale} kind="offer" /></p>
           {purchase}
-        </div> : isOneToOne ? <div data-one-to-one-first-screen>{purchase}</div> : null}
+        </div> : isOneToOne ? <div data-one-to-one-first-screen>{purchase}</div> : isPhonicsB1 ? <div data-phonics-first-screen>
+          <p className="mt-3 text-sm font-bold" data-price={card.id}>{b1.summary(card.price)}</p>
+          <div className="story-cta mt-1 flex flex-col items-start gap-1">
+            <a
+              className="insights-button-primary"
+              href={href}
+              data-cta={`product-page-${card.id}`}
+              onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
+              {b1.order}
+            </a>
+            <a
+              className="insights-button-secondary"
+              href={phonicsReaderHref(card)}
+              data-phonics-reader={card.id}
+              onClick={() => recordClientEvent({ event: 'reader_open', product_id: card.id, utm_content: 'products' })}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {b1.sample}
+            </a>
+          </div>
+          <p className="mt-2 text-sm" data-phonics-how={card.id}>{b1.how}</p>
+        </div> : null}
       </ToolHero>
       <div className="ielts-tool-content mx-auto max-w-3xl space-y-10 px-5 py-14">
         <nav aria-label="Breadcrumb">
@@ -227,7 +266,12 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           {card.video ? <ProductVideo slug={card.video} locale={locale} id={PRODUCT_VIDEO_ANCHOR} fallbackTitle={card.title} /> : null}
           {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học diễn ra vào sáng thứ Bảy, lúc 09:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions run on Saturday mornings, at 09:00 Vietnam time.'}</p> : null}
           <Sample card={card} copy={c.sample} onOpen={() => setViewer(true)} />
-          <PhonicsSample card={card} copy={c.phonicsBand} />
+          <PhonicsSample card={card} copy={c.phonicsBand} showReader={!isPhonicsB1} />
+          {isOneToOne ? (
+            <p className="mt-4 text-sm">
+              <a className="underline underline-offset-4" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{o2o.bundle}</a>
+            </p>
+          ) : null}
           {!isStoryClub && !isOneToOne ? purchase : null}
         </section>
         <section aria-labelledby="product-faq-h">

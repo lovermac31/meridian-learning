@@ -55,6 +55,7 @@
 /* The booking request leads on its own row; the two no-payment routes share the next. */
 .insights-closing-actions .insights-button-primary { flex-basis: 100%; }
 .insights-closing .insights-button-secondary { color: white; border-color: white; }
+.insights-hero .insights-button-secondary { color: white; border-color: white; }
 .insights-page[lang="ar"] { font-family: 'Noto Kufi Arabic', sans-serif; }
 .insights-page[lang="ar"] h1, .insights-page[lang="ar"] h2, .insights-page[lang="ar"] h3 { font-family: Tajawal, sans-serif; }
 .insights-page[lang="ur"] { font-family: 'Noto Nastaliq Urdu', serif; }
@@ -135,3 +136,8 @@
 .ielts-app-banner-adults { display: inline-block; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; padding: .1rem .55rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .ielts-app-banner-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: #F26419; color: #101820; font-weight: 800; text-decoration: none; }
 .ielts-app-banner-cta:hover { background: #ffe3cf; }
+
+/* Phonics Book 1 and 1-to-1: no floating Zalo button over the first phone screen (the hero has its own action). */
+@media (max-width: 767px) {
+  body:has([data-phonics-first-screen], [data-one-to-one-first-screen]) .zf:not([data-zf-past-hero]) { visibility: hidden; }
+}
