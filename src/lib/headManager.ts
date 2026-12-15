@@ -30,6 +30,10 @@ type HeadMetadata = {
 
 const CONTROLLED_ATTRIBUTE = 'data-seo-controlled';
 const JSON_LD_SELECTOR = 'script[type="application/ld+json"][data-seo-controlled="json-ld"]';
+// Build-time prerender (scripts/prerender-route-metadata.mjs) writes the same blocks with this
+// marker. Remove them on hydration too, or the rendered DOM holds two copies of every block
+// (duplicate Product "brand" in Search Console, JE-MERCHANT-MANGO-L2-20261215).
+const PRERENDERED_JSON_LD_SELECTOR = 'script[type="application/ld+json"][data-prerendered-route="true"]';
 const ALTERNATE_SELECTOR = 'link[rel="alternate"][data-seo-controlled="alternate"]';
 
 function upsertMetaByName(name: string, content?: string) {
@@ -103,6 +107,7 @@ function replaceAlternateLinks(alternates: Array<{ hrefLang: string; href: strin
 
 function replaceJsonLd(blocks: JsonLd[] = []) {
   document.head.querySelectorAll(JSON_LD_SELECTOR).forEach((element) => element.remove());
+  document.head.querySelectorAll(PRERENDERED_JSON_LD_SELECTOR).forEach((element) => element.remove());
 
   for (const block of blocks) {
     const script = document.createElement('script');

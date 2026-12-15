@@ -111,6 +111,14 @@ function matchesSelector(element: FakeElement, selector: string) {
     );
   }
 
+  if (selector === 'script[type="application/ld+json"][data-prerendered-route="true"]') {
+    return (
+      element.tagName === 'script' &&
+      element.type === 'application/ld+json' &&
+      element.getAttribute('data-prerendered-route') === 'true'
+    );
+  }
+
   return false;
 }
 
@@ -388,6 +396,35 @@ test('head manager stays idempotent for controlled tags', () => {
     document.head.querySelectorAll('script[type="application/ld+json"][data-seo-controlled="json-ld"]').length,
     1,
   );
+});
+
+test('head manager replaces prerendered JSON-LD instead of duplicating it (mango-l2 Product)', () => {
+  const document = installFakeDocument();
+  const metadata = resolveRouteMetadata('/products/mango-l2');
+  const blocks = metadata.jsonLd ?? [];
+  assert.ok(blocks.length > 0, 'mango-l2 should carry JSON-LD');
+
+  // Simulate the served HTML: the build writes each block with data-prerendered-route="true".
+  for (const block of blocks) {
+    const script = document.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.setAttribute('data-prerendered-route', 'true');
+    script.textContent = JSON.stringify(block);
+    document.head.appendChild(script);
+  }
+
+  applyHeadMetadata(metadata);
+
+  const scripts = document.head.children.filter(
+    (element) => element.tagName === 'script' && element.getAttribute('type') === 'application/ld+json',
+  );
+  assert.equal(scripts.length, blocks.length);
+  const products = scripts
+    .map((element) => JSON.parse(element.textContent))
+    .flatMap((node) => (Array.isArray(node['@graph']) ? node['@graph'] : [node]))
+    .filter((node) => node['@type'] === 'Product');
+  assert.equal(products.length, 1);
+  assert.equal(document.head.querySelectorAll('script[type="application/ld+json"][data-prerendered-route="true"]').length, 0);
 });
 
 test('fitMetaDescription keeps descriptions within 160 characters and avoids cutting after "Mr."', async () => {
