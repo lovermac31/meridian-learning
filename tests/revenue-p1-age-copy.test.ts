@@ -49,7 +49,8 @@ test('REVENUE-P1: category (a) recording, consent and AI-app rule lines are kept
     ['src/content/seoPages.json', 'candidates under 18 need written parental consent', 1],
     ['src/i18n/content/overhaul.ts', "adults: 'Adults 18+'", 1],
     ['src/i18n/content/overhaul.ts', "adults: 'Người lớn 18+'", 1],
-    ['src/components/PricingPage.tsx', 'Sessions with learners under 18 are never recorded.', 1],
+    ['src/components/PricingPage.tsx', 'Sessions with children are never recorded.', 1],
+    ['src/components/PricingPage.tsx', 'Buổi học với trẻ em không bao giờ được ghi âm, ghi hình.', 1],
   ];
   for (const [file, needle, n] of pins) assert.equal(count(read(file), needle), n, `${file}: "${needle}"`);
 });
@@ -66,7 +67,7 @@ test('REVENUE-P1: all-locale age scan, pinned totals per file', () => {
     ['public/llms.txt', 0],
     ['src/content/seoPages.json', 18],
     ['src/content/seoPagesMeta.json', 3],
-    ['src/i18n/content/overhaul.ts', 15],
+    ['src/i18n/content/overhaul.ts', 2],
     ['src/i18n/content/zhPreview.ts', 1], // the file's own header comment ("Rules: adults 18+"), not rendered
     ['src/yl/i18n.ts', 2],
     ['src/yl/i18n.vi.json', 14],

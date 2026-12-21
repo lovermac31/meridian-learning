@@ -16,7 +16,7 @@ import {
 // offers are never listed. Escape and a click outside close it.
 const GROUPS: { audience: 'parent-managed' | 'adult'; title: Record<CatalogueLang, string> }[] = [
   { audience: 'parent-managed', title: { en: 'For parents', vi: 'Cho phụ huynh' } },
-  { audience: 'adult', title: { en: 'For adult learners', vi: 'Cho người học' } },
+  { audience: 'adult', title: { en: 'For learners', vi: 'Cho người học' } },
 ];
 
 export const PRICING_GROUPS = GROUPS;
