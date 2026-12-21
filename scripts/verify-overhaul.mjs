@@ -50,7 +50,7 @@ const JARGON = [
 const NAV_LABELS = {
   // Header wording Option A (Jay, 15 Nov 2026): the five doors as they appear in the HTML (& is escaped). IELTS is one
   // link to JurassicIELTS.com. The full door names are the links' accessible names.
-  en: ['Kids Academy', 'Speaking 9–18', 'IELTS · JurassicIELTS.com', 'Story Club', 'Books &amp; Prices'],
+  en: ['Kids Academy', 'Speaking', 'IELTS · JurassicIELTS.com', 'Story Club', 'Books &amp; Prices'],
   vi: ['Học viện Thiếu nhi', 'Luyện nói 9–18', 'IELTS · JurassicIELTS.com', 'Câu lạc bộ Truyện', 'Sách &amp; Bảng giá'],
 };
 // Labels Option A removed from every header.

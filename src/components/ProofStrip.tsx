@@ -102,7 +102,7 @@ export function ProofStrip({ onNavigate }: ProofStripProps) {
               }
               className={`rounded-full border border-jurassic-gold/55 bg-jurassic-gold/15 px-6 py-3 text-sm font-bold text-jurassic-dark transition hover:bg-jurassic-gold/25 ${FOCUS_RING}`}
             >
-              {fork?.ieltsTitle ?? 'IELTS Speaking Ages 9-18'}
+              {fork?.ieltsTitle ?? 'IELTS Speaking'}
             </a>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-jurassic-dark/55">

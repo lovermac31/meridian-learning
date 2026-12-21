@@ -46,8 +46,8 @@
         "vi": "Đặt một buổi"
       },
       "detail": {
-        "en": "1-to-1 speaking coaching for ages 9–18 · a parent or guardian books",
-        "vi": "Luyện nói 1 kèm 1 cho 9–18 tuổi · phụ huynh hoặc người giám hộ đặt lịch"
+        "en": "1-to-1 speaking coaching · a parent or guardian books",
+        "vi": "Luyện nói 1 kèm 1 · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 800000,
       "price_unit": {
@@ -72,8 +72,8 @@
         "vi": "Đặt gói 8 buổi"
       },
       "detail": {
-        "en": "Eight 60-minute 1-to-1 lessons for ages 9–18 · a parent or guardian books",
-        "vi": "8 buổi 1 kèm 1, mỗi buổi 60 phút, cho 9–18 tuổi · phụ huynh hoặc người giám hộ đặt lịch"
+        "en": "Eight 60-minute 1-to-1 lessons · a parent or guardian books",
+        "vi": "8 buổi 1 kèm 1, mỗi buổi 60 phút · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 5600000,
       "price_unit": {
@@ -102,8 +102,8 @@
         "vi": "Đánh giá"
       },
       "detail": {
-        "en": "15–20 minutes on Google Meet with an assessor, for adult learners",
-        "vi": "15–20 phút qua Google Meet với người chấm, dành cho người học trưởng thành"
+        "en": "15–20 minutes on Google Meet with an assessor",
+        "vi": "15–20 phút qua Google Meet với người chấm"
       },
       "price_vnd": 690000,
       "price_unit": {
