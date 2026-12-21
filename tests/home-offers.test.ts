@@ -27,7 +27,7 @@ const hrefsIn = (html: string) =>
 
 const REVENUE_HREFS = {
   en: [
-    'https://jurassicielts.com/ai-speaking/baseline',
+    'https://jurassicielts.com/ai-speaking/baseline#book', // REVENUE-P1-20261222: straight to the booking section
     '/young-learners-speaking/#pricing',
     '/book-diagnostic',
     'https://jurassicielts.com/ai-speaking',
@@ -35,7 +35,7 @@ const REVENUE_HREFS = {
     'https://jurassicielts.com/ai-speaking/writing/demo',
   ],
   vi: [
-    'https://jurassicielts.com/ai-speaking/baseline?lang=vi',
+    'https://jurassicielts.com/ai-speaking/vi/baseline#book',
     '/vi/luyen-noi-ielts/#pricing',
     '/book-diagnostic', // no Vietnamese page; the VI copy says the form is in English
     'https://jurassicielts.com/ai-speaking/vi',

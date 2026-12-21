@@ -18,7 +18,7 @@ test('adult buyer guide has an explicit SSR body and an honest ordered acquisiti
   const html = body(render());
   assert.match(html, /<h1[^>]*>Online IELTS Speaking Coaching for Adults: A Buyer Guide<\/h1>/);
   for (const phrase of [
-    'adults aged 18+', 'initially in Vietnam', 'Adults overseas',
+    'adults considering', 'initially in Vietnam', 'Adults overseas',
     'payment support and timezone compatibility',
     'not the young-learner programme or a parent enquiry page',
     'not a free personalised speaking assessment or an IELTS band score',

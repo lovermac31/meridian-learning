@@ -36,7 +36,7 @@ function ZaloMark() {
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 /** Fixed bottom controls the float must never cover (see PrivacyControls and BotUIChat). */
-const OBSTACLES = '[data-privacy-controls], .je-botui-shell > button';
+const OBSTACLES = '[data-privacy-controls], .je-botui-shell > button, [data-mobile-price-bar]';
 
 /**
  * Floating Zalo contact button, bottom-right on every public page (owner brief, 1 Nov 2026, after monkey.edu.vn).

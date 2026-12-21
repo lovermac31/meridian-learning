@@ -649,7 +649,7 @@
     "alternatePath": "/es/ielts-speaking-online",
     "locale": "en",
     "title": "Free IELTS Speaking Practice + Coaching | Jurassic English™",
-    "description": "Practise IELTS Speaking free (2 attempts), then book 1-to-1 online lessons with CELTA-qualified Mr. Jay Adams. Adults 18+, outside Vietnam.",
+    "description": "Practise IELTS Speaking free (2 attempts), then book 1-to-1 online lessons with CELTA-qualified Mr. Jay Adams. For learners outside Vietnam.",
     "h1": "Free IELTS speaking practice and online coaching for learners outside Vietnam",
     "datePublished": "2026-10-14",
     "dateModified": "2026-11-02",
@@ -945,7 +945,7 @@
     "faq": [
       {
         "question": "¿Se puede reservar desde Latinoamérica?",
-        "answer": "Sí, para adultos elegibles, según disponibilidad horaria y condiciones de reserva."
+        "answer": "Sí, según disponibilidad horaria y condiciones de reserva."
       },
       {
         "question": "¿El Baseline otorga una nota IELTS?",
@@ -957,7 +957,7 @@
       },
       {
         "question": "¿Hay práctica sin una cita en vivo?",
-        "answer": "La práctica de Speaking con IA para mayores de 18 años ofrece horarios más flexibles; sus comentarios pueden contener errores."
+        "answer": "La práctica de Speaking con IA ofrece horarios más flexibles; sus comentarios pueden contener errores."
       }
     ],
     "counterpartLanguageLabel": "English"
@@ -986,7 +986,7 @@
       },
       {
         "question": "Há uma opção de prática sem aula ao vivo?",
-        "answer": "A prática de Speaking com IA para adultos a partir de 18 anos permite estudar em outro horário; seu retorno pode conter erros."
+        "answer": "A prática de Speaking com IA permite estudar em outro horário; seu retorno pode conter erros."
       }
     ]
   },

@@ -1,9 +1,9 @@
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getHomeContent } from '../i18n/content/home';
-import { getLocalizedHref } from '../i18n/localizedHref';
 import { getCurrentLocale } from '../i18n/routing';
 import { trackCtaClick } from '../lib/analytics';
 import { baselineHref } from '../lib/baselineLink';
+import { PARENT_PATH, catalogueLang, catalogueOffer, offerCta, offerData, offerPrice } from '../lib/catalogue';
 
 
 /**
@@ -22,6 +22,10 @@ export function HeroTeacherPanel() {
   const locale = getCurrentLocale();
   const teacher = (getHomeContent(locale) ?? getHomeContent('en'))?.hero.teacher;
   if (!teacher) return null;
+  // REVENUE-P1-20261222: labels, prices and the parent path come from the price catalogue (src/data/catalogue.json).
+  const lang = catalogueLang(locale);
+  const baseline = catalogueOffer('baseline-family');
+  const lesson = catalogueOffer('lesson-single-family');
 
   return (
     <aside
@@ -64,20 +68,23 @@ export function HeroTeacherPanel() {
         {/* Native <a>: /ai-speaking/baseline is served by the AI Speaking app. */}
         <a
           href={baselineHref(locale)}
+          {...offerData(baseline, lang)}
           onClick={() => trackCtaClick({ label: 'homepage_teacher_baseline_click', type: 'primary', segment: 'parent_student' })}
           className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-jurassic-accent px-5 py-3 text-sm font-extrabold text-jurassic-dark transition hover:bg-[#f97b38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-dark focus-visible:ring-offset-2"
         >
-          {teacher.primaryCta}
+          {offerCta(baseline, lang)}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
-        <p className="mt-2 text-center text-xs font-semibold text-jurassic-dark/70">{teacher.primaryNote}</p>
-        {/* Native <a>: the Young Learners page is static (not an SPA route). */}
+        <p className="mt-2 text-center text-xs font-semibold text-jurassic-dark/70" data-baseline-facts>{baseline.detail?.[lang]}</p>
+        {/* The explicit parent path (REVENUE-P1): the Young Learners page on JurassicIELTS, EN or VI, at its prices. */}
         <a
-          href={`${getLocalizedHref('/young-learners-speaking/', locale)}#pricing`}
+          href={`${PARENT_PATH[lang]}#pricing`}
+          data-parent-path
+          data-lang={lang}
           onClick={() => trackCtaClick({ label: 'homepage_teacher_lessons_click', type: 'secondary', segment: 'parent_student' })}
           className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-jurassic-dark/15 px-4 text-sm font-semibold text-jurassic-dark transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-dark"
         >
-          {teacher.lessonsCta}
+          {`${lesson.name[lang]} · ${offerPrice(lesson, lang)} ${lesson.price_unit?.[lang] ?? ''}`.trim()}
           <ArrowRight aria-hidden="true" className="h-4 w-4 flex-none" />
         </a>
       </div>
