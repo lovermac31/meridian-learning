@@ -500,13 +500,13 @@ test('header button: the priced family assessment on parent pages, the adult Bas
   };
   // REVENUE-P1-20261222 (Jay via Adrian): parent pages show the price-specific family assessment button from the
   // catalogue, straight to the booking section; IELTS pages show the adult one (same page, migration tag kept).
-  assert.deepEqual(header('/'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
-  assert.deepEqual(header('/vi'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Đặt lịch đánh giá cho con · 690.000₫']);
-  assert.deepEqual(header(EN), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
-  assert.deepEqual(header('/story-club'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
-  assert.deepEqual(header('/vi/story-club'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Đặt lịch đánh giá cho con · 690.000₫']);
-  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Book a Speaking Baseline · 690,000₫']);
-  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Đặt Đánh giá Nói · 690.000₫']);
+  assert.deepEqual(header('/'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
+  assert.deepEqual(header('/vi'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Baseline 690.000₫']);
+  assert.deepEqual(header(EN), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
+  assert.deepEqual(header('/story-club'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
+  assert.deepEqual(header('/vi/story-club'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Baseline 690.000₫']);
+  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690,000₫']);
+  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690.000₫']);
   assert.deepEqual(header('/ielts-speaking-online/uae'), ['https://jurassicielts.com/ai-speaking/baseline?market=uae&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$59']);
   assert.deepEqual(header('/pt/ielts-speaking-online/brasil'), ['https://jurassicielts.com/ai-speaking/baseline?market=brazil&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$39']);
   assert.deepEqual(header('/ielts-speaking-online'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline']); // IELTS migration P10: straight to jurassicielts.com, no redirect hop

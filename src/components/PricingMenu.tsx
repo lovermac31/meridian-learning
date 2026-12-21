@@ -15,8 +15,8 @@ import {
 // src/data/catalogue.json (name, price, one direct link each), grouped parent-managed / adult; on-hold
 // offers are never listed. Escape and a click outside close it.
 const GROUPS: { audience: 'parent-managed' | 'adult'; title: Record<CatalogueLang, string> }[] = [
-  { audience: 'parent-managed', title: { en: 'For parents (child under 18)', vi: 'Cho phụ huynh (con dưới 18 tuổi)' } },
-  { audience: 'adult', title: { en: 'For adults (18+)', vi: 'Cho người lớn (từ 18 tuổi)' } },
+  { audience: 'parent-managed', title: { en: 'For parents', vi: 'Cho phụ huynh' } },
+  { audience: 'adult', title: { en: 'For adult learners', vi: 'Cho người học' } },
 ];
 
 export const PRICING_GROUPS = GROUPS;

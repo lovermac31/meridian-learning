@@ -4,7 +4,10 @@ import { getLocalizedHref } from '../i18n/localizedHref';
 import type { Locale } from '../i18n/locales';
 import { isInternationalMarketPath } from './seoPageMeta';
 import { NO_PAYPAL_MARKETS } from './marketCheckout';
-import { catalogueLang, catalogueOffer, offerCta, offerHref } from './catalogue';
+import { catalogueLang, catalogueOffer, offerHref, offerPrice } from './catalogue';
+
+/** Jay's order (REVENUE-P1, 22 Dec): header and mobile bar read "Baseline 690,000₫" (VI 690.000₫) in every locale. */
+const baselineLabel = (offer: ReturnType<typeof catalogueOffer>, lang: ReturnType<typeof catalogueLang>) => `Baseline ${offerPrice(offer, lang)}`;
 
 // The header button is the page's own next step (website assessment, 27 Oct 2026, fix 2): parent pages offer the free
 // sample pack; IELTS pages go to the Live Speaking Baseline booking page itself; country pages book it in US$ through
@@ -61,10 +64,10 @@ export function headerCta(pathname: string, locale: Locale, copy: CtaCopy): Head
     const adult = catalogueOffer('baseline-adult');
     // The migration tag stays on IELTS pages (existing attribution), placed before the #book anchor.
     const [base, hash = ''] = offerHref(adult, lang).split('#');
-    return { kind: 'baseline', label: offerCta(adult, lang), mobileLabel: offerCta(adult, lang, true), href: `${tagged(base)}${hash ? `#${hash}` : ''}`, offerId: adult.offer_id };
+    return { kind: 'baseline', label: baselineLabel(adult, lang), mobileLabel: baselineLabel(adult, lang), href: `${tagged(base)}${hash ? `#${hash}` : ''}`, offerId: adult.offer_id };
   }
   // REVENUE-P1-20261222 (Jay via Adrian): the header button on parent pages is price-specific, from the catalogue:
   // the family Speaking assessment, straight to its booking section. The free sample pack stays on the home page.
   const family = catalogueOffer('baseline-family');
-  return { kind: 'baseline', label: offerCta(family, lang), mobileLabel: offerCta(family, lang, true), href: offerHref(family, lang), offerId: family.offer_id };
+  return { kind: 'baseline', label: baselineLabel(family, lang), mobileLabel: baselineLabel(family, lang), href: offerHref(family, lang), offerId: family.offer_id };
 }

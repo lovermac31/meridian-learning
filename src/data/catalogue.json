@@ -20,8 +20,8 @@
         "vi": "Đánh giá"
       },
       "detail": {
-        "en": "15–20 minutes on Google Meet · a written family plan · a parent books for a child under 18 · no recording under 18",
-        "vi": "15–20 phút qua Google Meet · kế hoạch bằng văn bản cho gia đình · phụ huynh đặt lịch cho con dưới 18 tuổi · không ghi âm, ghi hình học viên dưới 18 tuổi"
+        "en": "15–20 minutes on Google Meet · a written family plan · a parent or guardian books",
+        "vi": "15–20 phút qua Google Meet · kế hoạch bằng văn bản cho gia đình · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 690000,
       "price_unit": {
@@ -46,8 +46,8 @@
         "vi": "Đặt một buổi"
       },
       "detail": {
-        "en": "1-to-1 speaking coaching for ages 9–18 · a parent books for a child under 18",
-        "vi": "Luyện nói 1 kèm 1 cho 9–18 tuổi · phụ huynh đặt lịch cho con dưới 18 tuổi"
+        "en": "1-to-1 speaking coaching for ages 9–18 · a parent or guardian books",
+        "vi": "Luyện nói 1 kèm 1 cho 9–18 tuổi · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 800000,
       "price_unit": {
@@ -72,8 +72,8 @@
         "vi": "Đặt gói 8 buổi"
       },
       "detail": {
-        "en": "Eight 60-minute 1-to-1 lessons for ages 9–18 · a parent books for a child under 18",
-        "vi": "8 buổi 1 kèm 1, mỗi buổi 60 phút, cho 9–18 tuổi · phụ huynh đặt lịch cho con dưới 18 tuổi"
+        "en": "Eight 60-minute 1-to-1 lessons for ages 9–18 · a parent or guardian books",
+        "vi": "8 buổi 1 kèm 1, mỗi buổi 60 phút, cho 9–18 tuổi · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 5600000,
       "price_unit": {
@@ -90,8 +90,8 @@
     {
       "offer_id": "baseline-adult",
       "name": {
-        "en": "Live Speaking Baseline (18+)",
-        "vi": "Đánh giá Nói trực tiếp (18+)"
+        "en": "Live Speaking Baseline",
+        "vi": "Đánh giá Nói trực tiếp"
       },
       "cta": {
         "en": "Book a Speaking Baseline",
@@ -120,8 +120,8 @@
     {
       "offer_id": "lesson-single-adult",
       "name": {
-        "en": "1-to-1 lesson (18+)",
-        "vi": "Buổi học 1 kèm 1 (18+)"
+        "en": "1-to-1 lesson",
+        "vi": "Buổi học 1 kèm 1"
       },
       "cta": {
         "en": "Book one lesson",

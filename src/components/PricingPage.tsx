@@ -10,14 +10,14 @@ const COPY = {
     eyebrow: 'Pricing',
     title: 'Prices',
     lead: 'Every price in Vietnamese đồng, shown before you book. Each button goes straight to its booking page.',
-    parentNote: 'A parent or guardian books for a learner under 18. Sessions with learners under 18 are never recorded.',
+    parentNote: 'A parent or guardian books for their child. Sessions with learners under 18 are never recorded.',
     parentPath: 'More for parents: young learners speaking',
   },
   vi: {
     eyebrow: 'Bảng giá',
     title: 'Bảng giá',
     lead: 'Mọi mức giá tính bằng đồng Việt Nam, hiển thị trước khi bạn đặt lịch. Mỗi nút dẫn thẳng đến trang đặt lịch.',
-    parentNote: 'Phụ huynh hoặc người giám hộ đặt lịch cho học viên dưới 18 tuổi. Buổi học với học viên dưới 18 tuổi không bao giờ được ghi âm, ghi hình.',
+    parentNote: 'Phụ huynh hoặc người giám hộ đặt lịch cho con. Buổi học với học viên dưới 18 tuổi không bao giờ được ghi âm, ghi hình.',
     parentPath: 'Thêm cho phụ huynh: luyện nói cho trẻ',
   },
 } as const;
