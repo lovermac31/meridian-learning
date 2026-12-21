@@ -8,7 +8,7 @@ import { StoryClubReservePage } from './StoryClubReservePage';
 // checkout (prepared memo + VietQR + contact form) and the product PayPal helper; it adds only this page's terms.
 const COPY: Record<Locale, { lead: string; points: string[]; paypal: string }> = {
   en: {
-    lead: 'A 30-minute one-to-one speaking check on Google Meet with Mr. Jay, then a short written summary. For adults aged 18 and over. It is a practice check, not an official IELTS score.',
+    lead: 'A 30-minute one-to-one speaking check on Google Meet with Mr. Jay, then a short written summary. It is a practice check, not an official IELTS score.',
     points: [
       'Credited in full toward the Live Speaking Baseline (690,000₫) or an 8-lesson pack if you book within 14 days.',
       'Limited to 5 bookings a week, mornings only (Vietnam time, UTC+7). Mr. Jay confirms your time on Zalo after payment.',
@@ -17,7 +17,7 @@ const COPY: Record<Locale, { lead: string; points: string[]; paypal: string }> =
     paypal: 'Outside Vietnam? Pay US$10 by PayPal',
   },
   vi: {
-    lead: 'Buổi kiểm tra nói 30 phút 1-1 trên Google Meet với thầy Jay, kèm bản tóm tắt ngắn bằng văn bản. Dành cho người từ 18 tuổi. Đây là buổi kiểm tra luyện tập, không phải điểm IELTS chính thức.',
+    lead: 'Buổi kiểm tra nói 30 phút 1-1 trên Google Meet với thầy Jay, kèm bản tóm tắt ngắn bằng văn bản. Đây là buổi kiểm tra luyện tập, không phải điểm IELTS chính thức.',
     points: [
       'Được trừ toàn bộ vào Đánh giá Nói trực tiếp (690.000₫) hoặc gói 8 buổi nếu bạn đăng ký trong 14 ngày.',
       'Giới hạn 5 lượt mỗi tuần, chỉ buổi sáng (giờ Việt Nam, UTC+7). Thầy Jay xác nhận giờ qua Zalo sau khi thanh toán.',

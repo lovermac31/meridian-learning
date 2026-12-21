@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// REVENUE-P1-20261222: age limits removed from sales and booking copy.
+// Category (a) stays (recording policy, consent, the AI app's own 18+ rule, legal terms): those counts are pinned too,
+// so a silent removal or a silent return both fail.
+const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const count = (text: string, needle: string) => text.split(needle).length - 1;
+
+const removed: Record<string, string[]> = {
+  'src/content/seoPages.json': [
+    'Our lessons are for adults', 'two free attempts, adults 18+', 'US$10, adults 18+', 'AI Speaking (adults 18+)',
+    'for adults (18+)', 'Practise with AI (adults 18+)', 'for adults aged 18 and over', 'for adults 18+', 'Adults 18+',
+    'Adults aged 18 and over', 'available to adults 18+', 'para adultos 18+', 'berusia 18+', 'berumur 18+',
+    'للبالغين (18+)', '18+ سال', 'dành cho người lớn từ 18 tuổi', 'do phụ huynh hoặc người giám hộ đặt lịch',
+    'cho người lớn (18+)', 'Speaking (18+)', 'người lớn từ 18 tuổi):', 'dành cho người từ 18 tuổi)',
+    'Các bài học của chúng tôi dành cho người từ 18', 'Adults 18+, outside Vietnam',
+  ],
+  'src/content/seoPagesMeta.json': ['Adults 18+, outside Vietnam'],
+  'src/yl/i18n.ts': ['Under 18: booked by a parent'],
+  'src/yl/i18n.vi.json': ['Dưới 18 tuổi: phụ huynh đặt lịch'],
+  'src/components/OneChangeInvitation.tsx': ['For adults 18+', 'Dành cho người học từ 18 tuổi'],
+  'public/challenges/one-change/index.html': ['For adult learners (18+)', 'Dành cho người học từ 18 tuổi'],
+  'src/components/LiveSpeakingCheckPage.tsx': ['adults aged 18 and over', 'Dành cho người từ 18 tuổi'],
+  'src/components/SearchInsightsPage.tsx': ['(18+', 'aged 18+'],
+};
+
+test('REVENUE-P1: age limits are gone from sales and booking copy', () => {
+  for (const [file, needles] of Object.entries(removed)) {
+    const text = read(file);
+    for (const needle of needles) assert.equal(count(text, needle), 0, `${file}: "${needle}"`);
+  }
+});
+
+test('REVENUE-P1: category (a) recording, consent and AI-app rule lines are kept, counted', () => {
+  const pins: [string, string, number][] = [
+    ['src/yl/i18n.ts', 'Sessions with learners under 18 are never recorded.', 2],
+    ['src/content/seoPages.json', 'Jurassic AI Speaking is for adults 18 and over. If you are under 18, show this page to a parent.', 1],
+    ['src/content/seoPages.json', 'Under 18? Jurassic AI Speaking is not for you', 1],
+    ['src/content/seoPages.json', 'Nếu người học dưới 18 tuổi, phụ huynh hoặc người giám hộ đặt lịch và đồng ý cho con tham gia.', 1],
+    ['src/content/seoPages.json', 'candidates under 18 need written parental consent', 1],
+    ['src/i18n/content/overhaul.ts', "adults: 'Adults 18+'", 1],
+    ['src/i18n/content/overhaul.ts', "adults: 'Người lớn 18+'", 1],
+    ['src/components/PricingPage.tsx', 'Sessions with learners under 18 are never recorded.', 1],
+  ];
+  for (const [file, needle, n] of pins) assert.equal(count(read(file), needle), n, `${file}: "${needle}"`);
+});
