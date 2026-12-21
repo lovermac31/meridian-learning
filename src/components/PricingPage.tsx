@@ -9,14 +9,14 @@ const COPY = {
   en: {
     eyebrow: 'Pricing',
     title: 'Prices',
-    lead: 'Every price in Vietnamese đồng, shown before you book. Each button goes straight to its booking page.',
+    lead: 'Every price in Vietnamese đồng, shown before you book. Each button goes straight to its booking page. You can see every price without signing in or sending an enquiry.',
     parentNote: 'A parent or guardian books for their child. Sessions with children are never recorded.',
     parentPath: 'More for parents: young learners speaking',
   },
   vi: {
     eyebrow: 'Bảng giá',
     title: 'Bảng giá',
-    lead: 'Mọi mức giá tính bằng đồng Việt Nam, hiển thị trước khi bạn đặt lịch. Mỗi nút dẫn thẳng đến trang đặt lịch.',
+    lead: 'Mọi mức giá tính bằng đồng Việt Nam, hiển thị trước khi bạn đặt lịch. Mỗi nút dẫn thẳng đến trang đặt lịch. Bạn xem được mọi mức giá mà không cần đăng nhập hay gửi yêu cầu.',
     parentNote: 'Phụ huynh hoặc người giám hộ đặt lịch cho con. Buổi học với trẻ em không bao giờ được ghi âm, ghi hình.',
     parentPath: 'Thêm cho phụ huynh: luyện nói cho trẻ',
   },
