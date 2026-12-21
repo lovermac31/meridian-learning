@@ -38,7 +38,8 @@ test('copy rules: no team wording, no prices, no promises, practice-only and no-
     assert.doesNotMatch(all, /团队|團隊|團隊|team|师资团|教師團/i, `${page.path}: no team wording`);
     assert.doesNotMatch(all, /₫|VND|US\$|\$\d|元|万|保证|保證|一定|最快|包过|包過/, `${page.path}: no prices or promises`);
     assert.match(page.estimate, /不是雅思官方成[绩績]/, `${page.path}: estimate, not official`);
-    assert.match(page.practiceTitle, /18 岁|18 歲/, `${page.path}: adults 18+`);
+    // REVENUE-P1-20261222 (Adrian's ruling): the pill matches the English calculator pill, which has no age limit.
+    assert.doesNotMatch(page.practiceTitle, /18 岁|18 歲/, `${page.path}: no age limit on the practice pill`);
     assert.match(page.practice, /不是官方成[绩績]/, `${page.path}: practice only`);
     assert.match(page.affiliation, /IDP/, `${page.path}: no-affiliation line`);
     assert.match(page.teacher, /Mr\. Jay/, `${page.path}: sole teacher named`);
