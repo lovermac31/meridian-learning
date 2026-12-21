@@ -79,7 +79,7 @@ test('Vietnamese Young Learners page (/vi/luyen-noi-ielts/): Sản phẩm links 
   assert.match(nav, /data-products-link><span class="yl2-hdr-short" data-i18n="yl2.nav.productsShort">Sản phẩm<\/span><span class="yl2-hdr-long" data-i18n="yl2.nav.products">Sách &amp; Bảng giá<\/span><\/a>/);
   assert.match(nav, /aria-label="Sách &amp; Bảng giá Mới"/);
   assert.equal(anchors(nav, '/vi/story-club').length, 2, 'Story Club opens the Vietnamese page');
-  assert.match(nav, />Luyện nói 9–18</);
+  assert.match(nav, />Luyện nói</);
   assert.equal(anchors(nav, 'https://jurassicielts\\.com/vi/\\?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move').length, 2, 'IELTS opens the Vietnamese JurassicIELTS page');
   assert.match(nav, />IELTS Writing và Speaking trên JurassicIELTS\.com</);
   assert.equal(anchors(vi, '/products').length, 0);
