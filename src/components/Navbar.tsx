@@ -8,6 +8,9 @@ import { headerCta } from '../lib/headerCta';
 import { getCurrentPathname } from '../lib/ssrLocation';
 import { getUiString } from '../i18n/ui';
 import { trackCtaClick } from '../lib/analytics';
+import { catalogueLang, catalogueOffer, offerData, pricingHref, PRICING_LABEL } from '../lib/catalogue';
+import { PricingMenu } from './PricingMenu';
+import { MobilePriceBar } from './MobilePriceBar';
 
 const ROOT_MOBILE_NAV_ID = 'root-mobile-nav';
 // A header door. Option A (15 Nov 2026): `aria` overrides the accessible name (IELTS · JurassicIELTS.com).
@@ -159,6 +162,9 @@ export const Navbar = ({
   // Phonics Book 1 pages (12 Dec 2026): below 2xl the sample-pack link stays in the menu only, so the page's own actions lead.
   const menuOnlySample = cta.kind === 'sample' && /^(\/vi)?\/products\/phonics-b1\/?$/.test(getCurrentPathname());
   const bookHref = cta.href;
+  // REVENUE-P1-20261222: priced header links carry data-offer-id and data-lang (catalogue.ts).
+  const lang = catalogueLang(locale);
+  const ctaData = cta.offerId ? offerData(catalogueOffer(cta.offerId), lang) : { 'data-lang': lang };
   const bookLabel = cta.label;
   // "New" / "Mới" badge: on Books & Prices during the Phonics launch, otherwise on IELTS (Option A: one badge at a time,
   // never on a removed door). The accessible name starts with the visible text (WCAG 2.5.3).
@@ -201,6 +207,7 @@ export const Navbar = ({
   const isSolidNav = forceSolidBackground || isScrolled;
 
   return (
+    <>
     <nav className={`fixed top-0 w-full z-50 border-b transition-shadow duration-300 bg-sb-cream/95 backdrop-blur-md ${isSolidNav ? 'border-sb-border shadow-warm' : 'border-transparent'}`}>
       {/* Two balanced clusters on one 72px row: [logo + doors] … [language + CTA]. */}
       <div className="max-w-[1600px] mx-auto h-[72px] px-3 min-[360px]:px-4 sm:px-6 flex flex-nowrap justify-between items-center gap-1.5 sm:gap-3">
@@ -241,6 +248,8 @@ export const Navbar = ({
         </div>
         <div className="flex shrink-0 flex-nowrap items-center gap-1 sm:gap-3">
           <div className="hidden 2xl:block">{languageSwitcher}</div>
+          {/* REVENUE-P1-20261222: Pricing dropdown from 768 px; phones get Pricing in the bottom bar and the menu. */}
+          <PricingMenu lang={lang} className="hidden md:block" />
           {productsItem ? (
             // Products stays one tap away at every width (4 Nov 2026, owner: "click, click, sales"): beside the
             // CTA on phones, tablets and laptops; the full link row takes over from 2xl.
@@ -259,11 +268,13 @@ export const Navbar = ({
           <a
             href={bookHref}
             onClick={() => handleBookClick('desktop')}
+            {...ctaData}
             className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5 max-[639px]:max-w-[6.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]${menuOnlySample ? ' max-2xl:hidden' : ''}`}
           >
             {/* Below 640px the label may wrap to two lines so the Products link keeps its place in the bar. */}
-            <span className="hidden sm:inline">{bookLabel}</span>
-            <span className="sm:hidden">{cta.mobileLabel}</span>
+            {/* The full price-specific label from 1280 px; the short one (still with its price) below, so Pricing fits. */}
+            <span className="hidden xl:inline">{bookLabel}</span>
+            <span className="xl:hidden">{cta.mobileLabel}</span>
             <ArrowRight aria-hidden="true" className="hidden h-4 w-4 sm:block" />
           </a>
           <button
@@ -306,10 +317,20 @@ export const Navbar = ({
             <a
               href={bookHref}
               onClick={() => handleBookClick('mobile')}
+              {...ctaData}
               className={`${NAV_CTA} w-full justify-center py-3 text-base`}
             >
               {bookLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+            <a
+              href={pricingHref(lang)}
+              onClick={() => setIsMobileMenuOpen(false)}
+              data-lang={lang}
+              data-testid="drawer-pricing-link"
+              className="rounded-xl border border-sb-border bg-white px-4 py-3 text-base font-bold text-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
+            >
+              {PRICING_LABEL[lang]}
             </a>
             {navItems.map((item) => (
               <a
@@ -334,5 +355,8 @@ export const Navbar = ({
         )}
       </AnimatePresence>
     </nav>
+    {/* Outside <nav>: its backdrop-filter would make the nav the containing block of a fixed child. */}
+    <MobilePriceBar lang={lang} cta={cta} />
+    </>
   );
 };

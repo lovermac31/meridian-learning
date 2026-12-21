@@ -558,6 +558,20 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       },
     },
   },
+  // Pricing (REVENUE-P1-20261222): live catalogue offers only, EN and VI; prices are public without registration.
+  '/pricing': {
+    title: 'Prices | Jurassic English™',
+    description: 'Prices for the Jurassic English speaking assessment and one-to-one lessons, in Vietnamese đồng, with a direct booking link for each.',
+    canonicalPath: '/pricing',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Prices', path: '/pricing' }],
+    localized: {
+      vi: {
+        title: 'Bảng giá | Jurassic English™',
+        description: 'Bảng giá buổi đánh giá kỹ năng Nói và lớp học 1 kèm 1 của Jurassic English, tính bằng đồng Việt Nam, kèm đường dẫn đặt lịch trực tiếp.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Bảng giá', path: '/pricing' }],
+      },
+    },
+  },
   '/plans-pricing-access': {
     title: 'Private Plans and Pricing Access | Jurassic English™',
     description:
@@ -1310,6 +1324,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
         '/story-club/reserve',
         '/live-speaking-check',
         '/products',
+        '/pricing',
         ...PRODUCT_PAGE_PATHS,
         '/series/compare',
         '/thinking-cycle/compare',

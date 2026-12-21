@@ -172,7 +172,7 @@ const en = {
           noteTitle: 'Child-safety note',
           note: 'Live sessions with learners under 18 are never recorded; parents receive written teacher observation notes and priority plans.',
           worlds: [],
-          primary: { label: 'Explore Speaking & Teen IELTS', href: '/young-learners-speaking/', kind: 'native' },
+          primary: { label: 'For parents: Speaking & Teen IELTS, ages 9–18', href: '/young-learners-speaking/', kind: 'native' },
           secondary: { label: 'Book 15–20 Min Live Baseline (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
         },
         {
@@ -386,7 +386,7 @@ const vi: OverhaulContent = {
           noteTitle: 'Lưu ý an toàn cho trẻ',
           note: 'Các buổi học trực tiếp với học viên dưới 18 tuổi không bao giờ được ghi âm, ghi hình; phụ huynh nhận nhận xét quan sát bằng văn bản của giáo viên và kế hoạch ưu tiên.',
           worlds: [],
-          primary: { label: 'Xem chương trình Nói & IELTS cho teen', href: '/young-learners-speaking/', kind: 'native' },
+          primary: { label: 'Dành cho phụ huynh: Nói & IELTS cho teen, 9–18 tuổi', href: '/young-learners-speaking/', kind: 'native' },
           secondary: { label: 'Đặt buổi Đánh giá trực tiếp 15–20 phút (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
         },
         {

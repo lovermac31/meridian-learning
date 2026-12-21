@@ -1,0 +1,196 @@
+{
+  "_note": "REVENUE-P1-20261222. The one list of priced offers that the header, pricing dropdown, mobile bar, /pricing page and family CTAs read. status 'live' is shown; 'on_hold' is never shown. Prices are VND integers; the UI formats them per language. Change a price or destination here only. CTA labels carry no price: the UI appends the formatted price_vnd.",
+  "parent_path": {
+    "en": "https://jurassicielts.com/young-learners-speaking/",
+    "vi": "https://jurassicielts.com/vi/young-learners-speaking/"
+  },
+  "offers": [
+    {
+      "offer_id": "baseline-family",
+      "name": {
+        "en": "Speaking assessment for your child",
+        "vi": "Buổi đánh giá Nói cho con"
+      },
+      "cta": {
+        "en": "Book your child's assessment",
+        "vi": "Đặt lịch đánh giá cho con"
+      },
+      "short_cta": {
+        "en": "Assessment",
+        "vi": "Đánh giá"
+      },
+      "detail": {
+        "en": "15–20 minutes on Google Meet · a written family plan · a parent books for a child under 18 · no recording under 18",
+        "vi": "15–20 phút qua Google Meet · kế hoạch bằng văn bản cho gia đình · phụ huynh đặt lịch cho con dưới 18 tuổi · không ghi âm, ghi hình học viên dưới 18 tuổi"
+      },
+      "price_vnd": 690000,
+      "price_unit": {
+        "en": "one assessment",
+        "vi": "một buổi đánh giá"
+      },
+      "audience": "parent-managed",
+      "destination": {
+        "en": "https://jurassicielts.com/ai-speaking/baseline#book",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/baseline#book"
+      },
+      "status": "live"
+    },
+    {
+      "offer_id": "lesson-single-family",
+      "name": {
+        "en": "60-minute lesson with Mr. Jay",
+        "vi": "Buổi học 60 phút với thầy Jay"
+      },
+      "cta": {
+        "en": "Book one lesson",
+        "vi": "Đặt một buổi"
+      },
+      "detail": {
+        "en": "1-to-1 speaking coaching for ages 9–18 · a parent books for a child under 18",
+        "vi": "Luyện nói 1 kèm 1 cho 9–18 tuổi · phụ huynh đặt lịch cho con dưới 18 tuổi"
+      },
+      "price_vnd": 800000,
+      "price_unit": {
+        "en": "per lesson",
+        "vi": "mỗi buổi"
+      },
+      "audience": "parent-managed",
+      "destination": {
+        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single"
+      },
+      "status": "live"
+    },
+    {
+      "offer_id": "lesson-pack8-family",
+      "name": {
+        "en": "8 lessons with Mr. Jay",
+        "vi": "Gói 8 buổi với thầy Jay"
+      },
+      "cta": {
+        "en": "Book 8 lessons",
+        "vi": "Đặt gói 8 buổi"
+      },
+      "detail": {
+        "en": "Eight 60-minute 1-to-1 lessons for ages 9–18 · a parent books for a child under 18",
+        "vi": "8 buổi 1 kèm 1, mỗi buổi 60 phút, cho 9–18 tuổi · phụ huynh đặt lịch cho con dưới 18 tuổi"
+      },
+      "price_vnd": 5600000,
+      "price_unit": {
+        "en": "8 lessons",
+        "vi": "8 buổi"
+      },
+      "audience": "parent-managed",
+      "destination": {
+        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_month",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_month"
+      },
+      "status": "live"
+    },
+    {
+      "offer_id": "baseline-adult",
+      "name": {
+        "en": "Live Speaking Baseline (18+)",
+        "vi": "Đánh giá Nói trực tiếp (18+)"
+      },
+      "cta": {
+        "en": "Book a Speaking Baseline",
+        "vi": "Đặt Đánh giá Nói"
+      },
+      "short_cta": {
+        "en": "Baseline",
+        "vi": "Đánh giá"
+      },
+      "detail": {
+        "en": "15–20 minutes on Google Meet with an assessor, for adult learners",
+        "vi": "15–20 phút qua Google Meet với người chấm, dành cho người học trưởng thành"
+      },
+      "price_vnd": 690000,
+      "price_unit": {
+        "en": "one assessment",
+        "vi": "một buổi đánh giá"
+      },
+      "audience": "adult",
+      "destination": {
+        "en": "https://jurassicielts.com/ai-speaking/baseline#book",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/baseline#book"
+      },
+      "status": "live"
+    },
+    {
+      "offer_id": "lesson-single-adult",
+      "name": {
+        "en": "1-to-1 lesson (18+)",
+        "vi": "Buổi học 1 kèm 1 (18+)"
+      },
+      "cta": {
+        "en": "Book one lesson",
+        "vi": "Đặt một buổi"
+      },
+      "detail": {
+        "en": "60 minutes with your teacher",
+        "vi": "60 phút với giáo viên"
+      },
+      "price_vnd": 800000,
+      "price_unit": {
+        "en": "per lesson",
+        "vi": "mỗi buổi"
+      },
+      "audience": "adult",
+      "destination": {
+        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single"
+      },
+      "status": "live"
+    },
+    {
+      "offer_id": "story-club",
+      "name": {
+        "en": "Story Club (ages 5–8)",
+        "vi": "Câu lạc bộ Truyện (5–8 tuổi)"
+      },
+      "price_vnd": 590000,
+      "price_unit": {
+        "en": "4 weeks",
+        "vi": "4 tuần"
+      },
+      "audience": "parent-managed",
+      "destination": {
+        "en": "https://jurassicenglish.com/en/story-club/reserve",
+        "vi": "https://jurassicenglish.com/story-club/reserve"
+      },
+      "status": "on_hold",
+      "hold_reason": "Next date and seats unconfirmed (Raquel)."
+    },
+    {
+      "offer_id": "mock-report-pass",
+      "name": {
+        "en": "AI Speaking report",
+        "vi": "Báo cáo AI Speaking"
+      },
+      "price_vnd": 237000,
+      "audience": "adult",
+      "destination": {
+        "en": "https://jurassicenglish.com/mock-report-pass",
+        "vi": "https://jurassicenglish.com/mock-report-pass?lang=vi"
+      },
+      "status": "on_hold",
+      "hold_reason": "AI Speaking report on hold (REVENUE-P1 amendment)."
+    },
+    {
+      "offer_id": "live-speaking-check",
+      "name": {
+        "en": "Live Speaking Check",
+        "vi": "Kiểm tra Nói trực tiếp"
+      },
+      "price_vnd": 250000,
+      "audience": "adult",
+      "destination": {
+        "en": "https://jurassicenglish.com/live-speaking-check",
+        "vi": "https://jurassicenglish.com/live-speaking-check?lang=vi"
+      },
+      "status": "on_hold",
+      "hold_reason": "src/config/payment.ts: price stays unpublished until Jay approves it."
+    }
+  ]
+}

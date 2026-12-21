@@ -1,4 +1,5 @@
 import { HolidaySetsBand } from './HolidaySetPage';
+import { BASELINE_PATH, baselineHref } from '../lib/baselineLink';
 import { buyCta, paymentHref, paidOffer } from '../config/payment';
 import { CrawlResources } from './CrawlResources';
 import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
@@ -62,7 +63,8 @@ export function useVisitorSource(): string | null {
 /** The page's own language version of an internal path, tagged utm_source=products (query before any #anchor). */
 export function productHref(href: string, locale: Locale): string {
   if (href === 'zalo') return PRODUCTS_ZALO;
-  const [base, hash] = getLocalizedHref(href, locale).split('#');
+  // REVENUE-P1-20261222: the Baseline card books straight into its booking section (#book), in the page language.
+  const [base, hash] = (href === BASELINE_PATH ? baselineHref(locale) : getLocalizedHref(href, locale)).split('#');
   return `${base}${base.includes('?') ? '&' : '?'}${PRODUCTS_UTM}${hash ? `#${hash}` : ''}`;
 }
 
@@ -682,7 +684,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
       {/* One payment line under the price (the delivery line's own wording); the PayPal link stays in the footer row. */}
       {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{delivery}</p> : null}
       <div className="product-row-actions story-cta">
-        {!card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
+        {!card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
         {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}
         {isPortalBuyEnabled(card.id) ? (
           <a

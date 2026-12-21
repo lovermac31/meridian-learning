@@ -8,6 +8,8 @@ import { recordClientEvent } from '../lib/tracker';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import { getCurrentLocale } from '../i18n/routing';
 import { trackCtaClick } from '../lib/analytics';
+import { BASELINE_PATH, baselineHref } from '../lib/baselineLink';
+import { PARENT_PATH, catalogueLang, catalogueOffer, offerData } from '../lib/catalogue';
 import { FounderFilmLink } from './FounderFilmLink';
 import { SamplePackForm } from './SamplePackForm';
 
@@ -32,9 +34,17 @@ function CtaLink({ link, className, onNavigate, track }: { link: Link; className
   const locale = getCurrentLocale();
   const external = link.kind === 'external';
   const anchor = link.kind === 'anchor';
+  // REVENUE-P1-20261222: every Baseline (690.000₫) button goes straight to the booking section (catalogue), and the
+  // Young Learners link is the explicit parent path (catalogue PARENT_PATH, EN or VI).
+  const lang = catalogueLang(locale);
+  const isBaseline = link.href === BASELINE_PATH || link.href === '/products/baseline?checkout=1' || /\/products\/baseline\?checkout=1$/.test(link.href);
+  const isParentPath = link.href === '/young-learners-speaking/';
+  const href = isBaseline ? baselineHref(locale) : isParentPath ? PARENT_PATH[lang] : external || anchor ? link.href : getLocalizedHref(link.href, locale);
+  const data = isBaseline ? offerData(catalogueOffer('baseline-family'), lang) : isParentPath ? { 'data-parent-path': '', 'data-lang': lang } : {};
   return (
     <a
-      href={external || anchor ? link.href : getLocalizedHref(link.href, locale)}
+      href={href}
+      {...data}
       {...(external ? { target: '_blank', rel: link.href.startsWith('/go/') ? 'noopener noreferrer nofollow' : 'noopener noreferrer' } : link.href.startsWith('/go/') ? { rel: 'nofollow' } : {})}
       onClick={(event) => {
         try {

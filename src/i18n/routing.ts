@@ -28,6 +28,7 @@ const STATIC_PUBLIC_PATHS = [
   '/story-club',
   '/centres/level-1',
   '/free-stories',
+  '/pricing',
   '/story-club/reserve',
   '/products',
   '/series/compare',

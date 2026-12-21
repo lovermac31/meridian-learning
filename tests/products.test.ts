@@ -100,8 +100,8 @@ test('every link carries utm_source=products before any #anchor, in the page lan
   const { renderRoute } = await import('../src/entry-server');
   const { IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const expected = {
-    [EN]: { 'story-club': '/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/baseline?utm_source=products', 'one-to-one': 'https://jurassicielts.com/ai-speaking/lessons?utm_source=products' },
-    [VI]: { 'story-club': '/vi/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/baseline?lang=vi&utm_source=products', 'one-to-one': 'https://jurassicielts.com/ai-speaking/vi/lessons?utm_source=products' },
+    [EN]: { 'story-club': '/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/baseline?utm_source=products#book', 'one-to-one': 'https://jurassicielts.com/ai-speaking/lessons?utm_source=products' },
+    [VI]: { 'story-club': '/vi/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=products#book', 'one-to-one': 'https://jurassicielts.com/ai-speaking/vi/lessons?utm_source=products' },
   };
   for (const route of [EN, VI]) {
     const main = amp(mainOf(await renderRoute(route)));
@@ -486,7 +486,7 @@ test('samples: no page links a PDF sample (products and country pages)', async (
 });
 
 // Website assessment, 27 Oct 2026, fix 2: the header button is the page's own next step.
-test('header button: free sample pack on parent pages, the Baseline booking page on IELTS pages, US$ on country pages', async () => {
+test('header button: the priced family assessment on parent pages, the adult Baseline on IELTS pages, US$ on country pages', async () => {
   const { Navbar } = await import('../src/components/Navbar');
   const noop = () => {};
   const header = (path: string) => {
@@ -495,16 +495,18 @@ test('header button: free sample pack on parent pages, the Baseline booking page
       onGetStarted: noop, onNavigateHome: noop, onNavigate: noop, onPricingClick: noop, onEducationAffiliateClick: noop,
     }));
     setServerLocation('/');
-    const cta = html.match(/<a href="([^"]+)"[^>]*class="inline-flex min-h-11[^>]*><span class="hidden sm:inline">([^<]+)<\/span>/)!;
+    const cta = html.match(/<a href="([^"]+)"[^>]*class="inline-flex min-h-11[^>]*><span class="hidden xl:inline">([^<]+)<\/span>/)!;
     return [cta[1], cta[2]];
   };
-  assert.deepEqual(header('/'), ['#free-sample-pack', 'Free sample pack']);
-  assert.deepEqual(header('/vi'), ['#free-sample-pack', 'Nhận bộ mẫu miễn phí']);
-  assert.deepEqual(header(EN), ['#free-sample-pack', 'Free sample pack']);
-  assert.deepEqual(header('/story-club'), ['/#free-sample-pack', 'Free sample pack']);
-  assert.deepEqual(header('/vi/story-club'), ['/vi#free-sample-pack', 'Nhận bộ mẫu miễn phí']);
-  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · 690k₫']);
-  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?lang=vi&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Đặt Đánh giá · 690k₫']);
+  // REVENUE-P1-20261222 (Jay via Adrian): parent pages show the price-specific family assessment button from the
+  // catalogue, straight to the booking section; IELTS pages show the adult one (same page, migration tag kept).
+  assert.deepEqual(header('/'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
+  assert.deepEqual(header('/vi'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Đặt lịch đánh giá cho con · 690.000₫']);
+  assert.deepEqual(header(EN), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
+  assert.deepEqual(header('/story-club'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Book your child&#x27;s assessment · 690,000₫']);
+  assert.deepEqual(header('/vi/story-club'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Đặt lịch đánh giá cho con · 690.000₫']);
+  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Book a Speaking Baseline · 690,000₫']);
+  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Đặt Đánh giá Nói · 690.000₫']);
   assert.deepEqual(header('/ielts-speaking-online/uae'), ['https://jurassicielts.com/ai-speaking/baseline?market=uae&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$59']);
   assert.deepEqual(header('/pt/ielts-speaking-online/brasil'), ['https://jurassicielts.com/ai-speaking/baseline?market=brazil&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$39']);
   assert.deepEqual(header('/ielts-speaking-online'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline']); // IELTS migration P10: straight to jurassicielts.com, no redirect hop

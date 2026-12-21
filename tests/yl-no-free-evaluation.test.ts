@@ -98,20 +98,20 @@ test('no free-evaluation offer remains on the SPA surfaces that linked to it', (
 test('EN page: every Baseline CTA opens the English booking page', () => {
   const links = baselineLinks(EN_HTML);
   assert.ok(links.length >= 3, `hero, pricing card and booking CTAs expected, found ${links.length}`);
-  for (const href of links) assert.equal(href, '/ai-speaking/baseline');
+  for (const href of links) assert.equal(href, '/ai-speaking/baseline#book'); // REVENUE-P1-20261222: straight to the booking section
 });
 
 test('VI page: every Baseline CTA opens the Vietnamese booking page', () => {
   const links = baselineLinks(VI_HTML);
   assert.equal(links.length, baselineLinks(EN_HTML).length);
-  for (const href of links) assert.equal(href, 'https://jurassicielts.com/ai-speaking/baseline?lang=vi');
+  for (const href of links) assert.equal(href, 'https://jurassicielts.com/ai-speaking/vi/baseline#book');
   assert.equal(VI_BASELINE_HREF, baselineHref('vi'));
 });
 
 test('runtime language switch: vi gets ?lang=vi, zh-CN falls back to the English page', () => {
-  assert.equal(baselineHref('en'), 'https://jurassicielts.com/ai-speaking/baseline');
-  assert.equal(baselineHref('vi'), 'https://jurassicielts.com/ai-speaking/baseline?lang=vi');
-  assert.equal(baselineHref('zh-CN'), 'https://jurassicielts.com/ai-speaking/baseline');
+  assert.equal(baselineHref('en'), 'https://jurassicielts.com/ai-speaking/baseline#book');
+  assert.equal(baselineHref('vi'), 'https://jurassicielts.com/ai-speaking/vi/baseline#book');
+  assert.equal(baselineHref('zh-CN'), 'https://jurassicielts.com/ai-speaking/baseline#book');
   const runtime = read('src/yl/pageI18n.ts');
   assert.match(runtime, /querySelectorAll<HTMLAnchorElement>\('a\[data-baseline-link\]'\)/);
   assert.match(runtime, /applyBaselineLinks\(lang\);/);

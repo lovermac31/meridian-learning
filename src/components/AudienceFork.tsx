@@ -3,6 +3,7 @@ import { getHomeContent } from '../i18n/content/home';
 import { getCurrentLocale } from '../i18n/routing';
 import { trackCtaClick } from '../lib/analytics';
 import { baselineHref } from '../lib/baselineLink';
+import { catalogueLang, catalogueOffer, offerCta, offerData } from '../lib/catalogue';
 
 type AudienceForkProps = {
   onNavigate: (path: string) => void;
@@ -34,6 +35,8 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
   const home = getHomeContent(locale) ?? getHomeContent('en');
   const fork = home?.hero?.fork;
   if (!fork) return null;
+  const lang = catalogueLang(locale);
+  const baseline = catalogueOffer('baseline-family');
 
   const go = (path: string, label: string, segment: 'institutional' | 'parent_student') => {
     trackCtaClick({ label, type: 'primary', segment });
@@ -50,6 +53,7 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
             Native <a>: AI Speaking app page. Spans both columns at sm. */}
         <a
           href={baselineHref(locale)}
+          {...offerData(baseline, lang)}
           onClick={() =>
             trackCtaClick({
               label: 'IELTS Speaking (fork)',
@@ -57,7 +61,7 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
               segment: 'parent_student',
             })
           }
-          aria-label={`${fork.ieltsTitle ?? 'IELTS Speaking Ages 9-18'} — ${fork.ieltsCta ?? 'Book a Speaking Baseline'}`}
+          aria-label={`${fork.ieltsTitle ?? 'IELTS Speaking Ages 9-18'} — ${offerCta(baseline, lang)}`}
           className={`group flex flex-col items-start rounded-2xl border border-jurassic-gold/45 bg-gradient-to-br from-jurassic-gold/15 to-jurassic-accent/10 p-6 text-left transition hover:from-jurassic-gold/25 hover:to-jurassic-accent/20 sm:col-span-2 lg:col-span-1 ${FOCUS_RING}`}
         >
           <span className="mb-2 inline-flex items-center gap-2">
@@ -67,10 +71,10 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
           </span>
           <span className="text-xl font-bold text-white">{fork.ieltsTitle ?? 'IELTS Speaking Ages 9-18'}</span>
           <span className="mt-2 text-sm leading-relaxed text-white/70">
-            {fork.ieltsBody ?? 'Start with a Live Speaking Baseline: 15–20 minutes on Google Meet with an assessor, 690.000₫.'}
+            {baseline.detail?.[lang]}
           </span>
           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-jurassic-gold">
-            {fork.ieltsCta ?? 'Book a Speaking Baseline'}
+            {offerCta(baseline, lang)}
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         </a>

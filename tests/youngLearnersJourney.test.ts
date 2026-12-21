@@ -20,7 +20,7 @@ test('Young Learners books the Live Speaking Baseline and keeps relevant interna
     // Overhaul: reading placement is a consultation request on the Student Academy page.
     /href="\/student-academy#diagnostic" data-route-progression="book-diagnostic"/,
   );
-  assert.match(html, /data-baseline-link href="\/ai-speaking\/baseline"/);
+  assert.match(html, /data-baseline-link href="\/ai-speaking\/baseline#book"/);
   assert.doesNotMatch(html, /script\.google\.com/);
   assert.match(html, /<div id="yl-promo-root"><\/div>/);
 });

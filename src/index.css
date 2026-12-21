@@ -300,3 +300,21 @@ button.bg-jurassic-accent.text-white {
 html {
   scroll-padding-bottom: 96px;
 }
+
+/* REVENUE-P1-20261222: the persistent mobile price bar (MobilePriceBar, below 768 px). The page keeps its last
+   lines clear of the bar, and the fixed bottom controls (chat launcher, contact panel, language banner) sit above
+   it. The Zalo float also measures the bar, but its first measurement can run before the bar mounts, so it is
+   held above the bar here as well. */
+@media (max-width: 767.98px) {
+  html.has-price-bar body {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+  html.has-price-bar .je-botui-shell,
+  html.has-price-bar [data-contact-panel],
+  html.has-price-bar [data-vi-banner] {
+    margin-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+  html.has-price-bar .zf {
+    bottom: max(calc(4rem + env(safe-area-inset-bottom)), var(--zf-lift, 0px));
+  }
+}

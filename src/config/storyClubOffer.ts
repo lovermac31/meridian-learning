@@ -19,11 +19,16 @@
  * After the last end date, delete the tiers and the pages return to the list price on their own.
  * 7 Dec 2026 (Jay, chat): first session moved to Saturday 12 Dec 2026, 09:00 Vietnam time; weekly time is now Saturdays 09:00.
  * 11 Dec 2026 (Owner Order 019): first session moved to Saturday 19 Dec 2026, 09:00 Vietnam time.
+ * 22 Dec 2026 (REVENUE-P1-20261222): the 19 Dec date passed and no new date or seat count is confirmed (Raquel owns it).
+ * STORY_CLUB_FIRST_SESSION is null, so every page states a neutral "next date will be announced" line and no weekly time.
+ * When a date is confirmed, set it here again; nothing else needs to change.
  */
 export const STORY_CLUB_LIST_PRICE_VND = 590_000;
 export const STORY_CLUB_SESSIONS = 4;
 
-export const STORY_CLUB_FIRST_SESSION = { isoDate: '2026-12-19', time: '09:00', label: { en: 'Saturday 19 December 2026', vi: 'Thứ Bảy 19/12/2026' } } as const;
+export type StoryClubSession = { isoDate: string; time: string; label: { en: string; vi: string } };
+export const STORY_CLUB_FIRST_SESSION: StoryClubSession | null = null;
+export const STORY_CLUB_NEXT_DATE_PENDING = { en: 'The next session date will be announced here.', vi: 'Ngày học tiếp theo sẽ được thông báo tại đây.' } as const;
 export const STORY_CLUB_WEEKLY_TIME = '09:00';
 /** A transfer that reaches the bank up to this long after a cut-off is still accepted at the price the QR carried (review fix 2, 12 Nov 2026). */
 export const STORY_CLUB_GRACE_MINUTES = 30;
@@ -71,17 +76,18 @@ export function sepayTransactionTime(value: unknown, receivedAt: Date): Date {
 }
 
 const money = (amount: number, locale: 'en' | 'vi') => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US').format(amount)}₫`;
-const firstSessionEnd = () => Date.parse(`${STORY_CLUB_FIRST_SESSION.isoDate}T${STORY_CLUB_FIRST_SESSION.time}:00+07:00`) + 30 * 60_000;
+const firstSessionEnd = (first: StoryClubSession) => Date.parse(`${first.isoDate}T${first.time}:00+07:00`) + 30 * 60_000;
 
 /**
  * Both lines take an optional `now`. Without it they state the whole plan (always true when read, safe to prerender).
  * With it (the browser, after load) they drop what has passed: no deploy is needed when a date goes by.
+ * With no confirmed date (STORY_CLUB_FIRST_SESSION null), or once it has passed, the line is the neutral pending line.
  */
 export function storyClubScheduleLine(locale: 'en' | 'vi', now?: Date): string {
   const first = STORY_CLUB_FIRST_SESSION;
-  const showFirst = !now || now.getTime() <= firstSessionEnd();
-  if (locale === 'vi') return `${showFirst ? `Buổi đầu tiên: ${first.label.vi}, ${first.time} ${STORY_CLUB_TIME_ZONE_LABEL.vi}. ` : ''}Mỗi thứ Bảy lúc ${STORY_CLUB_WEEKLY_TIME} ${showFirst ? '' : STORY_CLUB_TIME_ZONE_LABEL.vi}`.trim().replace(/\s+$/, '') + (showFirst ? '.' : '.');
-  return `${showFirst ? `First session: ${first.label.en}, ${first.time} ${STORY_CLUB_TIME_ZONE_LABEL.en}. ` : ''}Every Saturday at ${STORY_CLUB_WEEKLY_TIME}${showFirst ? '' : ` ${STORY_CLUB_TIME_ZONE_LABEL.en}`}.`;
+  if (!first || (now && now.getTime() > firstSessionEnd(first))) return STORY_CLUB_NEXT_DATE_PENDING[locale];
+  if (locale === 'vi') return `Buổi đầu tiên: ${first.label.vi}, ${first.time} ${STORY_CLUB_TIME_ZONE_LABEL.vi}. Mỗi thứ Bảy lúc ${STORY_CLUB_WEEKLY_TIME}.`;
+  return `First session: ${first.label.en}, ${first.time} ${STORY_CLUB_TIME_ZONE_LABEL.en}. Every Saturday at ${STORY_CLUB_WEEKLY_TIME}.`;
 }
 
 /** The dated price ladder in words; with `now`, only the offers still open (none: just the list price). */

@@ -35,6 +35,7 @@ export function VietnameseBanner({ route, onNavigate }: VietnameseBannerProps) {
       role="region"
       aria-label={getUiString('vi', 'languageBanner.ariaLabel')}
       lang="vi"
+      data-vi-banner=""
       className="fixed bottom-4 left-4 z-[80] flex max-w-[calc(100vw-9.5rem)] sm:max-w-sm items-center gap-2 rounded-2xl border border-sb-border bg-white py-1.5 pl-4 pr-1.5 text-sm text-sb-forest shadow-lg sm:left-6 sm:bottom-6"
     >
       <span className="py-1 font-semibold leading-snug">{getUiString('vi', 'languageBanner.message')}</span>

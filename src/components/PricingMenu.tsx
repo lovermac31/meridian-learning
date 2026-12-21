@@ -1,0 +1,104 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import {
+  liveOffers,
+  offerData,
+  offerHref,
+  offerPrice,
+  pricingHref,
+  PRICING_LABEL,
+  type CatalogueLang,
+  type CatalogueOffer,
+} from '../lib/catalogue';
+
+// REVENUE-P1-20261222: the header Pricing item. A button opens a short list of the live offers from
+// src/data/catalogue.json (name, price, one direct link each), grouped parent-managed / adult; on-hold
+// offers are never listed. Escape and a click outside close it.
+const GROUPS: { audience: 'parent-managed' | 'adult'; title: Record<CatalogueLang, string> }[] = [
+  { audience: 'parent-managed', title: { en: 'For parents (child under 18)', vi: 'Cho phụ huynh (con dưới 18 tuổi)' } },
+  { audience: 'adult', title: { en: 'For adults (18+)', vi: 'Cho người lớn (từ 18 tuổi)' } },
+];
+
+export const PRICING_GROUPS = GROUPS;
+
+const ALL_PRICES: Record<CatalogueLang, string> = { en: 'See all prices', vi: 'Xem toàn bộ bảng giá' };
+
+function OfferRow({ offer, lang, onPick }: { offer: CatalogueOffer; lang: CatalogueLang; onPick: () => void }) {
+  return (
+    <a
+      href={offerHref(offer, lang)}
+      onClick={onPick}
+      {...offerData(offer, lang)}
+      className="flex items-baseline justify-between gap-4 rounded-xl px-3 py-2 text-sm text-sb-forest hover:bg-sb-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
+    >
+      <span className="font-semibold">{offer.name[lang]}</span>
+      <span className="whitespace-nowrap font-bold text-sb-amber-deep">{offerPrice(offer, lang)}</span>
+    </a>
+  );
+}
+
+export function PricingMenu({ lang, className = '' }: { lang: CatalogueLang; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className={`relative ${className}`} data-pricing-menu="">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-xl px-2 text-[0.95rem] font-semibold text-sb-forest transition hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+        data-testid="header-pricing-button"
+      >
+        {PRICING_LABEL[lang]}
+        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open ? (
+        <div
+          id={panelId}
+          className="absolute right-0 top-full z-[60] mt-2 w-[22rem] max-w-[calc(100vw-2rem)] rounded-2xl border border-sb-border bg-white p-3 shadow-warm"
+        >
+          {GROUPS.map(({ audience, title }) => {
+            const offers = liveOffers(audience);
+            if (!offers.length) return null;
+            return (
+              <div key={audience} className="mb-2">
+                <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wide text-sb-ink">{title[lang]}</p>
+                {offers.map((offer) => <OfferRow key={offer.offer_id} offer={offer} lang={lang} onPick={() => setOpen(false)} />)}
+              </div>
+            );
+          })}
+          <a
+            href={pricingHref(lang)}
+            onClick={() => setOpen(false)}
+            className="mt-1 block rounded-xl px-3 py-2 text-sm font-bold text-sb-forest underline underline-offset-4 hover:bg-sb-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
+          >
+            {ALL_PRICES[lang]}
+          </a>
+        </div>
+      ) : null}
+    </div>
+  );
+}

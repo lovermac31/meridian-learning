@@ -40,6 +40,7 @@ import { IeltsBandCalculatorPage, IeltsSpeakingTimerPage } from './components/Ie
 import { StoryClubPage } from './components/StoryClubPage';
 import { CentreLicencePage } from './components/CentreLicencePage';
 import { FreeStoriesPage } from './components/FreeStoriesPage';
+import { PricingPage } from './components/PricingPage';
 import { ZhPreviewPage } from './components/ZhPreviewPage';
 import { getZhPreviewPage } from './i18n/content/zhPreview';
 import { StoryClubReservePage } from './components/StoryClubReservePage';
@@ -212,6 +213,7 @@ function App() {
   const isStoryClubView = routePathname === '/story-club';
   const isCentreLicenceView = routePathname === '/centres/level-1';
   const isFreeStoriesView = routePathname === '/free-stories';
+  const isPricingPageView = routePathname === '/pricing';
   // Unlisted Chinese preview pages (noindex): see src/i18n/content/zhPreview.ts.
   const isZhPreviewView = getZhPreviewPage(pathname) !== undefined;
   const isStoryClubReserveView = routePathname === '/story-club/reserve';
@@ -264,6 +266,7 @@ function App() {
     isTimerToolView ||
     isStoryClubView ||
     isFreeStoriesView ||
+    isPricingPageView ||
     isStoryClubReserveView ||
     isProductsView ||
     isProductPageView ||
@@ -294,6 +297,7 @@ function App() {
     isTimerToolView ||
     isStoryClubView ||
     isFreeStoriesView ||
+    isPricingPageView ||
     isCentreLicenceView ||
     isZhPreviewView ||
     isStoryClubReserveView ||
@@ -514,6 +518,8 @@ function App() {
         <StoryClubPage locale={locale} />
       ) : isFreeStoriesView ? (
         <FreeStoriesPage locale={locale} />
+      ) : isPricingPageView ? (
+        <PricingPage locale={locale} />
       ) : isCentreLicenceView ? (
         <CentreLicencePage locale={locale} />
       ) : isZhPreviewView ? (
