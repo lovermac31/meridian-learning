@@ -181,6 +181,15 @@ test('English pages keep their English hrefs', () => {
   setServerLocation('/');
 });
 
+test('the Vietnamese footer opens the Vietnamese Baseline page', () => {
+  setServerLocation('/vi');
+  const hrefs = hrefsIn(renderToStaticMarkup(createElement(Footer, { onNavigate: noop })));
+  setServerLocation('/');
+
+  assert.ok(hrefs.includes('https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move'));
+  assert.deepEqual(hrefs.filter((href) => href.includes('/ai-speaking/baseline')), []);
+});
+
 test('ProofStrip links the Vietnamese young-learners page on /vi only', () => {
   setServerLocation('/vi');
   const vi = renderToStaticMarkup(createElement(ProofStrip, { onNavigate: noop }));
