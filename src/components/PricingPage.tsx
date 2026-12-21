@@ -1,5 +1,5 @@
 import type { Locale } from '../i18n/locales';
-import { catalogueLang, liveOffers, offerCta, offerData, offerHref, offerPrice, PARENT_PATH } from '../lib/catalogue';
+import { catalogueLang, liveOffers, offerCta, offerData, offerHref, offerPrice, STARTING_AT, PARENT_PATH } from '../lib/catalogue';
 import { PRICING_GROUPS } from './PricingMenu';
 
 // REVENUE-P1-20261222 (Jay via Adrian): /pricing and /vi/pricing list only the live offers in src/data/catalogue.json,
@@ -46,6 +46,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
                       {offerPrice(offer, lang)}
                       {offer.price_unit ? <span className="ml-2 text-sm font-semibold text-sb-ink">{offer.price_unit[lang]}</span> : null}
                     </p>
+                    <p className="text-sm font-semibold text-sb-ink" data-starting-at="">{STARTING_AT[lang]}</p>
                     {offer.detail ? <p className="mt-2 text-sm text-sb-ink">{offer.detail[lang]}</p> : null}
                     <a
                       href={offerHref(offer, lang)}

@@ -5,6 +5,7 @@ import {
   offerData,
   offerHref,
   offerPrice,
+  STARTING_AT,
   pricingHref,
   PRICING_LABEL,
   type CatalogueLang,
@@ -32,7 +33,10 @@ function OfferRow({ offer, lang, onPick }: { offer: CatalogueOffer; lang: Catalo
       className="flex items-baseline justify-between gap-4 rounded-xl px-3 py-2 text-sm text-sb-forest hover:bg-sb-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
     >
       <span className="font-semibold">{offer.name[lang]}</span>
-      <span className="whitespace-nowrap font-bold text-sb-amber-deep">{offerPrice(offer, lang)}</span>
+      <span className="flex flex-col items-end whitespace-nowrap">
+        <span className="font-bold text-sb-amber-deep">{offerPrice(offer, lang)}</span>
+        <span className="text-xs font-semibold text-sb-ink" data-starting-at="">{STARTING_AT[lang]}</span>
+      </span>
     </a>
   );
 }

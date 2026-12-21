@@ -41,6 +41,8 @@ export function catalogueOffer(id: string): CatalogueOffer {
   return offer;
 }
 
+/** Shown under every price on /pricing and in the Pricing menu: the price is where it starts. */
+export const STARTING_AT: Record<CatalogueLang, string> = { en: 'Starting at', vi: 'Giá khởi điểm' };
 export const offerPrice = (offer: CatalogueOffer, lang: CatalogueLang) => formatVnd(offer.price_vnd, lang);
 export const offerHref = (offer: CatalogueOffer, lang: CatalogueLang) => offer.destination[lang];
 /** "Book your child's assessment · 690,000₫": the label never carries a price of its own. */
