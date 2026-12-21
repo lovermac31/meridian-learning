@@ -7,7 +7,7 @@
  */
 import { trackConversion } from './analytics';
 
-export type ConversionEvent = { name: 'reserve_click' | 'zalo_click' | 'buy_click'; params: Record<string, string> };
+export type ConversionEvent = { name: 'reserve_click' | 'zalo_click' | 'buy_click' | 'priced_click' | 'form_open'; params: Record<string, string> };
 
 /** Pure: decide which conversion event (if any) a clicked link represents. */
 export function classifyConversionLink(href: string | null, data: { buyNow?: string; cta?: string } = {}, page = ''): ConversionEvent | null {
@@ -25,6 +25,26 @@ export function classifyConversionLink(href: string | null, data: { buyNow?: str
   return null;
 }
 
+/** REVENUE-P1 funnel: source is a slug only (utm_source, else referrer host, else direct). */
+export function trafficSource(search: string, referrer: string, host: string): string {
+  const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+  const utm = slug(new URLSearchParams(search).get('utm_source') ?? '');
+  if (utm) return utm;
+  try { const ref = new URL(referrer).hostname; if (ref && ref !== host) return slug(ref) || 'direct'; return ref ? 'internal' : 'direct'; } catch { return 'direct'; }
+}
+
+/** Pure: priced_click payload for a link carrying data-offer-id (catalogue.ts offerData), else null. */
+export function pricedClick(offerId: string | null, lang: string | null, source: string): ConversionEvent | null {
+  if (!offerId) return null;
+  return { name: 'priced_click', params: { offer_id: offerId, lang: lang === 'vi' ? 'vi' : 'en', source } };
+}
+
+/** Pure: form_open when the visitor lands on or jumps to the #book booking section. */
+export function formOpen(hash: string, lang: string, source: string): ConversionEvent | null {
+  if (hash !== '#book') return null;
+  return { name: 'form_open', params: { offer_id: 'book-section', lang: lang === 'vi' ? 'vi' : 'en', source } };
+}
+
 let installed = false;
 
 /** Install once; returns a cleanup function. */
@@ -37,8 +57,20 @@ export function installConversionEvents(): () => void {
       if (!link) return;
       const result = classifyConversionLink(link.getAttribute('href'), { buyNow: link.getAttribute('data-buy-now') ?? undefined, cta: link.getAttribute('data-cta') ?? undefined }, window.location.pathname);
       if (result) trackConversion(result.name, result.params);
+      const priced = pricedClick(link.getAttribute('data-offer-id'), link.getAttribute('data-lang'), source());
+      if (priced) trackConversion(priced.name, priced.params);
+    } catch { /* Measurement must never block navigation. */ }
+  };
+  const source = () => trafficSource(window.location.search, document.referrer, window.location.hostname);
+  let opened = false; // once per page view
+  const onHash = () => {
+    try {
+      const open = opened ? null : formOpen(window.location.hash, document.documentElement.lang, source());
+      if (open) { opened = true; trackConversion(open.name, open.params); }
     } catch { /* Measurement must never block navigation. */ }
   };
   document.addEventListener('click', onClick, true);
-  return () => { document.removeEventListener('click', onClick, true); installed = false; };
+  window.addEventListener('hashchange', onHash);
+  onHash();
+  return () => { document.removeEventListener('click', onClick, true); window.removeEventListener('hashchange', onHash); installed = false; };
 }
