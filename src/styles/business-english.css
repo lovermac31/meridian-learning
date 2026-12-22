@@ -118,8 +118,14 @@ body:has(.be-checkout) [data-mobile-price-bar]{display:none}}
 .be.be-checkout .co-qr[data-live]{width:auto;max-width:none;padding:0;border:0;background:none;box-shadow:none}
 .co-terms{margin:0 0 16px}.co-terms summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .co-terms ul{margin:0;padding-left:20px;line-height:1.6}
-.co-agree{display:flex;gap:12px;align-items:flex-start;min-height:44px;line-height:1.55;cursor:pointer}
-.co-agree input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#1e4d3b}
-.co-actions button:disabled{opacity:.55;cursor:not-allowed}
-.co-error{color:#b42318;font-weight:600}
+.co-gate{max-width:58ch}.co-gate>p:first-child{margin-bottom:12px}
+.co-agree{display:flex;gap:14px;align-items:flex-start;margin:0 0 20px;padding:18px 20px;background:#fff;border:1px solid #cfc8b8;border-radius:6px;font-size:17px;line-height:1.5;cursor:pointer}
+.co-agree:has(input:checked){border-color:#1e4d3b;box-shadow:0 0 0 1px #1e4d3b}
+.co-agree input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#1e4d3b}
+.be.be-checkout button.co-send{background:#a8440c;border-color:#a8440c}
+.be.be-checkout button.co-send:disabled{background:#e4dfd3;border-color:#cfc8b8;color:#55665e;cursor:not-allowed}
+.be.be-checkout .co-error{margin-top:14px;color:#8c2f0a;font-weight:700;font-size:16px}
+.be.be-checkout .co-note{margin-top:22px;font-size:15px;color:#55665e}
+.be.be-checkout .co-after .co-actions button{border-color:#fff;background:transparent;color:#fff}
+.be.be-checkout .co-after .co-actions a{color:#fff}
 .be.be-checkout .co-qr[data-live] [data-pay-status]{margin-top:20px}

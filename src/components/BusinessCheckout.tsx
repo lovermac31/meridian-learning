@@ -58,7 +58,7 @@ function BusinessPayment({ locale, format, onIssued }: { locale: Locale; format:
       setConfirmation({ memo, amount });
       onIssued(memo, amount);
     } catch {
-      if (live.current) setError(t('We could not prepare the payment code. Please try again.', 'Chưa tạo được mã thanh toán. Vui lòng thử lại.'));
+      if (live.current) setError(t('We could not prepare the payment code. Please try again. Do not transfer money without a code.', 'Chưa tạo được mã thanh toán. Vui lòng thử lại. Vui lòng không chuyển khoản khi chưa có mã.'));
     } finally {
       window.clearTimeout(timer);
       if (live.current) setPreparing(false);
@@ -68,19 +68,20 @@ function BusinessPayment({ locale, format, onIssued }: { locale: Locale; format:
   return <div data-business-checkout={format.id}>
     {confirmation ? (
       <div className="co-qr" data-live><PayStep key={confirmation.memo} locale={locale} amount={confirmation.amount} memo={confirmation.memo} productId={format.id} /></div>
-    ) : <>
+    ) : <div className="co-gate">
+      <p>{t('Your payment code links your transfer to this lesson. Get it here, then your QR code appears.', 'Mã thanh toán gắn giao dịch của bạn với buổi học này. Hãy lấy mã tại đây, sau đó mã QR sẽ hiện ra.')}</p>
       <details className="co-terms"><summary>{TERMS.title[l]}</summary><ul>{TERMS.items.map((item) => <li key={item.en}>{item[l]}</li>)}</ul></details>
       <label className="co-agree">
         <input type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
         <span>{t('Mr. Jay has confirmed my date, time and place, and I have read the booking terms.', 'Thầy Jay đã xác nhận ngày, giờ và địa điểm học của tôi, và tôi đã đọc điều khoản đặt lịch.')}</span>
       </label>
       <div className="co-actions">
-        <button type="button" data-get-payment-code disabled={!agreed || preparing} aria-busy={preparing} onClick={() => void getCode()}>
-          {preparing ? t('Preparing your code…', 'Đang tạo mã…') : t('Get my payment code', 'Lấy mã thanh toán')}
+        <button type="button" className="co-send" data-get-payment-code disabled={!agreed || preparing} aria-busy={preparing} onClick={() => void getCode()}>
+          {preparing ? t('Preparing your code…', 'Đang tạo mã…') : error ? t('Try again', 'Thử lại') : t('Get my payment code', 'Lấy mã thanh toán')}
         </button>
       </div>
       {error && <p role="alert" className="co-error">{error}</p>}
-    </>}
+    </div>}
   </div>;
 }
 
@@ -91,7 +92,7 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
   const t = (en: string, viText: string) => (vi ? viText : en);
   const [choice, setChoice] = useState(0);
   const [count, setCount] = useState(1);
-  const [copied, setCopied] = useState('');
+  const [copied, setCopied] = useState({ id: '', text: '' });
   const [issued, setIssued] = useState<Issued | null>(null);
   // Read the link after load, so the prerendered page and the first client render match.
   useEffect(() => {
@@ -115,11 +116,16 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
     `Hello Mr. Jay, I would like to book ${family}, ${mode}: ${people}, ${time}. Which times are free?`,
     `Chào thầy Jay, tôi muốn đặt lớp ${family}, ${mode}: ${people}, ${time}. Thầy còn trống giờ nào ạ?`,
   );
-  const pick = (index: number) => { setChoice(index); setCount(defaultSize(BUSINESS_FORMATS[index])); setCopied(''); };
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(message); setCopied(t('Copied', 'Đã sao chép')); }
-    catch { setCopied(t('Select the text to copy it', 'Hãy chọn văn bản để sao chép')); }
+  const receipt = t(
+    `Hello Mr. Jay, I have paid ${money} for ${family}, ${mode}. My payment code is ${current?.memo}. Here is my receipt.`,
+    `Chào thầy Jay, tôi đã chuyển ${money} cho lớp ${family}, ${mode}. Mã thanh toán của tôi là ${current?.memo}. Tôi gửi thầy biên lai.`,
+  );
+  const pick = (index: number) => { setChoice(index); setCount(defaultSize(BUSINESS_FORMATS[index])); setCopied({ id: '', text: '' }); };
+  const copy = async (id: 'message' | 'receipt', text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopied({ id, text: t('Copied', 'Đã sao chép') }); }
+    catch { setCopied({ id, text: t('Could not copy. Please try again.', 'Chưa sao chép được. Vui lòng thử lại.') }); }
   };
+  const copyStatus = (id: string) => (copied.id === id ? copied.text : '');
 
   return <main id="main-content" tabIndex={-1} lang={l} className="be be-checkout">
     <header className="co-hero"><div>
@@ -159,11 +165,13 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
           <h2 id="co-ticket-title">{family}<span>{mode}</span></h2>
           <p>{format.detail[l]}</p>
           <dl><div><dt>{t('Learners', 'Học viên')}</dt><dd>{count}</dd></div>
-            <div><dt>{t('Time', 'Thời lượng')}</dt><dd>{time}</dd></div></dl>
+            <div><dt>{t('Time', 'Thời lượng')}</dt><dd>{time}</dd></div>
+            <div><dt>{t('Sessions', 'Số buổi')}</dt><dd>1</dd></div></dl>
         </div>
         <div className="co-stub">
           <p className="co-total" aria-live="polite"><span>{t('Total', 'Tổng cộng')}</span><strong data-total key={money}>{money}</strong></p>
           <p className="co-ref"><span>{t('Your reference', 'Mã của bạn')}</span><b data-reference>{current?.memo ?? t('Issued at step 3', 'Cấp ở bước 3')}</b></p>
+          <p className="co-fine">{t('This is the fee for one session. Mr. Jay confirms your lesson time.', 'Đây là học phí cho một buổi học. Thầy Jay sẽ xác nhận giờ học.')}</p>
         </div>
       </aside>
 
@@ -171,18 +179,20 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
         <h2 id="co-2"><i>2</i>{t('Agree a time', 'Thống nhất giờ học')}</h2>
         <p>{t('Send this message to Mr. Jay on Zalo before you pay. It already has your lesson details.', 'Hãy gửi tin nhắn này cho thầy Jay qua Zalo trước khi thanh toán. Tin nhắn đã có sẵn thông tin buổi học.')}</p>
         <blockquote>{message}</blockquote>
-        <div className="co-actions"><button type="button" onClick={() => void copy()}>{t('Copy message', 'Sao chép tin nhắn')}</button>
-          <a {...ZALO}>{t('Open Zalo', 'Mở Zalo')}</a><span role="status">{copied}</span></div>
+        <div className="co-actions"><button type="button" onClick={() => void copy('message', message)}>{t('Copy message', 'Sao chép tin nhắn')}</button>
+          <a {...ZALO}>{t('Open Zalo', 'Mở Zalo')}</a><span role="status">{copyStatus('message')}</span></div>
       </section>
 
       <section className="co-step co-pay" aria-labelledby="co-3">
         <h2 id="co-3"><i>3</i>{t('Pay by bank QR', 'Thanh toán bằng mã QR')}</h2>
         <BusinessPayment key={key} locale={locale} format={format} onIssued={(memo, amount) => setIssued({ key, memo, amount })} />
+        <p className="co-note">{t('PayPal is not available for this lesson yet. Please pay by bank transfer.', 'Buổi học này chưa hỗ trợ PayPal. Vui lòng chuyển khoản ngân hàng.')}</p>
         <div className="co-after"><h3>{t('After your transfer', 'Sau khi chuyển khoản')}</h3>
-          <ol><li>{t('Send your receipt to Mr. Jay on Zalo.', 'Gửi biên lai cho thầy Jay qua Zalo.')}</li>
+          <ol><li>{t('Send your receipt and payment code to Mr. Jay on Zalo.', 'Gửi biên lai và mã thanh toán cho thầy Jay qua Zalo.')}</li>
             <li>{t('Mr. Jay checks the transfer by hand.', 'Thầy Jay trực tiếp kiểm tra giao dịch.')}</li>
             <li>{t('Your booking is confirmed when Mr. Jay replies.', 'Lịch học được xác nhận khi thầy Jay phản hồi.')}</li></ol>
-          <a className="co-send" {...ZALO}>{t('Send your receipt on Zalo', 'Gửi biên lai qua Zalo')}</a></div>
+          {current && <div className="co-actions"><button type="button" onClick={() => void copy('receipt', receipt)}>{t('Copy receipt message', 'Sao chép tin nhắn')}</button>
+            <a className="co-send" {...ZALO}>{t('Send your receipt on Zalo', 'Gửi biên lai qua Zalo')}</a><span role="status">{copyStatus('receipt')}</span></div>}</div>
       </section>
     </div>
     <div className="co-bar"><p><span>{t('Total', 'Tổng cộng')}</span><b>{money}</b></p><a href="#co-3">{t('Go to payment', 'Đến phần thanh toán')}</a></div>

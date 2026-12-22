@@ -78,3 +78,24 @@ test('terms gate, failed code, retry with the same key, and reset on change', as
   await expect(page.locator('[data-reference]')).toHaveText('Issued at step 3');
   await expect(button).toBeDisabled();
 });
+
+for (const base of ['', '/vi']) {
+  test(`receipt message appears only with a code and carries it ${base || '/en'}`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await mock(page, ['fail', 'ok']);
+    await page.goto(`${base}/business-english/checkout?format=4`, { waitUntil: 'networkidle' });
+    await expect(page.locator('.co-after button')).toHaveCount(0);
+    await page.locator('.co-agree input').check();
+    await page.locator('[data-get-payment-code]').click();
+    await expect(page.getByRole('alert')).toContainText(base ? 'không chuyển khoản khi chưa có mã' : 'Do not transfer money without a code');
+    await expect(page.locator('.co-after button')).toHaveCount(0);
+    await page.locator('[data-get-payment-code]').click();
+    await page.locator('.co-after button').click();
+    await expect(page.locator('.co-after [role="status"]')).toHaveText(base ? 'Đã sao chép' : 'Copied');
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain(`${BUSINESS_FORMATS[3].prefix}-TEST42`);
+    expect(text).toContain(base ? '1.500.000' : '1,500,000');
+    await page.locator('input[name="format"]').nth(0).check();
+    await expect(page.locator('.co-after button')).toHaveCount(0);
+  });
+}
