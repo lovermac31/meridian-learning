@@ -3,12 +3,12 @@ type Pair = { en: string; vi: string };
 const p = (en: string, vi: string): Pair => ({ en, vi });
 
 export const WHO: { title: Pair; items: Array<{ lead: Pair; rest: Pair }> } = {
-  title: p('Built for adults with real situations to handle', 'Dành cho người lớn có tình huống thật cần xử lý'),
+  title: p('Built for real situations you need to handle', 'Dành cho những tình huống thật bạn cần xử lý'),
   items: [
     { lead: p('Office workers', 'Người làm văn phòng'), rest: p('who write emails or chat with foreign colleagues, join standups, or schedule meetings in English.', 'cần viết email, nhắn tin công việc với đồng nghiệp nước ngoài, họp đầu ngày hoặc sắp xếp lịch bằng tiếng Anh.') },
     { lead: p('Business professionals, managers and owners', 'Người làm kinh doanh, quản lý và chủ doanh nghiệp'), rest: p('who meet clients, present, negotiate or write proposals.', 'cần gặp khách hàng, thuyết trình, đàm phán hoặc viết đề xuất.') },
     { lead: p('Travellers', 'Người đi du lịch'), rest: p('who want to handle airports, hotels, restaurants, directions and problems abroad with confidence.', 'muốn tự tin ở sân bay, khách sạn, nhà hàng, khi hỏi đường và khi gặp sự cố ở nước ngoài.') },
-    { lead: p('Adults at any level', 'Người lớn ở mọi trình độ'), rest: p('from first greetings (A1) to executive polish (C1+).', 'từ những câu chào hỏi đầu tiên (A1) đến trình độ điều hành (C1+).') },
+    { lead: p('Learners at any level', 'Người học ở mọi trình độ'), rest: p('from first greetings (A1) to executive polish (C1+).', 'từ những câu chào hỏi đầu tiên (A1) đến trình độ điều hành (C1+).') },
     { lead: p('Companies', 'Doanh nghiệp'), rest: p('that want coaching for one employee or a small team at the office.', 'muốn kèm riêng cho một nhân viên hoặc một nhóm nhỏ ngay tại văn phòng.') },
   ],
 };
@@ -61,7 +61,7 @@ export const TERMS: { title: Pair; items: Pair[] } = {
 };
 
 export const FAQ: { title: Pair; items: Array<{ q: Pair; a: Pair }> } = {
-  title: p('Questions adults often ask', 'Câu hỏi người lớn thường gặp'),
+  title: p('Questions people often ask', 'Câu hỏi thường gặp'),
   items: [
     { q: p("I'm a complete beginner. Can I join?", 'Tôi mới bắt đầu hoàn toàn. Tôi có học được không?'), a: p('Yes. Absolute beginners start with a modelled greeting and picture or word prompts, then build everyday phrases step by step.', 'Có. Người mới bắt đầu sẽ được làm mẫu một câu chào hỏi và dùng hình ảnh hoặc từ gợi ý, sau đó xây dựng các mẫu câu hằng ngày từng bước.') },
     { q: p('Which track should I choose?', 'Tôi nên chọn lộ trình nào?'), a: p('Choose the situations you face most: office communication, business with clients, or travel. You can combine tracks.', 'Chọn theo tình huống bạn gặp nhiều nhất: giao tiếp văn phòng, làm việc với khách hàng, hoặc du lịch. Bạn có thể kết hợp các lộ trình.') },

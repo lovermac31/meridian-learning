@@ -79,3 +79,13 @@ test('REVENUE-P1: all-locale age scan, pinned totals per file', () => {
   ];
   for (const [file, n] of totals) assert.equal((read(file).match(AGE) ?? []).length, n, file);
 });
+
+test('terms carry no 18+ eligibility condition and keep the supervision rule for minors', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const en = await readFile('src/lib/legalContent.ts', 'utf8');
+  const vi = await readFile('src/i18n/content/legal.ts', 'utf8');
+  assert.doesNotMatch(en, /aged 18 or over/);
+  assert.doesNotMatch(vi, /từ 18 tuổi trở lên/);
+  assert.match(en, /minors \(persons under 18\) must be supervised/);
+  assert.match(vi, /người chưa thành niên \(dưới 18 tuổi\) phải được giám sát/);
+});
