@@ -297,7 +297,7 @@ const vi: OverhaulContent = {
       { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
       { label: 'Luyện nói & IELTS cho teen', href: '/young-learners-speaking/' },
       { label: 'IELTS → JurassicIELTS', aria: 'IELTS → JurassicIELTS · JurassicIELTS.com', href: JI_FOOTER_HREF.vi },
-      { label: 'Đánh giá Nói trực tiếp', href: '/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
+      { label: 'Đánh giá Nói trực tiếp', href: '/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
       { label: 'Khung học thuật', href: '/framework' },
       { label: 'Sản phẩm & bảng giá', href: '/products' },
       { label: 'Quyền riêng tư', href: '/legal/privacy' },
