@@ -316,6 +316,10 @@ html {
   html.has-price-bar [data-vi-banner] {
     margin-bottom: calc(3.5rem + env(safe-area-inset-bottom));
   }
+  /* The open phone menu covers the page; this bar sat over its language button. */
+  html[data-je-menu-open] [data-mobile-price-bar] {
+    display: none;
+  }
   html.has-price-bar .zf {
     bottom: max(calc(4rem + env(safe-area-inset-bottom)), var(--zf-lift, 0px));
   }

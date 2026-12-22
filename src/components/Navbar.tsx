@@ -81,7 +81,7 @@ export const Navbar = ({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Hides the floating Zalo button (zalo-float.css), which covered the language link at 320 px.
+    // Hides the floating Zalo button and the bottom price bar (zalo-float.css, index.css), which covered the language button on small phones.
     document.documentElement.toggleAttribute('data-je-menu-open', true);
     const triggerAtOpen = triggerRef.current;
 
