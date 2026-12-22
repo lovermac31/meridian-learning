@@ -62,7 +62,7 @@ export function PrivateLessonsPage({ locale }: { locale: Locale }) {
               }}
               className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-sb-amber-deep px-5 py-3 text-center font-extrabold text-white shadow-warm transition hover:bg-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2"
             >
-              {PRIVATE_LESSON_CTA[lang].label}
+              <span className="text-balance">{PRIVATE_LESSON_CTA[lang].label}</span>
               <ArrowRight aria-hidden="true" className="h-4 w-4 flex-none" />
             </a>
             <p className="mt-4 text-sm font-bold text-sb-forest">{c.before}</p>

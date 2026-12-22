@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { CONTACT_EMAIL, getOverhaulContent, HOME_PRIMARY_OPTION, IMG, PRODUCTS_NEW_HIGHLIGHT } from '../i18n/content/overhaul';
 
@@ -192,7 +193,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
       {/* ADR-20261223-FAMILY-SITE: the four family options, right under the promise. */}
       <div className="border-y border-sb-border bg-white px-4 py-10 sm:px-6">
         <div className="mx-auto max-w-7xl">
-          <FamilyOptions lang={catalogueLang(locale)} heading={pricing.entryLabel} />
+          <FamilyOptions lang={catalogueLang(locale)} heading={pricing.entryLabel} showChallenge />
         </div>
       </div>
 
@@ -370,7 +371,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
                     <li key={item.name} className="py-2">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                         <span className="font-bold">{item.name}</span>
-                        {item.price ? <span className="font-extrabold text-sb-forest">{item.price}</span> : null}
+                        {item.price ? <span className="font-extrabold text-sb-forest">{shownPrice(item.price, locale)}</span> : null}
                       </div>
                       {item.note ? <p className="mt-0.5 text-sm text-sb-slate">{item.note}</p> : null}
                     </li>
@@ -388,7 +389,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
                       <li key={item.name} className="py-2 text-sm">
                         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                           <span>{item.name}</span>
-                          {item.price ? <span className="font-extrabold text-sb-forest">{item.price}</span> : null}
+                          {item.price ? <span className="font-extrabold text-sb-forest">{shownPrice(item.price, locale)}</span> : null}
                         </div>
                         {item.note ? <p className="mt-0.5 text-sb-slate">{item.note}</p> : null}
                       </li>

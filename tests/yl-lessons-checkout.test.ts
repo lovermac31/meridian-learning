@@ -53,9 +53,13 @@ test('no card-payment promise remains in any language', () => {
   }
 });
 
-test('one VND price format: 800.000₫, never 800,000d', () => {
-  for (const [name, text] of Object.entries({ EN_HTML, VI_HTML, ...DICTS })) {
+test('one VND price format per language: 800,000₫ in English, 800.000₫ in Vietnamese and Chinese', () => {
+  for (const [name, text] of Object.entries({ VI_HTML, vi: DICTS.vi, zh: DICTS.zh })) {
     assert.doesNotMatch(text, /\d{1,3}(?:,\d{3})+\s?(?:d\b|₫|đ|VND)/, name);
   }
-  assert.match(EN_HTML, /800\.000₫/);
+  for (const [name, text] of Object.entries({ EN_HTML, en: DICTS.en })) {
+    assert.doesNotMatch(text, /\d{1,3}(?:\.\d{3})+\s?₫/, name);
+  }
+  assert.match(EN_HTML, /800,000₫/);
+  assert.match(VI_HTML, /800\.000₫/);
 });

@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
@@ -77,7 +78,7 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
       {items.map((item) => (
         <li key={item.id}>
           <a className="font-bold underline underline-offset-4" href={getLocalizedHref(productPath(item.id), locale)}>{item[locale].title}</a>
-          <span className="text-sm"> · {item.price}</span>
+          <span className="text-sm"> · {shownPrice(item.price, locale)}</span>
         </li>
       ))}
     </ul>

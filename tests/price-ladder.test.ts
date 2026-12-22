@@ -1,3 +1,4 @@
+import { shownPrice } from '../src/lib/shownPrice';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -66,20 +67,20 @@ test('bundles: list price is the sum of the packs, the discount is computed from
     assert.ok(list > spec.price, `${id}: cheaper than the packs bought separately`);
     for (const locale of ['en', 'vi'] as const) {
       const text = `${product[locale].inside} ${product[locale].forWho}`;
-      assert.ok(text.includes(fmt(list)), `${id} ${locale}: list price ${fmt(list)}`);
-      assert.ok(text.includes(fmt(spec.price)), `${id} ${locale}: bundle price`);
+      assert.ok(text.includes(shownPrice(fmt(list), locale)), `${id} ${locale}: list price ${shownPrice(fmt(list), locale)}`);
+      assert.ok(text.includes(shownPrice(fmt(spec.price), locale)), `${id} ${locale}: bundle price`);
       assert.ok(text.includes(`${percent}%`), `${id} ${locale}: discount ${percent}%`);
-      for (const item of new Set(spec.items)) assert.ok(product[locale].inside.includes(fmt(vnd(item))), `${id} ${locale}: shows ${item} at ${fmt(vnd(item))}`);
+      for (const item of new Set(spec.items)) assert.ok(product[locale].inside.includes(shownPrice(fmt(vnd(item)), locale)), `${id} ${locale}: shows ${item} at ${shownPrice(fmt(vnd(item)), locale)}`);
       assert.doesNotMatch(JSON.stringify(product[locale]), /countdown|only \d+ left|limited time|hurry|guarantee|đảm bảo|cam kết|còn \d+ suất|<s>|<del>|strike/i, `${id} ${locale}: no scarcity or guarantee`);
     }
-    for (const locale of ['en', 'vi'] as const) assert.ok(PRODUCT_SEO[id][locale].description.includes(fmt(spec.price)), `${id} ${locale}: SEO price`);
+    for (const locale of ['en', 'vi'] as const) assert.ok(PRODUCT_SEO[id][locale].description.includes(shownPrice(fmt(spec.price), locale)), `${id} ${locale}: SEO price`);
   }
   assert.deepEqual([...IELTS_GROUPS], ['speaking', 'writing', 'reading', 'listening', 'bundles']);
 });
 
 test('the Live Baseline offer for pack and bundle buyers is a manual, honest line (no discount-code mechanism exists), EN and VI', () => {
   const baseline = PRODUCTS.find((p) => p.id === 'baseline')!;
-  assert.match(baseline.en.forWho, /IELTS pack or bundle in the last 30 days.*order code.*100\.000₫ off/);
+  assert.match(baseline.en.forWho, /IELTS pack or bundle in the last 30 days.*order code.*100,000₫ off/);
   assert.match(baseline.vi.forWho, /30 ngày qua.*mã đơn hàng.*giảm 100\.000₫/);
   assert.equal(vnd('baseline'), 690000, 'the Baseline price itself is unchanged');
   assert.doesNotMatch(readFileSync('src/config/payment.ts', 'utf8'), /coupon|promo ?code|discountCode/i, 'no automatic discount code was added');

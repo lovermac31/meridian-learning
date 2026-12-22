@@ -1,3 +1,4 @@
+import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +35,7 @@ for (const locale of ['en', 'vi'] as const) {
       const featuredHere = section.cards.some((card) => (FEATURED_PRODUCTS as readonly string[]).includes(card.id));
       assert.match(html, new RegExp(`<section id="${section.id}" aria-labelledby="${section.id}-h" class="[^"]*products-category[^"]*"${''} data-category-panel="${section.id}">`), `${section.id}: ${featuredHere ? 'shown' : 'hidden'} until its tile is pressed`);
       const count = section.cards.length;
-      const price = Math.min(...section.cards.map((card) => Number(card.price.replace(/\D/g, '')))).toLocaleString('de-DE');
+      const price = Math.min(...section.cards.map((card) => Number(card.price.replace(/\D/g, '')))).toLocaleString(locale === 'vi' ? 'de-DE' : 'en-US');
       const tile = html.match(new RegExp(`data-category-tile="${section.id}"[\\s\\S]*?</button>`))![0];
       assert.ok(tile.includes(`${count} ${locale === 'vi' ? 'sản phẩm' : 'products'}`));
       assert.ok(tile.includes(`${price}₫`));
@@ -42,7 +43,7 @@ for (const locale of ['en', 'vi'] as const) {
     // The Story Workbooks tile counts the five level cards and the Mango single book (they stay in the Families data) and
     // starts at Mango's price (11 Nov 2026); the Reading & Reasoning single story (16 Nov 2026, also 49.000₫) makes 7.
     const workbookTile = html.match(/data-category-tile="story-workbooks"[\s\S]*?<\/button>/)![0];
-    assert.ok(workbookTile.includes(`7 ${locale === 'vi' ? 'sản phẩm' : 'products'}`) && workbookTile.includes('49.000₫'), 'workbooks tile: 7 products from 49.000₫');
+    assert.ok(workbookTile.includes(`7 ${locale === 'vi' ? 'sản phẩm' : 'products'}`) && workbookTile.includes(locale === 'vi' ? '49.000₫' : '49,000₫'), 'workbooks tile: 7 products from 49.000₫');
     assert.equal(FEATURED_PRODUCTS.length, 5, 'five featured: the IELTS Speaking Ladder left with the IELTS cards');
     assert.ok(!(FEATURED_PRODUCTS as readonly string[]).includes('ielts-speaking-ladder'), 'the IELTS Speaking Ladder is not featured');
     assert.deepEqual(FEATURED_PRODUCTS.slice(0, 3), ['one-to-one', 'mango-l2', 'story-club'], 'one-to-one lessons lead (ADR-20261223-FAMILY-SITE); the Baseline is for IELTS learners');
@@ -145,7 +146,7 @@ for (const locale of ['en', 'vi'] as const) {
     for (const id of ids) {
       const card = productsPage(locale).sections.flatMap((s) => s.cards).find((c) => c.id === id)!;
       const link = band.match(new RegExp(`data-workbooks-level="${id}"[^>]*>[\\s\\S]*?</a>`))![0];
-      assert.ok(link.includes(card.price), `${id}: price on the level link`);
+      assert.ok(link.includes(shownPrice(card.price, locale)), `${id}: price on the level link`);
       assert.ok(link.includes(WORKBOOK_AGES[id].replace('+', '')), `${id}: age range on the level link`);
       assert.ok(card.forWho.includes(WORKBOOK_AGES[id].replace('+', '')), `${id}: the picker's age range matches the card's Who it's for`);
       assert.equal((html.match(new RegExp(`<li class="product-row[^"]*" id="${id}"`, 'g')) ?? []).length, 1, `${id}: one card`);
@@ -172,7 +173,7 @@ for (const locale of ['en', 'vi'] as const) test(`audience heroes ${locale}: fam
     const card = c.sections.flatMap((s) => s.cards).find((entry) => entry.id === id)!;
     assert.ok(band.includes(`data-audience-lead="${id}">${card.title}<`), `${id}: title`);
     assert.ok(band.includes(card.problem), `${id}: approved problem line`);
-    assert.ok(band.includes(`data-audience-price="${id}">${card.price}`), `${id}: price`);
+    assert.ok(band.includes(`data-audience-price="${id}">${shownPrice(card.price, locale)}`), `${id}: price`);
     assert.ok(band.includes(`href="#${id}-sample"`), `${id}: opens the sample viewer`);
   }
   assert.ok(!band.includes('href="#ielts"'), 'no IELTS hero link');

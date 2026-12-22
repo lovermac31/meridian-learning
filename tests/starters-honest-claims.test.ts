@@ -1,3 +1,4 @@
+import { shownPrice } from '../src/lib/shownPrice';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
@@ -62,7 +63,7 @@ for (const id of STARTERS_IDS) {
       assert.match(html, new RegExp(`href="/go/zalo/${id}\\?utm_source=`), `${id} ${locale}: Zalo order link`);
       assert.match(html, new RegExp(`data-paypal-link="${id}"`), `${id} ${locale}: PayPal option`);
       assert.doesNotMatch(html, /data-buy-now|data-portal-buy|qr\.sepay|checkout=1/, `${id} ${locale}: no automatic checkout`);
-      assert.ok(text.includes(product.price), `${id} ${locale}: VND price shown`);
+      assert.ok(text.includes(shownPrice(product.price, locale)), `${id} ${locale}: VND price shown`);
       // Titles and descriptions: no exam board, short enough, no claim.
       const seo = PRODUCT_SEO[id][locale];
       assert.ok(seo.title.length <= 60, `${id} ${locale}: title ${seo.title.length} characters`);

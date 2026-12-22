@@ -23,7 +23,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'starters practice test for kids',
       title: `Pre A1 Starters-format Practice Test ${number} for Kids 6 to 8`,
-      description: `Practice Test ${number}: a complete original test for ages 6 to 8 with Reading and Writing, Listening with audio, and Speaking. Printable PDF and key. 99.000₫.`,
+      description: `Practice Test ${number}: a complete original test for ages 6 to 8 with Reading and Writing, Listening with audio, and Speaking. Printable PDF and key. 99,000₫.`,
     },
     vi: {
       keyword: 'bài luyện tập starters cho bé',
@@ -35,7 +35,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'starters practice tests set of three',
       title: 'Practice Tests 1 to 3: Starters-format Set with Audio',
-      description: 'Three complete original practice tests for ages 6 to 8, with twelve listening tracks, answer keys and printable PDFs. Set of three: 249.000₫.',
+      description: 'Three complete original practice tests for ages 6 to 8, with twelve listening tracks, answer keys and printable PDFs. Set of three: 249,000₫.',
     },
     vi: {
       keyword: 'bộ ba bài luyện tập starters',
@@ -59,7 +59,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english speaking level test for kids',
       title: 'English Speaking Level Test for Ages 9–18 | Baseline',
-      description: 'A live 15–20 minute speaking session with Mr. Jay, then a written plan: four criterion bands, an overall band and what to work on next. 690.000₫.',
+      description: 'A live 15–20 minute speaking session with Mr. Jay, then a written plan: four criterion bands, an overall band and what to work on next. 690,000₫.',
     },
     vi: {
       keyword: 'kiểm tra trình độ nói tiếng anh cho con',
@@ -71,7 +71,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'online 1-to-1 english lessons',
       title: 'Online English Tutor: Private 1-to-1 Lessons | Mr. Jay',
-      description: 'Private 60-minute online lessons with Mr. Jay Adams (CELTA, 120-hour TEFL), built on a speaking diagnosis. 800.000₫ a lesson, 8 lessons 5.600.000₫.',
+      description: 'Private 60-minute online lessons with Mr. Jay Adams (CELTA, 120-hour TEFL), built on a speaking diagnosis. 800,000₫ a lesson, 8 lessons 5,600,000₫.',
     },
     vi: {
       keyword: 'học tiếng anh 1 kèm 1 online',
@@ -83,7 +83,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'printable english storybooks for kids',
       title: 'Printable English Storybooks for Kids 4–8 (PDF)',
-      description: 'Print-ready PDFs of 3 original Jurassic English Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149.000₫.',
+      description: 'Print-ready PDFs of 3 original Jurassic English Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149,000₫.',
     },
     vi: {
       keyword: 'truyện tiếng anh cho bé pdf',
@@ -95,7 +95,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading at home for kids 4–8',
       title: 'English Reading at Home for Kids 4–8 | Parent Pack',
-      description: 'A ten-minute daily English reading routine for parents of children aged 4–8: bilingual guide, three storybooks, 12 activity pages, progress chart. 249.000₫.',
+      description: 'A ten-minute daily English reading routine for parents of children aged 4–8: bilingual guide, three storybooks, 12 activity pages, progress chart. 249,000₫.',
     },
     vi: {
       keyword: 'dạy con đọc tiếng anh tại nhà',
@@ -107,7 +107,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading at home for kids 8–10',
       title: 'English Reading at Home for Kids 8–10 | Parent Pack',
-      description: 'A fifteen-minute daily English reading routine for parents of children aged 8–10: bilingual guide, two storybooks, activity pages, progress chart. 249.000₫.',
+      description: 'A fifteen-minute daily English reading routine for parents of children aged 8–10: bilingual guide, two storybooks, activity pages, progress chart. 249,000₫.',
     },
     vi: {
       keyword: 'dạy con đọc tiếng anh 8–10 tuổi',
@@ -119,7 +119,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690.000₫.',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
@@ -131,7 +131,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690.000₫.',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
@@ -143,7 +143,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690.000₫.',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
@@ -155,7 +155,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 12–14',
       title: 'English Lesson Plans for Ages 12–14 | Teacher Pack L4',
-      description: 'Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690.000₫.',
+      description: 'Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thcs',
@@ -167,7 +167,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for teenagers 14+',
       title: 'English Lesson Plans for Teens 14+ | Teacher Pack L5',
-      description: 'Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690.000₫.',
+      description: 'Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thpt nâng cao',
@@ -179,7 +179,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic English Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2.900.000₫.',
+      description: 'All five Jurassic English Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
@@ -192,7 +192,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'phonics book for kids with audio',
       title: 'Phonics Book 1 for Kids 4–7: The Alphabet, with Audio',
-      description: 'Listen, read, write, play: phonics for ages 4 to 7, with audio and a teacher guide. Book 1 teaches the 26 letters, their names and sounds. 79.000₫.',
+      description: 'Listen, read, write, play: phonics for ages 4 to 7, with audio and a teacher guide. Book 1 teaches the 26 letters, their names and sounds. 79,000₫.',
     },
     vi: {
       keyword: 'sách phonics cho bé',
@@ -204,7 +204,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'short vowels phonics book for kids',
       title: 'Phonics Book 2 for Kids 4–7: Short Vowels, with Audio',
-      description: 'Listen, read, write, play: phonics for ages 4 to 7, with audio and a teacher guide. Book 2 teaches the short vowels a, e, i, o and u. 129.000₫.',
+      description: 'Listen, read, write, play: phonics for ages 4 to 7, with audio and a teacher guide. Book 2 teaches the short vowels a, e, i, o and u. 129,000₫.',
     },
     vi: {
       keyword: 'sách phonics nguyên âm ngắn',
@@ -216,7 +216,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english story workbook for kids',
       title: 'Printable English Story Workbooks for Kids 4–8 | Level 1',
-      description: '11 original storybooks as printable A4 workbooks for children aged 4–8 (CEFR Pre-A1 → A1), with an answer key and a teacher guide. 290.000₫ one-time.',
+      description: '11 original storybooks as printable A4 workbooks for children aged 4–8 (CEFR Pre-A1 → A1), with an answer key and a teacher guide. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách truyện tiếng anh cho bé',
@@ -228,7 +228,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading workbook for kids 8-10',
       title: 'Printable English Reading Workbooks for Kids 8–10 | L2',
-      description: '9 original storybooks as printable A4 workbooks for children aged 8–10 (CEFR A1 → A2), with a Thinking Cycle page and an answer key. 290.000₫ one-time.',
+      description: '9 original storybooks as printable A4 workbooks for children aged 8–10 (CEFR A1 → A2), with a Thinking Cycle page and an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách truyện tiếng anh cho bé 8-10 tuổi',
@@ -240,7 +240,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading story workbook for kids 4-8',
       title: 'The Wind, the Sun and the Yellow Coat: Story + Workbook 4–8',
-      description: 'A Level 1 retelling of Aesop’s fable for ages 4–8: story reader, workbook with an answer key and a teacher and parent guide. 49.000₫ one-time.',
+      description: 'A Level 1 retelling of Aesop’s fable for ages 4–8: story reader, workbook with an answer key and a teacher and parent guide. 49,000₫ one-time.',
     },
     vi: {
       keyword: 'sách truyện tiếng anh có bài tập cho bé 4-8 tuổi',
@@ -252,7 +252,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english story workbook for kids 8-10',
       title: 'Mango, the Market Cat: English Story Workbook 8–10',
-      description: 'One original storybook as a printable A4 workbook for ages 8–10 (CEFR A1 → A2): six chapters, activities and an answer key. 49.000₫ one-time.',
+      description: 'One original storybook as a printable A4 workbook for ages 8–10 (CEFR A1 → A2): six chapters, activities and an answer key. 49,000₫ one-time.',
     },
     vi: {
       keyword: 'sách truyện tiếng anh có bài tập cho bé 8-10 tuổi',
@@ -264,7 +264,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading comprehension workbook 10-12',
       title: 'English Reading Comprehension Workbooks 10–12 | Level 3',
-      description: '10 original storybooks as printable A4 workbooks for ages 10–12 (CEFR A2 → B1): evidence questions, a Thinking Cycle page and an answer key. 290.000₫ one-time.',
+      description: '10 original storybooks as printable A4 workbooks for ages 10–12 (CEFR A2 → B1): evidence questions, a Thinking Cycle page and an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh 10-12 tuổi',
@@ -276,7 +276,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading comprehension workbook 12-14',
       title: 'English Reading Comprehension Workbooks 12–14 | Level 4',
-      description: '10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290.000₫ one-time.',
+      description: '10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh 12-14 tuổi',
@@ -288,7 +288,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'advanced english reading workbook for teens',
       title: 'Advanced English Reading Workbooks for Teens 14+ | L5',
-      description: '10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290.000₫ one-time.',
+      description: '10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh nâng cao',
@@ -300,7 +300,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'printable english workbook for kids 4–8',
       title: 'Printable English Workbook for Kids 4–8 | Level 1',
-      description: '63 printable A4 English pages for ages 4–8: 40 lesson pages, story openers and a Thinking Passport. 190.000₫ per learner, class set of 10 for 1.490.000₫.',
+      description: '63 printable A4 English pages for ages 4–8: 40 lesson pages, story openers and a Thinking Passport. 190,000₫ per learner, class set of 10 for 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh cho bé',
@@ -312,7 +312,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english workbook for ages 8–10',
       title: 'Printable English Workbook for Ages 8–10 | Level 2',
-      description: '62 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190.000₫ per learner, class set of 10 1.490.000₫.',
+      description: '62 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh 8–10 tuổi',
@@ -324,7 +324,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english workbook for ages 10–12',
       title: 'Printable English Workbook for Ages 10–12 | Level 3',
-      description: '62 printable A4 pages for learners aged 10–12 (CEFR A2 → B1), in the order of the Level 3 Teacher Pack. 190.000₫ per learner, class set of 10 1.490.000₫.',
+      description: '62 printable A4 pages for learners aged 10–12 (CEFR A2 → B1), in the order of the Level 3 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh 10–12 tuổi',
@@ -336,7 +336,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english workbook for ages 12–14',
       title: 'Printable English Workbook for Ages 12–14 | Level 4',
-      description: '62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190.000₫ per learner, class set of 10 1.490.000₫.',
+      description: '62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh thcs',
@@ -348,7 +348,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'advanced english workbook for teens',
       title: 'Advanced English Workbook for Teens 14+ | Level 5',
-      description: '62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190.000₫ per learner, class set of 10 1.490.000₫.',
+      description: '62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh nâng cao',
@@ -360,7 +360,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'critical thinking lesson plan for english class',
       title: 'Critical Thinking Routine for English Classes | Manuals',
-      description: 'Teacher and student manuals for the Jurassic Thinking Cycle (Analyze, Evaluate, Justify, Reflect), the CEIW writing framework, a lesson template. 490.000₫.',
+      description: 'Teacher and student manuals for the Jurassic Thinking Cycle (Analyze, Evaluate, Justify, Reflect), the CEIW writing framework, a lesson template. 490,000₫.',
     },
     vi: {
       keyword: 'dạy tư duy phản biện tiếng anh',
@@ -372,7 +372,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english placement test and rubric for kids',
       title: 'English Reasoning Assessment & Placement Kit, Levels 1–5',
-      description: 'Reasoning worksheets for Levels 1–5, scoring sheets with feedback codes, a placement guide and a parent report template. For teachers and centres. 390.000₫.',
+      description: 'Reasoning worksheets for Levels 1–5, scoring sheets with feedback codes, a placement guide and a parent report template. For teachers and centres. 390,000₫.',
     },
     vi: {
       keyword: 'bài kiểm tra xếp lớp tiếng anh trẻ em',
@@ -384,7 +384,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts speaking self-study band 5 to 7',
       title: 'IELTS Speaking Self-Study: Band 5.0 to 6.5–7.0',
-      description: '18 self-study IELTS Speaking lessons from Band 5.0 to 6.5–7.0, one habit per lesson, timed Part 1–3 tasks. Not an official IELTS score. 299.000₫.',
+      description: '18 self-study IELTS Speaking lessons from Band 5.0 to 6.5–7.0, one habit per lesson, timed Part 1–3 tasks. Not an official IELTS score. 299,000₫.',
     },
     vi: {
       keyword: 'tự học ielts speaking',
@@ -396,7 +396,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing task 2 self-study',
       title: 'IELTS Writing Task 2 Self-Study: 7 Lessons from 5.5',
-      description: 'Seven IELTS Writing Task 2 lessons: take a position, give reasons that hold, answer the other side, finish in 40 minutes. Not an official IELTS score. 299.000₫.',
+      description: 'Seven IELTS Writing Task 2 lessons: take a position, give reasons that hold, answer the other side, finish in 40 minutes. Not an official IELTS score. 299,000₫.',
     },
     vi: {
       keyword: 'ielts writing task 2',
@@ -408,7 +408,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing task 1 method',
       title: 'IELTS Writing Task 1: the 20-Minute Method (4 Lessons)',
-      description: 'Four IELTS Writing Task 1 lessons for Academic and General Training: overview first, compare figures, maps, processes, letters. Not an official score. 199.000₫.',
+      description: 'Four IELTS Writing Task 1 lessons for Academic and General Training: overview first, compare figures, maps, processes, letters. Not an official score. 199,000₫.',
     },
     vi: {
       keyword: 'ielts writing task 1',
@@ -420,7 +420,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing lesson plans for teachers',
       title: 'IELTS Writing Lesson Plans for Teachers (10 Lessons)',
-      description: 'Ten ready-to-teach 60-minute IELTS Writing class lessons: six for Task 2 and four for Task 1 reports and letters. For teachers and centres. 690.000₫.',
+      description: 'Ten ready-to-teach 60-minute IELTS Writing class lessons: six for Task 2 and four for Task 1 reports and letters. For teachers and centres. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án ielts writing',
@@ -432,7 +432,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts reading practice',
       title: 'IELTS Reading Practice: 11 Lessons, 175 Questions',
-      description: 'Find the trap that costs you IELTS Reading marks, then fix it: 11 lessons, 175 questions with proved answers and a full 60-minute test. 250.000₫.',
+      description: 'Find the trap that costs you IELTS Reading marks, then fix it: 11 lessons, 175 questions with proved answers and a full 60-minute test. 250,000₫.',
     },
     vi: {
       keyword: 'luyện ielts reading',
@@ -444,7 +444,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts listening practice with a tutor',
       title: 'IELTS Listening Practice With a Tutor: 8 Lessons',
-      description: 'Name and fix the traps that cost IELTS Listening marks: a tutor or partner reads each script and you answer aloud. 70 drills, 9 case files. 299.000₫.',
+      description: 'Name and fix the traps that cost IELTS Listening marks: a tutor or partner reads each script and you answer aloud. 70 drills, 9 case files. 299,000₫.',
     },
     vi: {
       keyword: 'luyện ielts listening',
@@ -456,7 +456,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts listening and reading mock test',
       title: 'IELTS Listening and Reading Mock Test With Diagnosis',
-      description: 'A full Listening and Reading mock, 80 questions. Every wrong answer gets a trap code and you get one named priority. Practice, not an official score. 199.000₫.',
+      description: 'A full Listening and Reading mock, 80 questions. Every wrong answer gets a trap code and you get one named priority. Practice, not an official score. 199,000₫.',
     },
     vi: {
       keyword: 'đề thi thử ielts listening reading',
@@ -468,7 +468,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum licence for language centres',
       title: 'English Curriculum Licence for Centres, Ages 4–8',
-      description: 'A full school year of English for ages 4–8: 40 scripted lessons, implementation and training manuals and slides. Per campus, per school year. 4.900.000₫.',
+      description: 'A full school year of English for ages 4–8: 40 scripted lessons, implementation and training manuals and slides. Per campus, per school year. 4,900,000₫.',
     },
     vi: {
       keyword: 'chương trình tiếng anh cho trung tâm',
@@ -480,7 +480,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english teacher training course for centres',
       title: 'English Teacher Training Course for Centres (Trainer Kit)',
-      description: 'Train your own teachers in the Jurassic English method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1.490.000₫.',
+      description: 'Train your own teachers in the Jurassic English method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1,490,000₫.',
     },
     vi: {
       keyword: 'khóa đào tạo giáo viên tiếng anh',
@@ -492,7 +492,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'how to launch a pilot english class',
       title: 'Pilot English Class Launch Kit for Centres (6–8 Weeks)',
-      description: 'Run one pilot English class before rolling out: a 6–8 week plan, teacher guide, parent orientation script and FAQ, and demo lessons for Levels 1–5. 690.000₫.',
+      description: 'Run one pilot English class before rolling out: a 6–8 week plan, teacher guide, parent orientation script and FAQ, and demo lessons for Levels 1–5. 690,000₫.',
     },
     vi: {
       keyword: 'mở lớp tiếng anh thí điểm',
@@ -504,7 +504,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum overview for schools',
       title: 'English Curriculum Overview for Schools, Levels 1–5',
-      description: 'The Four-Lesson Cycle, the curriculum framework, models for all five levels and the Levels 1–5 syllabus. For principals comparing programmes. 290.000₫.',
+      description: 'The Four-Lesson Cycle, the curriculum framework, models for all five levels and the Levels 1–5 syllabus. For principals comparing programmes. 290,000₫.',
     },
     vi: {
       keyword: 'khung chương trình tiếng anh cho trường học',
@@ -517,7 +517,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english reading at home for kids 10-12',
       title: 'Level 3 Parent Home Reading Pack: Ages 10–12 (PDF)',
-      description: 'A parent guide in English and Vietnamese, three original Level 3 storybooks, 12 activity pages and a progress chart: six weeks at home, ages 10–12. 249.000₫.',
+      description: 'A parent guide in English and Vietnamese, three original Level 3 storybooks, 12 activity pages and a progress chart: six weeks at home, ages 10–12. 249,000₫.',
     },
     vi: {
       keyword: 'đọc sách tiếng anh tại nhà cho con 10-12 tuổi',
@@ -529,7 +529,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'holiday reading challenge for kids',
       title: 'Holiday Reading Challenge for Kids, Levels 1–2 (PDF)',
-      description: 'A four-week home reading plan for the holidays: a reading log, 12 story activities and a certificate, for children at Levels 1–2. 149.000₫.',
+      description: 'A four-week home reading plan for the holidays: a reading log, 12 story activities and a certificate, for children at Levels 1–2. 149,000₫.',
     },
     vi: {
       keyword: 'thử thách đọc sách tiếng anh kỳ nghỉ',
@@ -541,7 +541,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'critical thinking workbook for kids 6-8',
       title: 'Thinking Expeditions L1: Critical Thinking Workbook 6–8',
-      description: 'Eight picture-led critical thinking units for ages 6–8: compare, find patterns, sort, read clues and say why. 142 A4 pages. 190.000₫ one-time.',
+      description: 'Eight picture-led critical thinking units for ages 6–8: compare, find patterns, sort, read clues and say why. 142 A4 pages. 190,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập tư duy phản biện cho bé 6-8 tuổi',
@@ -553,7 +553,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'critical thinking workbook for kids 8-10',
       title: 'Thinking Expeditions L2: Critical Thinking Workbook 8–10',
-      description: 'Eight picture-led critical thinking units for ages 8–10: analogies, clue or guess, cause, rules, Venn sorting, point of view, evidence and fair tests. 144 A4 pages. 190.000₫ one-time.',
+      description: 'Eight picture-led critical thinking units for ages 8–10: analogies, clue or guess, cause, rules, Venn sorting, point of view, evidence and fair tests. 144 A4 pages. 190,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập tư duy phản biện cho bé 8-10 tuổi',
@@ -565,7 +565,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'printable english flashcards for kids',
       title: 'Printable English Picture Flashcards, Level 1 (120)',
-      description: '120 printable picture flashcards in English and Vietnamese for Level 1 learners aged 4–8, for teachers and parents. 190.000₫.',
+      description: '120 printable picture flashcards in English and Vietnamese for Level 1 learners aged 4–8, for teachers and parents. 190,000₫.',
     },
     vi: {
       keyword: 'thẻ từ vựng tiếng anh có hình cho bé',
@@ -577,7 +577,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'critical thinking classroom posters',
       title: 'Thinking Cycle Classroom Posters: 8 A3, EN/VI (PDF)',
-      description: '8 A3 classroom posters of the Jurassic Thinking Cycle in English and Vietnamese, ready to print, for teachers and centres. 149.000₫.',
+      description: '8 A3 classroom posters of the Jurassic Thinking Cycle in English and Vietnamese, ready to print, for teachers and centres. 149,000₫.',
     },
     vi: {
       keyword: 'poster tư duy phản biện cho lớp học',
@@ -589,7 +589,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts speaking 1 to 1 lesson plan',
       title: 'IELTS Speaking One-to-One Lesson Plan (90 min, PDF)',
-      description: 'One complete 90-minute IELTS Speaking one-to-one lesson with tutor notes, keys, scripts and an answer-free student handout. For tutors. 149.000₫.',
+      description: 'One complete 90-minute IELTS Speaking one-to-one lesson with tutor notes, keys, scripts and an answer-free student handout. For tutors. 149,000₫.',
     },
     vi: {
       keyword: 'giáo án ielts speaking 1 kèm 1',
@@ -601,7 +601,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts speaking part 2 cue cards',
       title: 'IELTS Speaking Part 2 Cue Cards with Model Answers',
-      description: '60 original IELTS Speaking Part 2 cue cards, each with a 1-minute plan, a Band 7-style answer and Band 6 and 8-style moments. Practice material. 199.000₫.',
+      description: '60 original IELTS Speaking Part 2 cue cards, each with a 1-minute plan, a Band 7-style answer and Band 6 and 8-style moments. Practice material. 199,000₫.',
     },
     vi: {
       keyword: 'đề ielts speaking part 2 có bài mẫu',
@@ -613,7 +613,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing task 2 feedback',
       title: 'IELTS Writing Task 2 Feedback: One Essay, Three Priorities',
-      description: 'Send one IELTS Task 2 essay. Mr. Jay reads it by hand and returns one strength and three ranked priorities by Zalo or email. From 79.000₫.',
+      description: 'Send one IELTS Task 2 essay. Mr. Jay reads it by hand and returns one strength and three ranked priorities by Zalo or email. From 79,000₫.',
     },
     vi: {
       keyword: 'chấm bài ielts writing task 2',
@@ -625,7 +625,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing task 2 sample essays',
       title: 'IELTS Writing Task 2 Essay Bank: 40 Prompts and Models',
-      description: '40 original IELTS Writing Task 2 prompts, each with a Thinking Cycle plan and a Band 7-style model essay. Practice material. 199.000₫.',
+      description: '40 original IELTS Writing Task 2 prompts, each with a Thinking Cycle plan and a Band 7-style model essay. Practice material. 199,000₫.',
     },
     vi: {
       keyword: 'bài mẫu ielts writing task 2',
@@ -638,7 +638,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts writing bundle task 1 and task 2',
       title: 'IELTS Writing Bundle: Task 1, Task 2 and Essay Bank',
-      description: 'Three IELTS Writing packs in one: the Task 1 method, the Task 2 ladder and the 40-essay bank. 499.000₫, 28% less than buying them separately.',
+      description: 'Three IELTS Writing packs in one: the Task 1 method, the Task 2 ladder and the 40-essay bank. 499,000₫, 28% less than buying them separately.',
     },
     vi: {
       keyword: 'combo ielts writing task 1 task 2',
@@ -650,7 +650,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts speaking bundle',
       title: 'IELTS Speaking Bundle: Ladder, Cue Cards and Lesson Plan',
-      description: 'Three IELTS Speaking packs in one: the 18-lesson ladder, 60 Part 2 cue cards and a full one-to-one lesson plan. 449.000₫, 31% less than separately.',
+      description: 'Three IELTS Speaking packs in one: the 18-lesson ladder, 60 Part 2 cue cards and a full one-to-one lesson plan. 449,000₫, 31% less than separately.',
     },
     vi: {
       keyword: 'combo ielts speaking',
@@ -662,7 +662,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts four skills self-study kit',
       title: 'IELTS Four-Skill Kit: Speaking, Writing, Reading, Listening',
-      description: 'Seven IELTS packs for all four skills: the four ladders, the Task 1 method, the Essay Bank and the Cue Card Bank. 999.000₫, 44% less than separately.',
+      description: 'Seven IELTS packs for all four skills: the four ladders, the Task 1 method, the Essay Bank and the Cue Card Bank. 999,000₫, 44% less than separately.',
     },
     vi: {
       keyword: 'bộ tự học ielts 4 kỹ năng',

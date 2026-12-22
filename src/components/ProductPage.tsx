@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { StoryClubReservePage } from './StoryClubReservePage';
 import { buyCta, paymentHref } from '../config/payment';
 import { useEffect, useState } from 'react';
@@ -108,14 +109,14 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           <CreditLine card={card} />
           <LicenceLine card={card} />
           <p className="mt-4 text-2xl font-bold" data-price={card.id}>
-            {card.price} <span className="text-base font-semibold">{card.unit}</span>
+            {shownPrice(card.price, locale)} <span className="text-base font-semibold">{card.unit}</span>
           </p>
           <PausedNote card={card} locale={locale} />
   </> : <>
           <CreditLine card={card} />
           <LicenceLine card={card} />
           {isPhonicsB1 ? null : <p className="mt-4 text-2xl font-bold" data-price={card.id}>
-            {card.price} <span className="text-base font-semibold">{card.unit}</span>
+            {shownPrice(card.price, locale)} <span className="text-base font-semibold">{card.unit}</span>
           </p>}
           <div className="story-cta mt-3 flex flex-wrap items-center gap-3">
             {/* Order-only products (Phonics) have no automatic checkout: Zalo or PayPal only. */}
@@ -293,7 +294,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
                 <a href={related.category === 'phonics' || related.category === 'practice-tests' ? productHref(productPath(related.id), locale) : getLocalizedHref(productPath(related.id), locale)} className="font-bold underline underline-offset-4">
                   {related[locale].title}
                 </a>
-                <p className="mt-1 text-sm">{related.price} · {related[locale].unit}</p>
+                <p className="mt-1 text-sm">{shownPrice(related.price, locale)} · {related[locale].unit}</p>
               </li>
             ))}
           </ul>

@@ -90,8 +90,8 @@ test('band prices that live in this repo match the Young Learners checkout page'
     assert.equal(kids.baseline.price, '690.000₫');
     assert.equal(kids.lessons.price, '800.000₫');
   }
-  assert.match(yl, /data-i18n="yl2\.card1\.price">690\.000₫/);
-  assert.match(yl, /Buy 1 lesson · 800\.000₫/);
+  assert.match(yl, /data-i18n="yl2\.card1\.price">690,000₫/);
+  assert.match(yl, /Buy 1 lesson · 800,000₫/);
 });
 
 // Header (owner, Oct 2026): five links incl. IELTS Writing + the Baseline CTA.

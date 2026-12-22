@@ -68,7 +68,7 @@ export const PRODUCT_MEMO_CODES: Record<string, string> = {
 export const PAID_OFFERS = PRODUCTS.filter(product => !product.orderOnly).map(product => ({
   id: product.id,
   amount: Number((product.id === 'one-to-one'
-    ? product.en.unit.match(/8 lessons ([\d.]+)₫/)![1]
+    ? product.en.unit.match(/8 lessons ([\d.,]+)₫/)![1]
     : product.price).replace(/[^0-9]/g, '')),
   prefix: product.id === 'story-club' ? 'SC' : product.id === 'baseline' ? 'BL' : product.id === 'one-to-one' ? '1T'
     : PRODUCT_MEMO_CODES[product.id],

@@ -108,7 +108,14 @@ type StaticRouteDefinition = {
 
 // Search discovery follows the live general-English catalogue. IELTS destination
 // pages remain on JurassicIELTS; no country-specific availability is implied.
-const privateLessonService = {
+const privateLessonService = (locale: Locale) => locale === 'vi' ? {
+  name: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
+  description: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet, từ 6 tuổi. 800.000₫ một buổi học.',
+  url: 'https://jurassicenglish.com/vi/private-lessons',
+  serviceType: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
+  areaServed: 'Vietnam, Asia, Online',
+  audienceRole: 'student',
+} : {
   name: 'Private English lessons for children',
   description: 'One teacher, one child, 60 minutes live on Google Meet, from age 6. 800,000₫ for one lesson.',
   url: 'https://jurassicenglish.com/private-lessons',
@@ -218,12 +225,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     title: homeTitle,
     description: homeDescription,
     canonicalPath: '/',
-    jsonLd: [
+    jsonLdFor: (locale) => [
       createOrganizationJsonLd(),
       createWebsiteJsonLd(),
       // The main family offer (ADR-20261223-FAMILY-SITE).
-      createServiceJsonLd(privateLessonService),
-      createFaqJsonLd(homeFaqEntries('en')),
+      createServiceJsonLd(privateLessonService(locale)),
+      createFaqJsonLd(homeFaqEntries(locale === 'vi' ? 'vi' : 'en')),
     ],
     localized: {
       vi: {
@@ -231,7 +238,6 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
           'Truyện, sách bài tập & học tiếng Anh | Jurassic English™',
         description:
           'Khám phá truyện tiếng Anh, sách bài tập PDF, tài liệu giáo viên và lớp học trực tuyến cùng thầy Jay, dành cho trẻ em, gia đình và nhà trường.',
-        faqJsonLd: createFaqJsonLd(homeFaqEntries('vi')),
       },
     },
   },
@@ -584,7 +590,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     description: 'One teacher, one child, 60 minutes live on Google Meet. Private English lessons from age 6: reading, stories, ideas and speaking. 800,000₫ for one lesson.',
     canonicalPath: '/private-lessons',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Private English lessons', path: '/private-lessons' }],
-    jsonLd: [createServiceJsonLd(privateLessonService)],
+    jsonLdFor: (locale) => [createServiceJsonLd(privateLessonService(locale))],
     localized: {
       vi: {
         title: 'Học tiếng Anh 1 kèm 1 cho con | Jurassic English™',
@@ -623,8 +629,8 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     shouldIndex: false,
   },
   '/live-speaking-check': {
-    title: 'Live Speaking Check, 30 Min, 250.000₫ | Jurassic English™',
-    description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250.000₫; counts toward the Baseline if you book within 14 days.',
+    title: 'Live Speaking Check, 30 Min, 250,000₫ | Jurassic English™',
+    description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250,000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
   '/mock-report-pass': {

@@ -306,7 +306,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
   const pageUrl = `${SITE_URL}${locale === 'vi' ? '/vi' : ''}${PRODUCTS_PATH}`;
   // IELTS migration P6: IELTS products are sold on jurassicielts.com and are no longer on /products.
   // The Vietnamese Starters copy is held until a native read (startersFlags.ts): not listed in the /vi/products structured data.
-  const live = PRODUCTS.filter((product) => product.live && product.section !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(product.id)));
+  const live = PRODUCTS.filter((product) => product.live && product.id !== 'baseline' && product.section !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(product.id)));
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

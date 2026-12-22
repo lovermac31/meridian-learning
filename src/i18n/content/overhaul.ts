@@ -135,12 +135,12 @@ const en = {
     find: {
       heading: 'Find what you need',
       tiles: [
-        { anchor: 'families', title: 'For families', promise: 'Live lessons, and printables for home.', from: 'from 49.000₫', image: 'printable-pack-l1' },
+        { anchor: 'families', title: 'For families', promise: 'Live lessons, and printables for home.', from: 'from 49,000₫', image: 'printable-pack-l1' },
         // Phonics (Jay, 15 Nov 2026, D2): second, with a "New" chip while PRODUCTS_NEW_HIGHLIGHT is on.
-        { anchor: 'phonics', title: 'Phonics', promise: 'Learn to read with Dane and Kate: books with audio for ages 4–7.', from: 'from 79.000₫', image: 'phonics-b1', isNew: true },
-        { anchor: 'story-workbooks', title: 'Story Workbooks', promise: 'Print-ready storybook workbooks for Levels 1–5, with an answer key and a teacher guide.', from: 'from 49.000₫', image: 'story-workbooks-l1' },
-        { anchor: 'teachers', title: 'For teachers', promise: 'Ready-to-use materials for teachers and tutors.', from: 'from 149.000₫', image: 'student-workbook-l1' },
-        { anchor: 'centres', title: 'For centres', promise: 'Programmes and materials for schools and centres.', from: 'from 290.000₫', image: 'curriculum-overview' },
+        { anchor: 'phonics', title: 'Phonics', promise: 'Learn to read with Dane and Kate: books with audio for ages 4–7.', from: 'from 79,000₫', image: 'phonics-b1', isNew: true },
+        { anchor: 'story-workbooks', title: 'Story Workbooks', promise: 'Print-ready storybook workbooks for Levels 1–5, with an answer key and a teacher guide.', from: 'from 49,000₫', image: 'story-workbooks-l1' },
+        { anchor: 'teachers', title: 'For teachers', promise: 'Ready-to-use materials for teachers and tutors.', from: 'from 149,000₫', image: 'student-workbook-l1' },
+        { anchor: 'centres', title: 'For centres', promise: 'Programmes and materials for schools and centres.', from: 'from 290,000₫', image: 'curriculum-overview' },
       ],
     },
     paths: {
@@ -239,9 +239,9 @@ const en = {
             { name: 'Private English lesson, 60 min (Google Meet)', price: '800.000₫ (~$31)', note: 'Lessons are not recorded.' },
           ],
           ongoing: [
-            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2.900.000₫ total (~$112)', note: '' },
+            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2,900,000₫ total (~$112)', note: '' },
             { name: 'Self-Study Speaking Toolkit', price: '990.000₫ (~$39)', note: '' },
-            { name: '8-lesson package · one payment, used within 35 days · 700.000₫/lesson', price: '5.600.000₫ total (~$217)', note: '' },
+            { name: '8-lesson package · one payment, used within 35 days · 700,000₫/lesson', price: '5,600,000₫ total (~$217)', note: '' },
           ],
           cta: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-pricing' },
         },

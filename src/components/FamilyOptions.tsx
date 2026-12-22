@@ -24,7 +24,7 @@ const OPTIONS = {
 
 export const FAMILY_OPTIONS = OPTIONS;
 
-export function FamilyOptions({ lang, heading, lessonHref }: { lang: CatalogueLang; heading: string; lessonHref?: string }) {
+export function FamilyOptions({ lang, heading, lessonHref, showChallenge = false }: { lang: CatalogueLang; heading: string; lessonHref?: string; showChallenge?: boolean }) {
   return (
     <section aria-labelledby="family-options-heading" data-family-options="">
       <h2 id="family-options-heading" className="text-2xl font-extrabold text-sb-forest">{heading}</h2>
@@ -46,6 +46,13 @@ export function FamilyOptions({ lang, heading, lessonHref }: { lang: CatalogueLa
           </li>
         ))}
       </ul>
+      {showChallenge ? (
+        <p className="mt-4">
+          <a href={getLocalizedHref('/products/holiday-reading-challenge', lang)} data-family-challenge="" className="inline-flex min-h-11 items-center font-bold text-sb-forest underline underline-offset-4">
+            {lang === 'vi' ? 'Thử thách đọc sách kỳ nghỉ, Level 1–2 · 149.000₫' : 'Holiday Reading Challenge, Levels 1–2 · 149,000₫'}
+          </a>
+        </p>
+      ) : null}
     </section>
   );
 }
