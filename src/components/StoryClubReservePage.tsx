@@ -2,6 +2,8 @@ import { readFirstTouch, useFirstTouch, withFirstTouch } from '../lib/utmFirstTo
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { Locale } from '../i18n/locales';
 import { normalizeVietnamesePhone } from '../i18n/content/samplePack';
+import { productImageSources } from '../i18n/content/products';
+import { HOLIDAY_SETS } from '../config/holidaySets';
 import { recordClientEvent } from '../lib/tracker';
 import { validateStoryClubReserve } from '../lib/storyClubReserve';
 import { STORY_CLUB_GROUPS, STORY_CLUB_SAMPLE_URL } from '../config/storyClubReserve';
@@ -14,7 +16,6 @@ import { storyClubPriceAt, storyClubTierForAmount, STORY_CLUB_GRACE_MINUTES, STO
 import { StoryClubLiveLine, useNow } from './StoryClubLiveLine';
 import { paidOffer, paymentAmount, paymentHref } from '../config/payment';
 import { PRODUCTS } from '../i18n/content/products';
-import { ToolHero } from './IeltsToolsPage';
 import { FIXED_ORDER_CODES, ORDER_CODE_COPY, checkoutZaloHref } from '../lib/productsSource';
 import { OrderSummary } from './OrderSummary';
 import { PhoneNumberField } from './PhoneNumberField';
@@ -40,6 +41,40 @@ const FIELD = 'mt-1 block min-h-11 w-full rounded-xl border border-sb-border bg-
 
 /** `initialMemo` is a test seam: server-rendered tests start in the payment-ready state. The live page never passes it. */
 /** `intro` may be a function of whether the bank-transfer payment reached a final state (the Live Check hides its PayPal link then). */
+// Facts about how this checkout works, for a buyer deciding whether to trust it. No promises beyond the order summary.
+const CHECKOUT_CARE = {
+  en: {
+    lead: 'See exactly what you get before you pay.',
+    total: 'Total', code: 'Your payment code', codeLater: 'You get it below',
+    heading: 'Feel sure before you buy',
+    points: [
+      ['Asking for a code is free', 'You are only charged when you make the transfer yourself.'],
+      ['You pay in your own banking app', 'This page never asks for a card number or a bank password.'],
+      ['You check before you send', 'Your app shows the amount and the code. Both should match this page.'],
+    ],
+    ask: 'Not sure? Ask Mr. Jay on Zalo first',
+  },
+  vi: {
+    lead: 'Xem rõ bạn nhận được gì trước khi thanh toán.',
+    total: 'Tổng cộng', code: 'Mã thanh toán của bạn', codeLater: 'Lấy mã ở bên dưới',
+    heading: 'Yên tâm trước khi mua',
+    points: [
+      ['Lấy mã không mất phí', 'Bạn chỉ trả tiền khi tự mình chuyển khoản.'],
+      ['Bạn trả bằng ứng dụng ngân hàng của mình', 'Trang này không bao giờ hỏi số thẻ hay mật khẩu ngân hàng.'],
+      ['Bạn kiểm tra trước khi chuyển', 'Ứng dụng hiển thị số tiền và mã. Cả hai phải khớp với trang này.'],
+    ],
+    ask: 'Còn phân vân? Hỏi thầy Jay qua Zalo trước',
+  },
+} as const;
+
+/** The same picture the buyer saw on the product card; Mr. Jay's portrait for the services that have no card. */
+function CheckoutPicture({ productId }: { productId: string }) {
+  const image = PRODUCTS.find((product) => product.id === productId)?.image ?? HOLIDAY_SETS.find((set) => set.id === productId)?.image;
+  return <div className="cp-picture">{image
+    ? <img {...productImageSources(image)} sizes="(max-width: 900px) 100vw, 380px" width={800} height={800} alt="" decoding="async" />
+    : <img src="/images/mr-jay-portrait.webp" width={960} height={960} alt="" decoding="async" />}</div>;
+}
+
 export function StoryClubReservePage({ locale, productId = 'story-club', intro, initialMemo }: { locale: Locale; productId?: string; intro?: ReactNode | ((payFinal: boolean) => ReactNode); initialMemo?: string }) {
   const offer = paidOffer(productId);
   const isStory = productId === 'story-club';
@@ -176,21 +211,38 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
   };
 
   if (!offer) return <main id="main-content"><h1>{locale === 'vi' ? 'Không tìm thấy sản phẩm' : 'Product not found'}</h1><a href="/products">Products</a></main>;
+  const care = CHECKOUT_CARE[locale];
+  const title = isStory ? t.title : offer.title[locale].title;
   return (
-    <main id="main-content" tabIndex={-1} lang={locale} className="insights-page ielts-tools-page story-club-page min-h-screen" data-story-club-reserve>
-      <ToolHero locale={locale} title={isStory ? t.title : `${locale === 'vi' ? 'Đặt ngay' : 'Buy now'} · ${offer!.title[locale].title}`} lead={isStory ? t.intro : ''} eyebrow="Jurassic English" counterpart={paymentHref(productId, locale === 'vi' ? 'en' : 'vi')} />
-      <div className="ielts-tool-content mx-auto max-w-3xl space-y-8 px-5 py-10">
-        <section className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="reserve-offer">
-          <h2 id="reserve-offer" className="text-2xl font-bold">{offer?.title[locale].title}</h2>
-          <p className="mt-2 text-3xl font-extrabold" data-reserve-price>{paymentAmount(due ? due.priceVnd : offer!.amount, locale)}{due?.tier ? <span className="ms-2 text-base font-semibold" data-reserve-list-price>{locale === 'vi' ? 'thường' : 'usually'} {paymentAmount(due.listPriceVnd, locale)}</span> : null}{productId === 'one-to-one' ? (locale === 'vi' ? ' · 8 buổi' : ' · 8 lessons') : ''}</p>
-          {typeof intro === 'function' ? intro(payFinal) : intro}
-          {/* The licence the buyer is paying for, in full, before any payment step (Thinking Expeditions L1, 17 Nov 2026). */}
-          {licence ? <p className="mt-3 rounded-lg border border-[#13294B]/25 bg-[#FBF6EA] px-3 py-2 text-sm text-[#13294B]" data-checkout-licence={productId}>{licence}</p> : null}
-          {isStory && <p className="mt-2">{t.details}</p>}
-          {isStory && <p className="mt-2 font-semibold" data-reserve-first-session><StoryClubLiveLine locale={locale} kind="schedule" /></p>}
-          {isStory && <p className="mt-1" data-reserve-offer><StoryClubLiveLine locale={locale} kind="offer" /></p>}
+    <main id="main-content" tabIndex={-1} lang={locale} className="insights-page ielts-tools-page story-club-page cp-page min-h-screen" data-story-club-reserve>
+      <header className="cp-hero"><div>
+        <p className="cp-eyebrow">Jurassic English</p>
+        <h1>{title}</h1>
+        <p className="cp-lead">{isStory ? t.intro : care.lead}</p>
+        <div className="cp-language" role="group" aria-label={locale === 'vi' ? 'Ngôn ngữ' : 'Language'}>
+          {(['en', 'vi'] as const).map((language) => <a key={language} lang={language} aria-current={locale === language ? 'page' : undefined} href={locale === language ? undefined : paymentHref(productId, language)}>{language === 'en' ? 'English' : 'Tiếng Việt'}</a>)}
+        </div>
+      </div></header>
+      <div className="cp-grid">
+        {/* The order ticket: first on a phone, beside the steps on a computer. */}
+        <section className="cp-ticket" aria-labelledby="reserve-offer">
+          <CheckoutPicture productId={productId} />
+          <div className="cp-ticket-body">
+            <h2 id="reserve-offer">{offer.title[locale].title}</h2>
+            {typeof intro === 'function' ? intro(payFinal) : intro}
+            {isStory && <p>{t.details}</p>}
+            {isStory && <p className="font-semibold" data-reserve-first-session><StoryClubLiveLine locale={locale} kind="schedule" /></p>}
+            {isStory && <p data-reserve-offer><StoryClubLiveLine locale={locale} kind="offer" /></p>}
+            {/* The licence the buyer is paying for, in full, before any payment step (Thinking Expeditions L1, 17 Nov 2026). */}
+            {licence ? <p className="cp-licence" data-checkout-licence={productId}>{licence}</p> : null}
+          </div>
+          <div className="cp-stub">
+            <p className="cp-total"><span>{care.total}</span><strong data-reserve-price>{paymentAmount(due ? due.priceVnd : offer.amount, locale)}{due?.tier ? <small data-reserve-list-price>{locale === 'vi' ? 'thường' : 'usually'} {paymentAmount(due.listPriceVnd, locale)}</small> : null}{productId === 'one-to-one' ? <small>{locale === 'vi' ? '8 buổi' : '8 lessons'}</small> : null}</strong></p>
+            <p className="cp-ref"><span>{care.code}</span><b>{confirmation ? confirmation.memo : care.codeLater}</b></p>
+          </div>
         </section>
 
+        <div className="cp-main ielts-tool-content">
         {isStory && (
           // The written summary comes before any payment instruction (4 Nov 2026 defect: "Pay now" came first and no date or refund rule was shown).
           <section className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="reserve-summary-heading" data-reserve-summary>
@@ -206,6 +258,15 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
               <StoryClubPaidRound locale={locale} as="h3" id="reserve-paid-round" />
               <StoryClubRefund locale={locale} as="h3" id="reserve-refund" />
             </div>
+          </section>
+        )}
+
+        {confirmation ? null : (
+          <section className="cp-care" aria-labelledby="checkout-care" data-checkout-care>
+            <h2 id="checkout-care">{care.heading}</h2>
+            {/* Pages with their own intro also offer PayPal, so the banking-app line would not be true there. */}
+            <ul>{care.points.filter((_, index) => !intro || index !== 1).map(([head, text]) => <li key={head}><b>{head}</b><span>{text}</span></li>)}</ul>
+            <a rel="nofollow" href={withFirstTouch(checkoutZaloHref(productId, 'checkout', 'prepayment-question'), firstTouch)} data-care-question>{care.ask}</a>
           </section>
         )}
 
@@ -257,6 +318,7 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
         ) : contactSent ? <p role="status" className="ielts-tool-card rounded-2xl bg-white p-6 font-semibold">{t.thanks}</p> : null}
         {isStory && <p className="text-sm">{locale === 'vi' ? 'Sau khi bạn thanh toán và gửi thông tin liên hệ, thầy Jay sẽ liên hệ qua Zalo để xác nhận chỗ học của bé.' : 'After you pay and send your contact details, Mr. Jay will contact you on Zalo to confirm your child’s place in the group.'}</p>}
         {isStory && <a className="block text-sm underline underline-offset-4" href={STORY_CLUB_SAMPLE_URL} data-reserve-sample>{t.sample}</a>}
+        </div>
       </div>
     </main>
   );

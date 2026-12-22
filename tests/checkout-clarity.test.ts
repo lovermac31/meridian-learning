@@ -35,3 +35,17 @@ test('the phone price bar is off on pay steps only', () => {
   for (const [path, search] of [['/products/mango-l2', '?checkout=1'], ['/vi/products/one-to-one', '?checkout=1'], ['/story-club/reserve', ''], ['/vi/live-speaking-check', '']]) assert.equal(isPriceBarHidden(path, search), true, path);
   for (const [path, search] of [['/products', ''], ['/products/mango-l2', ''], ['/', ''], ['/business-english/checkout', '']]) assert.equal(isPriceBarHidden(path, search), false, path);
 });
+
+test('the checkout shows the order ticket and how paying works before any payment step, in both languages', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { createElement } = await import('react');
+  const { StoryClubReservePage } = await import('../src/components/StoryClubReservePage');
+  for (const locale of ['en', 'vi'] as const) for (const productId of ['teacher-pack-l1', 'one-to-one', 'story-club']) {
+    const html = renderToStaticMarkup(createElement(StoryClubReservePage, { locale, productId }));
+    const at = (needle: string) => { const i = html.indexOf(needle); assert.ok(i > 0, `${locale} ${productId}: ${needle}`); return i; };
+    const pay = at('data-get-payment-code');
+    assert.ok(at('class="cp-ticket"') < pay && at('data-reserve-price') < pay && at('data-checkout-care') < pay);
+    // Story Club has no order summary until its refund wording is settled.
+    assert.equal(html.includes('data-order-summary'), productId !== 'story-club');
+  }
+});

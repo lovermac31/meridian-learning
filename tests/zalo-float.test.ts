@@ -34,6 +34,9 @@ test('hidden exactly on checkout pay steps and private portals, in both locales'
   for (const hidden of ['/story-club/reserve', '/vi/story-club/reserve', '/en/story-club/reserve', '/internal/pilot-requests', '/external/pilot']) {
     assert.equal(isZaloFloatHidden(hidden), true, `${hidden} should hide the float`);
   }
+  for (const pay of ['/live-speaking-check', '/vi/live-speaking-check', '/mock-report-pass', '/vi/mock-report-pass']) {
+    assert.equal(isZaloFloatHidden(pay), true, `${pay} is a pay step: the float covered its order ticket`);
+  }
   assert.equal(isZaloFloatHidden('/products/one-to-one', '?checkout=1'), true, 'product checkout renders the pay step');
   assert.equal(isZaloFloatHidden('/vi/products/one-to-one', '?checkout=1'), true);
   assert.equal(isZaloFloatHidden('/products/one-to-one', '?checkout=0'), false);

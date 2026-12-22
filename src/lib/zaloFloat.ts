@@ -33,14 +33,15 @@ const stripLocale = (pathname: string) => pathname.replace(/^\/(en|vi)(?=\/|$)/,
 
 /**
  * Routes where the float stays off: checkout pay steps, where it would cover the VietQR
- * (/story-club/reserve, and /products/<id>?checkout=1 which renders the same pay step), and the
+ * (/story-club/reserve, /live-speaking-check, /mock-report-pass, and /products/<id>?checkout=1, which
+ * render the same pay step and carry their own Zalo link), and the
  * private portals (/internal/*, /external/*). The site has no /admin route.
  */
 export function isZaloFloatHidden(pathname: string, search = '') {
   const path = stripLocale(pathname);
   // The Business English checkout shows the VietQR and has its own "Open Zalo" action beside the message to send.
   if (path === '/business-english/checkout') return true;
-  if (path === '/story-club/reserve') return true;
+  if (path === '/story-club/reserve' || path === '/live-speaking-check' || path === '/mock-report-pass') return true;
   if (path.startsWith('/products/') && new URLSearchParams(search).get('checkout') === '1') return true;
   // The unlisted school demo request page is for schools outside Vietnam: one form, no Vietnamese chat button.
   if (path === '/schools/demo-request') return true;
