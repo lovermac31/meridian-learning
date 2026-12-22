@@ -46,6 +46,10 @@ export function samplePackHref(pathname: string, locale: Locale) {
 }
 
 export function headerCta(pathname: string, locale: Locale, copy: CtaCopy): HeaderCta {
+  if (stripLocale(pathname).replace(/\/$/, '') === '/business-english/checkout') {
+    const label = locale === 'vi' ? 'Thanh toán bằng QR' : 'Pay by QR';
+    return { kind: 'business', label, mobileLabel: label, href: '#co-3' };
+  }
   if (stripLocale(pathname).replace(/\/$/, '') === '/business-english') {
     const label = locale === 'vi' ? 'Hỏi về lớp học' : 'Ask about lessons';
     return { kind: 'business', label, mobileLabel: label, href: '#be-contact' };

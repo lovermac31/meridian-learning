@@ -106,6 +106,7 @@ const STATIC_ROUTE_SOURCES = {
   '/story-club/reserve': [component('StoryClubReservePage'), 'src/lib/storyClubReserve.ts', 'src/config/storyClubReserve.ts'],
   '/en/story-club/reserve': [component('StoryClubReservePage'), 'src/lib/storyClubReserve.ts', 'src/config/storyClubReserve.ts'],
   '/products': [component('ProductsPage'), content('products')],
+  '/business-english/checkout': [component('BusinessCheckout'), 'src/config/businessEnglish.ts', 'src/styles/business-english.css'],
   '/business-english': [component('BusinessEnglish'), 'src/styles/business-english.css', 'src/data/catalogue.json'],
   '/pricing': [component('PricingPage'), 'src/data/catalogue.json', 'src/lib/catalogue.ts'],
   '/series/compare': [component('SeriesComparisonExperience'), content('series'), 'src/lib/seriesContent.ts'],

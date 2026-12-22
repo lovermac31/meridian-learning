@@ -3,7 +3,6 @@ import { adultSamples } from '../i18n/content/adultSamples';
 import { catalogueLang, catalogueOffer, formatVnd } from '../lib/catalogue';
 import type { Locale } from '../i18n/locales';
 import { BUSINESS_FORMATS } from '../config/businessEnglish';
-import BusinessCheckout from './BusinessCheckout';
 import { BusinessDetails, BusinessTracks } from './BusinessGuide';
 
 export const stages = [
@@ -37,7 +36,7 @@ export function BusinessEnglish({locale}:{locale:Locale}){
  <h1>{t('Business English','Tiếng Anh')}<br/><em>{t('for real work.','cho công việc.')}</em></h1>
  <p className="be-lead">{t('From your first introduction to a difficult negotiation, practise the conversations you need at work with Mr. Jay.','Từ lần đầu tự giới thiệu đến một cuộc đàm phán khó, hãy luyện những tình huống bạn gặp trong công việc cùng thầy Jay.')}</p>
  <p className="be-rate">{t('Hanoi in person · Online across Vietnam','Trực tiếp ở Hà Nội · Trực tuyến toàn quốc')}<br/>{t('Private online','Cá nhân trực tuyến')} <strong>{money(base)}</strong> · {t('60 min','60 phút')}</p>
- <div className="be-actions"><a className="be-go" href="#be-rates">{t('Compare all six fees','Xem sáu mức học phí')} ↓</a><a href="#be-samples">{t('See sample pages','Xem trang mẫu')}</a><a href="#be-practice">{t('Try a lesson','Học thử')}</a></div>
+ <div className="be-actions"><a className="be-go" href={`${vi?'/vi':''}/business-english/checkout`}>{t('Book a lesson','Đặt buổi học')} →</a><a href="#be-rates">{t('Compare all six fees','Xem sáu mức học phí')}</a><a href="#be-samples">{t('See sample pages','Xem trang mẫu')}</a><a href="#be-practice">{t('Try a lesson','Học thử')}</a></div>
  </div>
  <figure><img src="/images/mr-jay-portrait.webp" alt="Nathaniel Jay Adams" width="420" height="420"/><figcaption><b>Nathaniel Jay Adams</b><span>{t('Your Business English teacher','Giáo viên tiếng Anh công việc')}</span></figcaption></figure>
  </section>
@@ -46,11 +45,11 @@ export function BusinessEnglish({locale}:{locale:Locale}){
  <h2>{t('See what you will learn to say.','Xem trước những điều bạn sẽ luyện nói.')}</h2>
  <p>{t('One example from each part of the programme. Every example starts with something to say aloud. Sample pages are in English.','Mỗi phần của chương trình có một ví dụ. Ví dụ nào cũng bắt đầu bằng một tình huống để nói thành tiếng. Trang mẫu viết bằng tiếng Anh.')}</p>
  <ul className="be-samples">{adultSamples.map((a,i)=><li key={a.id}><button type="button" onClick={()=>{setOpen(i);viewer.current?.showModal()}}>
- <img src={'/adult-samples/'+a.id+'.webp'} alt={a.alt[pick]} width="1200" height="1699" loading="lazy" draggable={false} onContextMenu={e=>e.preventDefault()}/>
+ <img src={'/adult-samples/'+a.id+'.webp?v=3'} alt={a.alt[pick]} width="1200" height="1699" loading="lazy" draggable={false} onContextMenu={e=>e.preventDefault()}/>
  <small>{a.section[pick]} · {a.level}</small><b>{a.title[pick]}</b><span>{t('Open sample','Mở trang mẫu')}</span></button></li>)}</ul>
  <dialog ref={viewer} className="be-viewer" aria-label={sample.title[pick]} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
  <form method="dialog"><b>{sample.section[pick]}</b><button>{t('Close','Đóng')} ✕</button></form>
- <img key={sample.id} src={'/adult-samples/'+sample.id+'.webp'} alt={sample.alt[pick]} width="1200" height="1699" loading="lazy" draggable={false} onContextMenu={e=>e.preventDefault()}/>
+ <img key={sample.id} src={'/adult-samples/'+sample.id+'.webp?v=3'} alt={sample.alt[pick]} width="1200" height="1699" loading="lazy" draggable={false} onContextMenu={e=>e.preventDefault()}/>
  <details><summary>{t('Read as text','Đọc dạng văn bản')}</summary><div lang="en"><p><b>{sample.title[0]} ({sample.level})</b></p><p>{sample.task}</p>
  {sample.blocks.map(b=><div key={b.heading}><h3>{b.heading}</h3><ul>{b.lines.map(x=><li key={x}>{x}</li>)}</ul></div>)}</div></details>
  </dialog></section>
@@ -64,14 +63,9 @@ export function BusinessEnglish({locale}:{locale:Locale}){
  <div aria-live="polite"><small>{t('One session','Một buổi')}</small><h3>{money(amount)} {group?t('total','cả nhóm'):''}</h3>
  {group&&<p>{t('Approx. per person','Bình quân mỗi người')} · {money(amount/count)}</p>}
  <p>{t('Four sessions','Bốn buổi')} · {money(4*amount)}</p>
- <a className="be-go" href="#be-book">{t('Book and pay','Đặt lịch và thanh toán')} ↓</a> <a href="#be-contact">{t('Ask about this format','Hỏi về hình thức này')} →</a></div></div>
+ <a className="be-buy" href={`${vi?'/vi':''}/business-english/checkout?format=${choice+1}&size=${count}`}>{t('Book and pay','Đặt lịch và thanh toán')} →</a> <a href="#be-contact">{t('Ask about this format','Hỏi về hình thức này')} →</a></div></div>
  <p className="be-note">{t('Local travel is included for agreed Hanoi locations within 20 minutes each way from the teacher’s starting point. Longer trips need a separate quote. Each person pays for their own drink. The organiser provides the room and pays any room hire. We confirm the full cost before you book.','Đã gồm chi phí di chuyển đến địa điểm đã thống nhất ở Hà Nội trong phạm vi 20 phút mỗi chiều từ nơi thầy xuất phát. Đi xa hơn cần báo giá riêng. Mỗi người tự trả tiền đồ uống. Bên tổ chức bố trí và trả phí thuê phòng nếu có. Tổng chi phí sẽ được xác nhận trước khi đặt lịch.')}</p></section>
  </div>
- <section id="be-book" aria-labelledby="be-book-title" className="mx-auto max-w-5xl scroll-mt-28 px-5 pb-12 pt-4">
- <h2 id="be-book-title">{t('Book and pay','Đặt lịch và thanh toán')}</h2>
- <p className="mt-2 max-w-2xl text-sb-ink">{t('First agree a time with Mr. Jay. Then get your own QR code for the format you chose above.','Trước tiên, hãy chốt lịch với thầy Jay. Sau đó, lấy mã QR riêng cho hình thức bạn đã chọn ở trên.')}</p>
- <BusinessCheckout key={BUSINESS_FORMATS[choice].id} locale={locale} format={BUSINESS_FORMATS[choice]} count={count}/>
- </section>
  <div className="be be-rest">
  <BusinessTracks l={l}/>
  <section id="be-practice"><p className="be-over">{t('Sample lesson  /  Choose a starting point','Học thử  /  Chọn điểm bắt đầu')}</p>

@@ -570,6 +570,18 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tiếng Anh cho công việc', path: '/business-english' }],
     } },
   },
+  '/business-english/checkout': {
+    title: 'Checkout: Business English | Jurassic English™',
+    description: 'Choose a Business English lesson, agree a time with Mr. Jay, then pay by bank QR.',
+    canonicalPath: '/business-english/checkout',
+    shouldIndex: false,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Business English', path: '/business-english' }, { name: 'Checkout', path: '/business-english/checkout' }],
+    localized: { vi: {
+      title: 'Thanh toán: Tiếng Anh cho công việc | Jurassic English™',
+      description: 'Chọn buổi học tiếng Anh công việc, thống nhất giờ với thầy Jay, rồi thanh toán bằng mã QR.',
+      breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tiếng Anh cho công việc', path: '/business-english' }, { name: 'Thanh toán', path: '/business-english/checkout' }],
+    } },
+  },
   '/pricing': {
     title: 'Prices | Jurassic English™',
     description: 'Prices for the Jurassic English speaking assessment and one-to-one lessons, in Vietnamese đồng, with a direct booking link for each.',

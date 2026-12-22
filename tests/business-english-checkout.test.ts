@@ -4,6 +4,9 @@ import test from 'node:test';
 import { BUSINESS_FORMATS } from '../src/config/businessEnglish';
 import { FAQ, PROGRESS, TERMS, TRACKS, WHO } from '../src/i18n/content/businessGuide';
 import { catalogueOffer } from '../src/lib/catalogue';
+import { paymentHref } from '../src/config/payment';
+import { resolveRouteMetadata } from '../src/lib/routeMetadata';
+import { renderRoute } from '../src/entry-server';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -46,4 +49,18 @@ test('page copy is complete in both languages and has no draft markers', () => {
   for (const { en, vi } of pairs) assert.ok(en.trim() && vi.trim() && en !== vi);
   const all = JSON.stringify(pairs) + read('src/components/BusinessEnglish.tsx') + read('src/components/BusinessCheckout.tsx');
   assert.doesNotMatch(all, /\bproposed\b|dự kiến|đề xuất\)|TBD/i);
+});
+
+test('the checkout page renders in both languages, unindexed, and the course page links to it', async () => {
+  for (const [prefix, label, waiting] of [['', 'Get my payment code', 'Issued at step 3'], ['/vi', 'Lấy mã thanh toán', 'Cấp ở bước 3']]) {
+    const html = await renderRoute(`${prefix}/business-english/checkout`);
+    assert.ok(html.includes(label) && html.includes(waiting) && html.includes('data-business-checkout="be-private-in-person"'));
+    assert.doesNotMatch(html, /be-vietqr|img\.vietqr|qr\.sepay/);
+    assert.ok((await renderRoute(`${prefix}/business-english`)).includes(`href="${prefix}/business-english/checkout?format=`));
+  }
+  assert.equal(resolveRouteMetadata('/business-english/checkout').robots, 'noindex, nofollow');
+  BUSINESS_FORMATS.forEach((format, index) => {
+    assert.equal(paymentHref(format.id, 'vi'), `/vi/business-english/checkout?format=${index + 1}`);
+    assert.equal(paymentHref(format.id, 'en'), `/business-english/checkout?format=${index + 1}`);
+  });
 });
