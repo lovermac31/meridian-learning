@@ -7,6 +7,7 @@ import { validateStoryClubReserve } from '../lib/storyClubReserve';
 import { STORY_CLUB_GROUPS, STORY_CLUB_SAMPLE_URL } from '../config/storyClubReserve';
 import { storyClubTryItContent, STORY_CLUB_TRY_IT_ZALO_HREF_RESERVE } from '../i18n/content/storyClubTryIt';
 import { StoryClubPaidRound, StoryClubRefund, StoryClubTryIt } from './StoryClubSummary';
+import { CheckoutSteps } from './CheckoutSteps';
 import { PayStep } from './PayStep';
 import { isFinalPayState, type PayState } from '../lib/payStatus';
 import { storyClubPriceAt, storyClubTierForAmount, STORY_CLUB_GRACE_MINUTES, STORY_CLUB_TIME_ZONE_LABEL } from '../config/storyClubOffer';
@@ -210,6 +211,7 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
         {confirmation ? (
           <section ref={confirmationRef} className="ielts-tool-card scroll-mt-28 rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="reserve-confirmation" data-payment-instructions>
             <h2 id="reserve-confirmation" className="text-2xl font-bold">{t.pay}</h2>
+            {contactSent ? null : <CheckoutSteps locale={locale} current={contactFormOpen || payFinal ? 3 : 2} paidLabel={t.ivePaid} />}
             {isStory && <p className="mt-2 font-semibold" data-pay-rules>{summary.beforePaying} {storyClubTryItContent[locale].refund.points[0]}</p>}
             <PayStep key={confirmation.memo} locale={locale} amount={confirmation.amount} memo={confirmation.memo} productId={productId} contactSent={contactSent} onPayState={onPayState} />
             {isStory && !payFinal && storyClubTierForAmount(confirmation.amount) ? <p className="mt-3 font-semibold" data-payment-valid-until>{locale === 'vi'
@@ -222,6 +224,7 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
         ) : (
           <section className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm" aria-live="polite" data-payment-preparing data-payment-gate>
             <h2 className="text-2xl font-bold">{t.getCodeHeading}</h2>
+            <CheckoutSteps locale={locale} current={1} paidLabel={t.ivePaid} />
             <p className="mt-2">{isStory ? t.getCodeText : t.getCodeTextProduct}</p>
             <button type="button" className="insights-button-primary mt-4 w-full max-w-md" onClick={() => void preparePayment()} disabled={preparing} aria-busy={preparing} data-get-payment-code>{preparing ? t.getCodePreparing : t.getCode}</button>
             {offerClosed ? <><p role="alert" className="mt-3 font-semibold text-red-700" data-offer-closed>{t.closed}</p><p className="mt-3"><a rel="nofollow" className="underline" href={withFirstTouch(checkoutZaloHref(productId, 'checkout', 'offer-closed'), firstTouch)}>{t.zalo}</a></p></> : null}

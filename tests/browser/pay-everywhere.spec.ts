@@ -247,6 +247,29 @@ for (const id of ['mango-l2', 'story-workbooks-l1', 'baseline']) test(`${id}: no
   expect(calls).toEqual(['prepare_payment']);
 });
 
+// Jay, 22 Dec 2026: checkout reads as three steps, and the marked step follows what the buyer has done.
+for (const locale of ['en', 'vi'] as const) for (const width of [320, 390, 1280]) test(`three checkout steps follow the buyer ${locale} ${width}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
+  await page.route('**/api/sample-pack', route => route.fulfill({ json: { ok: true, memo: 'BL-AB12CD' } }));
+  await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'baseline.png'), contentType: 'image/png' }));
+  await page.goto(paymentHref('baseline', locale));
+  await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
+  const steps = page.locator('[data-checkout-steps]');
+  const marked = steps.locator('[aria-current="step"]');
+  await expect(steps.locator('li')).toHaveCount(3);
+  await expect(marked).toContainText('1.');
+  await page.locator('[data-get-payment-code]').click();
+  await expect(page.locator('[data-payment-qr]')).toBeVisible();
+  await expect(marked).toContainText('2.');
+  const paid = page.locator('[data-open-contact-form]');
+  await expect(steps.locator('li').nth(2)).toContainText((await paid.innerText()).trim());
+  await page.screenshot({ path: resolve(shots, `steps-${locale}-${width}.png`), fullPage: false });
+  await paid.click();
+  await expect(marked).toContainText('3.');
+  await expect(page.locator('[data-reserve-form]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
 // Audit fix 4 (11 Nov 2026): a paused product's page stays, but even an old ?checkout=1 link opens no checkout.
 for (const id of PAUSED) for (const locale of ['en', 'vi'] as const) test(`${id} ${locale}: paused, waitlist instead of any checkout`, async ({ page }) => {
   let calls = 0;
