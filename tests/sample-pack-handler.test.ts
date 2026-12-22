@@ -16,7 +16,7 @@ const schema = {
 
 type MockNotion = { ids: Set<string> };
 
-async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down' | 'new'; userAgent?: string | null } = {}) {
+async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down' | 'new'; codes?: Set<string>; userAgent?: string | null } = {}) {
   const originalFetch = globalThis.fetch;
   const originalEnv = {
     token: process.env.NOTION_TOKEN,
@@ -41,12 +41,21 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
       emailCalls++;
       return new Response(JSON.stringify({ id: 'mock-email' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
+    // Read-only lookup: 'up' means the order already holds a code; `codes` keeps rows between two calls.
+    if (url.endsWith('/rpc/story_club_payment_status')) {
+      if (options.reservation === 'down') return new Response('Synthetic RPC outage', { status: 503 });
+      const { p_memo } = JSON.parse(String(init?.body)) as { p_memo: string };
+      const held = options.codes ? options.codes.has(p_memo) : options.reservation !== 'new';
+      return new Response(JSON.stringify({ status: held ? 'unpaid' : 'not_found' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
     if (url.endsWith('/rpc/create_story_club_reservation')) {
       reservationCalls++;
       if (options.reservation === 'down') return new Response('Synthetic RPC outage', { status: 503 });
       const payload = JSON.parse(String(init?.body)) as { p_submission_id: string };
       const memo = `SC-${payload.p_submission_id.replace(/-/g, '').slice(-6).toUpperCase()}`;
-      return new Response(JSON.stringify({ memo, created: options.reservation === 'new' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      const created = options.codes ? !options.codes.has(memo) : options.reservation === 'new';
+      options.codes?.add(memo);
+      return new Response(JSON.stringify({ memo, created }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     if (url.startsWith('https://api.notion.com/') && options.notion === 'hang') return new Promise<Response>(() => {});
     if (url.startsWith('https://api.notion.com/') && options.notion === 'slow') await new Promise((resolve) => setTimeout(resolve, 50));
@@ -245,7 +254,7 @@ test('Story Club reservation persistence outage fails closed before CRM/email an
   assert.equal(result.responseBody?.memo, undefined);
   assert.equal(result.writes.length, 0);
   assert.equal(result.emailCalls, 0);
-  assert.equal(result.reservationCalls, 1);
+  assert.equal(result.reservationCalls, STORY_CLUB_ENROLMENT_OPEN ? 1 : 0, 'closed: the read-only lookup fails first');
 });
 
 test('Story Club reserve rejects invalid age, group and product at the existing endpoint', async () => {
@@ -456,6 +465,21 @@ test('Story Club enrolment closed: contact details without an earlier code get n
   assert.equal(fresh.responseBody?.message, STORY_CLUB_WAITING.en.line);
   assert.equal(fresh.responseBody?.memo, undefined);
   assert.equal(fresh.writes.length, 0);
+  assert.equal(fresh.reservationCalls, 0, 'a refused request creates no reservation row');
   const holder = await submit(body, '198.51.100.183');
   assert.equal(holder.statusCode, 200, 'a parent who already holds a code can still send contact details');
+});
+
+test('Story Club enrolment closed: sending the same refused form again is still refused', { skip: STORY_CLUB_ENROLMENT_OPEN }, async () => {
+  const body = { name: 'Synthetic Parent', phone: '0900000000', product: 'story-club', submissionKey: '99999999-9999-4999-8999-999999999999', website: '' };
+  const codes = new Set<string>();
+  for (const attempt of ['first', 'second']) {
+    const result = await submit(body, '198.51.100.184', { codes, email: true });
+    assert.equal(result.statusCode, 400, attempt);
+    assert.equal(result.responseBody?.error, 'offer_closed', attempt);
+    assert.equal(result.responseBody?.memo, undefined, attempt);
+    assert.equal(result.reservationCalls, 0, attempt);
+    assert.equal(result.writes.length + result.emailCalls, 0, attempt);
+  }
+  assert.equal(codes.size, 0, 'no code exists afterwards');
 });
