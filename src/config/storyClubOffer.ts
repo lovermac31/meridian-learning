@@ -38,8 +38,8 @@ export const STORY_CLUB_NEXT_DATE_PENDING = { en: 'The next session date will be
 export const STORY_CLUB_ENROLMENT_OPEN: boolean = false;
 /** The Vietnamese is AI-written and not checked by a native speaker. */
 export const STORY_CLUB_WAITING = {
-  en: { line: 'The next dates are not set yet. Join the waiting list and we will tell you when they are. No payment is needed now.', cta: 'Join the waiting list' },
-  vi: { line: 'Lịch học tiếp theo chưa được ấn định. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch. Hiện chưa cần thanh toán.', cta: 'Đăng ký danh sách chờ' },
+  en: { line: 'The next dates are not set yet. Join the waiting list and we will tell you when they are. No payment is needed now.', next: 'When the dates are set, we will message you with the day and time. You can then decide whether to book. Joining the list is free.', cta: 'Join the waiting list' },
+  vi: { line: 'Lịch học tiếp theo chưa được ấn định. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch. Hiện chưa cần thanh toán.', next: 'Khi có lịch, chúng tôi sẽ nhắn cho bạn ngày và giờ học. Lúc đó bạn mới quyết định có đăng ký hay không. Vào danh sách chờ là miễn phí.', cta: 'Đăng ký danh sách chờ' },
 } as const;
 export const STORY_CLUB_WEEKLY_TIME = '09:00';
 /** A transfer that reaches the bank up to this long after a cut-off is still accepted at the price the QR carried (review fix 2, 12 Nov 2026). */

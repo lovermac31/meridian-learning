@@ -105,6 +105,7 @@ function StoryClubWaitingPage({ locale }: { locale: Locale }) {
         <div className="cp-main ielts-tool-content">
           <section className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm">
             <StoryClubTryIt locale={locale} id="waiting-session">{join}</StoryClubTryIt>
+            <p className="mt-4 text-sm">{waiting.next}</p>
             <p className="mt-4 text-sm" data-already-paid>{t.paid}</p>
           </section>
           <a className="block underline underline-offset-4" href={STORY_CLUB_SAMPLE_URL} data-reserve-sample>{copy[locale].sample}</a>
