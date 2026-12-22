@@ -81,6 +81,8 @@ export const Navbar = ({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Hides the floating Zalo button and the bottom price bar (zalo-float.css, index.css), which covered the language button on small phones.
+    document.documentElement.toggleAttribute('data-je-menu-open', true);
     const triggerAtOpen = triggerRef.current;
 
     const getFocusables = () =>
@@ -140,6 +142,7 @@ export const Navbar = ({
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onClickOutside);
       document.body.style.overflow = previousOverflow;
+      document.documentElement.removeAttribute('data-je-menu-open');
       // Restore focus to the hamburger trigger after drawer close.
       triggerAtOpen?.focus();
     };

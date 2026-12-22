@@ -77,12 +77,15 @@ test('films: the product page plays the film muted, on demand, above the sample,
 test('films: /products shows a Watch link to the product page, never a player; /story-club shows films 01–03', async () => {
   const { renderRoute } = await import('../src/entry-server');
   const { PRODUCTS, IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
+  const { isMovedToJurassicielts } = await import('../src/config/movedToJurassicielts');
   for (const [route, label] of [['/products', 'Watch'], ['/vi/products', 'Xem video']] as const) {
     const html = await renderRoute(route);
     assert.doesNotMatch(html, /<video\b/, `${route}: stays light`);
     const watch = [...html.matchAll(/<a href="([^"]+)"[^>]*data-watch="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
     // IELTS migration P6: the IELTS cards (and their Watch links) left /products; their films stay on the IELTS pages.
-    assert.deepEqual(watch.map((m) => m[2]).sort(), PRODUCTS.filter((p) => p.live && p.video && p.section !== IELTS_MOVED_SECTION).map((p) => p.id).sort(), route);
+    assert.deepEqual(watch.map((m) => m[2]).sort(), PRODUCTS.filter((p) => p.live && p.video && p.section !== IELTS_MOVED_SECTION && !isMovedToJurassicielts(`/products/${p.id}`)).map((p) => p.id).sort(), route);
+    // The Baseline page moved to jurassicielts.com, which has no film: a Watch link there would play nothing.
+    assert.ok(!watch.some((m) => m[2] === 'baseline'), `${route}: no Watch link for the moved Baseline page`);
     assert.ok(!watch.some((m) => PRODUCTS.find((p) => p.id === m[2])?.section === IELTS_MOVED_SECTION), `${route}: no IELTS Watch link`);
     for (const m of watch) {
       assert.equal(m[1], `${route === '/vi/products' ? '/vi' : ''}/products/${m[2]}#video`);

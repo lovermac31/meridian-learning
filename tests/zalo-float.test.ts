@@ -87,6 +87,7 @@ test('stylesheet: at most 2 KB, CSS-only motion with a static ring under reduced
   assert.match(css, /@keyframes zf-pulse/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.zf-r\{animation:none!important/);
   assert.match(css, /html\[data-je-assistant-open\] \.zf\{display:none\}/);
+  assert.match(css, /html\[data-je-menu-open\] \.zf,/, 'also hidden while the mobile menu is open');
   assert.match(css, /\.zf\{[^}]*position:fixed/);
   assert.match(readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8'), /import '\.\/styles\/zalo-float\.css'/);
 });
