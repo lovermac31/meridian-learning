@@ -47,7 +47,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'online english story club for kids',
       title: 'Online English Story Club for Kids 5–8 | Mr. Jay',
-      description: 'A small online English story group for ages 5–8: four 30-minute sessions, a task at home each week and Mr. Jay’s personal reply. 590.000₫.',
+      description: 'A small online English story group for ages 5–8: four 30-minute sessions, a task at home each week and Mr. Jay’s personal reply. 590,000₫.',
     },
     vi: {
       keyword: 'câu lạc bộ đọc truyện tiếng anh cho bé',

@@ -96,6 +96,9 @@ export function CardLink({ card, locale }: { card: ProductCard; locale: Locale }
     </p>
   );
 }
+/** Jay, 23 Dec 2026: Story Club reads 590,000₫ in English and 590.000₫ in Vietnamese. */
+const shownPrice = (id: string, price: string, locale: Locale) => (id === 'story-club' && locale === 'en' ? price.replace('.', ',') : price);
+
 /** Audit fix 7 (11 Nov 2026): how the book was made, above the price (champagne panel, navy text, crimson rule). */
 export function CreditLine({ card }: { card: ProductCard }) {
   if (!card.credit) return null;
@@ -383,7 +386,7 @@ export function SampleViewer({ card, locale, source, copy, onClose, initialPage 
         {page === last ? (
           <div className="mt-3 text-center" data-viewer-end>
             <p className="text-sm font-bold">{copy.end}</p>
-            <p className="mt-1 text-lg font-bold">{card.price} <span className="text-sm font-semibold">{card.unit}</span></p>
+            <p className="mt-1 text-lg font-bold">{shownPrice(card.id, card.price, locale)} <span className="text-sm font-semibold">{card.unit}</span></p>
             {card.paused ? <PausedNote card={card} locale={locale} /> : (
               <div className="story-cta mt-2">
                 <a className="insights-button-primary" href={href} data-viewer-order={card.id} {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}>
@@ -544,7 +547,7 @@ function AudienceHeroes({ locale, sections, sampleOpen, categoryNames, countLabe
                 <>
                   <p className="pa-title mt-2 font-bold"><a href={getLocalizedHref(productPath(lead.id), locale)} className="underline underline-offset-4" data-audience-lead={lead.id}>{lead.title}</a></p>
                   <p className="pa-text mt-1 text-sm">{lead.problem}</p>
-                  <p className="pa-price mt-2 font-extrabold" data-audience-price={lead.id}>{lead.price} <span className="text-sm font-semibold">{lead.unit}</span></p>
+                  <p className="pa-price mt-2 font-extrabold" data-audience-price={lead.id}>{shownPrice(lead.id, lead.price, locale)} <span className="text-sm font-semibold">{lead.unit}</span></p>
                   {also ? <p className="pa-also mt-1 text-sm"><a href={getLocalizedHref(productPath(also.id), locale)} className="font-bold underline underline-offset-4" data-audience-also={also.id}>{also.title} · {also.price}</a></p> : null}
                   <p className="pa-cta mt-auto pt-4"><a href={`#${lead.id}-sample`} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[#13294B] px-5 py-2 text-center text-sm font-bold no-underline" style={{ color: '#F3E8CF' }} data-audience-sample={lead.id}>{sampleOpen}</a></p>
                 </>
@@ -676,7 +679,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
           <PhonicsSample card={card} copy={phonics} compact />
         </div>
       ) : <Sample card={card} copy={sample} onOpen={() => onOpenSample(card)} compact />}
-      <p className="product-row-price" data-price={card.id}>{card.price} <span>{card.unit}</span></p>
+      <p className="product-row-price" data-price={card.id}>{shownPrice(card.id, card.price, locale)} <span>{card.unit}</span></p>
       {card.paused ? (
         <div className="product-row-actions story-cta">
           {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}

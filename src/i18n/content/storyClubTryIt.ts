@@ -72,7 +72,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
       heading: 'Refunds and cancelled sessions',
       points: [
         'Full refund on request before the first paid session, within 24 hours of paying.',
-        'If Mr. Jay cancels a session, we make it up or return a quarter of what you paid for that session.',
+        'If Mr. Jay cancels a session, you can have a replacement session or a refund of 147,500₫, the price of one session (25% of the original four-session price).',
       ],
     },
     summary: {
@@ -111,7 +111,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
       heading: 'Hoàn tiền và buổi học bị hủy',
       points: [
         'Hoàn tiền đầy đủ nếu bạn yêu cầu trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán.',
-        'Nếu thầy Jay hủy một buổi, buổi đó sẽ được học bù hoặc hoàn lại một phần tư số tiền bạn đã trả cho buổi đó.',
+        'Nếu thầy Jay hủy một buổi, bạn có thể chọn học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% giá gốc của gói 4 buổi).',
       ],
     },
     summary: {

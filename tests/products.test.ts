@@ -90,7 +90,8 @@ test('sections in order, each card with its price and exactly one CTA', async ()
           assert.equal([...card.matchAll(/data-cta=/g)].length, 0, `${route} ${id}: paused, no order CTA`);
           assert.ok(card.includes(`data-paused-waitlist="${id}"`), `${route} ${id}: waitlist note`);
         } else assert.equal([...card.matchAll(/data-cta=/g)].length, 1, `${route} ${id}: one CTA`);
-        assert.ok(card.includes(`data-price="${id}">${price}<`), `${route} ${id}: ${price}`);
+        const shownPrice = id === 'story-club' && route === EN ? '590,000₫' : price; // Jay, 23 Dec 2026
+        assert.ok(card.includes(`data-price="${id}">${shownPrice}<`), `${route} ${id}: ${shownPrice}`);
       }
     }
   }

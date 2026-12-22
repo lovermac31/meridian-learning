@@ -83,9 +83,9 @@ test('the summary states the decided facts: dates, free try-it, 4 weeks, cap 6, 
   }
   assert.match(enText, /up to 6 children/i);
   assert.match(enText, /A parent sits beside the child/);
-  assert.match(enText, /we make it up or return a quarter of what you paid/);
+  assert.match(enText, /a replacement session or a refund of 147,500₫, the price of one session \(25% of the original four-session price\)/);
   const vi = JSON.stringify(storyClubTryItContent.vi);
-  for (const needle of ['Ngày học tiếp theo sẽ được thông báo', 'sáng ngày học', 'hỏi về chỗ', '590.000₫', 'một phần tư', '24 giờ', 'không hứa trước', 'không được ghi âm', 'ngồi cạnh bé']) {
+  for (const needle of ['Ngày học tiếp theo sẽ được thông báo', 'sáng ngày học', 'hỏi về chỗ', '590.000₫', 'học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% giá gốc của gói 4 buổi)', '24 giờ', 'không hứa trước', 'không được ghi âm', 'ngồi cạnh bé']) {
     assert.ok(vi.includes(needle), `VI: ${needle}`);
   }
   assert.equal(STORY_CLUB_MAX_CHILDREN, 6);
