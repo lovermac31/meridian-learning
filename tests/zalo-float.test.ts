@@ -105,6 +105,6 @@ test('server markup: a real tracked link with an accessible name, no card and no
 test('App mounts the float once, driven by the shared hidden predicate', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.equal(app.match(/<ZaloFloat/g)?.length, 1);
-  assert.match(app, /hidden=\{isZaloFloatHidden\(routePathname, getCurrentLocation\(\)\.search\)\}/);
+  assert.match(app, /hidden=\{isZaloFloatHidden\(routePathname, hydrated \? getCurrentLocation\(\)\.search : ''\)\}/);
   assert.match(readFileSync(new URL('../src/components/BotUIChat.tsx', import.meta.url), 'utf8'), /toggleAttribute\('data-je-assistant-open', isOpen\)/);
 });
