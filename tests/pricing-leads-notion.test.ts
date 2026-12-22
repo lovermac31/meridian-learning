@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LEADS_DB_ID, buildPageBody, buildProperties, registrationSummary } from '../api/_lib/notionCrmWriter';
+import { LEADS_DB_ID, buildPageBody, buildProperties, registrationSummary, sampleLeadProperties } from '../api/_lib/notionCrmWriter';
 import type { NormalizedPricingRegistration } from '../src/lib/pricingRegistrationSchema';
 
 // Pricing registrations move from the retired "JE Leads" database (no rows since 12 Aug) to the live "Leads" database in
@@ -71,4 +71,28 @@ test('Leads: the writer reads NOTION_LEADS_DB_ID (default Leads), dedupes on the
   assert.doesNotMatch(src, /process\.env\.NOTION_JE_LEADS_DB_ID/);
   assert.match(src, /property: 'UTM \/ Raw Source', rich_text: \{ contains: `registration_id: \$\{submissionId\}` \}/);
   assert.match(src, /children:\s+buildPageBody\(registration\)/);
+});
+
+test('Leads: an institutional enquiry is labelled as one and never as a parent, once "Enquiry Type" exists', () => {
+  const withType = { ...LEADS_SCHEMA, 'Enquiry Type': 'select' };
+  const type = (buyerType: string, schema: Record<string, string> | null = withType) =>
+    (buildProperties(registration({ buyerType } as Partial<NormalizedPricingRegistration>), schema) as Record<string, any>)['Enquiry Type']?.select.name;
+  for (const buyerType of ['school_administrator', 'teacher_cpd_lead', 'institutional_partner']) {
+    assert.equal(type(buyerType), 'Institution', buyerType);
+    const props = buildProperties(registration({ buyerType } as Partial<NormalizedPricingRegistration>), withType) as Record<string, any>;
+    assert.equal(props['Parent Name'], undefined, `${buyerType} has no parent`);
+    assert.doesNotMatch(props['Next Action'].rich_text[0].text.content, /1 hour|zalo|parent/i, `${buyerType} has no parent script`);
+  }
+  assert.equal(type('parent_guardian'), 'Parent');
+  assert.equal(type('other'), 'Other');
+
+  const sample = { submissionId: 'TEST', submittedAt: '2026-12-22T00:00:00.000Z', name: 'Test', placement: 'home', locale: 'en', teacher: true } as Parameters<typeof sampleLeadProperties>[0];
+  assert.equal((sampleLeadProperties(sample, withType) as Record<string, any>)['Enquiry Type'].select.name, 'Teacher');
+  assert.equal((sampleLeadProperties({ ...sample, teacher: false }, withType) as Record<string, any>)['Enquiry Type'].select.name, 'Parent');
+
+  // Before the property exists, or when the schema could not be read, the lead is written exactly as before.
+  for (const schema of [LEADS_SCHEMA, null]) {
+    assert.equal(type('school_administrator', schema), undefined);
+    assert.equal('Enquiry Type' in sampleLeadProperties(sample, schema), false);
+  }
 });
