@@ -40,15 +40,19 @@ test('REVENUE-P1: age limits are gone from sales and booking copy', () => {
   }
 });
 
+// Jay, 22 Dec 2026: 'NO "ADULTS 18+" on any of the websites! that is an order'. Labels and AI-app 18+ lines are gone.
+test('no 18+ label and no "app is 18 and over" line on the site', () => {
+  const gone = ['Adults 18+', 'Người lớn 18+', 'for adults 18 and over', 'Under 18? Jurassic', 'người từ 18 tuổi', 'không dành cho học sinh dưới 18', 'Học sinh dưới 18 tuổi có dùng được'];
+  for (const file of ['src/i18n/content/overhaul.ts', 'src/content/seoPages.json', 'src/content/seoPagesMeta.json', 'src/components/IeltsAppEntrance.tsx', 'src/components/ProductsPage.tsx']) {
+    for (const needle of gone) assert.equal(count(read(file), needle), 0, `${file}: "${needle}"`);
+  }
+});
+
 test('REVENUE-P1: category (a) recording, consent and AI-app rule lines are kept, counted', () => {
   const pins: [string, string, number][] = [
     ['src/yl/i18n.ts', 'Sessions with learners under 18 are never recorded.', 2],
-    ['src/content/seoPages.json', 'Jurassic AI Speaking is for adults 18 and over. If you are under 18, show this page to a parent.', 1],
-    ['src/content/seoPages.json', 'Under 18? Jurassic AI Speaking is not for you', 1],
     ['src/content/seoPages.json', 'Nếu người học dưới 18 tuổi, phụ huynh hoặc người giám hộ đặt lịch và đồng ý cho con tham gia.', 1],
     ['src/content/seoPages.json', 'candidates under 18 need written parental consent', 1],
-    ['src/i18n/content/overhaul.ts', "adults: 'Adults 18+'", 1],
-    ['src/i18n/content/overhaul.ts', "adults: 'Người lớn 18+'", 1],
     ['src/components/PricingPage.tsx', 'Sessions with children are never recorded.', 1],
     ['src/components/PricingPage.tsx', 'Buổi học với trẻ em không bao giờ được ghi âm, ghi hình.', 1],
   ];
@@ -65,9 +69,9 @@ const AGE =
 test('REVENUE-P1: all-locale age scan, pinned totals per file', () => {
   const totals: [string, number][] = [
     ['public/llms.txt', 0],
-    ['src/content/seoPages.json', 18],
-    ['src/content/seoPagesMeta.json', 3],
-    ['src/i18n/content/overhaul.ts', 2],
+    ['src/content/seoPages.json', 6],
+    ['src/content/seoPagesMeta.json', 1],
+    ['src/i18n/content/overhaul.ts', 0],
     ['src/i18n/content/zhPreview.ts', 1], // the file's own header comment ("Rules: adults 18+"), not rendered
     ['src/yl/i18n.ts', 2],
     ['src/yl/i18n.vi.json', 14],

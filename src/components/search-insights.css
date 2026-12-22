@@ -129,11 +129,9 @@
 .ielts-app-entrance a.inline-flex { color: var(--color-jurassic-dark); text-decoration: none; }
 @media (min-width: 720px) { .ielts-app-entrance { grid-template-columns: 220px minmax(0, 1fr); align-items: center; } }
 .ielts-app-entrance-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
-.ielts-app-entrance-adults { background: #fff; color: #3d4a52; border: 1px solid #e6e1d6; }
 /* First-screen banner (home above the hero, /products above the segment tiles): one row, one button, no image. */
 .ielts-app-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1rem; padding: .55rem 1rem; background: var(--color-sb-forest, #1E4D3B); color: #fff; font-size: .9rem; line-height: 1.4; }
 .ielts-app-banner-text { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 0; }
-.ielts-app-banner-adults { display: inline-block; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; padding: .1rem .55rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .ielts-app-banner-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: #F26419; color: #101820; font-weight: 800; text-decoration: none; }
 .ielts-app-banner-cta:hover { background: #ffe3cf; }
 
