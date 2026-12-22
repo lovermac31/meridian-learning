@@ -3,7 +3,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { sampleLeadNotes, writeNotionSampleLead, type SampleLead } from './_lib/notionCrmWriter.js';
 import { checkRateLimit, createThrottleLogContext, getClientHash, logRateLimited } from './_lib/requestSecurity.js';
 import { logEvent } from './_lib/observability.js';
-import { createStoryClubReservation } from './_lib/supabaseWriter.js';
+import { createStoryClubReservation, hasStoryClubReservation } from './_lib/supabaseWriter.js';
 import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
 import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from '../src/config/storyClubOffer.js';
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
@@ -434,16 +434,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   let storyClubMemo: string | undefined;
+  // While enrolment is closed only a parent who already holds a code may send contact details. Looked up before the
+  // reservation call, so a refused request creates no row and sending it again is refused again.
+  if (lead.product === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN) {
+    const held = await hasStoryClubReservation(lead.submissionId);
+    if (held.ok === false) {
+      logEvent({ event: 'story_club_reservation_failed', route: '/api/sample-pack', status: 503, reason: held.reason });
+      return res.status(503).json({ ok: false, error: 'reserve_temporarily_unavailable' });
+    }
+    if (!held.exists) {
+      logEvent({ event: 'validation_failed', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), errorFields: ['offer_closed'], errorFieldCount: 1 });
+      return res.status(400).json({ ok: false, error: 'offer_closed', message: STORY_CLUB_WAITING[lead.locale].line });
+    }
+  }
   if (lead.product === 'story-club') {
     const reservation = await createStoryClubReservation(lead.submissionId, lead.group || 'flexible');
     if (!reservation.ok) {
       logEvent({ event: 'story_club_reservation_failed', route: '/api/sample-pack', status: 503, reason: reservation.reason });
       return res.status(503).json({ ok: false, error: 'reserve_temporarily_unavailable' });
-    }
-    // While enrolment is closed only a parent who already holds a code may send contact details; a new row gets no code back.
-    if (!STORY_CLUB_ENROLMENT_OPEN && reservation.reason === 'created') {
-      logEvent({ event: 'validation_failed', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), errorFields: ['offer_closed'], errorFieldCount: 1 });
-      return res.status(400).json({ ok: false, error: 'offer_closed', message: STORY_CLUB_WAITING[lead.locale].line });
     }
     storyClubMemo = reservation.memo;
   }
