@@ -23,7 +23,7 @@ export function IeltsAppEntrance({ placement, locale, variant = 'compact', conte
     // One row on the first screen (home, above the hero; /products, above the segment tiles): no image, one button.
     return (
       <div className="ielts-app-banner" lang={copyLocale} data-ielts-app-banner={placement}>
-        <p className="ielts-app-banner-text"><strong>{ieltsApp.banner}</strong><span className="ielts-app-banner-adults">{ieltsApp.adults}</span></p>
+        <p className="ielts-app-banner-text"><strong>{ieltsApp.banner}</strong></p>
         <a href={href} target="_blank" rel="noopener noreferrer" className="ielts-app-banner-cta" data-cta={`ielts-app-${placement}-banner`} onClick={track}>{ieltsApp.primary} →</a>
       </div>
     );
@@ -33,7 +33,7 @@ export function IeltsAppEntrance({ placement, locale, variant = 'compact', conte
       <section className="border-t border-sb-border bg-sb-forest px-4 py-8 text-white sm:px-6" aria-labelledby="ielts-app-heading" data-ielts-app-strip="">
         <div className="mx-auto grid max-w-7xl items-center gap-6 rounded-[1.5rem] border border-sb-border bg-white p-5 text-sb-ink shadow-warm sm:p-7 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
-            <p className="flex flex-wrap gap-2"><span className="inline-block rounded-full bg-sb-sage px-3 py-1 text-xs font-extrabold uppercase tracking-[0.1em] text-sb-sage-ink">{ieltsApp.eyebrow}</span><span className="inline-block rounded-full border border-sb-border px-3 py-1 text-xs font-extrabold uppercase tracking-[0.1em] text-sb-slate" data-ielts-app-adults="">{ieltsApp.adults}</span></p>
+            <p className="flex flex-wrap gap-2"><span className="inline-block rounded-full bg-sb-sage px-3 py-1 text-xs font-extrabold uppercase tracking-[0.1em] text-sb-sage-ink">{ieltsApp.eyebrow}</span></p>
             <h2 id="ielts-app-heading" className="mt-3 text-2xl font-extrabold leading-tight text-sb-forest sm:text-3xl">{ieltsApp.title}</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-sb-slate">{ieltsApp.body}</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -50,7 +50,7 @@ export function IeltsAppEntrance({ placement, locale, variant = 'compact', conte
     <section className="ielts-app-entrance" aria-labelledby={headingId} lang={copyLocale} dir="ltr" data-ielts-app-entrance={placement}>
       <img src="/images/w/ielts-app-screen-640.webp" alt={ieltsApp.imageAlt} width={640} height={400} loading="lazy" decoding="async" className="ielts-app-entrance-image" />
       <div className="ielts-app-entrance-body">
-        <p className="ielts-app-entrance-pills"><span className="ielts-app-entrance-pill">{ieltsApp.eyebrow}</span><span className="ielts-app-entrance-pill ielts-app-entrance-adults" data-ielts-app-adults="">{ieltsApp.adults}</span></p>
+        <p className="ielts-app-entrance-pills"><span className="ielts-app-entrance-pill">{ieltsApp.eyebrow}</span></p>
         <h2 id={headingId} className="ielts-app-entrance-title">{ieltsApp.title}</h2>
         <p className="ielts-app-entrance-text">{ieltsApp.body}</p>
         <div className="ielts-app-entrance-actions">

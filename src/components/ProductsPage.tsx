@@ -937,7 +937,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
               <div className="product-row product-row-free" data-ielts-app-card="">
                 <div className="product-row-icon"><img src="/images/w/ielts-app-screen-640.webp" alt={locale === 'vi' ? `Màn hình ứng dụng: ${IELTS_APP_CARD[locale].title}` : `App screen: ${IELTS_APP_CARD[locale].title}`} width={640} height={400} loading="lazy" decoding="async" className="product-row-image" /></div>
                 <div className="product-row-head">
-                  <p className="product-row-meta"><span className="product-row-pill">{IELTS_APP_CARD[locale].label}</span><span className="product-row-pill" data-ielts-app-adults="">{ieltsApp.adults}</span><span>{ieltsApp.eyebrow}</span></p>
+                  <p className="product-row-meta"><span className="product-row-pill">{IELTS_APP_CARD[locale].label}</span><span>{ieltsApp.eyebrow}</span></p>
                   <h3><a href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" data-cta="ielts-app-products">{IELTS_APP_CARD[locale].title}</a></h3>
                 </div>
                 <p className="product-row-text">{ieltsApp.body}</p>

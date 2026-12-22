@@ -27,7 +27,7 @@ test('country pages (all locales), insights pages and the two tools carry one en
     // Hand-checked answer pages carry their single entrance at the end of the page, tagged with the page slug.
     const answer = seoPages.find((p) => p.path === path)?.answer;
     assert.ok(html.includes(`href="${ieltsAppHref(placement, vi ? 'vi' : 'en', answer ? path.split('/').at(-1) : undefined)}" target="_blank" rel="noopener noreferrer"`), `${path}: entrance link`);
-    assert.ok(html.includes(vi ? '>Người lớn 18+<' : '>Adults 18+<'), `${path}: adults label`);
+    assert.doesNotMatch(html, /(?:Adults|Người lớn) 18\+/, `${path}: no age label (Jay, 22 Dec 2026)`);
     assert.ok(html.includes(`href="${packs}?utm_source=${placement}-ielts-app"`), `${path}: packs link`);
     assert.ok(html.includes('Practise with an AI examiner. 2 free attempts.') || html.includes('Luyện nói với giám khảo AI. 2 lượt thử miễn phí.'), `${path}: wording`);
     assert.ok(answer || html.indexOf('data-ielts-app-entrance') < html.indexOf('insights-content') || html.indexOf('data-ielts-app-entrance') < html.indexOf('ielts-tool-content'), `${path}: near the top, before the article`);
@@ -43,7 +43,7 @@ test('no entrance on kids pages or people pages; the home has no IELTS app strip
     assert.doesNotMatch(main(html), /data-ielts-app-entrance=/, `${path}: no entrance card`);
   }
   // Home ('/' lazy-loads BotUI, whose .scss cannot load under tsx): render the component. The banner sits above
-  // the hero (first screen), the strip directly under it, both with the Adults 18+ label and locale-aware utm_content.
+  // the hero (first screen), the strip directly under it with locale-aware utm_content.
   const { HomeOverhaul } = await import('../src/components/HomeOverhaul');
   const { setServerLocation } = await import('../src/lib/ssrLocation');
   const { createElement } = await import('react');
@@ -57,15 +57,15 @@ test('no entrance on kids pages or people pages; the home has no IELTS app strip
     assert.equal((html.match(/data-ielts-app-strip/g) ?? []).length, 0, `${path}: no strip on home`);
     assert.equal((html.match(/data-ielts-app-entrance=/g) ?? []).length, 0, `${path}: no compact card on home`);
   }
-  // /products: banner above the segment tiles, with the adults label. IELTS migration P6: the in-catalogue IELTS app
+  // /products: banner above the segment tiles. IELTS migration P6: the in-catalogue IELTS app
   // card left with the IELTS group; the one moved IELTS card stands in its place.
   for (const route of ['/products', '/vi/products']) {
     const html = amp(await renderRoute(route));
     assert.ok(html.indexOf('data-ielts-app-banner="products"') < html.indexOf('data-products-mini-nav'), `${route}: banner above the tiles`);
     assert.ok(!html.includes('data-ielts-app-card'), `${route}: no in-catalogue IELTS app card (IELTS moved to jurassicielts.com)`);
     assert.match(html, /<section id="ielts"[^>]*data-ielts-moved="">/, `${route}: the one moved IELTS card`);
-    // The adults label now sits only on the banner (the in-catalogue card that carried data-ielts-app-adults is gone).
-    assert.match(html, new RegExp(`data-ielts-app-banner="products">[\\s\\S]*?<span class="ielts-app-banner-adults">${route.startsWith('/vi') ? 'Người lớn 18\\+' : 'Adults 18\\+'}</span>`), `${route}: adults label`);
+    // No age label anywhere (Jay, 22 Dec 2026).
+    assert.doesNotMatch(html, /(?:Adults|Người lớn) 18\+/, `${route}: no age label`);
     assert.ok(html.includes(`href="${ieltsAppHref('products', route.startsWith('/vi') ? 'vi' : 'en')}"`), route);
   }
 });
