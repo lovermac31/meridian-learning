@@ -8,7 +8,7 @@ import { setServerLocation } from '../src/lib/ssrLocation';
 import { seoPages } from '../src/lib/seoPages';
 
 test('English and Vietnamese footers expose one crawlable IELTS door to JurassicIELTS', async () => {
-  for (const [path, label] of [['/', 'IELTS → JurassicIELTS'], ['/vi', 'IELTS → JurassicIELTS']]) {
+  for (const [path, label] of [['/', 'Preparing for IELTS? Visit JurassicIELTS.'], ['/vi', 'Đang luyện thi IELTS? Xem JurassicIELTS.']]) {
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Footer));
     // IELTS migration P10: every IELTS page lives on jurassicielts.com; the footer has one door there (tagged footer), no redirect hop and no internal redirecting link.

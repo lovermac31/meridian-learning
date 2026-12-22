@@ -4,6 +4,7 @@ import { getLocalizedHref } from '../i18n/localizedHref';
 import type { Locale } from '../i18n/locales';
 import { isInternationalMarketPath } from './seoPageMeta';
 import { NO_PAYPAL_MARKETS } from './marketCheckout';
+import { PRIVATE_LESSON_CTA, PRIVATE_LESSONS_PATH, privateLessonHref } from '../config/privateLessons';
 import { catalogueLang, catalogueOffer, offerHref, offerPrice } from './catalogue';
 
 /** Jay's order (REVENUE-P1, 22 Dec): header and mobile bar read "Baseline 690,000₫" (VI 690.000₫) in every locale. */
@@ -18,7 +19,7 @@ export const SAMPLE_PACK_ANCHOR = 'free-sample-pack';
 /** Header Baseline links carry the migration tag so JurassicIELTS can see where the visit came from. */
 const tagged = (href: string) => `${href}${href.includes('?') ? '&' : '?'}utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move`;
 
-export type HeaderCta = { kind: 'sample' | 'baseline' | 'business'; label: string; mobileLabel: string; href: string; offerId?: string };
+export type HeaderCta = { kind: 'sample' | 'baseline' | 'business' | 'lesson'; label: string; mobileLabel: string; href: string; offerId?: string };
 
 type CtaCopy = { cta: string; ctaMobile: string; ctaHref: string; sampleCta: string };
 
@@ -74,8 +75,9 @@ export function headerCta(pathname: string, locale: Locale, copy: CtaCopy): Head
     const [base, hash = ''] = offerHref(adult, lang).split('#');
     return { kind: 'baseline', label: baselineLabel(adult, lang), mobileLabel: baselineLabel(adult, lang), href: `${tagged(base)}${hash ? `#${hash}` : ''}`, offerId: adult.offer_id };
   }
-  // REVENUE-P1-20261222 (Jay via Adrian): the header button on parent pages is price-specific, from the catalogue:
-  // the family Speaking assessment, straight to its booking section. The free sample pack stays on the home page.
-  const family = catalogueOffer('baseline-family');
-  return { kind: 'baseline', label: baselineLabel(family, lang), mobileLabel: baselineLabel(family, lang), href: offerHref(family, lang), offerId: family.offer_id };
+  // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026): on every family page the button is the one-to-one lesson. It opens the
+  // lesson page; on that page itself it goes straight to payment and the calendar.
+  const lesson = catalogueOffer('lesson-single-family');
+  const onLessonPage = stripLocale(pathname).replace(/\/$/, '') === PRIVATE_LESSONS_PATH;
+  return { kind: 'lesson', ...PRIVATE_LESSON_CTA[lang], href: onLessonPage ? offerHref(lesson, lang) : privateLessonHref(lang), offerId: lesson.offer_id };
 }

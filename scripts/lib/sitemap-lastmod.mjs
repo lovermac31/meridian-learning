@@ -108,6 +108,7 @@ const STATIC_ROUTE_SOURCES = {
   '/products': [component('ProductsPage'), content('products')],
   '/business-english/checkout': [component('BusinessCheckout'), 'src/config/businessEnglish.ts', 'src/styles/business-english.css'],
   '/business-english': [component('BusinessEnglish'), 'src/styles/business-english.css', 'src/data/catalogue.json'],
+  '/private-lessons': [component('PrivateLessonsPage'), component('FamilyOptions'), 'src/config/privateLessons.ts', 'src/data/catalogue.json'],
   '/pricing': [component('PricingPage'), 'src/data/catalogue.json', 'src/lib/catalogue.ts'],
   '/series/compare': [component('SeriesComparisonExperience'), content('series'), 'src/lib/seriesContent.ts'],
   '/thinking-cycle/compare': [

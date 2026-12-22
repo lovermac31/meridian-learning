@@ -20,8 +20,8 @@
         "vi": "Đánh giá"
       },
       "detail": {
-        "en": "15–20 minutes on Google Meet · a written family plan · a parent or guardian books",
-        "vi": "15–20 phút qua Google Meet · kế hoạch bằng văn bản cho gia đình · phụ huynh hoặc người giám hộ đặt lịch"
+        "en": "15–20 minutes on Google Meet · a parent or guardian books",
+        "vi": "15–20 phút qua Google Meet · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 690000,
       "price_unit": {
@@ -30,24 +30,25 @@
       },
       "audience": "parent-managed",
       "destination": {
-        "en": "https://jurassicielts.com/ai-speaking/baseline#book",
-        "vi": "https://jurassicielts.com/ai-speaking/vi/baseline#book"
+        "en": "https://jurassicielts.com/ai-speaking/baseline?for=child#book",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/baseline?for=child#book"
       },
-      "status": "live"
+      "status": "on_hold",
+      "hold_reason": "ADR-20261223-FAMILY-SITE: families book the one-to-one lesson; the Baseline stays on JurassicIELTS.com for IELTS learners."
     },
     {
       "offer_id": "lesson-single-family",
       "name": {
-        "en": "60-minute lesson with Mr. Jay",
-        "vi": "Buổi học 60 phút với thầy Jay"
+        "en": "Private English lesson",
+        "vi": "Buổi học tiếng Anh 1 kèm 1"
       },
       "cta": {
-        "en": "Book one lesson",
-        "vi": "Đặt một buổi"
+        "en": "Book a Private English Lesson",
+        "vi": "Đặt buổi học tiếng Anh 1 kèm 1"
       },
       "detail": {
-        "en": "1-to-1 speaking coaching · a parent or guardian books",
-        "vi": "Luyện nói 1 kèm 1 · phụ huynh hoặc người giám hộ đặt lịch"
+        "en": "60 minutes, one-to-one · from age 6 · a parent or guardian books",
+        "vi": "60 phút, 1 kèm 1 · từ 6 tuổi · phụ huynh hoặc người giám hộ đặt lịch"
       },
       "price_vnd": 800000,
       "price_unit": {
@@ -56,8 +57,8 @@
       },
       "audience": "parent-managed",
       "destination": {
-        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single",
-        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single"
+        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single&for=child",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single&for=child"
       },
       "status": "live"
     },

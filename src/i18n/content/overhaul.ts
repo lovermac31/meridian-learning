@@ -35,7 +35,7 @@ export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
  * 'C' (28 Nov 2026, Jay): the free sample pack first, in line with "a sample before a price"; Try Mango (A) moves to the second button.
  * 'A' is the earlier live choice (Try Mango), 'B' the other option (Level 1 workbooks).
  */
-export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' = 'C';
+export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' | 'D' = 'D';
 /** IELTS migration P10: the one door from jurassicenglish.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
 const jiDoor = (locale: 'en' | 'vi', medium: string) =>
   `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassicenglish&utm_medium=${medium}&utm_campaign=ielts-move`;
@@ -51,8 +51,7 @@ const en = {
       // JurassicIELTS.com (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"), same tab; `aria` is its accessible name.
       // Pricing is gone: /products lists the lessons, the Baseline and Story Club.
       { key: 'reading', label: 'Kids Academy', desc: 'Reading & Story Adventures', href: '/student-academy', kind: 'route' },
-      { key: 'speaking', label: 'Speaking', desc: 'Speaking Confidence & Teen IELTS', href: '/young-learners-speaking/', kind: 'native' },
-      { key: 'ielts', label: 'IELTS', aria: 'IELTS · JurassicIELTS.com', desc: 'IELTS Writing and Speaking on JurassicIELTS.com', href: 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move', kind: 'native' },
+      { key: 'speaking', label: 'Private lessons', desc: 'One-to-one English lessons from age 6', href: '/private-lessons', kind: 'native' },
       { key: 'storyclub', label: 'Story Club', desc: 'Online story groups for children aged 5–8', href: '/story-club', kind: 'route' },
       // Products in the main menu (website assessment, 27 Oct 2026, fix 3: Jay wants easy access; supersedes footer-only).
       // `short`: the standalone link beside the header button below 768 px (Jay, 15 Nov 2026: "Short label: Products").
@@ -68,13 +67,12 @@ const en = {
   },
   footer: {
     navLabel: 'Footer',
+    ielts: { label: 'Preparing for IELTS? Visit JurassicIELTS.', href: JI_FOOTER_HREF.en },
     links: [
       { label: 'Reading & Story Adventures', href: '/student-academy' },
       { label: 'Story Club (ages 5–8)', href: '/story-club' },
-      { label: 'Speaking & Teen IELTS', href: '/young-learners-speaking/' },
-      // IELTS migration P10: one IELTS door. Every IELTS page lives on JurassicIELTS.com, a sister brand of World Wise Learning.
-      { label: 'IELTS → JurassicIELTS', aria: 'IELTS → JurassicIELTS · JurassicIELTS.com', href: JI_FOOTER_HREF.en },
-      { label: 'Live Speaking Baseline', href: '/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
+      { label: 'Private English lessons', href: '/private-lessons' },
+      // ADR-20261223-FAMILY-SITE: the one IELTS line is a separate footer line (footer.ielts), out of the main links.
       { label: 'Academic Framework', href: '/framework' },
       { label: 'Products & prices', href: '/products' },
       { label: 'Privacy', href: '/legal/privacy' },
@@ -101,9 +99,9 @@ const en = {
   },
   home: {
     hero: {
-      eyebrow: 'Story-led English, speaking confidence & IELTS · Hanoi & live online (GMT+3 to GMT+8)',
+      eyebrow: 'Story-led English, speaking confidence · Hanoi & live online (GMT+3 to GMT+8)',
       title: 'English your child can use—not just memorise.',
-      body: 'Story-led lessons that help children and teens explain ideas using details from real books, speak confidently out loud, and write clearly—plus evidence-based IELTS practice.',
+      body: 'Story-led lessons that help children and teens explain ideas using details from real books, speak confidently out loud, and write clearly.',
       primary: 'Explore Learning Paths',
       // The main button (audit fix 2, 11 Nov 2026): lead with what can be bought today, not the postponed Story Club
       // try-out. Two options under 8 words go to Jay; HOME_PRIMARY_OPTION picks the live one (one-line swap).
@@ -112,6 +110,8 @@ const en = {
         B: { label: 'See Level 1 Story Workbooks · 290,000₫', href: '/products/story-workbooks-l1?utm_source=home-hero', track: 'home_hero_workbooks_l1' },
         // Same wording as the header button; the form is further down this same page (#free-sample-pack).
         C: { label: 'Free sample pack', href: '#free-sample-pack', track: 'home_hero_sample' },
+        // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026): the one-to-one lesson leads; the free sample pack is the second button.
+        D: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-hero', track: 'home_hero_private_lesson' },
       },
       // One clear secondary button to the products (master, 27 Oct 2026: a clean path from home to /products).
       secondary: 'See all products',
@@ -135,7 +135,7 @@ const en = {
     find: {
       heading: 'Find what you need',
       tiles: [
-        { anchor: 'families', title: 'For families', promise: 'Live classes with Mr. Jay, and printables for home.', from: 'from 49.000₫', image: 'printable-pack-l1' },
+        { anchor: 'families', title: 'For families', promise: 'Live lessons, and printables for home.', from: 'from 49.000₫', image: 'printable-pack-l1' },
         // Phonics (Jay, 15 Nov 2026, D2): second, with a "New" chip while PRODUCTS_NEW_HIGHLIGHT is on.
         { anchor: 'phonics', title: 'Phonics', promise: 'Learn to read with Dane and Kate: books with audio for ages 4–7.', from: 'from 79.000₫', image: 'phonics-b1', isNew: true },
         { anchor: 'story-workbooks', title: 'Story Workbooks', promise: 'Print-ready storybook workbooks for Levels 1–5, with an answer key and a teacher guide.', from: 'from 49.000₫', image: 'story-workbooks-l1' },
@@ -165,26 +165,14 @@ const en = {
         {
           key: 'speaking',
           label: 'Path 2',
-          title: 'Speaking Confidence & Teen IELTS',
-          bestFor: 'School-age learners, grouped by stage',
-          purpose: 'Help learners who are strong on paper speak more confidently out loud, and prepare for IELTS when appropriate.',
+          title: 'Speaking Confidence',
+          bestFor: 'School-age learners, from age 6',
+          purpose: 'Help learners who are strong on paper speak more confidently out loud.',
           noteTitle: 'Child-safety note',
-          note: 'Live sessions with children are never recorded; parents receive written teacher observation notes and priority plans.',
+          note: 'Live sessions with children are never recorded.',
           worlds: [],
-          primary: { label: 'For parents: Speaking & Teen IELTS', href: '/young-learners-speaking/', kind: 'native' },
-          secondary: { label: 'Book 15–20 Min Live Baseline (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
-        },
-        {
-          key: 'ielts',
-          label: 'Path 3',
-          title: 'IELTS on JurassicIELTS',
-          bestFor: 'Learners preparing for the IELTS test',
-          purpose: 'IELTS Speaking, Writing, Reading and Listening practice, guides and 1-to-1 coaching now live on JurassicIELTS.com, a sister brand of World Wise Learning.',
-          noteTitle: 'Independent practice',
-          note: 'Practice feedback only, never an official IELTS score. Jurassic English stays focused on children and schools.',
-          worlds: [],
-          primary: { label: 'Go to JurassicIELTS', href: JI_HOME_HREF.en, kind: 'native' },
-          secondary: { label: 'Try free Speaking practice', href: 'https://app.jurassicielts.com/?utm_source=jurassicenglish&utm_medium=home&utm_campaign=ielts-move', kind: 'external' },
+          primary: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-paths', kind: 'native' },
+          secondary: { label: 'Story Club: join the waiting list', href: '/en/story-club/reserve', kind: 'native' },
         },
       ],
     },
@@ -218,9 +206,9 @@ const en = {
         'Hi, I’m Mr. Jay. Over the past decade teaching in international classrooms in Asia and here in Hanoi, I kept meeting students who could pass grammar worksheets on paper, yet froze when asked to explain an opinion out loud or write a clear paragraph from scratch.',
       expectTitle: 'What you can expect when working with me:',
       expect: [
-        { title: 'We start from your learner’s actual work.', body: 'Every placement or baseline begins with how your child (or you) actually reads, speaks or writes today.' },
+        { title: 'We start from your learner’s actual work.', body: 'Every lesson begins with how your child (or you) actually reads, speaks or writes today.' },
         { title: 'One clear priority at a time.', body: 'Instead of twenty corrections at once, each session focuses on the single highest-impact habit to practise next.' },
-        { title: 'Honest feedback and privacy-first teaching.', body: 'Band references are coaching estimates based on public descriptors, never guaranteed official exam scores—and live sessions with children are never recorded.' },
+        { title: 'Honest feedback and privacy-first teaching.', body: 'Feedback is about your child’s own work, never a promised result—and live sessions with children are never recorded.' },
       ],
     },
     pricing: {
@@ -245,27 +233,26 @@ const en = {
         },
         {
           key: 'speaking',
-          title: '2. Speaking Confidence & Teen IELTS',
-          ages: 'School-age learners',
+          title: '2. Speaking Confidence',
+          ages: 'From age 6',
           entry: [
-            { name: '15–20 min human-assessed Live Speaking Baseline (Google Meet)', price: '690.000₫ (~$27)', note: 'Written 4-criterion band estimate (fluency, vocabulary, grammar, pronunciation), overall band estimate and your #1 next lesson priority. Sessions with children are never recorded.' },
+            { name: 'Private English lesson, 60 min (Google Meet)', price: '800.000₫ (~$31)', note: 'Lessons are not recorded.' },
           ],
           ongoing: [
             { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2.900.000₫ total (~$112)', note: '' },
             { name: 'Self-Study Speaking Toolkit', price: '990.000₫ (~$39)', note: '' },
-            { name: '1-to-1 coaching, 60 min · single lesson, pay as you go', price: '800.000₫ (~$31)', note: '' },
             { name: '8-lesson package · one payment, used within 35 days · 700.000₫/lesson', price: '5.600.000₫ total (~$217)', note: '' },
           ],
-          cta: { label: 'Book Live Speaking Baseline (690.000₫)', href: '/ai-speaking/baseline' },
+          cta: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-pricing' },
         },
       ],
     },
     faq: {
       heading: 'Questions families and learners ask',
       items: [
-        { q: 'Are live sessions with children recorded?', a: 'No. Sessions with children are never recorded. Parents receive written teacher observation notes, spoken examples noted live during the lesson, and annotated writing drafts.' },
-        { q: 'Where do I find IELTS practice?', a: 'On JurassicIELTS.com, a sister brand of World Wise Learning. Jurassic English focuses on children and schools; for a human-assessed 15–20 minute Live Speaking Baseline for your child, see the Speaking page.' },
-        { q: 'Which currency do I pay in?', a: 'VietQR and online checkout are billed in Vietnamese Đồng (VND ₫). Approximate USD figures are listed for reference; families outside Vietnam can pay set US$ amounts by PayPal for the Baseline and 1-to-1 lessons.' },
+        { q: 'Are live sessions with children recorded?', a: 'No. Sessions with children are never recorded.' },
+        { q: 'Where do I find IELTS practice?', a: 'On JurassicIELTS.com, a sister brand of World Wise Learning. Jurassic English focuses on children and schools.' },
+        { q: 'Which currency do I pay in?', a: 'VietQR and online checkout are billed in Vietnamese Đồng (VND ₫). Approximate USD figures are listed for reference; families outside Vietnam can pay set US$ amounts by PayPal for 1-to-1 lessons.' },
       ],
     },
   },
@@ -278,8 +265,7 @@ const vi: OverhaulContent = {
     items: [
       // Option A, Vietnamese (master's proposal, 15 Nov 2026): needs a native read before merge.
       { key: 'reading', label: 'Học viện Thiếu nhi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy', kind: 'route' },
-      { key: 'speaking', label: 'Luyện nói', desc: 'Tự tin nói & IELTS cho teen', href: '/young-learners-speaking/', kind: 'native' },
-      { key: 'ielts', label: 'IELTS', aria: 'IELTS · JurassicIELTS.com', desc: 'IELTS Writing và Speaking trên JurassicIELTS.com', href: 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move', kind: 'native' },
+      { key: 'speaking', label: 'Học 1 kèm 1', desc: 'Buổi học tiếng Anh 1 kèm 1 từ 6 tuổi', href: '/private-lessons', kind: 'native' },
       { key: 'storyclub', label: 'Câu lạc bộ Truyện', desc: 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi', href: '/story-club', kind: 'route' },
       { key: 'products', label: 'Sách & Bảng giá', short: 'Sản phẩm', desc: '', href: '/products', kind: 'route' },
     ],
@@ -291,12 +277,11 @@ const vi: OverhaulContent = {
   },
   footer: {
     navLabel: 'Chân trang',
+    ielts: { label: 'Đang luyện thi IELTS? Xem JurassicIELTS.', href: JI_FOOTER_HREF.vi },
     links: [
       { label: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy' },
       { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
-      { label: 'Luyện nói & IELTS cho teen', href: '/young-learners-speaking/' },
-      { label: 'IELTS → JurassicIELTS', aria: 'IELTS → JurassicIELTS · JurassicIELTS.com', href: JI_FOOTER_HREF.vi },
-      { label: 'Đánh giá Nói trực tiếp', href: '/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move' },
+      { label: 'Học tiếng Anh 1 kèm 1', href: '/private-lessons' },
       { label: 'Khung học thuật', href: '/framework' },
       { label: 'Sản phẩm & bảng giá', href: '/products' },
       { label: 'Quyền riêng tư', href: '/legal/privacy' },
@@ -322,14 +307,16 @@ const vi: OverhaulContent = {
   },
   home: {
     hero: {
-      eyebrow: 'Tiếng Anh qua câu chuyện, tự tin giao tiếp & IELTS · Hà Nội & học trực tuyến (GMT+3 đến GMT+8)',
+      eyebrow: 'Tiếng Anh qua câu chuyện, tự tin giao tiếp · Hà Nội & học trực tuyến (GMT+3 đến GMT+8)',
       title: 'Tiếng Anh con dùng được—không chỉ học thuộc.',
-      body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật, tự tin nói thành lời và viết mạch lạc—cùng phần luyện IELTS dựa trên bằng chứng.',
+      body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật, tự tin nói thành lời và viết mạch lạc.',
       primary: 'Xem các lộ trình học',
       primaryOptions: {
         A: { label: 'Thử sách truyện Mango · 49.000₫', href: '/products/mango-l2?utm_source=home-hero', track: 'home_hero_mango' },
         B: { label: 'Sách truyện Level 1 · 290.000₫', href: '/products/story-workbooks-l1?utm_source=home-hero', track: 'home_hero_workbooks_l1' },
         C: { label: 'Nhận bộ mẫu miễn phí', href: '#free-sample-pack', track: 'home_hero_sample' },
+        // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026): the one-to-one lesson leads; the free sample pack is the second button.
+        D: { label: 'Đặt buổi học tiếng Anh 1 kèm 1', href: '/private-lessons?utm_source=home-hero', track: 'home_hero_private_lesson' },
       },
       secondary: 'Xem tất cả sản phẩm',
       imageAlt: 'Tranh minh hoạ truyện: Giáo sư Rex và các nhà thám hiểm nhỏ quây quanh tấm bản đồ các thế giới truyện',
@@ -349,7 +336,7 @@ const vi: OverhaulContent = {
     find: {
       heading: 'Tìm đúng thứ bạn cần',
       tiles: [
-        { anchor: 'families', title: 'Dành cho gia đình', promise: 'Lớp học trực tiếp cùng thầy Jay, và tài liệu in để học ở nhà.', from: 'từ 49.000₫', image: 'printable-pack-l1' },
+        { anchor: 'families', title: 'Dành cho gia đình', promise: 'Lớp học trực tiếp, và tài liệu in để học ở nhà.', from: 'từ 49.000₫', image: 'printable-pack-l1' },
         { anchor: 'phonics', title: 'Phonics', promise: 'Học đọc cùng Dane và Kate: sách có âm thanh cho bé 4–7 tuổi.', from: 'từ 79.000₫', image: 'phonics-b1', isNew: true },
         { anchor: 'story-workbooks', title: 'Sách truyện bài tập', promise: 'Sách truyện bài tập in sẵn cho Level 1–5, có đáp án và hướng dẫn cho giáo viên.', from: 'từ 49.000₫', image: 'story-workbooks-l1' },
         { anchor: 'teachers', title: 'Dành cho giáo viên', promise: 'Tài liệu dùng ngay cho giáo viên và gia sư.', from: 'từ 149.000₫', image: 'student-workbook-l1' },
@@ -378,26 +365,14 @@ const vi: OverhaulContent = {
         {
           key: 'speaking',
           label: 'Lộ trình 2',
-          title: 'Tự tin nói & IELTS cho teen',
-          bestFor: 'Học sinh phổ thông, chia theo giai đoạn',
-          purpose: 'Giúp các con học tốt trên giấy tự tin nói thành lời hơn, và chuẩn bị IELTS khi đến lúc phù hợp.',
+          title: 'Tự tin nói tiếng Anh',
+          bestFor: 'Học sinh phổ thông, từ 6 tuổi',
+          purpose: 'Giúp các con học tốt trên giấy tự tin nói thành lời hơn.',
           noteTitle: 'Lưu ý an toàn cho trẻ',
-          note: 'Các buổi học trực tiếp với trẻ em không bao giờ được ghi âm, ghi hình; phụ huynh nhận nhận xét quan sát bằng văn bản của giáo viên và kế hoạch ưu tiên.',
+          note: 'Các buổi học trực tiếp với trẻ em không bao giờ được ghi âm, ghi hình.',
           worlds: [],
-          primary: { label: 'Dành cho phụ huynh: Nói & IELTS cho teen', href: '/young-learners-speaking/', kind: 'native' },
-          secondary: { label: 'Đặt buổi Đánh giá trực tiếp 15–20 phút (690.000₫)', href: '/ai-speaking/baseline', kind: 'native' },
-        },
-        {
-          key: 'ielts',
-          label: 'Lộ trình 3',
-          title: 'IELTS tại JurassicIELTS',
-          bestFor: 'Người học đang chuẩn bị thi IELTS',
-          purpose: 'Luyện IELTS Speaking, Writing, Reading và Listening, bài hướng dẫn và huấn luyện 1 kèm 1 hiện ở JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning.',
-          noteTitle: 'Luyện tập độc lập',
-          note: 'Chỉ là nhận xét để luyện tập, không phải điểm IELTS chính thức. Jurassic English tập trung vào trẻ em và trường học.',
-          worlds: [],
-          primary: { label: 'Đến JurassicIELTS', href: JI_HOME_HREF.vi, kind: 'native' },
-          secondary: { label: 'Luyện Speaking miễn phí', href: 'https://app.jurassicielts.com/?utm_source=jurassicenglish&utm_medium=home&utm_campaign=ielts-move&lang=vi', kind: 'external' },
+          primary: { label: 'Đặt buổi học tiếng Anh 1 kèm 1', href: '/private-lessons?utm_source=home-paths', kind: 'native' },
+          secondary: { label: 'Story Club: đăng ký danh sách chờ', href: '/story-club/reserve', kind: 'native' },
         },
       ],
     },
@@ -431,9 +406,9 @@ const vi: OverhaulContent = {
         'Chào bạn, tôi là thầy Jay. Hơn mười năm dạy học trong các lớp học quốc tế ở châu Á và tại Hà Nội, tôi gặp rất nhiều học sinh làm tốt bài ngữ pháp trên giấy, nhưng lại lúng túng khi phải nói ra một ý kiến hoặc tự viết một đoạn văn rõ ràng.',
       expectTitle: 'Khi học cùng tôi, bạn có thể yên tâm:',
       expect: [
-        { title: 'Bắt đầu từ chính bài làm của người học.', body: 'Mỗi buổi xếp lớp hay đánh giá đều bắt đầu từ cách con (hoặc bạn) đọc, nói, viết hôm nay.' },
+        { title: 'Bắt đầu từ chính bài làm của người học.', body: 'Mỗi buổi học đều bắt đầu từ cách con (hoặc bạn) đọc, nói, viết hôm nay.' },
         { title: 'Mỗi lần một ưu tiên rõ ràng.', body: 'Thay vì hai mươi lỗi sửa cùng lúc, mỗi buổi tập trung vào một thói quen có tác động lớn nhất để luyện tiếp.' },
-        { title: 'Nhận xét thật lòng, đặt quyền riêng tư lên đầu.', body: 'Các mức band là ước tính dựa trên mô tả công khai, không bao giờ là điểm thi chính thức được bảo đảm—và các buổi học trực tiếp với trẻ em không bao giờ được ghi âm, ghi hình.' },
+        { title: 'Nhận xét thật lòng, đặt quyền riêng tư lên đầu.', body: 'Nhận xét dựa trên chính bài làm của con, không hứa hẹn kết quả—và các buổi học trực tiếp với trẻ em không bao giờ được ghi âm, ghi hình.' },
       ],
     },
     pricing: {
@@ -458,27 +433,26 @@ const vi: OverhaulContent = {
         },
         {
           key: 'speaking',
-          title: '2. Tự tin nói & IELTS cho teen',
-          ages: 'Học sinh phổ thông',
+          title: '2. Tự tin nói tiếng Anh',
+          ages: 'Từ 6 tuổi',
           entry: [
-            { name: 'Buổi Đánh giá Nói trực tiếp 15–20 phút do giáo viên chấm (Google Meet)', price: '690.000₫ (~$27)', note: 'Ước tính band theo 4 tiêu chí bằng văn bản (trôi chảy, từ vựng, ngữ pháp, phát âm), band tổng và ưu tiên số 1 cho buổi tiếp theo. Buổi học với trẻ em không bao giờ được ghi âm, ghi hình.' },
+            { name: 'Buổi học tiếng Anh 1 kèm 1, 60 phút (Google Meet)', price: '800.000₫ (~$31)', note: 'Buổi học không được ghi âm, ghi hình.' },
           ],
           ongoing: [
             { name: 'Lớp Luyện nói nhóm nhỏ (9–14 tuổi, tối đa 6 bạn, 6 tuần)', price: 'Tổng 2.900.000₫ (~$112)', note: '' },
             { name: 'Bộ công cụ tự học Nói', price: '990.000₫ (~$39)', note: '' },
-            { name: 'Học 1 kèm 1, 60 phút · buổi lẻ, trả theo buổi', price: '800.000₫ (~$31)', note: '' },
             { name: 'Gói 8 buổi · thanh toán một lần, dùng trong 35 ngày · 700.000₫/buổi', price: 'Tổng 5.600.000₫ (~$217)', note: '' },
           ],
-          cta: { label: 'Đặt buổi Đánh giá Nói (690.000₫)', href: '/ai-speaking/baseline' },
+          cta: { label: 'Đặt buổi học tiếng Anh 1 kèm 1', href: '/private-lessons?utm_source=home-pricing' },
         },
       ],
     },
     faq: {
       heading: 'Câu hỏi phụ huynh và người học thường hỏi',
       items: [
-        { q: 'Các buổi học trực tiếp với trẻ có được ghi âm không?', a: 'Không. Các buổi học với trẻ em không bao giờ được ghi âm, ghi hình. Phụ huynh nhận nhận xét quan sát bằng văn bản của giáo viên, các câu con nói được ghi lại trực tiếp trong buổi học và bản viết có chú thích.' },
-        { q: 'Tôi tìm phần luyện IELTS ở đâu?', a: 'Tại JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning. Jurassic English tập trung vào trẻ em và trường học; nếu cần buổi Đánh giá Nói trực tiếp 15–20 phút do giáo viên đánh giá cho con, hãy xem trang Luyện nói.' },
-        { q: 'Tôi thanh toán bằng loại tiền nào?', a: 'VietQR và thanh toán trực tuyến tính bằng Việt Nam Đồng (VND ₫). Giá USD chỉ để tham khảo; gia đình ở nước ngoài có thể trả các khoản USD cố định qua PayPal cho buổi Đánh giá và các buổi 1 kèm 1.' },
+        { q: 'Các buổi học trực tiếp với trẻ có được ghi âm không?', a: 'Không. Các buổi học với trẻ em không bao giờ được ghi âm, ghi hình.' },
+        { q: 'Tôi tìm phần luyện IELTS ở đâu?', a: 'Tại JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning. Jurassic English tập trung vào trẻ em và trường học.' },
+        { q: 'Tôi thanh toán bằng loại tiền nào?', a: 'VietQR và thanh toán trực tuyến tính bằng Việt Nam Đồng (VND ₫). Giá USD chỉ để tham khảo; gia đình ở nước ngoài có thể trả các khoản USD cố định qua PayPal cho các buổi 1 kèm 1.' },
       ],
     },
   },

@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/locales';
-import { catalogueLang, liveOffers, offerCta, offerData, offerHref, offerPrice, STARTING_AT, PARENT_PATH } from '../lib/catalogue';
+import { catalogueLang, liveOffers, offerCta, offerData, offerHref, offerPrice, STARTING_AT } from '../lib/catalogue';
+import { privateLessonHref } from '../config/privateLessons';
 import { PRICING_GROUPS } from './PricingMenu';
 
 // REVENUE-P1-20261222 (Jay via Adrian): /pricing and /vi/pricing list only the live offers in src/data/catalogue.json,
@@ -11,14 +12,14 @@ const COPY = {
     title: 'Prices',
     lead: 'Every price in Vietnamese đồng, shown before you book. Each button goes straight to its booking page. You can see every price without signing in or sending an enquiry.',
     parentNote: 'A parent or guardian books for their child. Sessions with children are never recorded.',
-    parentPath: 'More for parents: young learners speaking',
+    parentPath: 'Private English lessons for your child',
   },
   vi: {
     eyebrow: 'Bảng giá',
     title: 'Bảng giá',
     lead: 'Mọi mức giá tính bằng đồng Việt Nam, hiển thị trước khi bạn đặt lịch. Mỗi nút dẫn thẳng đến trang đặt lịch. Bạn xem được mọi mức giá mà không cần đăng nhập hay gửi yêu cầu.',
     parentNote: 'Phụ huynh hoặc người giám hộ đặt lịch cho con. Buổi học với trẻ em không bao giờ được ghi âm, ghi hình.',
-    parentPath: 'Thêm cho phụ huynh: luyện nói cho trẻ',
+    parentPath: 'Học tiếng Anh 1 kèm 1 cho con',
   },
 } as const;
 
@@ -61,7 +62,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
               </ul>
               {audience === 'parent-managed' ? (
                 <p className="mt-4 text-sm">
-                  <a href={PARENT_PATH[lang]} data-parent-path="" data-lang={lang} className="font-bold text-sb-forest underline underline-offset-4">{c.parentPath}</a>
+                  <a href={privateLessonHref(lang)} data-parent-path="" data-lang={lang} className="font-bold text-sb-forest underline underline-offset-4">{c.parentPath}</a>
                 </p>
               ) : null}
             </section>

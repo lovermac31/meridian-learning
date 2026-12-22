@@ -35,7 +35,6 @@ import { PAUSED_COPY, PRODUCT_FORMER_IDS, pausedWaitlistHref } from '../i18n/con
 import { FAQ_QUESTIONS, productPath } from '../i18n/content/productSeo';
 import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT as PHONICS_NEW } from '../i18n/content/overhaul';
 import { ieltsAppHref } from '../lib/ieltsApp';
-import { IeltsAppEntrance } from './IeltsAppEntrance';
 import { PRODUCT_VIDEO_ANCHOR, VIDEO_COPY } from '../i18n/content/productVideos';
 import { isMovedToJurassicielts } from '../config/movedToJurassicielts';
 import { ORDER_CODE_COPY, PAYPAL_CARD_COPY, REGIONAL_COPY, orderCode, productPaypalHref, productUsd, readVisitorSource, zaloHref } from '../lib/productsSource';
@@ -576,13 +575,13 @@ const IELTS_APP_CARD: Record<Locale, { label: string; title: string }> = {
  * first IELTS card). No sales data is in the repo, so the order is the site's own: home tile, then catalogue order.
  */
 // IELTS migration P6: the IELTS Speaking Ladder moved to jurassicielts.com, so it is no longer featured here.
-export const FEATURED_PRODUCTS = ['story-club', 'baseline', 'one-to-one', 'printable-pack', 'parent-pack-l1'] as const;
+export const FEATURED_PRODUCTS = ['one-to-one', 'mango-l2', 'story-club', 'printable-pack', 'parent-pack-l1'] as const;
 const HUB_COPY: Record<Locale, { trustLabel: string; trust: TrustItem[]; showing: (shown: number, total: number) => string; showAll: (total: number) => string; faq: string }> = {
   en: {
     trustLabel: 'What to expect',
     trust: [
       { icon: Users, title: 'Small groups', body: 'Story Club: up to 6 children a group.' },
-      { icon: Video, title: 'Live on Google Meet', body: 'Story Club, the Baseline and 1-to-1 lessons with Mr. Jay.' },
+      { icon: Video, title: 'Live on Google Meet', body: 'Story Club and private English lessons.' },
       { icon: Eye, title: 'See a sample', body: 'See exactly what you get before you pay.' },
       { icon: QrCode, title: 'Pay by VietQR', body: 'Nothing is charged until you accept a written order summary.' },
     ],
@@ -594,7 +593,7 @@ const HUB_COPY: Record<Locale, { trustLabel: string; trust: TrustItem[]; showing
     trustLabel: 'Bạn có thể yên tâm',
     trust: [
       { icon: Users, title: 'Nhóm nhỏ', body: 'Câu lạc bộ Truyện: tối đa 6 bé một nhóm.' },
-      { icon: Video, title: 'Học trực tiếp qua Google Meet', body: 'Câu lạc bộ Truyện, buổi Đánh giá và học 1 kèm 1 đều cùng thầy Jay.' },
+      { icon: Video, title: 'Học trực tiếp qua Google Meet', body: 'Câu lạc bộ Truyện và buổi học tiếng Anh 1 kèm 1.' },
       { icon: Eye, title: 'Xem mẫu', body: 'Xem đúng những gì bạn nhận được trước khi thanh toán.' },
       { icon: QrCode, title: 'Thanh toán qua VietQR', body: 'Không thu tiền cho đến khi bạn đồng ý bản tóm tắt đơn hàng bằng văn bản.' },
     ],
@@ -805,8 +804,6 @@ export function ProductsPage({ locale }: { locale: Locale }) {
         </div>
       </header>
       <AudienceHeroes locale={locale} sections={c.sections} sampleOpen={c.sample.open} categoryNames={categoryCopy.names} countLabel={categoryCopy.count} />
-      {/* IELTS app, one row at the top of the catalogue (coverage audit, 2 Nov 2026: the card below sat 31,500 px down). */}
-      <IeltsAppEntrance placement="products" locale={locale} variant="banner" />
       {/* Holiday sets, 28 Nov to 6 Dec 2026: rendered only after load and only while the window is open (no price here). */}
       <HolidaySetsBand locale={locale} />
       <nav aria-label={categoryCopy.label} className="products-overview" data-products-mini-nav="">

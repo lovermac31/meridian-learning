@@ -45,7 +45,7 @@ for (const locale of ['en', 'vi'] as const) {
     assert.ok(workbookTile.includes(`7 ${locale === 'vi' ? 'sản phẩm' : 'products'}`) && workbookTile.includes('49.000₫'), 'workbooks tile: 7 products from 49.000₫');
     assert.equal(FEATURED_PRODUCTS.length, 5, 'five featured: the IELTS Speaking Ladder left with the IELTS cards');
     assert.ok(!(FEATURED_PRODUCTS as readonly string[]).includes('ielts-speaking-ladder'), 'the IELTS Speaking Ladder is not featured');
-    assert.deepEqual(FEATURED_PRODUCTS.slice(0, 3), ['story-club', 'baseline', 'one-to-one'], 'the three live services lead');
+    assert.deepEqual(FEATURED_PRODUCTS.slice(0, 3), ['one-to-one', 'mango-l2', 'story-club'], 'one-to-one lessons lead (ADR-20261223-FAMILY-SITE); the Baseline is for IELTS learners');
     for (const id of FEATURED_PRODUCTS) assert.ok(PRODUCTS.find((p) => p.id === id)?.live, `${id} is a live product`);
     assert.ok(html.includes(`data-products-count="${total}"`), 'the count line shows every product by default');
     assert.ok(html.includes(locale === 'vi' ? `Hiển thị tất cả ${total} sản phẩm` : `Showing all ${total} products`));

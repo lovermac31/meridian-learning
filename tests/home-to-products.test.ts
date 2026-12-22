@@ -30,7 +30,11 @@ test('home: one main and one secondary hero button, tagged home-hero, and "See a
     const main = content.primaryOptions[HOME_PRIMARY_OPTION];
     // An in-page anchor (the free sample pack) keeps its own href; product links get the locale prefix.
     assert.match(hero, link(main.href.startsWith('#') ? main.href : `${prefix}${main.href}`, main.label), `${path}: main button`);
-    if (HOME_PRIMARY_OPTION === 'C') {
+    if (HOME_PRIMARY_OPTION === 'D') {
+      // ADR-20261223-FAMILY-SITE: the private lesson leads, the free sample pack is second.
+      assert.match(hero, link(content.primaryOptions.C.href, content.primaryOptions.C.label), `${path}: free sample as the second button`);
+      assert.match(html, /data-home-top-all-products/, `${path}: See all products stays one tap away`);
+    } else if (HOME_PRIMARY_OPTION === 'C') {
       // Sample pack first: Try Mango takes the second place, and "See all products" stays in the row above the hero.
       assert.match(hero, link(`${prefix}${content.primaryOptions.A.href}`, content.primaryOptions.A.label), `${path}: Try Mango as the second button`);
       assert.match(html, new RegExp(`<a href="${prefix}/products\\?utm_source=home-top"[^>]*data-home-top-all-products[^>]*>${seeAllLabel}`), `${path}: See all products stays one tap away`);
