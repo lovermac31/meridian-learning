@@ -107,7 +107,7 @@ export const FrameworkFoundations = ({
                 <h4 className="text-lg font-bold text-jurassic-dark leading-snug mb-3">
                   {pillar.title}
                 </h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{pillar.description}</p>
+                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{pillar.description}</p>
               </motion.div>
             ))}
           </div>

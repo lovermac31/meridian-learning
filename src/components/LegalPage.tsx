@@ -16,7 +16,7 @@ const BlockRenderer = ({ block, label }: { block: ContentBlock; label: string })
   switch (block.type) {
     case 'paragraph':
       return (
-        <p className="text-[15px] leading-[1.75] text-gray-700 mb-4 last:mb-0">
+        <p className="max-w-[68ch] text-base leading-[1.75] text-gray-700 mb-4 last:mb-0">
           {block.text}
         </p>
       );
@@ -27,7 +27,7 @@ const BlockRenderer = ({ block, label }: { block: ContentBlock; label: string })
           {block.items.map((item, i) => (
             <li
               key={i}
-              className="text-[15px] leading-[1.7] text-gray-700 list-disc marker:text-jurassic-accent/60"
+              className="max-w-[66ch] text-base leading-[1.7] text-gray-700 list-disc marker:text-jurassic-accent/60"
             >
               {item}
             </li>
@@ -135,7 +135,7 @@ export const LegalPage = ({ onBack }: LegalPageProps) => {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-3">
             {doc.callout.label}
           </p>
-          <p className="text-[15px] text-gray-700 leading-relaxed">
+          <p className="max-w-[68ch] text-base text-gray-700 leading-relaxed">
             {doc.callout.body}
           </p>
         </div>

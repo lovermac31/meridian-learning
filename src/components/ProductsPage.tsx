@@ -454,8 +454,8 @@ export function PayPalOption({ card, locale, source, compact = false }: { card: 
       >
         {copy.pay(productUsd(card.price, card.id, chosen))}
       </a>
-      {range ? <p className="mt-1 text-xs" data-regional-note={card.id}>{regionalCopy.note.replace('%LOW%', String(range.low)).replace('%HIGH%', String(range.high))}</p> : null}
-      <p className="mt-1 text-xs">{copy.note}</p>
+      {range ? <p className="mt-1 text-sm" data-regional-note={card.id}>{regionalCopy.note.replace('%LOW%', String(range.low)).replace('%HIGH%', String(range.high))}</p> : null}
+      <p className="mt-1 text-sm">{copy.note}</p>
     </div>
   );
 }
@@ -486,7 +486,7 @@ export function LemonSqueezyOption({ card, locale, source, touch, compact = fals
   return (
     <div className="mt-3 rounded-xl border border-sb-border p-3" data-lemonsqueezy={card.id}>
       {link}
-      <p className="mt-1 text-xs">{copy.note}</p>
+      <p className="mt-1 text-sm">{copy.note}</p>
     </div>
   );
 }
