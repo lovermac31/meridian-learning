@@ -102,7 +102,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           </nav>
         </details>
 
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-sb-slate">
+        <p className="mt-8 max-w-[68ch] text-base leading-relaxed text-sb-slate">
           {footer.institutionalLead}{' '}
           <WorldWiseLink className="font-bold text-sb-forest underline underline-offset-4 hover:text-sb-amber-deep">
             {footer.institutionalName}
@@ -111,17 +111,17 @@ export const Footer = ({ onNavigate }: FooterProps) => {
         </p>
         <p className="mt-2 text-sm"><a className="font-semibold text-sb-forest underline underline-offset-4" href="https://worldwiselearning.app">World Wise Learning</a></p>
 
-        <p className="mt-4 max-w-4xl border-t border-sb-border pt-4 text-xs leading-relaxed text-sb-slate">
+        <p className="mt-4 max-w-[68ch] border-t border-sb-border pt-4 text-sm leading-relaxed text-sb-slate">
           {footer.notice}
         </p>
         {anyLemonSqueezy() ? <p className="mt-2 text-xs text-sb-slate" data-lemonsqueezy-footer="">{LEMONSQUEEZY_COPY[locale === 'vi' ? 'vi' : 'en'].footer}</p> : null}
-        <p className="mt-3 text-xs text-sb-slate">
+        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-sb-slate">
           {footer.legalLabel}{' '}
           <a href="mailto:info@jurassicenglish.com" className="font-semibold text-sb-forest underline underline-offset-4">
             info@jurassicenglish.com
           </a>
         </p>
-        <p className="mt-3 text-xs text-sb-slate">
+        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-sb-slate">
           <LinkifyWorldWise text={getUiString(locale, 'footer.copyright')} />{' '}
           <LinkifyWorldWise text={getUiString(locale, 'footer.trademark')} />
         </p>

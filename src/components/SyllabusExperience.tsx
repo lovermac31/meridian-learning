@@ -148,7 +148,7 @@ export const SyllabusExperience = ({
                   <p className="text-xs text-gray-600 font-semibold uppercase tracking-wide mb-2">
                     {text.author}
                   </p>
-                  <p className="text-sm text-gray-600 leading-relaxed">{text.theme}</p>
+                  <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{text.theme}</p>
                 </div>
               </div>
             ))}
@@ -156,7 +156,7 @@ export const SyllabusExperience = ({
 
           {syllabus.coreTextNote && (
             <div className="rounded-2xl border border-jurassic-soft/60 bg-jurassic-soft/15 px-6 py-4">
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">
                 <span className="font-semibold text-jurassic-dark">{pageContent.coreTexts.additionalTextsLabel} </span>
                 {syllabus.coreTextNote}
               </p>
@@ -194,7 +194,7 @@ export const SyllabusExperience = ({
                   {term.focusPoints.map((point, j) => (
                     <li key={j} className="flex items-start gap-3">
                       <ChevronRight className="w-4 h-4 text-jurassic-accent shrink-0 mt-0.5" />
-                      <p className="text-sm text-gray-700 leading-relaxed">{point}</p>
+                      <p className="max-w-[68ch] text-base text-gray-700 leading-relaxed">{point}</p>
                     </li>
                   ))}
                 </ul>
@@ -230,7 +230,7 @@ export const SyllabusExperience = ({
                         {method.frequency}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-600 leading-relaxed">{method.detail}</p>
+                    <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{method.detail}</p>
                   </div>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export const SyllabusExperience = ({
                   {syllabus.homeSupportTips.map((tip, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <ChevronRight className="w-4 h-4 text-jurassic-accent shrink-0 mt-0.5" />
-                      <p className="text-sm text-gray-700 leading-relaxed">{tip}</p>
+                      <p className="max-w-[68ch] text-base text-gray-700 leading-relaxed">{tip}</p>
                     </li>
                   ))}
                 </ul>
