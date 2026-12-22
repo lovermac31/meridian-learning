@@ -38,7 +38,7 @@ export function BusinessEnglish({locale}:{locale:Locale}){
  <p className="be-rate">{t('Hanoi in person · Online across Vietnam','Trực tiếp ở Hà Nội · Trực tuyến toàn quốc')}<br/>{t('Private online','Cá nhân trực tuyến')} <strong>{money(base)}</strong> · {t('60 min','60 phút')}</p>
  <div className="be-actions"><a className="be-go" href={`${vi?'/vi':''}/business-english/checkout`}>{t('Book a lesson','Đặt buổi học')} →</a><a href="#be-rates">{t('Compare all six fees','Xem sáu mức học phí')}</a><a href="#be-samples">{t('See sample pages','Xem trang mẫu')}</a><a href="#be-practice">{t('Try a lesson','Học thử')}</a></div>
  </div>
- <figure><img src="/images/mr-jay-portrait.webp" alt="Nathaniel Jay Adams" width="420" height="420"/><figcaption><b>Nathaniel Jay Adams</b><span>{t('Your Business English teacher','Giáo viên tiếng Anh công việc')}</span></figcaption></figure>
+ <figure><img src="/images/mr-jay-portrait.webp" alt="Nathaniel Jay Adams" width="420" height="420" loading="lazy"/><figcaption><b>Nathaniel Jay Adams</b><span>{t('Your Business English teacher','Giáo viên tiếng Anh công việc')}</span></figcaption></figure>
  </section>
  <section id="be-samples">
  <p className="be-over">{t('Sample pages  /  Speaking first','Trang mẫu  /  Ưu tiên luyện nói')}</p>

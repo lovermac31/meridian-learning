@@ -64,3 +64,9 @@ test('the checkout page renders in both languages, unindexed, and the course pag
     assert.equal(paymentHref(format.id, 'en'), `/business-english/checkout?format=${index + 1}`);
   });
 });
+
+test('the page refuses a payment code whose amount is missing or differs from the price shown', () => {
+  const source = readFileSync(new URL('../src/components/BusinessCheckout.tsx', import.meta.url), 'utf8');
+  assert.match(source, /if \(body\.amount !== format\.amountVnd\) throw new Error\('bad_amount'\)/);
+  assert.doesNotMatch(source, /body\.amount\s*:\s*format\.amountVnd/);
+});

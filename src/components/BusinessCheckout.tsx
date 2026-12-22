@@ -51,7 +51,9 @@ function BusinessPayment({ locale, format, onIssued }: { locale: Locale; format:
       const body = (await response.json()) as { memo?: unknown; amount?: unknown };
       const memo = typeof body.memo === 'string' ? body.memo : '';
       if (!new RegExp(`^${format.prefix}-[A-Z0-9]{6}$`).test(memo)) throw new Error('bad_memo');
-      const amount = typeof body.amount === 'number' && Number.isSafeInteger(body.amount) && body.amount > 0 ? body.amount : format.amountVnd;
+      // No code and QR unless the server's amount is exactly the price shown on this page.
+      if (body.amount !== format.amountVnd) throw new Error('bad_amount');
+      const amount = format.amountVnd;
       if (!live.current) return;
       setConfirmation({ memo, amount });
       onIssued(memo, amount);
@@ -150,9 +152,9 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
       </section>
 
       <aside className="co-ticket" aria-labelledby="co-ticket-title">
-        <div className="co-teacher"><img src="/images/mr-jay-portrait.webp" alt="" width="960" height="960" />
+        <div className="co-teacher"><img src="/images/mr-jay-portrait.webp" alt="" width="960" height="960" loading="lazy" />
           <p><b>Nathaniel Jay Adams</b>{t('Your Business English teacher', 'Giáo viên tiếng Anh công việc')}</p>
-          <img className="co-shield" src="/adult-samples/shield.webp" alt="Jurassic English" width="256" height="256" /></div>
+          <img className="co-shield" src="/adult-samples/shield.webp" alt="Jurassic English" width="256" height="256" loading="lazy" /></div>
         <div className="co-booking" key={choice}>
           <h2 id="co-ticket-title">{family}<span>{mode}</span></h2>
           <p>{format.detail[l]}</p>
