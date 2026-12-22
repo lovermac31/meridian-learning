@@ -124,6 +124,30 @@ async function fetchDatabaseSchema(
 
 // ─── Property builder ─────────────────────────────────────────────────────────
 
+/**
+ * Who is asking, for the new-lead alert: the alert is sent from the "Leads" row, so it can only name an institution if
+ * the row says so. A school, CPD lead or partner on the Plans & Pricing form is an institution, never a parent.
+ */
+export type EnquiryType = 'Institution' | 'Teacher' | 'Parent' | 'Other';
+
+export function registrationEnquiryType(buyerType: string): EnquiryType {
+  switch (normaliseBuyerType(buyerType)) {
+    case 'school_admin':
+    case 'teacher_cpd_lead':
+    case 'institutional_partner':
+      return 'Institution';
+    case 'parent_guardian':
+      return 'Parent';
+    default:
+      return 'Other';
+  }
+}
+
+/** Written only when the schema was read and has the property: an unknown property would make Notion refuse the lead. */
+function enquiryTypeProperty(schema: NotionDatabaseSchema | null, type: EnquiryType): Record<string, unknown> {
+  return schema?.['Enquiry Type'] === 'select' ? { 'Enquiry Type': { select: { name: type } } } : {};
+}
+
 /** One line per registration field, in the intake email's order: what "Leads" has no property for. */
 export function registrationSummary(r: NormalizedPricingRegistration): string {
   const ctx = crmMap(normaliseBuyerType(r.buyerType), normaliseMAOI(r.interestArea));
@@ -164,6 +188,7 @@ export function buildProperties(
   const has = (name: string, ...types: string[]) => !schema || types.includes(schema[name]);
   const props: Record<string, unknown> = {
     'Lead Name': { title: rt(r.organizationName ? `${r.fullName} · ${r.organizationName}` : r.fullName) },
+    ...enquiryTypeProperty(schema, registrationEnquiryType(r.buyerType)),
   };
   if (r.workEmail && has('Email', 'email')) props['Email'] = { email: r.workEmail };
   if (r.phoneWhatsapp && has('Contact (Zalo / Phone)', 'phone_number')) props['Contact (Zalo / Phone)'] = { phone_number: r.phoneWhatsapp };
@@ -388,6 +413,7 @@ export function sampleLeadProperties(l: SampleLead, schema: NotionDatabaseSchema
   const has = (name: string, type: string) => !schema || schema[name] === type;
   const props: Record<string, unknown> = {
     'Lead Name': { title: rt(l.name || (l.teacher ? 'Sample pack request (teacher)' : 'Sample pack request')) },
+    ...enquiryTypeProperty(schema, l.teacher ? 'Teacher' : 'Parent'),
   };
   if (l.email && has('Email', 'email')) props['Email'] = { email: l.email };
   if (l.zalo && has('Contact (Zalo / Phone)', 'phone_number')) props['Contact (Zalo / Phone)'] = { phone_number: l.zalo };
