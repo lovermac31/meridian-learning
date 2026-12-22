@@ -409,7 +409,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       paymentAmount: amount,
       source: 'prepare_payment',
     };
-    void safeNotion(lead);
+    // Wait for the save (NOTION_TIMEOUT_MS at most): work left running after the response can be stopped by the host.
+    // A failed save never costs the customer the payment code; it is logged with the order reference only.
+    const saved = await safeNotion(lead);
+    if (!saved.ok) {
+      logEvent({ event: 'notion_write_failed', route: '/api/sample-pack', reason: `payment_lead_${saved.reason}`, submissionId });
+    }
 
     return res.status(200).json({ ok: true, submissionId, memo, amount });
   }

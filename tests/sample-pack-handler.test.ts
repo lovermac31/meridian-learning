@@ -15,7 +15,7 @@ const schema = {
 
 type MockNotion = { ids: Set<string> };
 
-async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down'; userAgent?: string | null } = {}) {
+async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down'; userAgent?: string | null } = {}) {
   const originalFetch = globalThis.fetch;
   const originalEnv = {
     token: process.env.NOTION_TOKEN,
@@ -47,6 +47,8 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
       const memo = `SC-${payload.p_submission_id.replace(/-/g, '').slice(-6).toUpperCase()}`;
       return new Response(JSON.stringify({ memo, created: reservationCalls === 1 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
+    if (url.startsWith('https://api.notion.com/') && options.notion === 'hang') return new Promise<Response>(() => {});
+    if (url.startsWith('https://api.notion.com/') && options.notion === 'slow') await new Promise((resolve) => setTimeout(resolve, 50));
     if (url.includes('/databases/') && url.endsWith('/query')) {
       if (options.notion === 'down') return new Response('Synthetic Notion outage', { status: 503 });
       const payload = JSON.parse(String(init?.body)) as { filter?: { property?: string; rich_text?: { contains?: string } } };
@@ -365,8 +367,6 @@ test('prepare_payment for other products still returns no discounted amount chan
 const SC_KEY = '88888888-8888-4888-8888-88888888888';
 
 test('bot guard: a Story Club payment code is refused for scripts and instant clicks, and no reservation row or Notion lead is made', async () => {
-  // Earlier tests leave an unawaited Notion write (api/sample-pack.ts `void safeNotion`) that lands on the next mock; let it finish first.
-  await new Promise((resolve) => setTimeout(resolve, 100));
   const cases: Array<[string, Record<string, unknown>, { userAgent?: string | null }]> = [
     ['no User-Agent', {}, { userAgent: null }],
     ['curl', {}, { userAgent: 'curl/8.4.0' }],
@@ -410,3 +410,32 @@ test('bot guard: storyClubCodeRefusal is pure and names the reason', async () =>
   assert.equal(storyClubCodeRefusal({ ...ok, product: 'baseline', startedAt: '' }, {}, 'POST', now), null);
   assert.equal(storyClubCodeRefusal({ ...ok, intent: 'contact' }, {}, 'POST', now), null);
 });
+
+// The order lead is the only record of who is about to pay. It used to be written without waiting, so the server could
+// stop before the write finished and the order was lost without a trace.
+const LEAD_KEY = '99999999-9999-4999-8999-99999999999';
+
+test('prepare_payment waits for the order lead to be saved before it answers', async () => {
+  const result = await submit({ intent: 'prepare_payment', product: 'baseline', submissionKey: `${LEAD_KEY}1`, website: '' }, '198.51.100.241', { notion: 'slow' });
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.writes.length, 1, 'the lead is stored by the time the customer gets the code');
+  assert.doesNotMatch(result.logs.join('\n'), /payment_lead_/);
+});
+
+for (const [n, notion, reason] of [[2, 'down', 'payment_lead_'], [3, 'hang', 'payment_lead_timeout']] as const) {
+  test(`prepare_payment still gives the code when the lead save fails (${notion}), and logs it without personal data`, async () => {
+    const started = Date.now();
+    const result = await submit({ intent: 'prepare_payment', product: 'baseline', submissionKey: `${LEAD_KEY}${n}`, website: '', name: 'Synthetic Person', phone: '0396085076' }, `198.51.100.24${n}`, { notion });
+    assert.equal(result.statusCode, 200);
+    assert.equal(result.responseBody?.amount, 690000);
+    assert.ok(result.responseBody?.memo);
+    assert.equal(result.writes.length, 0);
+    assert.ok(Date.now() - started < 6_000, 'the wait stays within the existing 4-second limit');
+    const failures = result.logs.filter((line) => line.includes(reason));
+    assert.equal(failures.length, 1);
+    assert.match(failures[0], /notion_write_failed/);
+    assert.match(failures[0], new RegExp(`${LEAD_KEY}${n}`), 'the order reference is there to follow up');
+    assert.doesNotMatch(result.logs.join('\n'), /Synthetic Person|396085076|unit-test-token/);
+    assert.ok(!result.logs.join('\n').includes(String(result.responseBody?.memo)), 'the transfer code is not logged');
+  });
+}
