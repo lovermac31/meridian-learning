@@ -559,6 +559,17 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   // Pricing (REVENUE-P1-20261222): live catalogue offers only, EN and VI; prices are public without registration.
+  '/business-english': {
+    title: 'Business English for adults | Jurassic English™',
+    description: 'Practise professional English with Mr. Jay, from first introductions to negotiations. Explore six sample tasks and online one-to-one lessons.',
+    canonicalPath: '/business-english',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Business English', path: '/business-english' }],
+    localized: { vi: {
+      title: 'Tiếng Anh cho công việc | Jurassic English™',
+      description: 'Học tiếng Anh công việc trực tuyến 1 kèm 1 cùng thầy Jay. Thử sáu tình huống từ giới thiệu bản thân đến đàm phán với đối tác quốc tế.',
+      breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tiếng Anh cho công việc', path: '/business-english' }],
+    } },
+  },
   '/pricing': {
     title: 'Prices | Jurassic English™',
     description: 'Prices for the Jurassic English speaking assessment and one-to-one lessons, in Vietnamese đồng, with a direct booking link for each.',
@@ -1325,6 +1336,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
         '/live-speaking-check',
         '/products',
         '/pricing',
+        '/business-english',
         ...PRODUCT_PAGE_PATHS,
         '/series/compare',
         '/thinking-cycle/compare',

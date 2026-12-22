@@ -40,6 +40,7 @@ import { IeltsBandCalculatorPage, IeltsSpeakingTimerPage } from './components/Ie
 import { StoryClubPage } from './components/StoryClubPage';
 import { CentreLicencePage } from './components/CentreLicencePage';
 import { FreeStoriesPage } from './components/FreeStoriesPage';
+import { BusinessEnglish } from './components/BusinessEnglish';
 import { PricingPage } from './components/PricingPage';
 import { ZhPreviewPage } from './components/ZhPreviewPage';
 import { getZhPreviewPage } from './i18n/content/zhPreview';
@@ -213,7 +214,7 @@ function App() {
   const isStoryClubView = routePathname === '/story-club';
   const isCentreLicenceView = routePathname === '/centres/level-1';
   const isFreeStoriesView = routePathname === '/free-stories';
-  const isPricingPageView = routePathname === '/pricing';
+  const isPricingPageView = routePathname === '/pricing' || routePathname === '/business-english';
   // Unlisted Chinese preview pages (noindex): see src/i18n/content/zhPreview.ts.
   const isZhPreviewView = getZhPreviewPage(pathname) !== undefined;
   const isStoryClubReserveView = routePathname === '/story-club/reserve';
@@ -518,6 +519,8 @@ function App() {
         <StoryClubPage locale={locale} />
       ) : isFreeStoriesView ? (
         <FreeStoriesPage locale={locale} />
+      ) : routePathname === '/business-english' ? (
+        <BusinessEnglish locale={locale} />
       ) : isPricingPageView ? (
         <PricingPage locale={locale} />
       ) : isCentreLicenceView ? (
@@ -697,7 +700,7 @@ function App() {
       {/* One launcher per page (owner decision, 11 Oct 2026): the assistant, which carries the direct channels, wherever it
           runs; the Contact button only where the assistant does not (Vietnamese pages and routes outside its allowlist). */}
       {/* Contact button on every page (owner, 14 Oct 2026); the assistant keeps its own direct-channels row too. */}
-      {!hideSiteChrome ? <GlobalContactPanel /> : null}
+      {!hideSiteChrome && routePathname !== '/business-english' ? <GlobalContactPanel /> : null}
       {/* Floating Zalo button, bottom-right on every public page (owner, 1 Nov 2026). Off on checkout pay steps, where it
           would cover the VietQR, and on the private portals; it keeps clear of the assistant launcher and the privacy banner. */}
       <ZaloFloat locale={locale} hidden={isZaloFloatHidden(routePathname, getCurrentLocation().search)} />

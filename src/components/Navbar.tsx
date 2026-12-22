@@ -193,6 +193,7 @@ export const Navbar = ({
 
   const handleBookClick = (placement: 'desktop' | 'mobile') => {
     setIsMobileMenuOpen(false);
+    if (cta.kind === 'business') return;
     try {
       trackCtaClick({
         label: `header_${cta.kind === 'sample' ? 'sample_pack' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
@@ -331,6 +332,14 @@ export const Navbar = ({
               className="rounded-xl border border-sb-border bg-white px-4 py-3 text-base font-bold text-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
             >
               {PRICING_LABEL[lang]}
+            </a>
+            <a
+              href={lang === 'vi' ? '/vi/business-english' : '/business-english'}
+              onClick={() => setIsMobileMenuOpen(false)}
+              data-testid="drawer-business-english-link"
+              className="rounded-xl border border-sb-border bg-white px-4 py-3 text-base font-bold text-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber"
+            >
+              {lang === 'vi' ? 'Tiếng Anh cho người đi làm' : 'Business English for adults'}
             </a>
             {navItems.map((item) => (
               <a

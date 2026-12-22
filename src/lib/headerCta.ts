@@ -18,7 +18,7 @@ export const SAMPLE_PACK_ANCHOR = 'free-sample-pack';
 /** Header Baseline links carry the migration tag so JurassicIELTS can see where the visit came from. */
 const tagged = (href: string) => `${href}${href.includes('?') ? '&' : '?'}utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move`;
 
-export type HeaderCta = { kind: 'sample' | 'baseline'; label: string; mobileLabel: string; href: string; offerId?: string };
+export type HeaderCta = { kind: 'sample' | 'baseline' | 'business'; label: string; mobileLabel: string; href: string; offerId?: string };
 
 type CtaCopy = { cta: string; ctaMobile: string; ctaHref: string; sampleCta: string };
 
@@ -46,6 +46,10 @@ export function samplePackHref(pathname: string, locale: Locale) {
 }
 
 export function headerCta(pathname: string, locale: Locale, copy: CtaCopy): HeaderCta {
+  if (stripLocale(pathname).replace(/\/$/, '') === '/business-english') {
+    const label = locale === 'vi' ? 'Hỏi về lớp học' : 'Ask about lessons';
+    return { kind: 'business', label, mobileLabel: label, href: '#be-contact' };
+  }
   if (isInternationalMarketPath(pathname)) {
     const market = marketOf(pathname);
     if (market) {

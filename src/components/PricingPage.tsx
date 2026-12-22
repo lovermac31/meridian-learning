@@ -36,7 +36,8 @@ export function PricingPage({ locale }: { locale: Locale }) {
           if (!offers.length) return null;
           return (
             <section key={audience} className="mt-10" data-pricing-audience={audience} aria-labelledby={`pricing-${audience}`}>
-              <h2 id={`pricing-${audience}`} className="text-2xl font-bold text-sb-forest">{title[lang]}</h2>
+              <h2 id={`pricing-${audience}`} className="text-2xl font-bold text-sb-forest">{audience === 'adult' ? <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} data-pricing-heading="adult" className="inline-flex min-h-11 items-center underline underline-offset-4">{title[lang]}</a> : title[lang]}</h2>
+              {audience === 'adult' && <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} className="mt-3 block rounded-xl bg-sb-sage px-3 py-3 text-sm font-bold text-sb-forest underline">{lang === 'vi' ? 'Tiếng Anh cho công việc · Từ cơ bản đến nâng cao' : 'Business English · Beginner to advanced'} →</a>}
               {audience === 'parent-managed' ? <p className="mt-2 text-sm text-sb-ink">{c.parentNote}</p> : null}
               <ul className="mt-4 grid gap-4 md:grid-cols-2">
                 {offers.map((offer) => (

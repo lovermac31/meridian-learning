@@ -7,6 +7,7 @@ import { createStoryClubReservation } from './_lib/supabaseWriter.js';
 import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
 import { storyClubPriceAt } from '../src/config/storyClubOffer.js';
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
+import { BUSINESS_FORMATS } from '../src/config/businessEnglish.js';
 import { isAutomatedRequest } from './_lib/automation.js';
 
 // Reserved memo prefixes of the Starters Practice Tests (27 Nov 2026): manual order path only (Zalo, then VietQR sent by Jay, or PayPal),
@@ -82,6 +83,7 @@ const PRODUCT_MAP: Record<string, { prefix: string; amount: number }> = {
   // Holiday sets (28 Nov to 6 Dec 2026, Jay 25 Nov 2026): the sale price. src/config/holidaySets.ts is pure and import-safe here;
   // holidaySetClosedAt() below refuses a payment code or an order outside the window, so the price cannot outlive it.
   ...Object.fromEntries(HOLIDAY_SETS.map((set) => [set.id, { prefix: set.prefix, amount: set.saleVnd }])),
+  ...Object.fromEntries(BUSINESS_FORMATS.map((format) => [format.id, { prefix: format.prefix, amount: format.amountVnd }])),
 };
 
 // Paused for sale (audit fix 4, 11 Nov 2026): no new payment code or order. Mirrors `paused: true` in products.ts (a test checks).

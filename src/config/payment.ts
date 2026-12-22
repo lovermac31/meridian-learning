@@ -2,6 +2,7 @@ import { PRODUCTS } from '../i18n/content/products.js';
 import type { Locale } from '../i18n/locales';
 import { HOLIDAY_SETS } from './holidaySets.js';
 import { HOLIDAY_OFFER_TITLES } from '../i18n/content/holidaySets.js';
+import { BUSINESS_FORMATS } from './businessEnglish.js';
 
 export const PRODUCT_MEMO_CODES: Record<string, string> = {
   'printable-pack': 'PR03',
@@ -99,9 +100,10 @@ export const MOCK_REPORT_OFFER = {
 // they never reach the sitemap, the llms catalogue, the Product JSON-LD or the price lists. Their amount is the sale price;
 // the window itself is enforced by src/config/holidaySets.ts (the page after load, api/sample-pack.ts on the server).
 export const HOLIDAY_OFFERS = HOLIDAY_SETS.map(set => ({ id: set.id, amount: set.saleVnd, prefix: set.prefix, title: HOLIDAY_OFFER_TITLES[set.id] }));
+export const BUSINESS_OFFERS = BUSINESS_FORMATS.map((format) => ({ id: format.id, amount: format.amountVnd, prefix: format.prefix, title: { en: { title: `Business English: ${format.name.en}` }, vi: { title: `Tiếng Anh công việc: ${format.name.vi}` } } }));
 type OfferLike = { id: string; amount: number; prefix: string; title: Record<'en' | 'vi', { title: string }> };
-export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : id === MOCK_REPORT_OFFER.id ? MOCK_REPORT_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
-export const paymentHref = (id: string, locale: Locale) => id === MOCK_REPORT_OFFER.id ? `${MOCK_REPORT_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
+export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : id === MOCK_REPORT_OFFER.id ? MOCK_REPORT_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? BUSINESS_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
+export const paymentHref = (id: string, locale: Locale) => BUSINESS_OFFERS.some(offer => offer.id === id) ? `${locale === 'vi' ? '/vi' : ''}/business-english#be-book` : id === MOCK_REPORT_OFFER.id ? `${MOCK_REPORT_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
 export const paymentAmount = (amount: number, locale: Locale) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US').format(amount)}₫`;
 export const reserveCta = (locale: Locale) => locale === 'vi' ? 'Đặt chỗ Story Club' : 'Reserve Story Club';
 export const buyCta = (id: string, locale: Locale) => id === 'story-club' ? reserveCta(locale) : `${locale === 'vi' ? 'Đặt ngay' : 'Buy now'} · ${paymentAmount(paidOffer(id)!.amount, locale)}${id === 'one-to-one' ? (locale === 'vi' ? ' · 8 buổi' : ' · 8 lessons') : ''}`;
@@ -123,7 +125,7 @@ export function paymentQrUrl(amount: number, memo: string, config = BANK_CONFIG)
 export function canonicalPaymentMemo(content: unknown): string | null {
   if (typeof content !== 'string' || content.length > 2000) return null;
   // Set prefixes are recognised even after the window: a late transfer must still read as a set payment (manual review).
-  const prefixes = [...PAID_OFFERS.map(offer => offer.prefix), ...HOLIDAY_OFFERS.map(offer => offer.prefix), LIVE_CHECK_OFFER.prefix, MOCK_REPORT_OFFER.prefix].join('|');
+  const prefixes = [...PAID_OFFERS.map(offer => offer.prefix), ...HOLIDAY_OFFERS.map(offer => offer.prefix), ...BUSINESS_OFFERS.map(offer => offer.prefix), LIVE_CHECK_OFFER.prefix, MOCK_REPORT_OFFER.prefix].join('|');
   const match = new RegExp(`(?:^|[^A-Z0-9])(${prefixes})[-\\s]?([A-Z0-9]{6})(?![A-Z0-9])`, 'i').exec(content);
   return match ? `${match[1].toUpperCase()}-${match[2].toUpperCase()}` : null;
 }
