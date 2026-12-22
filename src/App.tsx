@@ -1,6 +1,6 @@
 import { installConversionEvents } from './lib/conversionEvents';
 import { CrawlResources } from './components/CrawlResources';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, startTransition, Suspense, useEffect, useState } from 'react';
 import { OptionalAnalytics } from './components/PrivacyControls';
 import { GlobalContactPanel } from './components/GlobalContactPanel';
 import { ZaloFloat } from './components/ZaloFloat';
@@ -196,7 +196,9 @@ function App() {
   // The prerendered HTML never has a query string, so the first client render must ignore it too
   // (otherwise /products/<id>?checkout=1 fails to hydrate: React #418). The live query applies right after.
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  // It must be a transition: an urgent update above the page's <Suspense> boundary makes React throw away
+  // the prerendered page while its code is still downloading, so slow phones saw the page go blank.
+  useEffect(() => startTransition(() => setHydrated(true)), []);
   const pathname = getCurrentLocation().pathname;
   const speedInsightsRoute = normalizeSpeedInsightsRoute(route);
   const localizedRoute = resolveLocalizedRoute(pathname);
