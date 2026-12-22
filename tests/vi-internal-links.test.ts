@@ -172,24 +172,24 @@ test('English pages keep their English hrefs', () => {
     ].join('');
     const hrefs = hrefsIn(markup).filter(isInternal);
     assert.deepEqual(hrefs.filter((href) => pathOf(href).startsWith('/vi')), [], route);
-    for (const href of ['/young-learners-speaking/', '/framework', '/get-started']) {
+    for (const href of ['/private-lessons', '/framework', '/get-started']) {
       assert.ok(hrefs.includes(href), `${route}: ${href}`);
     }
     // IELTS migration P7: the AI Speaking home is a moved page (vercel.json redirect), so the footer links it straight
     // (and the Baseline link) to jurassicielts.com (src/config/movedToJurassicielts.ts) instead of the JE address.
-    // IELTS migration P10: the footer has one IELTS door (jurassicielts.com home, tagged footer) and the Baseline link; no AI Speaking home link.
-    for (const href of ['https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move', 'https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
+    // IELTS migration P10: the footer has one IELTS line (jurassicielts.com home, tagged footer) and no Baseline link (ADR-20261223-FAMILY-SITE).
+    for (const href of ['https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
   }
   setServerLocation('/');
 });
 
-test('the Vietnamese footer opens the Vietnamese Baseline page', () => {
+test('the Vietnamese footer opens the Vietnamese lesson page and sells no Baseline', () => {
   setServerLocation('/vi');
   const hrefs = hrefsIn(renderToStaticMarkup(createElement(Footer, { onNavigate: noop })));
   setServerLocation('/');
 
-  assert.ok(hrefs.includes('https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move'));
-  assert.deepEqual(hrefs.filter((href) => href.includes('/ai-speaking/baseline')), []);
+  assert.ok(hrefs.includes('/vi/private-lessons'));
+  assert.deepEqual(hrefs.filter((href) => /\/ai-speaking\/(?:vi\/)?baseline/.test(href)), []);
 });
 
 test('ProofStrip links the Vietnamese young-learners page on /vi only', () => {

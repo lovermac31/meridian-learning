@@ -1,3 +1,4 @@
+import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import { DRAFT_HIDDEN_PRODUCT_IDS, isDraftHiddenSampleAsset } from './helpers/draft-hidden-products';
 import { STARTERS_IDS } from '../src/i18n/content/startersFlags';
@@ -44,7 +45,7 @@ const LIVE = new Set(Object.values(EXPECTED).flat().map(([id]) => id));
 // Empty since 13 Nov 2026 (the Level 2-5 Teacher Packs, Student Workbooks and the Teacher Bundle were rewritten onto original stories).
 const PAUSED = new Set<string>();
 const SHOWN: Record<string, [string, string][]> = Object.fromEntries(
-  Object.entries(EXPECTED).map(([section, cards]) => [section, cards.filter(([id]) => LIVE.has(id))]),
+  Object.entries(EXPECTED).map(([section, cards]) => [section, cards.filter(([id]) => LIVE.has(id) && id !== 'baseline')]),
 );
 
 test('the products hub is released, indexable and paired EN/VI', () => {
@@ -90,7 +91,8 @@ test('sections in order, each card with its price and exactly one CTA', async ()
           assert.equal([...card.matchAll(/data-cta=/g)].length, 0, `${route} ${id}: paused, no order CTA`);
           assert.ok(card.includes(`data-paused-waitlist="${id}"`), `${route} ${id}: waitlist note`);
         } else assert.equal([...card.matchAll(/data-cta=/g)].length, 1, `${route} ${id}: one CTA`);
-        assert.ok(card.includes(`data-price="${id}">${price}<`), `${route} ${id}: ${price}`);
+        const shown = shownPrice(price, route === EN ? 'en' : 'vi'); // commas on English pages (23 Dec 2026)
+        assert.ok(card.includes(`data-price="${id}">${shown}<`), `${route} ${id}: ${shown}`);
       }
     }
   }
@@ -100,8 +102,8 @@ test('every link carries utm_source=products before any #anchor, in the page lan
   const { renderRoute } = await import('../src/entry-server');
   const { IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const expected = {
-    [EN]: { 'story-club': '/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/baseline?utm_source=products#book', 'one-to-one': 'https://jurassicielts.com/ai-speaking/lessons?utm_source=products' },
-    [VI]: { 'story-club': '/vi/story-club?utm_source=products', baseline: 'https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=products#book', 'one-to-one': 'https://jurassicielts.com/ai-speaking/vi/lessons?utm_source=products' },
+    [EN]: { 'story-club': '/story-club?utm_source=products', 'one-to-one': '/private-lessons?utm_source=products' },
+    [VI]: { 'story-club': '/vi/story-club?utm_source=products', 'one-to-one': '/vi/private-lessons?utm_source=products' },
   };
   for (const route of [EN, VI]) {
     const main = amp(mainOf(await renderRoute(route)));
@@ -173,9 +175,9 @@ test('cleared packs match their 00 READ MEs: Ladder is 18 lessons + a 1-lesson S
   for (const locale of ['en', 'vi'] as const) {
     const ladder = entry('ielts-speaking-ladder')[locale];
     assert.match(ladder.inside, /^18 /, locale);
-    assert.match(ladder.inside, /One-to-One Starter.*149\.000₫/, locale);
+    assert.match(ladder.inside, /One-to-One Starter.*149[.,]000₫/, locale);
     // Price ladder (5 Nov 2026): the old 'Ladder + Starter 490.000₫' line would now cost more than buying both (299.000 + 149.000), so it points to the Speaking Band-Up bundle instead.
-    assert.match(ladder.unit, /Speaking Band-Up.*449\.000₫/, locale);
+    assert.match(ladder.unit, /Speaking Band-Up.*449[.,]000₫/, locale);
     assert.doesNotMatch(ladder.unit, /490\.000/, locale);
     assert.doesNotMatch(entry('teacher-training-course')[locale].inside, /deck|slide|trình chiếu|30/i, locale);
     assert.doesNotMatch(entry('curriculum-overview')[locale].inside, /1–4/, locale);
@@ -414,7 +416,7 @@ test('samples: the block sits above the price; one button opens the viewer; no l
     assert.doesNotMatch(html, /href="[^"]*\.pdf/i, `${locale}: no PDF link`);
     assert.doesNotMatch(html, /data-sample-viewer=/, `${locale}: the viewer opens only on request`);
     assert.ok(html.includes('@media print { body { display: none !important; } }'), `${locale}: printing gives a blank page`);
-    for (const [id, stem] of [['baseline', 'baseline'], ['teacher-pack-l1', 'teacher-pack-l1-v2']]) {
+    for (const [id, stem] of [['teacher-pack-l1', 'teacher-pack-l1-v2']]) {
       const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
       const block = card.slice(card.indexOf(`data-sample="${id}"`), card.indexOf(`data-price="${id}"`));
       const at = (marker: string) => card.indexOf(marker);
@@ -437,11 +439,12 @@ test('samples: the viewer shows one watermarked page at a time, a counter, and t
   const { PRODUCTS, productsPage } = await import('../src/i18n/content/products');
   const { SAMPLE_PAGE_COUNTS } = await import('../src/i18n/content/samplePages');
   const { SampleViewer } = await import('../src/components/ProductsPage');
+  const { toCard } = await import('../src/components/ProductPage');
   const noop = () => {};
   for (const [locale, route, first, end] of [['en', EN, 'Page 1 of 8', 'That’s the sample. Ready to order?'], ['vi', VI, 'Trang 1/8', 'Đó là bản mẫu. Sẵn sàng đặt mua?']] as const) {
     setServerLocation(route);
     const c = productsPage(locale);
-    const card = c.sections.flatMap((section) => section.cards).find((entry) => entry.id === 'baseline')!;
+    const card = toCard(PRODUCTS.find((entry) => entry.id === 'baseline')!, locale); // sold on its own page, not the hub
     const view = (initialPage: number) => renderToStaticMarkup(createElement(SampleViewer, { card, locale, source: null, copy: c.viewer, onClose: noop, initialPage }));
     const start = view(0);
     assert.match(start, /role="dialog" aria-modal="true"/, locale);
@@ -486,7 +489,7 @@ test('samples: no page links a PDF sample (products and country pages)', async (
 });
 
 // Website assessment, 27 Oct 2026, fix 2: the header button is the page's own next step.
-test('header button: the priced family assessment on parent pages, the adult Baseline on IELTS pages, US$ on country pages', async () => {
+test('header button: the private lesson on parent pages, the adult Baseline on IELTS pages, US$ on country pages', async () => {
   const { Navbar } = await import('../src/components/Navbar');
   const noop = () => {};
   const header = (path: string) => {
@@ -498,13 +501,15 @@ test('header button: the priced family assessment on parent pages, the adult Bas
     const cta = html.match(/<a href="([^"]+)"[^>]*class="inline-flex min-h-11[^>]*><span class="hidden xl:inline">([^<]+)<\/span>/)!;
     return [cta[1], cta[2]];
   };
-  // REVENUE-P1-20261222 (Jay via Adrian): parent pages show the price-specific family assessment button from the
-  // catalogue, straight to the booking section; IELTS pages show the adult one (same page, migration tag kept).
-  assert.deepEqual(header('/'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
-  assert.deepEqual(header('/vi'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Baseline 690.000₫']);
-  assert.deepEqual(header(EN), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
-  assert.deepEqual(header('/story-club'), ['https://jurassicielts.com/ai-speaking/baseline#book', 'Baseline 690,000₫']);
-  assert.deepEqual(header('/vi/story-club'), ['https://jurassicielts.com/ai-speaking/vi/baseline#book', 'Baseline 690.000₫']);
+  // ADR-20261223-FAMILY-SITE (Jay): parent pages lead to the one-to-one lesson, and the lesson page goes straight to
+  // payment with a child chosen; IELTS pages show the adult one (same page, migration tag kept).
+  assert.deepEqual(header('/'), ['/private-lessons', 'Book a Private English Lesson']);
+  assert.deepEqual(header('/vi'), ['/vi/private-lessons', 'Đặt buổi học tiếng Anh 1 kèm 1']);
+  assert.deepEqual(header(EN), ['/private-lessons', 'Book a Private English Lesson']);
+  assert.deepEqual(header('/story-club'), ['/private-lessons', 'Book a Private English Lesson']);
+  assert.deepEqual(header('/vi/story-club'), ['/vi/private-lessons', 'Đặt buổi học tiếng Anh 1 kèm 1']);
+  assert.deepEqual(header('/private-lessons'), ['https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single&amp;for=child', 'Book a Private English Lesson']);
+  assert.deepEqual(header('/vi/private-lessons'), ['https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single&amp;for=child', 'Đặt buổi học tiếng Anh 1 kèm 1']);
   assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690,000₫']);
   assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690.000₫']);
   assert.deepEqual(header('/ielts-speaking-online/uae'), ['https://jurassicielts.com/ai-speaking/baseline?market=uae&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$59']);
@@ -517,7 +522,7 @@ test('header button: the priced family assessment on parent pages, the adult Bas
 test('wave 2: two new cards with their samples, US$ by PayPal, and the workbook pointer in the families section (EN + VI)', async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const [route, line] of [
-    [EN, /Doing Level 1 at home\? The <a href="#student-workbook-l1"[^>]*>Level 1 Student Workbook<\/a> has a page for every lesson: 190\.000₫ a learner, built on the ten Jurassic English stories\./],
+    [EN, /Doing Level 1 at home\? The <a href="#student-workbook-l1"[^>]*>Level 1 Student Workbook<\/a> has a page for every lesson: 190,000₫ a learner, built on the ten Jurassic English stories\./],
     [VI, /Học Level 1 ở nhà\? <a href="#student-workbook-l1"[^>]*>Sách bài tập học viên Level 1<\/a> có một trang cho mỗi bài học: 190\.000₫ mỗi học viên, dựa trên mười truyện gốc của Jurassic English\./],
   ] as const) {
     const html = amp(mainOf(await renderRoute(route)).replaceAll('<!-- -->', ''));
@@ -531,11 +536,11 @@ test('wave 2: two new cards with their samples, US$ by PayPal, and the workbook 
     for (const [id, price, usd] of [['parent-pack-l1', '249.000₫', 10], ['parent-pack-l2', '249.000₫', 10], ['student-workbook-l1', '190.000₫', 8]] as const) {
       const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
       assert.ok(card.includes(`data-sample="${id}"`) && card.includes(`data-sample-link="${id}"`) && card.includes(`/samples/${id}${id === 'student-workbook-l1' ? '-v2' : ''}-p1.webp`), `${route} ${id}: sample`);
-      assert.ok(card.includes(`data-price="${id}">${price}`), `${route} ${id}: ${price}`);
+      assert.ok(card.includes(`data-price="${id}">${shownPrice(price, route === EN ? 'en' : 'vi')}`), `${route} ${id}: ${price}`);
       assert.match(card, new RegExp(`data-paypal-link="${id}">[^<]*US\\$${usd} `), `${route} ${id}: US$${usd}`);
       assert.ok(card.indexOf(`data-sample="${id}"`) < card.indexOf(`data-price="${id}"`), `${route} ${id}: sample before price`);
     }
     const workbook = html.slice(html.indexOf('id="student-workbook-l1"'), html.indexOf('</li>', html.indexOf('id="student-workbook-l1"')));
-    assert.ok(workbook.includes('1.490.000₫'), `${route}: class set price`);
+    assert.ok(workbook.includes(shownPrice('1.490.000₫', route === EN ? 'en' : 'vi')), `${route}: class set price`);
   }
 });

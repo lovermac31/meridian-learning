@@ -27,7 +27,7 @@ const hrefsIn = (html: string) =>
 
 const REVENUE_HREFS = {
   en: [
-    'https://jurassicielts.com/ai-speaking/baseline#book', // REVENUE-P1-20261222: straight to the booking section
+    'https://jurassicielts.com/ai-speaking/baseline?for=child#book', // REVENUE-P1-20261222: straight to the booking section
     '/young-learners-speaking/#pricing',
     '/book-diagnostic',
     'https://jurassicielts.com/ai-speaking',
@@ -35,7 +35,7 @@ const REVENUE_HREFS = {
     'https://jurassicielts.com/ai-speaking/writing/demo',
   ],
   vi: [
-    'https://jurassicielts.com/ai-speaking/vi/baseline#book',
+    'https://jurassicielts.com/ai-speaking/vi/baseline?for=child#book',
     '/vi/luyen-noi-ielts/#pricing',
     '/book-diagnostic', // no Vietnamese page; the VI copy says the form is in English
     'https://jurassicielts.com/ai-speaking/vi',
@@ -90,17 +90,17 @@ test('band prices that live in this repo match the Young Learners checkout page'
     assert.equal(kids.baseline.price, '690.000₫');
     assert.equal(kids.lessons.price, '800.000₫');
   }
-  assert.match(yl, /data-i18n="yl2\.card1\.price">690\.000₫/);
-  assert.match(yl, /Buy 1 lesson · 800\.000₫/);
+  assert.match(yl, /data-i18n="yl2\.card1\.price">690,000₫/);
+  assert.match(yl, /Buy 1 lesson · 800,000₫/);
 });
 
 // Header (owner, Oct 2026): five links incl. IELTS Writing + the Baseline CTA.
 // Header wording Option A (Jay, 15 Nov 2026): Kids Academy · Speaking 9–18 · IELTS · Story Club · Books & Prices. IELTS is
 // one link to JurassicIELTS.com ("Move IELTS to jurassicielts.com"); Pricing (/#pricing-options) is no longer a door.
-test('header: Option A doors (IELTS on JurassicIELTS.com, Story Club) in the visitor language', () => {
-  for (const [path, start, speaking, ielts] of [
-    ['/', '/story-club', '/young-learners-speaking/', 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move'],
-    ['/vi', '/vi/story-club', '/vi/luyen-noi-ielts/', 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move'],
+test('header: family doors (private lessons, Story Club) in the visitor language, no IELTS door', () => {
+  for (const [path, start, lessons] of [
+    ['/', '/story-club', '/private-lessons'],
+    ['/vi', '/vi/story-club', '/vi/private-lessons'],
   ] as const) {
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Navbar, {
@@ -108,9 +108,9 @@ test('header: Option A doors (IELTS on JurassicIELTS.com, Story Club) in the vis
     }));
     setServerLocation('/');
     const hrefs = hrefsIn(html);
-    for (const href of [start, speaking, ielts]) assert.ok(hrefs.includes(href), `${path}: ${href} in ${hrefs.join(' ')}`);
-    assert.match(html, /aria-label="IELTS · JurassicIELTS\.com"/, `${path}: IELTS accessible name`);
-    assert.doesNotMatch(html, /target="_blank"[^>]*jurassicielts|jurassicielts[^>]*target="_blank"/, `${path}: same tab`);
+    for (const href of [start, lessons]) assert.ok(hrefs.includes(href), `${path}: ${href} in ${hrefs.join(' ')}`);
+    // ADR-20261223-FAMILY-SITE: no IELTS and no Baseline in the family header.
+    assert.doesNotMatch(html, /IELTS|Baseline|690[.,]000/i, `${path}: no IELTS in the header`);
     assert.ok(hrefs.some((href) => href.endsWith('/student-academy')), `${path}: /student-academy`);
     assert.ok(!hrefs.some((href) => href.includes('#pricing-options')), `${path}: no Pricing door`);
     assert.doesNotMatch(html, /coming soon|sắp ra mắt/i, path);

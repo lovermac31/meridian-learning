@@ -1,3 +1,4 @@
+import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import { DRAFT_HIDDEN_PRODUCT_IDS } from './helpers/draft-hidden-products';
 import test from 'node:test';
@@ -92,6 +93,7 @@ test('page: H1 distinguishes the localized offer, with the copy, sample viewer b
     assert.match(html, /aria-label="Breadcrumb"/);
     assert.equal(html.match(/data-related="/g)?.length, 3, `${p.id}: 3 related`);
     assert.ok(!relatedProducts(p.id).some((r) => r.id === p.id), `${p.id}: not related to itself`);
+    if (p.section !== 'ielts') assert.ok(!relatedProducts(p.id, 3, locale).some((r) => r.id === 'baseline'), `${p.id}: a family or school page never suggests the IELTS Baseline`);
     if (p.sample) assert.match(html, new RegExp(`data-sample-link="${p.id}"`));
     assert.doesNotMatch(html, /\.pdf/i, `${p.id}: no PDF link`);
     if (p.paypal && !p.paused) assert.match(html, new RegExp(`data-paypal-link="${p.id}"`));
@@ -130,7 +132,7 @@ test('35-today: all 56 products are live (35, the five Story Workbooks, the Mang
     for (const locale of ['en', 'vi'] as const) {
       const seo = PRODUCT_SEO[id][locale];
       assert.ok(seo.title.length <= 60 && seo.description.length >= 80 && seo.description.length <= 160, `${id} ${locale}`);
-      assert.ok(seo.description.includes(p.price.replace(/₫$/, '')), `${id} ${locale}: the price is in the description`);
+      assert.ok(seo.description.includes(shownPrice(p.price, locale).replace(/₫$/, '')), `${id} ${locale}: the price is in the description`);
     }
   }
 });

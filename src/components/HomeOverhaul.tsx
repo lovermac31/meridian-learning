@@ -1,4 +1,4 @@
-import { buyCta, paymentHref } from '../config/payment';
+import { shownPrice } from '../lib/shownPrice';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { CONTACT_EMAIL, getOverhaulContent, HOME_PRIMARY_OPTION, IMG, PRODUCTS_NEW_HIGHLIGHT } from '../i18n/content/overhaul';
 
@@ -11,6 +11,7 @@ import { trackCtaClick } from '../lib/analytics';
 import { BASELINE_PATH, baselineHref } from '../lib/baselineLink';
 import { PARENT_PATH, catalogueLang, catalogueOffer, offerData } from '../lib/catalogue';
 import { FounderFilmLink } from './FounderFilmLink';
+import { FamilyOptions } from './FamilyOptions';
 import { SamplePackForm } from './SamplePackForm';
 
 /**
@@ -135,7 +136,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
               <CtaLink link={{ label: heroPrimary.label, href: heroPrimary.href, kind: heroPrimary.href.startsWith('#') ? 'anchor' : 'native' }} className={PRIMARY_BTN} onNavigate={onNavigate} track={heroPrimary.track} />
               {/* With the sample pack as the main button (option C), Try Mango takes the second place; "See all products" stays one tap
                   away in the row above the hero. With A or B the second button is "See all products", as before. */}
-              {HOME_PRIMARY_OPTION === 'C'
+              {HOME_PRIMARY_OPTION === 'D' ? <CtaLink link={{ label: hero.primaryOptions.C.label, href: hero.primaryOptions.C.href, kind: 'anchor' }} className={SECONDARY_BTN} onNavigate={onNavigate} track={hero.primaryOptions.C.track} /> : HOME_PRIMARY_OPTION === 'C'
                 ? <CtaLink link={{ label: hero.primaryOptions.A.label, href: hero.primaryOptions.A.href, kind: 'native' }} className={SECONDARY_BTN} onNavigate={onNavigate} track={hero.primaryOptions.A.track} />
                 : <CtaLink link={{ label: hero.secondary, href: '/products?utm_source=home-hero', kind: 'page' }} className={SECONDARY_BTN} onNavigate={onNavigate} track="home_hero_products" />}
             </div>
@@ -189,18 +190,12 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
         </div>
       </section>
 
-      <section aria-label="JurassicIELTS" className="border-y border-sb-border bg-sb-forest px-4 py-5 text-white sm:px-6" data-ielts-handoff>
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="font-bold">{locale === 'vi' ? 'Luyện IELTS tại JurassicIELTS' : 'IELTS practice at JurassicIELTS'}</p>
-            <p className="text-sm">JurassicIELTS is a brand of World Wise Learning</p>
-          </div>
-          <nav aria-label="JurassicIELTS languages" className="flex flex-wrap gap-4 text-sm font-bold">
-            <a className="underline underline-offset-4 focus-visible:outline-2" href="https://jurassicielts.com/">English</a>
-            <a className="underline underline-offset-4 focus-visible:outline-2" href="https://jurassicielts.com/vi/">Tiếng Việt</a>
-          </nav>
+      {/* ADR-20261223-FAMILY-SITE: the four family options, right under the promise. */}
+      <div className="border-y border-sb-border bg-white px-4 py-10 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <FamilyOptions lang={catalogueLang(locale)} heading={pricing.entryLabel} showChallenge />
         </div>
-      </section>
+      </div>
 
       {/* 1b · Find what you need (master, 27 Oct 2026): one compact strip, a tile per /products section (2 clicks from
           home to any product: tile → section → the card's order button). Plain links, so #anchor lands on the heading. */}
@@ -241,7 +236,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
         <div className="mx-auto max-w-7xl">
           <h2 id="paths-heading" className="text-3xl font-extrabold leading-tight text-sb-forest sm:text-4xl">{paths.heading}</h2>
           <p className="mt-4 max-w-4xl rounded-2xl border border-sb-border bg-sb-cream p-4 text-sm leading-relaxed text-sb-ink">{paths.helper}</p>
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {paths.cards.map((card) => (
               <article key={card.key} className="flex flex-col rounded-[1.5rem] border border-sb-border bg-sb-cream p-5 shadow-warm">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-sb-amber-deep">{card.label}</p>
@@ -376,7 +371,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
                     <li key={item.name} className="py-2">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                         <span className="font-bold">{item.name}</span>
-                        {item.price ? <span className="font-extrabold text-sb-forest">{item.price}</span> : null}
+                        {item.price ? <span className="font-extrabold text-sb-forest">{shownPrice(item.price, locale)}</span> : null}
                       </div>
                       {item.note ? <p className="mt-0.5 text-sm text-sb-slate">{item.note}</p> : null}
                     </li>
@@ -394,7 +389,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
                       <li key={item.name} className="py-2 text-sm">
                         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                           <span>{item.name}</span>
-                          {item.price ? <span className="font-extrabold text-sb-forest">{item.price}</span> : null}
+                          {item.price ? <span className="font-extrabold text-sb-forest">{shownPrice(item.price, locale)}</span> : null}
                         </div>
                         {item.note ? <p className="mt-0.5 text-sb-slate">{item.note}</p> : null}
                       </li>
@@ -402,7 +397,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
                   </ul>
                 </details>
                 <div className="mt-4 flex flex-col gap-2">
-                  <CtaLink link={row.key === 'speaking' ? { label: buyCta('baseline', locale), href: paymentHref('baseline', locale), kind: 'native' } : row.key === 'reading' ? { label: row.cta.label, href: '/go/zalo?utm_source=home&utm_content=reading-consultation', kind: 'native' } : { ...row.cta, kind: 'native' }} className={PRIMARY_BTN} onNavigate={onNavigate} track={`home_pricing_${row.key}`} />
+                  <CtaLink link={row.key === 'reading' ? { label: row.cta.label, href: '/go/zalo?utm_source=home&utm_content=reading-consultation', kind: 'native' } : { ...row.cta, kind: 'native' }} className={PRIMARY_BTN} onNavigate={onNavigate} track={`home_pricing_${row.key}`} />
                   {row.key === 'reading' ? (
                     <div className="flex gap-2">
                       <a href={`mailto:${CONTACT_EMAIL}?subject=Reading%20placement%20consultation`} className={`${SECONDARY_BTN} flex-1`}>

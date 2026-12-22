@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING } from './storyClubOffer.js';
 import { PRODUCTS } from '../i18n/content/products.js';
 import type { Locale } from '../i18n/locales';
 import { HOLIDAY_SETS } from './holidaySets.js';
@@ -67,7 +68,7 @@ export const PRODUCT_MEMO_CODES: Record<string, string> = {
 export const PAID_OFFERS = PRODUCTS.filter(product => !product.orderOnly).map(product => ({
   id: product.id,
   amount: Number((product.id === 'one-to-one'
-    ? product.en.unit.match(/8 lessons ([\d.]+)₫/)![1]
+    ? product.en.unit.match(/8 lessons ([\d.,]+)₫/)![1]
     : product.price).replace(/[^0-9]/g, '')),
   prefix: product.id === 'story-club' ? 'SC' : product.id === 'baseline' ? 'BL' : product.id === 'one-to-one' ? '1T'
     : PRODUCT_MEMO_CODES[product.id],
@@ -105,7 +106,7 @@ type OfferLike = { id: string; amount: number; prefix: string; title: Record<'en
 export const paidOffer = (id: string): OfferLike | undefined => id === LIVE_CHECK_OFFER.id ? LIVE_CHECK_OFFER : id === MOCK_REPORT_OFFER.id ? MOCK_REPORT_OFFER : HOLIDAY_OFFERS.find(offer => offer.id === id) ?? BUSINESS_OFFERS.find(offer => offer.id === id) ?? PAID_OFFERS.find(offer => offer.id === id);
 export const paymentHref = (id: string, locale: Locale) => BUSINESS_OFFERS.some(offer => offer.id === id) ? `${locale === 'vi' ? '/vi' : ''}/business-english/checkout?format=${BUSINESS_OFFERS.findIndex(offer => offer.id === id) + 1}` : id === MOCK_REPORT_OFFER.id ? `${MOCK_REPORT_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === LIVE_CHECK_OFFER.id ? `${LIVE_CHECK_PATH}${locale === 'vi' ? '?lang=vi' : ''}` : id === 'story-club' ? `${locale === 'en' ? '/en' : ''}/story-club/reserve` : `${locale === 'vi' ? '/vi' : ''}/products/${encodeURIComponent(id)}?checkout=1`;
 export const paymentAmount = (amount: number, locale: Locale) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US').format(amount)}₫`;
-export const reserveCta = (locale: Locale) => locale === 'vi' ? 'Đặt chỗ Story Club' : 'Reserve Story Club';
+export const reserveCta = (locale: Locale) => !STORY_CLUB_ENROLMENT_OPEN ? STORY_CLUB_WAITING[locale].cta : locale === 'vi' ? 'Đặt chỗ Story Club' : 'Reserve Story Club';
 export const buyCta = (id: string, locale: Locale) => id === 'story-club' ? reserveCta(locale) : `${locale === 'vi' ? 'Đặt ngay' : 'Buy now'} · ${paymentAmount(paidOffer(id)!.amount, locale)}${id === 'one-to-one' ? (locale === 'vi' ? ' · 8 buổi' : ' · 8 lessons') : ''}`;
 
 // Public receiving details, never credentials. Explicit empty config disables the dynamic QR.

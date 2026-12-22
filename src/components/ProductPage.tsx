@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { StoryClubReservePage } from './StoryClubReservePage';
 import { buyCta, paymentHref } from '../config/payment';
 import { useEffect, useState } from 'react';
@@ -79,8 +80,8 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
     ? 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi.'
     : 'Online story groups for children aged 5–8.';
   const schedule = locale === 'vi'
-    ? 'Thứ Bảy 09:00 · Google Meet · Tối đa 6 bé'
-    : 'Saturdays 09:00 · Google Meet · Up to 6 children';
+    ? '30 phút · Google Meet · Tối đa 6 bé'
+    : '30 minutes · Google Meet · Up to 6 children';
   // One existing purchase block, promoted only for Story Club. Other product DOM order stays unchanged.
   const isOneToOne = product.id === 'one-to-one' && !card.paused;
   const o2o = ONE_TO_ONE[locale];
@@ -108,14 +109,14 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           <CreditLine card={card} />
           <LicenceLine card={card} />
           <p className="mt-4 text-2xl font-bold" data-price={card.id}>
-            {card.price} <span className="text-base font-semibold">{card.unit}</span>
+            {shownPrice(card.price, locale)} <span className="text-base font-semibold">{card.unit}</span>
           </p>
           <PausedNote card={card} locale={locale} />
   </> : <>
           <CreditLine card={card} />
           <LicenceLine card={card} />
           {isPhonicsB1 ? null : <p className="mt-4 text-2xl font-bold" data-price={card.id}>
-            {card.price} <span className="text-base font-semibold">{card.unit}</span>
+            {shownPrice(card.price, locale)} <span className="text-base font-semibold">{card.unit}</span>
           </p>}
           <div className="story-cta mt-3 flex flex-wrap items-center gap-3">
             {/* Order-only products (Phonics) have no automatic checkout: Zalo or PayPal only. */}
@@ -264,7 +265,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
           </dl>
           <CardLink card={card} locale={locale} />
           {card.video ? <ProductVideo slug={card.video} locale={locale} id={PRODUCT_VIDEO_ANCHOR} fallbackTitle={card.title} /> : null}
-          {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học diễn ra vào sáng thứ Bảy, lúc 09:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions run on Saturday mornings, at 09:00 Vietnam time.'}</p> : null}
+          {isStoryClub && card.video ? <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Lịch học tiếp theo chưa được ấn định.' : 'The video says Saturday mornings. The next dates are not set yet.'}</p> : null}
           <Sample card={card} copy={c.sample} onOpen={() => setViewer(true)} />
           <PhonicsSample card={card} copy={c.phonicsBand} showReader={!isPhonicsB1} />
           {isOneToOne ? (
@@ -293,7 +294,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
                 <a href={related.category === 'phonics' || related.category === 'practice-tests' ? productHref(productPath(related.id), locale) : getLocalizedHref(productPath(related.id), locale)} className="font-bold underline underline-offset-4">
                   {related[locale].title}
                 </a>
-                <p className="mt-1 text-sm">{related.price} · {related[locale].unit}</p>
+                <p className="mt-1 text-sm">{shownPrice(related.price, locale)} · {related[locale].unit}</p>
               </li>
             ))}
           </ul>

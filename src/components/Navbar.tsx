@@ -169,9 +169,9 @@ export const Navbar = ({
   const lang = catalogueLang(locale);
   const ctaData = cta.offerId ? offerData(catalogueOffer(cta.offerId), lang) : { 'data-lang': lang };
   const bookLabel = cta.label;
-  // "New" / "Mới" badge: on Books & Prices during the Phonics launch, otherwise on IELTS (Option A: one badge at a time,
+  // "New" / "Mới" badge: on Books & Prices during the Phonics launch, otherwise nowhere (one badge at a time,
   // never on a removed door). The accessible name starts with the visible text (WCAG 2.5.3).
-  const badgeFor = (key: string) => (key === (PRODUCTS_NEW_HIGHLIGHT ? 'products' : 'ielts') ? overhaul.nav.newBadge : null);
+  const badgeFor = (key: string) => (PRODUCTS_NEW_HIGHLIGHT && key === 'products' ? overhaul.nav.newBadge : null);
   const newInProducts = `${overhaul.nav.newBadge}: ${productsItem?.label ?? ''}`;
   const trackProductsNew = () => {
     if (!PRODUCTS_NEW_HIGHLIGHT) return;
@@ -199,7 +199,7 @@ export const Navbar = ({
     if (cta.kind === 'business') return;
     try {
       trackCtaClick({
-        label: `header_${cta.kind === 'sample' ? 'sample_pack' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
+        label: `header_${cta.kind === 'sample' ? 'sample_pack' : cta.kind === 'lesson' ? 'book_private_lesson' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
         type: 'primary',
         segment: 'parent_student',
       });

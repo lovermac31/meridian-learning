@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { ArrowRight } from 'lucide-react';
 import { getHomeContent } from '../i18n/content/home';
 import { getLocalizedHref } from '../i18n/localizedHref';
@@ -141,7 +142,7 @@ export function OffersBand() {
                         <span className="mt-0.5 block break-words text-xs leading-snug text-jurassic-dark/65">{item.meta}</span>
                       </span>
                       <span className="inline-flex flex-none items-center gap-1 whitespace-nowrap pt-0.5 text-sm font-bold text-jurassic-dark">
-                        {item.price ?? item.action}
+                        {item.price ? shownPrice(item.price, locale) : item.action}
                         <ArrowRight aria-hidden="true" className="h-4 w-4 text-jurassic-accent transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </a>

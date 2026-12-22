@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { expect, test } from '@playwright/test';
 
 // P5c (15 Nov 2026): the Story Club pay step uses the shared status line (src/lib/payStatus.ts) and JE's
@@ -8,6 +9,7 @@ for (const item of [
   { locale: 'vi', path: '/story-club/reserve', pending: 'Đang chờ bạn chuyển khoản… Trang sẽ tự cập nhật, vui lòng giữ trang mở.', received: 'Đã nhận thanh toán. Cảm ơn bạn! Bước tiếp theo: vui lòng gửi thông tin liên hệ bên dưới để xác nhận chỗ.' },
 ]) {
   test(`shows paid confirmation in ${item.locale} after mocked status polling`, async ({ page }) => {
+    test.skip(!STORY_CLUB_ENROLMENT_OPEN, 'Story Club enrolment is closed: the page is a waiting list');
     let statusRequests = 0;
     let paymentReceived = false;
     await page.route('https://qr.sepay.vn/**', route => route.abort());

@@ -159,6 +159,19 @@ export async function markStoryClubReservationPaid(memo: string): Promise<StoryC
   return { ok: true, status, paidAt };
 }
 
+/**
+ * Whether this order already holds a Story Club code. Read-only: nothing is created.
+ * The code is derived from the order id the same way create_story_club_reservation (20261029000002) derives it.
+ */
+export async function hasStoryClubReservation(submissionId: string): Promise<{ ok: true; exists: boolean } | { ok: false; reason: string }> {
+  const memo = `SC-${submissionId.replace(/-/g, '').slice(-6).toUpperCase()}`;
+  const result = await callStoryClubRpc<{ status?: unknown }>('story_club_payment_status', { p_memo: memo });
+  if (result.ok === false) return { ok: false, reason: result.reason };
+  const status = result.data?.status;
+  if (status !== 'paid' && status !== 'unpaid' && status !== 'not_found') return { ok: false, reason: 'invalid_response' };
+  return { ok: true, exists: status !== 'not_found' };
+}
+
 /** Read only the payment boolean for a single canonical memo using the server-only key. */
 export async function getStoryClubPaymentStatus(memo: string): Promise<StoryClubPaymentStatusResult> {
   // Through a definer RPC: service_role has no table privileges on story_club_reservations (20261029000002),

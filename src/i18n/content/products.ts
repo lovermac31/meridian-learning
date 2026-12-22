@@ -22,6 +22,7 @@
  * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic English's own storybooks are named;
  * the Teacher Packs are built on the original Jurassic English stories (13 Nov 2026).
  */
+import { shownPrice } from '../../lib/shownPrice.js';
 import type { Locale } from '../locales';
 import { SAMPLE_PAGE_COUNTS, SAMPLE_PAGE_REVISIONS } from './samplePages.js';
 import { STARTERS_IDS, STARTERS_VI_PUBLIC, startersIsLive } from './startersFlags.js';
@@ -350,7 +351,7 @@ const STORY_WORKBOOKS: Product[] = [
     problem: 'Con đọc được các đoạn ngắn, nhưng bố mẹ chưa chắc con hiểu câu chuyện hay chỉ đọc đúng từng chữ.',
     inside: '9 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương, mỗi chương một trang điền từ, khoanh đáp án và viết, thêm trang Chu trình Tư duy, trò tìm từ, nhật ký đọc, hướng dẫn cho giáo viên và đáp án.',
     forWho: 'Trẻ 8–10 tuổi (CEFR A1 → A2). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
-  }), link: { href: `/products/${MANGO_ID}`, en: 'Try one book first: Mango, the Market Cat, 49.000₫', vi: 'Muốn thử một cuốn trước: Mango, the Market Cat, 49.000₫' } },
+  }), link: { href: `/products/${MANGO_ID}`, en: 'Try one book first: Mango, the Market Cat, 49,000₫', vi: 'Muốn thử một cuốn trước: Mango, the Market Cat, 49.000₫' } },
   // Mango pilot (Jay, 11 Nov 2026: "Yes, 49k"; pilot 11–25 Nov): one Level 2 book on its own, 49.000₫, order code MANGO-L2
   // (productsSource.ts FIXED_ORDER_CODES). Samples are 3 watermarked pages of the canonical v3.1 PDF (cover, chapter 1,
   // its workbook page). VND only: no US$ price was approved, so no PayPal.
@@ -523,19 +524,19 @@ export const PRODUCTS: Product[] = [
       label: 'Live online group',
       title: 'Story Club with Mr. Jay',
       problem: 'Your child reads, but nobody checks they understood, and big classes give no personal feedback.',
-      inside: '4 Saturday sessions of 30 minutes on Google Meet (not recorded), one small task at home each week, and Mr. Jay’s personal reply to every child on Zalo.',
-      forWho: 'Ages 5–8. Up to 6 children a group, Saturdays 09:00.',
+      inside: '4 sessions of 30 minutes on Google Meet (not recorded), one small task at home each week, and Mr. Jay’s personal reply to every child on Zalo.',
+      forWho: 'Ages 5–8. Up to 6 children a group.',
       unit: 'for 4 weeks',
-      cta: 'Ask for a place',
+      cta: 'About Story Club',
     },
     vi: {
       label: 'Nhóm nhỏ trực tuyến',
       title: 'Câu lạc bộ Truyện cùng thầy Jay',
       problem: 'Con có đọc truyện, nhưng không ai kiểm tra con hiểu đến đâu, và lớp đông thì không có nhận xét riêng cho con.',
-      inside: '4 buổi thứ Bảy, mỗi buổi 30 phút qua Google Meet (không ghi hình), mỗi tuần một bài nhỏ ở nhà, và thầy Jay phản hồi riêng cho từng bé qua Zalo.',
-      forWho: 'Bé 5–8 tuổi. Tối đa 6 bé một nhóm, thứ Bảy 09:00.',
+      inside: '4 buổi, mỗi buổi 30 phút qua Google Meet (không ghi hình), mỗi tuần một bài nhỏ ở nhà, và thầy Jay phản hồi riêng cho từng bé qua Zalo.',
+      forWho: 'Bé 5–8 tuổi. Tối đa 6 bé một nhóm.',
       unit: 'cho 4 tuần',
-      cta: 'Hỏi giữ chỗ',
+      cta: 'Tìm hiểu Story Club',
     },
   },
   {
@@ -552,7 +553,7 @@ export const PRODUCTS: Product[] = [
       title: 'Live Speaking Baseline',
       problem: 'You pay for courses without knowing your child’s real speaking level or what to fix first.',
       inside: 'One live 15–20 minute speaking session with Mr. Jay, then a written plan: four criterion bands, an overall band and what to work on next.',
-      forWho: 'Learners aged 9–18 with a school or exam target, and parents who want a diagnosis before they buy a course. Bought an IELTS pack or bundle in the last 30 days? Message Mr. Jay on Zalo with your order code and the Baseline is 100.000₫ off.',
+      forWho: 'Learners aged 9–18 with a school or exam target, and parents who want a diagnosis before they buy a course. Bought an IELTS pack or bundle in the last 30 days? Message Mr. Jay on Zalo with your order code and the Baseline is 100,000₫ off.',
       unit: 'one session',
       cta: 'Book a Baseline',
     },
@@ -572,7 +573,7 @@ export const PRODUCTS: Product[] = [
     live: true,
     section: 'families',
     price: '800.000₫',
-    href: '/ai-speaking/lessons',
+    href: '/private-lessons', // ADR-20261223-FAMILY-SITE: one lesson at 800.000₫ first
     image: 'one-to-one',
     sample: 'one-to-one',
     en: {
@@ -580,18 +581,18 @@ export const PRODUCTS: Product[] = [
       title: '1-to-1 lessons with Mr. Jay',
       problem: 'Your child is shy in big classes, or needs one specific skill fixed, and group lessons move at someone else’s pace.',
       inside: '60-minute private lessons on Google Meet, planned around your child’s own goals.',
-      forWho: 'Any age. Best after a Baseline, or for families who need their own times.',
-      unit: 'per 60-minute lesson · 8 lessons 5.600.000₫',
-      cta: 'Book 1-to-1 lessons',
+      forWho: 'From age 6. For families who need their own times.',
+      unit: 'per 60-minute lesson · 8 lessons 5,600,000₫',
+      cta: 'Book a Private English Lesson',
     },
     vi: {
       label: 'Trực tuyến · học riêng',
       title: 'Học 1 kèm 1 với thầy Jay',
       problem: 'Con nhút nhát trong lớp đông, hoặc cần cải thiện đúng một kỹ năng, mà lớp nhóm lại đi theo tốc độ của người khác.',
       inside: 'Buổi học riêng 60 phút qua Google Meet, xây dựng theo mục tiêu của chính con.',
-      forWho: 'Mọi độ tuổi. Phù hợp nhất sau buổi đánh giá, hoặc với gia đình cần lịch học riêng.',
+      forWho: 'Từ 6 tuổi. Phù hợp với gia đình cần lịch học riêng.',
       unit: 'mỗi buổi 60 phút · 8 buổi 5.600.000₫',
-      cta: 'Đặt lịch học 1 kèm 1',
+      cta: 'Đặt buổi học tiếng Anh 1 kèm 1',
     },
   },
   {
@@ -986,7 +987,7 @@ export const PRODUCTS: Product[] = [
       title: 'Complete Teacher Bundle, Levels 1–5',
       problem: 'You teach several age groups and want one consistent programme from age 4 to 14+, not five different sets of notes.',
       inside: 'All five Teacher Packs: the course and 40 lesson plans for each level (200 lesson plans in all), each built on original Jurassic English stories, and the Teacher Books for every level’s stories (50 in all).',
-      forWho: 'One named tutor or teacher who teaches across levels. Bought separately, the five packs cost 3.450.000₫. Students read the stories in the Story Workbooks for each level (sold separately).',
+      forWho: 'One named tutor or teacher who teaches across levels. Bought separately, the five packs cost 3,450,000₫. Students read the stories in the Story Workbooks for each level (sold separately).',
       unit: 'one-time · all 5 levels',
       cta: 'Order on Zalo',
     },
@@ -1021,8 +1022,8 @@ export const PRODUCTS: Product[] = [
       title: 'Level 1 Student Workbook',
       problem: 'Your Level 1 learners need their own page for every lesson, and copying worksheets together each week takes hours.',
       inside: '63 printable A4 pages: 40 lesson pages in the order of the Level 1 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 4–8, CEFR Pre-A1 → A1) doing Level 1 with a teacher, tutor or parent. The ten lesson stories are original Jurassic English storybooks, all included in the Level 1 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1.490.000₫ on Zalo.',
-      unit: 'per learner · class set of 10: 1.490.000₫',
+      forWho: 'Learners (ages 4–8, CEFR Pre-A1 → A1) doing Level 1 with a teacher, tutor or parent. The ten lesson stories are original Jurassic English storybooks, all included in the Level 1 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1051,8 +1052,8 @@ export const PRODUCTS: Product[] = [
       title: 'Level 2 Student Workbook',
       problem: 'Your Level 2 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '58 printable A4 pages: 40 lesson pages in the order of the Level 2 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 8–10, CEFR A1 → A2) doing Level 2 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 2 Story Workbooks and Mango, the Market Cat; no published book is needed. One learner per licence; a class set for 10 learners is 1.490.000₫ on Zalo.',
-      unit: 'per learner · class set of 10: 1.490.000₫',
+      forWho: 'Learners (ages 8–10, CEFR A1 → A2) doing Level 2 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 2 Story Workbooks and Mango, the Market Cat; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1081,8 +1082,8 @@ export const PRODUCTS: Product[] = [
       title: 'Level 3 Student Workbook',
       problem: 'Your Level 3 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '62 printable A4 pages: 40 lesson pages in the order of the Level 3 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 10–12, CEFR A2 → B1) doing Level 3 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 3 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1.490.000₫ on Zalo.',
-      unit: 'per learner · class set of 10: 1.490.000₫',
+      forWho: 'Learners (ages 10–12, CEFR A2 → B1) doing Level 3 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 3 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1111,8 +1112,8 @@ export const PRODUCTS: Product[] = [
       title: 'Level 4 Student Workbook',
       problem: 'Your Level 4 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '58 printable A4 pages: 40 lesson pages in the order of the Level 4 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 12–14, CEFR B1 → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1.490.000₫ on Zalo.',
-      unit: 'per learner · class set of 10: 1.490.000₫',
+      forWho: 'Learners (ages 12–14, CEFR B1 → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1141,8 +1142,8 @@ export const PRODUCTS: Product[] = [
       title: 'Level 5 Student Workbook',
       problem: 'Your Level 5 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '62 printable A4 pages: 40 lesson pages in the order of the Level 5 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 14+, CEFR B2 → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1.490.000₫ on Zalo.',
-      unit: 'per learner · class set of 10: 1.490.000₫',
+      forWho: 'Learners (ages 14+, CEFR B2 → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1412,9 +1413,9 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · learners and tutors',
       title: 'IELTS Speaking Ladder Pack',
       problem: 'You lose marks on the same small habits, like articles, -s and -ed endings and tense, and your Part 2 answer stops after less than a minute.',
-      inside: '18 self-study lessons in three levels, from Band 5.0 to 6.5–7.0. Each lesson fixes one habit, with model answers, timed Part 1, 2 and 3 speaking tasks, a self-check and an answer key. Tutors can add the One-to-One Starter: one 90-minute lesson plan with a student handout, 149.000₫ on its own.',
+      inside: '18 self-study lessons in three levels, from Band 5.0 to 6.5–7.0. Each lesson fixes one habit, with model answers, timed Part 1, 2 and 3 speaking tasks, a self-check and an answer key. Tutors can add the One-to-One Starter: one 90-minute lesson plan with a student handout, 149,000₫ on its own.',
       forWho: 'Learners at IELTS Speaking Band 5.0–6.5, and tutors who teach them one-to-one. Practice material, not an official score.',
-      unit: 'self-study pack · also in the Speaking Band-Up bundle, 449.000₫',
+      unit: 'self-study pack · also in the Speaking Band-Up bundle, 449,000₫',
       cta: 'Order on Zalo',
     },
     vi: {
@@ -1445,7 +1446,7 @@ export const PRODUCTS: Product[] = [
       title: 'IELTS Speaking One-to-One Starter',
       problem: 'You tutor IELTS Speaking one-to-one and plan every lesson from scratch.',
       inside: 'One complete 90-minute one-to-one lesson, Lesson 6 of the Speaking Ladder, "The Full Ladder: 110 Seconds": tutor notes, keys and scripts, and an answer-free student handout.',
-      forWho: 'Tutors who teach IELTS Speaking one-to-one. One tutor, with their own students. 490.000₫ together with the 18-lesson IELTS Speaking Ladder Pack. Practice material, not an official score.',
+      forWho: 'Tutors who teach IELTS Speaking one-to-one. One tutor, with their own students. 490,000₫ together with the 18-lesson IELTS Speaking Ladder Pack. Practice material, not an official score.',
       unit: 'one-time',
       cta: 'Order on Zalo',
     },
@@ -1510,7 +1511,7 @@ export const PRODUCTS: Product[] = [
       title: 'IELTS Writing Baseline',
       problem: 'You keep writing Task 2 essays without knowing which problem to fix first.',
       inside: 'Send one Task 2 essay. Mr. Jay reads it by hand and sends back, by Zalo or email, one strength to keep and three priorities in the order to fix them. Each priority quotes your own sentence, shows an example of the fix and names the lesson that trains it.',
-      forWho: 'Teens and adults preparing for IELTS Writing. Basic 79.000₫ · Intermediate 199.000₫ (your revision and a new essay, read again) · Advanced 449.000₫ (Intermediate plus a written review by Mr. Jay). Practice feedback, not an official IELTS score; no band number is given.',
+      forWho: 'Teens and adults preparing for IELTS Writing. Basic 79,000₫ · Intermediate 199,000₫ (your revision and a new essay, read again) · Advanced 449,000₫ (Intermediate plus a written review by Mr. Jay). Practice feedback, not an official IELTS score; no band number is given.',
       unit: 'Basic · one essay',
       cta: 'Order on Zalo',
     },
@@ -1767,8 +1768,8 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · 3 packs · learners and tutors',
       title: 'IELTS Writing Band-Up Bundle',
       problem: 'You want one steady Writing routine for Task 1 and Task 2, not three separate buying decisions.',
-      inside: 'Three packs: IELTS Writing Task 1: the 20-minute method (199.000₫), IELTS Writing Ladder: Task 2 (299.000₫) and IELTS Writing Task 2 Essay Bank (199.000₫). Each is the full pack you can see, with its sample, on its own page.',
-      forWho: 'Bought separately the three packs cost 697.000₫; the bundle is 499.000₫, 28% less. One learner, or one tutor with their own students. Practice material, not an official score.',
+      inside: 'Three packs: IELTS Writing Task 1: the 20-minute method (199,000₫), IELTS Writing Ladder: Task 2 (299,000₫) and IELTS Writing Task 2 Essay Bank (199,000₫). Each is the full pack you can see, with its sample, on its own page.',
+      forWho: 'Bought separately the three packs cost 697,000₫; the bundle is 499,000₫, 28% less. One learner, or one tutor with their own students. Practice material, not an official score.',
       unit: 'one-time · 3 packs',
       cta: 'Order on Zalo',
     },
@@ -1797,8 +1798,8 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · 3 packs · learners and tutors',
       title: 'IELTS Speaking Band-Up Bundle',
       problem: 'You want a full Speaking routine: lessons to follow, cue cards to practise on, and a complete lesson plan to run it with a tutor.',
-      inside: 'Three packs: IELTS Speaking Ladder Pack (299.000₫), IELTS Speaking Part 2 Cue Card Bank (199.000₫) and IELTS Speaking One-to-One Starter (149.000₫). Each is the full pack you can see, with its sample, on its own page.',
-      forWho: 'Bought separately the three packs cost 647.000₫; the bundle is 449.000₫, 31% less. One learner, or one tutor with their own students. Practice material, not an official score.',
+      inside: 'Three packs: IELTS Speaking Ladder Pack (299,000₫), IELTS Speaking Part 2 Cue Card Bank (199,000₫) and IELTS Speaking One-to-One Starter (149,000₫). Each is the full pack you can see, with its sample, on its own page.',
+      forWho: 'Bought separately the three packs cost 647,000₫; the bundle is 449,000₫, 31% less. One learner, or one tutor with their own students. Practice material, not an official score.',
       unit: 'one-time · 3 packs',
       cta: 'Order on Zalo',
     },
@@ -1827,8 +1828,8 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · 7 packs · learners and tutors',
       title: 'IELTS Four-Skill Kit',
       problem: 'You are preparing for all four IELTS skills and want one kit instead of choosing pack by pack.',
-      inside: 'Seven packs: the four ladders, IELTS Speaking Ladder Pack, IELTS Writing Ladder: Task 2 and IELTS Listening Profiler Pack (299.000₫ each) and IELTS Reading Ladder (250.000₫), plus IELTS Writing Task 1: the 20-minute method (199.000₫), IELTS Writing Task 2 Essay Bank (199.000₫) and IELTS Speaking Part 2 Cue Card Bank (199.000₫).',
-      forWho: 'Bought separately the seven packs cost 1.744.000₫; the kit is 999.000₫, 43% less. One learner, or one tutor with their own students. Practice material, not an official score.',
+      inside: 'Seven packs: the four ladders, IELTS Speaking Ladder Pack, IELTS Writing Ladder: Task 2 and IELTS Listening Profiler Pack (299,000₫ each) and IELTS Reading Ladder (250,000₫), plus IELTS Writing Task 1: the 20-minute method (199,000₫), IELTS Writing Task 2 Essay Bank (199,000₫) and IELTS Speaking Part 2 Cue Card Bank (199,000₫).',
+      forWho: 'Bought separately the seven packs cost 1,744,000₫; the kit is 999,000₫, 43% less. One learner, or one tutor with their own students. Practice material, not an official score.',
       unit: 'one-time · 7 packs',
       cta: 'Order on Zalo',
     },
@@ -2001,9 +2002,10 @@ export function productsPage(locale: Locale) {
     sections: PRODUCT_SECTIONS.map((id) => ({
       id,
       ...copy.sections[id],
+      // The Baseline is IELTS preparation and is sold on jurassicielts.com; its own page here stays (Jay, 23 Dec 2026).
       // The IELTS section has no cards on /products after P6; ProductsPage shows the one moved card instead.
       // The Vietnamese Starters copy is read by a native (27 Nov 2026) and shown when STARTERS_VI_PUBLIC is true (startersFlags.ts).
-      cards: PRODUCTS.filter((p) => p.live && p.section === id && id !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(p.id))).map(
+      cards: PRODUCTS.filter((p) => p.live && p.id !== 'baseline' && p.section === id && id !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(p.id))).map(
         (product): ProductCard => {
           const { id: cardId, price, href, delivery, image, sample, paypal, video, group, category, books, paused, credit, licence, deliveryLine, usd, orderOnly, reader, clip, [locale]: text } = product;
           return { id: cardId, price, href, delivery, image, sample, paypal: paused ? undefined : paypal, video, group, category, books, paused, credit: credit?.[locale], licence: licence?.[locale], deliveryLine: deliveryLine?.[locale], usd, orderOnly, reader, clip, link: cardLink(product, locale), ...text };
@@ -2011,7 +2013,7 @@ export function productsPage(locale: Locale) {
       ),
       // One-line pointers to a card listed in another section ({link} becomes a link to that card).
       also: PRODUCTS.filter((p) => p.live && p.alsoIn?.section === id).map((p) => {
-        const [before, after] = p.alsoIn![locale].replace('{price}', p.price).split('{link}');
+        const [before, after] = p.alsoIn![locale].replace('{price}', shownPrice(p.price, locale)).split('{link}');
         return { id: p.id, title: p[locale].title, before, after, category: p.category };
       }),
     })).filter((section) => section.cards.length > 0),

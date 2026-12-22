@@ -30,7 +30,7 @@ test('S2 + S3: every country page links the Baseline sample once, tagged market-
     }
     countries += 1;
     const market = slug(page.path);
-    assert.deepEqual(samples, [`/products?utm_source=market-${market}#baseline-sample`], page.path);
+    assert.deepEqual(samples, [`/products/baseline?utm_source=market-${market}#baseline-sample`], page.path);
     // IELTS migration P6: a contextual link to an IELTS product page (moved to jurassicielts.com) no longer renders,
     // because it came from the /products catalogue; only links to products still on /products remain.
     const movedId = (href: string) => PRODUCTS.find((p) => p.id === href.split('?')[0].replace('/products/', ''))?.section === IELTS_MOVED_SECTION;

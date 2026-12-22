@@ -57,15 +57,15 @@ test('no entrance on kids pages or people pages; the home has no IELTS app strip
     assert.equal((html.match(/data-ielts-app-strip/g) ?? []).length, 0, `${path}: no strip on home`);
     assert.equal((html.match(/data-ielts-app-entrance=/g) ?? []).length, 0, `${path}: no compact card on home`);
   }
-  // /products: banner above the segment tiles. IELTS migration P6: the in-catalogue IELTS app
+  // /products. IELTS migration P6: the in-catalogue IELTS app
   // card left with the IELTS group; the one moved IELTS card stands in its place.
   for (const route of ['/products', '/vi/products']) {
     const html = amp(await renderRoute(route));
-    assert.ok(html.indexOf('data-ielts-app-banner="products"') < html.indexOf('data-products-mini-nav'), `${route}: banner above the tiles`);
+    // ADR-20261223-FAMILY-SITE: no IELTS banner above the family products.
+    assert.doesNotMatch(html, /data-ielts-app-banner/, `${route}: no banner`);
     assert.ok(!html.includes('data-ielts-app-card'), `${route}: no in-catalogue IELTS app card (IELTS moved to jurassicielts.com)`);
     assert.match(html, /<section id="ielts"[^>]*data-ielts-moved="">/, `${route}: the one moved IELTS card`);
     // No age label anywhere (Jay, 22 Dec 2026).
     assert.doesNotMatch(html, /(?:Adults|Người lớn) 18\+/, `${route}: no age label`);
-    assert.ok(html.includes(`href="${ieltsAppHref('products', route.startsWith('/vi') ? 'vi' : 'en')}"`), route);
   }
 });

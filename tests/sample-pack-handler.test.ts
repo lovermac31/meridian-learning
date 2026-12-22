@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING } from '../src/config/storyClubOffer';
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/sample-pack';
@@ -15,7 +16,7 @@ const schema = {
 
 type MockNotion = { ids: Set<string> };
 
-async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down'; userAgent?: string | null } = {}) {
+async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down' | 'new'; codes?: Set<string>; userAgent?: string | null } = {}) {
   const originalFetch = globalThis.fetch;
   const originalEnv = {
     token: process.env.NOTION_TOKEN,
@@ -40,12 +41,21 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
       emailCalls++;
       return new Response(JSON.stringify({ id: 'mock-email' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
+    // Read-only lookup: 'up' means the order already holds a code; `codes` keeps rows between two calls.
+    if (url.endsWith('/rpc/story_club_payment_status')) {
+      if (options.reservation === 'down') return new Response('Synthetic RPC outage', { status: 503 });
+      const { p_memo } = JSON.parse(String(init?.body)) as { p_memo: string };
+      const held = options.codes ? options.codes.has(p_memo) : options.reservation !== 'new';
+      return new Response(JSON.stringify({ status: held ? 'unpaid' : 'not_found' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
     if (url.endsWith('/rpc/create_story_club_reservation')) {
       reservationCalls++;
       if (options.reservation === 'down') return new Response('Synthetic RPC outage', { status: 503 });
       const payload = JSON.parse(String(init?.body)) as { p_submission_id: string };
       const memo = `SC-${payload.p_submission_id.replace(/-/g, '').slice(-6).toUpperCase()}`;
-      return new Response(JSON.stringify({ memo, created: reservationCalls === 1 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      const created = options.codes ? !options.codes.has(memo) : options.reservation === 'new';
+      options.codes?.add(memo);
+      return new Response(JSON.stringify({ memo, created }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     if (url.startsWith('https://api.notion.com/') && options.notion === 'hang') return new Promise<Response>(() => {});
     if (url.startsWith('https://api.notion.com/') && options.notion === 'slow') await new Promise((resolve) => setTimeout(resolve, 50));
@@ -244,7 +254,7 @@ test('Story Club reservation persistence outage fails closed before CRM/email an
   assert.equal(result.responseBody?.memo, undefined);
   assert.equal(result.writes.length, 0);
   assert.equal(result.emailCalls, 0);
-  assert.equal(result.reservationCalls, 1);
+  assert.equal(result.reservationCalls, STORY_CLUB_ENROLMENT_OPEN ? 1 : 0, 'closed: the read-only lookup fails first');
 });
 
 test('Story Club reserve rejects invalid age, group and product at the existing endpoint', async () => {
@@ -345,7 +355,7 @@ test('audit fix 6: prepare_payment has its own rate-limit key with a higher ceil
 for (const [label, now, expected] of [
   ['list price', '2026-11-28T13:00:01+07:00', 590000],
 ] as const) {
-  test(`prepare_payment returns the Story Club amount for the ${label}: ${expected}`, async () => {
+  test(`prepare_payment returns the Story Club amount for the ${label}: ${expected}`, { skip: STORY_CLUB_ENROLMENT_OPEN ? false : 'Story Club enrolment is closed' }, async () => {
     mock.timers.enable({ apis: ['Date'], now: new Date(now) });
     try {
       const prepare = await submit({ intent: 'prepare_payment', product: 'story-club', submissionKey: '66666666-6666-4666-8666-666666666666', website: '' }, `198.51.100.${expected % 200}`);
@@ -384,7 +394,7 @@ test('bot guard: a Story Club payment code is refused for scripts and instant cl
   }
 });
 
-test('bot guard: a parent on a normal phone gets a Story Club code, including a phone whose clock runs ahead', async () => {
+test('bot guard: a parent on a normal phone gets a Story Club code, including a phone whose clock runs ahead', { skip: STORY_CLUB_ENROLMENT_OPEN ? false : 'Story Club enrolment is closed' }, async () => {
   for (const [index, startedAt] of [new Date(Date.now() - 20_000).toISOString(), new Date(Date.now() + 90_000).toISOString(), new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString()].entries()) {
     const result = await submit({ intent: 'prepare_payment', product: 'story-club', submissionKey: `${SC_KEY}${index}`, website: '', startedAt }, `198.51.100.${170 + index}`);
     assert.equal(result.statusCode, 200);
@@ -439,3 +449,37 @@ for (const [n, notion, reason] of [[2, 'down', 'payment_lead_'], [3, 'hang', 'pa
     assert.ok(!result.logs.join('\n').includes(String(result.responseBody?.memo)), 'the transfer code is not logged');
   });
 }
+
+test('Story Club enrolment closed: no new payment code, no reservation and nothing stored', { skip: STORY_CLUB_ENROLMENT_OPEN }, async () => {
+  const result = await submit({ intent: 'prepare_payment', product: 'story-club', submissionKey: '77777777-7777-4777-8777-777777777777', website: '', startedAt: new Date(Date.now() - 20_000).toISOString() }, '198.51.100.181');
+  assert.equal(result.statusCode, 400);
+  assert.deepEqual(result.responseBody, { ok: false, error: 'offer_closed' });
+  assert.equal(result.reservationCalls, 0);
+});
+
+test('Story Club enrolment closed: contact details without an earlier code get no code and are not stored', { skip: STORY_CLUB_ENROLMENT_OPEN }, async () => {
+  const body = { name: 'Synthetic Parent', phone: '0900000000', product: 'story-club', submissionKey: '88888888-8888-4888-8888-888888888888', website: '' };
+  const fresh = await submit(body, '198.51.100.182', { reservation: 'new' });
+  assert.equal(fresh.statusCode, 400);
+  assert.equal(fresh.responseBody?.error, 'offer_closed');
+  assert.equal(fresh.responseBody?.message, STORY_CLUB_WAITING.en.line);
+  assert.equal(fresh.responseBody?.memo, undefined);
+  assert.equal(fresh.writes.length, 0);
+  assert.equal(fresh.reservationCalls, 0, 'a refused request creates no reservation row');
+  const holder = await submit(body, '198.51.100.183');
+  assert.equal(holder.statusCode, 200, 'a parent who already holds a code can still send contact details');
+});
+
+test('Story Club enrolment closed: sending the same refused form again is still refused', { skip: STORY_CLUB_ENROLMENT_OPEN }, async () => {
+  const body = { name: 'Synthetic Parent', phone: '0900000000', product: 'story-club', submissionKey: '99999999-9999-4999-8999-999999999999', website: '' };
+  const codes = new Set<string>();
+  for (const attempt of ['first', 'second']) {
+    const result = await submit(body, '198.51.100.184', { codes, email: true });
+    assert.equal(result.statusCode, 400, attempt);
+    assert.equal(result.responseBody?.error, 'offer_closed', attempt);
+    assert.equal(result.responseBody?.memo, undefined, attempt);
+    assert.equal(result.reservationCalls, 0, attempt);
+    assert.equal(result.writes.length + result.emailCalls, 0, attempt);
+  }
+  assert.equal(codes.size, 0, 'no code exists afterwards');
+});

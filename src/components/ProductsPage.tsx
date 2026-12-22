@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { HolidaySetsBand } from './HolidaySetPage';
 import { BASELINE_PATH, baselineHref } from '../lib/baselineLink';
 import { buyCta, paymentHref, paidOffer } from '../config/payment';
@@ -35,7 +36,6 @@ import { PAUSED_COPY, PRODUCT_FORMER_IDS, pausedWaitlistHref } from '../i18n/con
 import { FAQ_QUESTIONS, productPath } from '../i18n/content/productSeo';
 import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT as PHONICS_NEW } from '../i18n/content/overhaul';
 import { ieltsAppHref } from '../lib/ieltsApp';
-import { IeltsAppEntrance } from './IeltsAppEntrance';
 import { PRODUCT_VIDEO_ANCHOR, VIDEO_COPY } from '../i18n/content/productVideos';
 import { isMovedToJurassicielts } from '../config/movedToJurassicielts';
 import { ORDER_CODE_COPY, PAYPAL_CARD_COPY, REGIONAL_COPY, orderCode, productPaypalHref, productUsd, readVisitorSource, zaloHref } from '../lib/productsSource';
@@ -384,7 +384,7 @@ export function SampleViewer({ card, locale, source, copy, onClose, initialPage 
         {page === last ? (
           <div className="mt-3 text-center" data-viewer-end>
             <p className="text-sm font-bold">{copy.end}</p>
-            <p className="mt-1 text-lg font-bold">{card.price} <span className="text-sm font-semibold">{card.unit}</span></p>
+            <p className="mt-1 text-lg font-bold">{shownPrice(card.price, locale)} <span className="text-sm font-semibold">{card.unit}</span></p>
             {card.paused ? <PausedNote card={card} locale={locale} /> : (
               <div className="story-cta mt-2">
                 <a className="insights-button-primary" href={href} data-viewer-order={card.id} {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}>
@@ -545,8 +545,8 @@ function AudienceHeroes({ locale, sections, sampleOpen, categoryNames, countLabe
                 <>
                   <p className="pa-title mt-2 font-bold"><a href={getLocalizedHref(productPath(lead.id), locale)} className="underline underline-offset-4" data-audience-lead={lead.id}>{lead.title}</a></p>
                   <p className="pa-text mt-1 text-sm">{lead.problem}</p>
-                  <p className="pa-price mt-2 font-extrabold" data-audience-price={lead.id}>{lead.price} <span className="text-sm font-semibold">{lead.unit}</span></p>
-                  {also ? <p className="pa-also mt-1 text-sm"><a href={getLocalizedHref(productPath(also.id), locale)} className="font-bold underline underline-offset-4" data-audience-also={also.id}>{also.title} · {also.price}</a></p> : null}
+                  <p className="pa-price mt-2 font-extrabold" data-audience-price={lead.id}>{shownPrice(lead.price, locale)} <span className="text-sm font-semibold">{lead.unit}</span></p>
+                  {also ? <p className="pa-also mt-1 text-sm"><a href={getLocalizedHref(productPath(also.id), locale)} className="font-bold underline underline-offset-4" data-audience-also={also.id}>{also.title} · {shownPrice(also.price, locale)}</a></p> : null}
                   <p className="pa-cta mt-auto pt-4"><a href={`#${lead.id}-sample`} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[#13294B] px-5 py-2 text-center text-sm font-bold no-underline" style={{ color: '#F3E8CF' }} data-audience-sample={lead.id}>{sampleOpen}</a></p>
                 </>
               ) : (
@@ -576,13 +576,13 @@ const IELTS_APP_CARD: Record<Locale, { label: string; title: string }> = {
  * first IELTS card). No sales data is in the repo, so the order is the site's own: home tile, then catalogue order.
  */
 // IELTS migration P6: the IELTS Speaking Ladder moved to jurassicielts.com, so it is no longer featured here.
-export const FEATURED_PRODUCTS = ['story-club', 'baseline', 'one-to-one', 'printable-pack', 'parent-pack-l1'] as const;
+export const FEATURED_PRODUCTS = ['one-to-one', 'mango-l2', 'story-club', 'printable-pack', 'parent-pack-l1'] as const;
 const HUB_COPY: Record<Locale, { trustLabel: string; trust: TrustItem[]; showing: (shown: number, total: number) => string; showAll: (total: number) => string; faq: string }> = {
   en: {
     trustLabel: 'What to expect',
     trust: [
       { icon: Users, title: 'Small groups', body: 'Story Club: up to 6 children a group.' },
-      { icon: Video, title: 'Live on Google Meet', body: 'Story Club, the Baseline and 1-to-1 lessons with Mr. Jay.' },
+      { icon: Video, title: 'Live on Google Meet', body: 'Story Club and private English lessons.' },
       { icon: Eye, title: 'See a sample', body: 'See exactly what you get before you pay.' },
       { icon: QrCode, title: 'Pay by VietQR', body: 'Nothing is charged until you accept a written order summary.' },
     ],
@@ -594,7 +594,7 @@ const HUB_COPY: Record<Locale, { trustLabel: string; trust: TrustItem[]; showing
     trustLabel: 'Bạn có thể yên tâm',
     trust: [
       { icon: Users, title: 'Nhóm nhỏ', body: 'Câu lạc bộ Truyện: tối đa 6 bé một nhóm.' },
-      { icon: Video, title: 'Học trực tiếp qua Google Meet', body: 'Câu lạc bộ Truyện, buổi Đánh giá và học 1 kèm 1 đều cùng thầy Jay.' },
+      { icon: Video, title: 'Học trực tiếp qua Google Meet', body: 'Câu lạc bộ Truyện và buổi học tiếng Anh 1 kèm 1.' },
       { icon: Eye, title: 'Xem mẫu', body: 'Xem đúng những gì bạn nhận được trước khi thanh toán.' },
       { icon: QrCode, title: 'Thanh toán qua VietQR', body: 'Không thu tiền cho đến khi bạn đồng ý bản tóm tắt đơn hàng bằng văn bản.' },
     ],
@@ -643,6 +643,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
   const external = card.href === 'zalo';
   // An order-only product (Phonics) names itself in the Zalo link: /go/zalo/<id>.
   const href = external ? withFirstTouch(zaloHref(source, card.orderOnly ? card.id : undefined), touch) : productHref(card.href, locale);
+  const lessonFirst = card.id === 'one-to-one';
   const code = ORDER_CODE_COPY[locale];
   return (
     <li className="product-row scroll-mt-24 max-md:scroll-mt-36" id={card.id} hidden={!visible}>
@@ -677,7 +678,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
           <PhonicsSample card={card} copy={phonics} compact />
         </div>
       ) : <Sample card={card} copy={sample} onOpen={() => onOpenSample(card)} compact />}
-      <p className="product-row-price" data-price={card.id}>{card.price} <span>{card.unit}</span></p>
+      <p className="product-row-price" data-price={card.id}>{shownPrice(card.price, locale)} <span>{card.unit}</span></p>
       {card.paused ? (
         <div className="product-row-actions story-cta">
           {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}
@@ -688,7 +689,10 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
       {/* One payment line under the price (the delivery line's own wording); the PayPal link stays in the footer row. */}
       {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{delivery}</p> : null}
       <div className="product-row-actions story-cta">
-        {!card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
+        {!lessonFirst && !card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
+        {/* 1-to-1: one lesson at 800.000₫ leads; the 8-lesson package is the second option (Raquel, 23 Dec 2026). */}
+        {lessonFirst ? <a className="insights-button-primary" href={href} data-cta={`product-${card.id}`}>{card.cta}</a> : null}
+        {lessonFirst ? <a className="insights-button-secondary" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
         {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}
         {isPortalBuyEnabled(card.id) ? (
           <a
@@ -701,7 +705,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
             {locale === 'vi' ? 'Mua ngay' : 'Buy'}
           </a>
         ) : null}
-        <a className="insights-button-secondary" href={href} data-cta={`product-${card.id}`} onClick={() => { if (external) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }} {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}>{card.cta}</a>
+        {lessonFirst ? null : <a className="insights-button-secondary" href={href} data-cta={`product-${card.id}`} onClick={() => { if (external) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }} {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}>{card.cta}</a>}
         {showsWatch(card) ? <a href={`${getLocalizedHref(productPath(card.id), locale)}#${PRODUCT_VIDEO_ANCHOR}`} className="product-row-watch" data-watch={card.id}><span aria-hidden="true">▶</span> {VIDEO_COPY[locale].watch}</a> : null}
         {external ? <p className="mt-2 text-xs" data-order-code={card.id}>{code.before} <strong>{orderCode(source, card.id)}</strong>{code.after}</p> : null}
         {card.paypal ? <PayPalOption card={card} locale={locale} source={source} compact /> : null}
@@ -805,8 +809,6 @@ export function ProductsPage({ locale }: { locale: Locale }) {
         </div>
       </header>
       <AudienceHeroes locale={locale} sections={c.sections} sampleOpen={c.sample.open} categoryNames={categoryCopy.names} countLabel={categoryCopy.count} />
-      {/* IELTS app, one row at the top of the catalogue (coverage audit, 2 Nov 2026: the card below sat 31,500 px down). */}
-      <IeltsAppEntrance placement="products" locale={locale} variant="banner" />
       {/* Holiday sets, 28 Nov to 6 Dec 2026: rendered only after load and only while the window is open (no price here). */}
       <HolidaySetsBand locale={locale} />
       <nav aria-label={categoryCopy.label} className="products-overview" data-products-mini-nav="">
@@ -819,7 +821,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
             return <li key={id}>
               <button type="button" aria-pressed={filter === id} aria-controls={id} data-category-tile={id} onClick={() => { setFilter((current) => (current === id ? null : id)); try { trackCtaClick({ label: `products_segment_${id.replace(/-/g, '_')}`, type: 'secondary', segment: 'parent_student' }); } catch { /* Measurement must not block the filter. */ } }}>
                 <span className="products-overview-name">{categoryCopy.names[id]}{id === PHONICS_SEGMENT && PHONICS_NEW ? <>{' '}<span className="ml-1 inline-block rounded-full bg-sb-amber-deep px-1.5 align-[1px] text-[11px] font-bold leading-4 text-white" data-phonics-new="">{categoryCopy.isNew}</span></> : null}</span>
-                <span className="products-overview-sub">{cards.length} {id === PHONICS_SEGMENT ? categoryCopy.phonicsCount : categoryCopy.count} · {categoryCopy.from} {lowest.toLocaleString('de-DE')}₫</span>
+                <span className="products-overview-sub">{cards.length} {id === PHONICS_SEGMENT ? categoryCopy.phonicsCount : categoryCopy.count} · {categoryCopy.from} {lowest.toLocaleString(locale === 'vi' ? 'de-DE' : 'en-US')}₫</span>
                 {id === PHONICS_SEGMENT ? <span className="products-overview-sub">{categoryCopy.phonicsSub}</span> : null}
                 {id === 'ielts' ? <span className="products-overview-sub">{IELTS_GROUPS.filter((group) => cards.some((card) => card.group === group)).map((group) => c.ielts.groups[group]).join(' · ')}</span> : null}
                 {id === WORKBOOKS_SEGMENT ? <span className="products-overview-sub">{categoryCopy.workbooksSub}</span> : null}
@@ -843,7 +845,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
                   <a href={`#${card.id}`} data-phonics-book={card.id}>
                     <strong>{c.phonicsBand.book.replace('{n}', card.id.match(/\d+$/)?.[0] ?? '')}</strong>
                     <span>{card.title.split(': ').slice(1).join(': ')}</span>
-                    <span>{c.phonicsBand.ages} · <b>{card.price}</b></span>
+                    <span>{c.phonicsBand.ages} · <b>{shownPrice(card.price, locale)}</b></span>
                   </a>
                 </li>
               ))}
@@ -869,7 +871,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
                     <a href={`#${card.id}`} data-workbooks-level={card.id}>
                       <strong>{single ? card.title : `Level ${level}`}</strong>
                       <span>{single ? `${c.workbooksBand.singleLevel.replace('{level}', level ?? '')} · ` : ''}{(ages.endsWith('+') ? c.workbooksBand.agesFrom : c.workbooksBand.ages).replace('{ages}', ages.replace('+', ''))}</span>
-                      <span>{single ? c.workbooksBand.single : c.workbooksBand.count.replace('{n}', count ?? '')} · <b>{card.price}</b></span>
+                      <span>{single ? c.workbooksBand.single : c.workbooksBand.count.replace('{n}', count ?? '')} · <b>{shownPrice(card.price, locale)}</b></span>
                     </a>
                   </li>
                 );
@@ -889,7 +891,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
                 <li key={card.id}>
                   <a href={`#${card.id}`} data-practice-test={card.id}>
                     <strong>{card.id.endsWith('-pack') ? c.practiceBand.set : c.practiceBand.test.replace('{n}', card.id.match(/\d+$/)?.[0] ?? '')}</strong>
-                    <span>{c.practiceBand.ages} · <b>{card.price}</b></span>
+                    <span>{c.practiceBand.ages} · <b>{shownPrice(card.price, locale)}</b></span>
                   </a>
                 </li>
               ))}
@@ -949,7 +951,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
                   <a className="insights-button-primary" href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" data-ielts-app-try="">{ieltsApp.primary}</a>
                   <a className="insights-button-secondary" href={ieltsHomeHref('speaking', locale)}>{ieltsApp.secondary}</a>
                 </div>
-                <p className="product-row-text" data-live-check-link="">{locale === 'vi' ? 'Muốn có người nghe bạn nói? Bước đầu thấp hơn Đánh giá Nói trực tiếp: ' : 'Want a person to listen? A lower first step than the Baseline: '}<a href={locale === 'vi' ? '/live-speaking-check?lang=vi&utm_source=products' : '/live-speaking-check?utm_source=products'}>{locale === 'vi' ? 'Kiểm tra Nói trực tiếp 30 phút · 250.000₫' : '30-minute Live Speaking Check · 250.000₫'}</a></p>
+                <p className="product-row-text" data-live-check-link="">{locale === 'vi' ? 'Muốn có người nghe bạn nói? Bước đầu thấp hơn Đánh giá Nói trực tiếp: ' : 'Want a person to listen? A lower first step than the Baseline: '}<a href={locale === 'vi' ? '/live-speaking-check?lang=vi&utm_source=products' : '/live-speaking-check?utm_source=products'}>{locale === 'vi' ? 'Kiểm tra Nói trực tiếp 30 phút · 250.000₫' : '30-minute Live Speaking Check · 250,000₫'}</a></p>
               </div>
             ) : null}
             {(section.id === 'ielts'
@@ -988,6 +990,8 @@ export function ProductsPage({ locale }: { locale: Locale }) {
             <div className="product-row-actions story-cta">
               <a className="insights-button-primary" href={c.ieltsMoved.href} data-ielts-moved-cta="">{c.ieltsMoved.cta}</a>
             </div>
+            {/* The Baseline left the family cards (Jay, 23 Dec 2026): old #baseline and #baseline-sample links land here. */}
+            <p id="baseline" className="mt-3 text-sm"><a id="baseline-sample" className="underline underline-offset-4" href={getLocalizedHref('/products/baseline', locale)} data-baseline-page="">{locale === 'vi' ? 'Đánh giá Nói trực tiếp (IELTS)' : 'Live Speaking Baseline (IELTS)'}</a></p>
           </div>
         </section>
       </div>

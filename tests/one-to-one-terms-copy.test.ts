@@ -45,7 +45,7 @@ test('long plans say their schedule and terms are agreed in writing before payme
 test('lessons are with Mr. Jay himself: no "team" wording on the home page (Jay\'s sole-teacher ruling, 2 Nov 2026)', () => {
   const home = read('src/i18n/content/home.ts');
   assert.doesNotMatch(home, /Mr\. Jay\\?'s team|đội ngũ của thầy Jay|đội ngũ giáo viên/);
-  assert.match(home, /60-minute lessons with Mr\. Jay · 800\.000₫ each/);
+  assert.match(home, /60-minute lessons with Mr\. Jay · 800,000₫ each/);
   assert.match(home, /Buổi học 60 phút với thầy Jay/);
 });
 

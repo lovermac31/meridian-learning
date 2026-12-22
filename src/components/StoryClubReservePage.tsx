@@ -7,12 +7,12 @@ import { HOLIDAY_SETS } from '../config/holidaySets';
 import { recordClientEvent } from '../lib/tracker';
 import { validateStoryClubReserve } from '../lib/storyClubReserve';
 import { STORY_CLUB_GROUPS, STORY_CLUB_SAMPLE_URL } from '../config/storyClubReserve';
-import { storyClubTryItContent, STORY_CLUB_TRY_IT_ZALO_HREF_RESERVE } from '../i18n/content/storyClubTryIt';
+import { storyClubTryItContent, STORY_CLUB_WAITING_HREF, STORY_CLUB_TRY_IT_ZALO_HREF_RESERVE } from '../i18n/content/storyClubTryIt';
 import { StoryClubPaidRound, StoryClubRefund, StoryClubTryIt } from './StoryClubSummary';
 import { CheckoutSteps } from './CheckoutSteps';
 import { PayStep } from './PayStep';
 import { isFinalPayState, type PayState } from '../lib/payStatus';
-import { storyClubPriceAt, storyClubTierForAmount, STORY_CLUB_GRACE_MINUTES, STORY_CLUB_TIME_ZONE_LABEL } from '../config/storyClubOffer';
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_LIST_PRICE_VND, STORY_CLUB_WAITING, storyClubPriceAt, storyClubTierForAmount, STORY_CLUB_GRACE_MINUTES, STORY_CLUB_TIME_ZONE_LABEL } from '../config/storyClubOffer';
 import { StoryClubLiveLine, useNow } from './StoryClubLiveLine';
 import { paidOffer, paymentAmount, paymentHref } from '../config/payment';
 import { PRODUCTS } from '../i18n/content/products';
@@ -75,7 +75,54 @@ function CheckoutPicture({ productId }: { productId: string }) {
     : <img src="/images/mr-jay-portrait.webp" width={960} height={960} alt="" decoding="async" />}</div>;
 }
 
-export function StoryClubReservePage({ locale, productId = 'story-club', intro, initialMemo }: { locale: Locale; productId?: string; intro?: ReactNode | ((payFinal: boolean) => ReactNode); initialMemo?: string }) {
+type CheckoutProps = { locale: Locale; productId?: string; intro?: ReactNode | ((payFinal: boolean) => ReactNode); initialMemo?: string };
+
+/** Story Club while no dates are set: the price and the waiting list, and no payment step of any kind. */
+function StoryClubWaitingPage({ locale }: { locale: Locale }) {
+  const touch = useFirstTouch();
+  const waiting = STORY_CLUB_WAITING[locale];
+  const t = locale === 'vi'
+    ? { title: 'Danh sách chờ Story Club', price: 'Học phí', unit: 'cho 4 buổi', paid: 'Đã thanh toán trước đó? Hãy nhắn chúng tôi qua Zalo kèm mã thanh toán của bạn.', more: 'Xem thêm về Story Club', language: 'Ngôn ngữ' }
+    : { title: 'Story Club waiting list', price: 'Price', unit: 'for 4 sessions', paid: 'Already paid? Message us on Zalo with your payment code.', more: 'More about Story Club', language: 'Language' };
+  useEffect(() => { recordClientEvent({ event: 'reserve_view', product_id: 'story-club', locale }); }, [locale]);
+  const join = <a className="insights-button-primary mt-4 max-w-md" href={withFirstTouch(STORY_CLUB_WAITING_HREF, touch)} target="_blank" rel="noopener noreferrer nofollow" data-cta="story-club-waiting-list">{waiting.cta}</a>;
+  return (
+    <main id="main-content" tabIndex={-1} lang={locale} className="insights-page ielts-tools-page story-club-page cp-page min-h-screen" data-story-club-waiting>
+      <header className="cp-hero"><div>
+        <p className="cp-eyebrow">Jurassic English</p>
+        <h1>{t.title}</h1>
+        <p className="cp-lead">{waiting.line}</p>
+        <div className="cp-language" role="group" aria-label={t.language}>
+          {(['en', 'vi'] as const).map((language) => <a key={language} lang={language} aria-current={locale === language ? 'page' : undefined} href={locale === language ? undefined : paymentHref('story-club', language)}>{language === 'en' ? 'English' : 'Tiếng Việt'}</a>)}
+        </div>
+      </div></header>
+      <div className="cp-grid">
+        <section className="cp-ticket" aria-labelledby="waiting-offer">
+          <CheckoutPicture productId="story-club" />
+          <div className="cp-ticket-body"><h2 id="waiting-offer">{paidOffer('story-club')!.title[locale].title}</h2></div>
+          <div className="cp-stub"><p className="cp-total"><span>{t.price}</span><strong data-reserve-price>{paymentAmount(STORY_CLUB_LIST_PRICE_VND, locale)}<small>{t.unit}</small></strong></p></div>
+        </section>
+        <div className="cp-main ielts-tool-content">
+          <section className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm">
+            <p className="mb-4">{waiting.about}</p>
+            <StoryClubTryIt locale={locale} id="waiting-session">{join}</StoryClubTryIt>
+            <p className="mt-4 text-sm">{waiting.next}</p>
+            <p className="mt-4 text-sm" data-already-paid>{t.paid}</p>
+          </section>
+          <a className="block underline underline-offset-4" href={STORY_CLUB_SAMPLE_URL} data-reserve-sample>{copy[locale].sample}</a>
+          <a className="block underline underline-offset-4" href={locale === 'vi' ? '/vi/story-club' : '/story-club'}>{t.more}</a>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export function StoryClubReservePage(props: CheckoutProps) {
+  return (props.productId ?? 'story-club') === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN ? <StoryClubWaitingPage locale={props.locale} /> : <CheckoutPage {...props} />;
+}
+
+/** The checkout itself. Exported so the tests keep covering Story Club's paid state while enrolment is closed. */
+export function CheckoutPage({ locale, productId = 'story-club', intro, initialMemo }: CheckoutProps) {
   const offer = paidOffer(productId);
   const isStory = productId === 'story-club';
   const licence = PRODUCTS.find((p) => p.id === productId)?.licence?.[locale];

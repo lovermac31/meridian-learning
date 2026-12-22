@@ -1,16 +1,16 @@
-import { reserveCta, paymentHref } from '../config/payment';
 import { AssetNextStep } from './AssetNextStep';
 import { Check, Minus } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
-import { getLocalizedHref } from '../i18n/localizedHref';
 import { STORY_CLUB_FREE_STORIES, storyClubContent } from '../i18n/content/storyClub';
 import { recordClientEvent } from '../lib/tracker';
 import { ToolHero } from './IeltsToolsPage';
 import { ProductVideo } from './ProductVideo';
+import { STORY_CLUB_WAITING } from '../config/storyClubOffer';
+import { privateLessonHref } from '../config/privateLessons';
 import { StoryClubLiveLine } from './StoryClubLiveLine';
 import { STORY_CLUB_VIDEOS, VIDEO_COPY } from '../i18n/content/productVideos';
 import { useFirstTouch, withFirstTouch, type FirstTouch } from '../lib/utmFirstTouch';
-import { storyClubTryItContent, STORY_CLUB_TRY_IT_ZALO_HREF } from '../i18n/content/storyClubTryIt';
+import { storyClubTryItContent, STORY_CLUB_WAITING_HREF } from '../i18n/content/storyClubTryIt';
 import { StoryClubRefund, StoryClubTryIt } from './StoryClubSummary';
 
 export const STORY_CLUB_PATH = '/story-club';
@@ -35,11 +35,10 @@ function ZaloButton({ label, className = 'insights-button-secondary', touch, hre
 
 export function StoryClubPage({ locale }: { locale: Locale }) {
   const c = storyClubContent[locale];
-  // 1-to-1 with Mr. Jay: the live lesson checkout (60 min, adults and young learners).
-  const oneToOne = getLocalizedHref('/ai-speaking/lessons', locale);
+  // The family private lesson page (ADR-20261223-FAMILY-SITE), not the adult lesson checkout.
+  const oneToOne = privateLessonHref(locale);
   // First-touch utm_* (funnel audit fix 2): the reserve and Zalo links carry the visit's campaign after hydration.
   const touch = useFirstTouch();
-  const reserveHref = withFirstTouch(paymentHref('story-club', locale), touch);
   const tryIt = storyClubTryItContent[locale];
 
   return (
@@ -51,16 +50,15 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
         eyebrow={c.eyebrow}
         counterpart={locale === 'vi' ? STORY_CLUB_PATH : STORY_CLUB_VI_PATH}
       >
-        {/* The free try-it and its Zalo registration lead; the paid round stays one tap away (white on dark green). */}
-        <ZaloButton label={c.join.registerCta} className="insights-button-primary mt-4 max-w-md" touch={touch} href={STORY_CLUB_TRY_IT_ZALO_HREF} />
+        {/* No payment link anywhere on this page until dates are set (STORY_CLUB_ENROLMENT_OPEN, storyClubOffer.ts). */}
+        <ZaloButton label={c.join.registerCta} className="insights-button-primary mt-4 max-w-md" touch={touch} href={STORY_CLUB_WAITING_HREF} />
         <p className="mt-3 text-sm" data-story-club-schedule>{tryIt.heroLine}</p>
-        <a className="insights-button-secondary story-hero-secondary max-w-md" href={reserveHref} data-cta="story-club-reserve">{reserveCta(locale)}</a>
       </ToolHero>
       <div className="ielts-tool-content mx-auto max-w-4xl space-y-12 px-5 py-14">
         <div className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm" data-story-club-try-it-card>
           <StoryClubTryIt locale={locale} id="story-try-it">
-            <ZaloButton label={c.join.registerCta} className="insights-button-primary mt-5 max-w-sm" touch={touch} href={STORY_CLUB_TRY_IT_ZALO_HREF} />
-            <p className="mt-3 text-sm">{tryIt.tryIt.note}</p>
+            <ZaloButton label={c.join.registerCta} className="insights-button-primary mt-5 max-w-sm" touch={touch} href={STORY_CLUB_WAITING_HREF} />
+            <p className="mt-3 text-sm">{STORY_CLUB_WAITING[locale].line}</p>
           </StoryClubTryIt>
         </div>
 
@@ -74,8 +72,7 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
           <p className="mt-1 font-semibold"><StoryClubLiveLine locale={locale} kind="both" /></p>
           <p className="mt-3">{c.price.note}</p>
           <div className="story-cta mt-5 max-w-sm">
-            <ZaloButton label={c.join.cta} touch={touch} />
-            <a className="insights-button-primary mt-3" href={reserveHref} data-cta="story-club-reserve">{reserveCta(locale)}</a>
+            <ZaloButton label={c.join.registerCta} className="insights-button-primary" touch={touch} href={STORY_CLUB_WAITING_HREF} />
           </div>
           <p className="mt-3 text-sm">
             <a className="font-semibold underline underline-offset-4" href={STORY_CLUB_FREE_STORIES[locale]} data-link="story-club-free-stories">{c.price.tryFree}</a>
@@ -91,7 +88,7 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
           <div className="mt-2 grid gap-6 md:grid-cols-2">
             {STORY_CLUB_VIDEOS.map((slug) => <ProductVideo key={slug} slug={slug} locale={locale} />)}
           </div>
-          <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Các buổi học diễn ra vào sáng thứ Bảy, lúc 09:00 giờ Việt Nam.' : 'The video says Saturday mornings. Sessions run on Saturday mornings, at 09:00 Vietnam time.'}</p>
+          <p className="mt-2 text-sm" data-story-club-video-note>{locale === 'vi' ? 'Video nói “sáng thứ Bảy”. Lịch học tiếp theo chưa được ấn định.' : 'The video says Saturday mornings. The next dates are not set yet.'}</p>
         </section>
 
         <section aria-labelledby="story-week">
@@ -170,8 +167,7 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
             ))}
           </ol>
           <div className="story-cta mt-6 max-w-sm">
-            <ZaloButton label={c.join.registerCta} className="insights-button-primary" touch={touch} href={STORY_CLUB_TRY_IT_ZALO_HREF} />
-            <a className="insights-button-secondary mt-3" href={reserveHref} data-cta="story-club-reserve">{reserveCta(locale)}</a>
+            <ZaloButton label={c.join.registerCta} className="insights-button-primary" touch={touch} href={STORY_CLUB_WAITING_HREF} />
             <p className="mt-2 text-sm">{c.join.ctaNote}</p>
           </div>
         </section>
@@ -194,7 +190,7 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
           <p>{c.closing.heading}</p>
           <p className="insights-cta-note">{c.closing.body}</p>
           <div className="insights-closing-actions mt-5">
-            <ZaloButton label={c.closing.cta} touch={touch} href={STORY_CLUB_TRY_IT_ZALO_HREF} />
+            <ZaloButton label={c.closing.cta} touch={touch} href={STORY_CLUB_WAITING_HREF} />
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export const BASELINE_PATH = '/ai-speaking/baseline';
  */
 /**
  * REVENUE-P1-20261222: straight to the booking section, from the price catalogue (src/data/catalogue.json):
- * EN https://jurassicielts.com/ai-speaking/baseline#book, VI https://jurassicielts.com/ai-speaking/vi/baseline#book
+ * EN https://jurassicielts.com/ai-speaking/baseline?for=child#book, VI https://jurassicielts.com/ai-speaking/vi/baseline?for=child#book
  * (/vi/baseline returns 404, so never that).
  */
 export function baselineHref(lang: string): string {

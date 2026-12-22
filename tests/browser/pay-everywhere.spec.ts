@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -24,6 +25,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) for (const offer of PAID_OFFERS.filter(o => !PAUSED.has(o.id))) {
   test(`${offer.id} ${locale} ${width}: checkout QR first → contact details → exact payment instructions`, async ({ page }) => {
+    test.skip(offer.id === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN, 'Story Club enrolment is closed');
     await page.setViewportSize({ width, height: 900 });
     const events: string[] = [];
     const memo = `${offer.prefix}-AB12CD`;
@@ -126,12 +128,12 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   let submittedPhone = '';
   await page.route('**/api/sample-pack', async route => {
     const body = route.request().postDataJSON();
-    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'SC-AB12CD' } });
+    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
     submittedPhone = body.phone;
-    return route.fulfill({ json: { ok: true, memo: 'SC-AB12CD' } });
+    return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
   });
   await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'story-club.png'), contentType: 'image/png' }));
-  await page.goto('/story-club/reserve');
+  await page.goto(paymentHref('mango-l2', 'vi'));
   const reject = page.getByRole('button', { name: /reject analytics|từ chối phân tích/i });
   if (await reject.isVisible()) await reject.click();
   await page.locator('[data-get-payment-code]').click();
@@ -145,7 +147,7 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   await page.locator('[name="email"]').fill('parent@example.test');
   await page.locator('[name="consent"]').check();
   await page.locator('[data-reserve-form] [type="submit"]').click();
-  await expect(page.locator('[data-transfer-memo]')).toHaveText('SC-AB12CD');
+  await expect(page.locator('[data-transfer-memo]')).toHaveText('PR1A-AB12CD');
   expect(submittedPhone).toBe('+14155552671');
 });
 
@@ -169,7 +171,7 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) {
     for (const path of locale === 'vi' ? ['/vi/story-club', '/vi/products/story-club'] : ['/story-club', '/products/story-club']) {
       await page.goto(path);
       const cta = page.getByRole('link', { name: reserveCta(locale), exact: true }).filter({ visible: true }).first();
-      await expect(cta).toHaveAttribute('href', paymentHref('story-club', locale));
+      await expect(cta).toHaveAttribute('href', STORY_CLUB_ENROLMENT_OPEN ? paymentHref('story-club', locale) : /^\/go\/zalo\?utm_source=story-club|\/story-club\/reserve$/);
       await expect(cta, `visible Story Club CTA on ${path} at ${width}px`).toBeVisible();
       const box = await cta.boundingBox();
       expect(box, `Story Club CTA must have a rendered box on ${path} at ${width}px`).not.toBeNull();

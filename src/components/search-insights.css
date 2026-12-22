@@ -20,7 +20,7 @@
 .insights-teacher-row img { width: 76px; height: 76px; border-radius: .875rem; object-fit: cover; flex: none; }
 .insights-teacher-row strong { display: block; font-size: 1.25rem; margin-top: .35rem; }
 .insights-badge { display: inline-block; border-radius: 999px; padding: .2rem .7rem; background: #fce3d5; color: #8d3508; font-size: .75rem; font-weight: 800; }
-.insights-button-primary, .insights-button-secondary { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; border-radius: 999px; padding: .7rem 1rem; font-weight: 700; text-decoration: none; margin-top: .7rem; line-height: 1.35; }
+.insights-button-primary, .insights-button-secondary { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; text-wrap: balance; border-radius: 999px; padding: .7rem 1rem; font-weight: 700; text-decoration: none; margin-top: .7rem; line-height: 1.35; }
 .insights-button-primary { background: var(--color-jurassic-accent); color: var(--color-jurassic-dark); }
 .insights-button-secondary { border: 2px solid var(--color-jurassic-dark); color: var(--color-jurassic-dark); }
 .insights-content { max-width: 768px; margin-inline: auto; padding: 3rem 1.25rem 5rem; line-height: 1.8; }

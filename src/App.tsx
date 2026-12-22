@@ -42,6 +42,7 @@ import { CentreLicencePage } from './components/CentreLicencePage';
 import { FreeStoriesPage } from './components/FreeStoriesPage';
 import { BusinessEnglish } from './components/BusinessEnglish';
 import { BusinessCheckout } from './components/BusinessCheckout';
+import { PrivateLessonsPage } from './components/PrivateLessonsPage';
 import { PricingPage } from './components/PricingPage';
 import { ZhPreviewPage } from './components/ZhPreviewPage';
 import { getZhPreviewPage } from './i18n/content/zhPreview';
@@ -221,7 +222,7 @@ function App() {
   const isStoryClubView = routePathname === '/story-club';
   const isCentreLicenceView = routePathname === '/centres/level-1';
   const isFreeStoriesView = routePathname === '/free-stories';
-  const isPricingPageView = routePathname === '/pricing' || routePathname.startsWith('/business-english');
+  const isPricingPageView = routePathname === '/pricing' || routePathname === '/private-lessons' || routePathname.startsWith('/business-english');
   // Unlisted Chinese preview pages (noindex): see src/i18n/content/zhPreview.ts.
   const isZhPreviewView = getZhPreviewPage(pathname) !== undefined;
   const isStoryClubReserveView = routePathname === '/story-club/reserve';
@@ -530,6 +531,8 @@ function App() {
         <BusinessCheckout locale={locale} />
       ) : routePathname === '/business-english' ? (
         <BusinessEnglish locale={locale} />
+      ) : routePathname === '/private-lessons' ? (
+        <PrivateLessonsPage locale={locale} />
       ) : isPricingPageView ? (
         <PricingPage locale={locale} />
       ) : isCentreLicenceView ? (

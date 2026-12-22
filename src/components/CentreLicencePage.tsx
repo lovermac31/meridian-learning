@@ -1,3 +1,4 @@
+import { shownPrice } from '../lib/shownPrice';
 import { Check } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
 import { getLocalizedHref } from '../i18n/localizedHref';
@@ -150,7 +151,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
             </div>
             <div className="story-price ielts-tool-card self-start rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="centre-price">
               <h2 id="centre-price" className="text-2xl font-bold">{c.price.heading}</h2>
-              <p className="mt-3 text-3xl font-bold" data-price-slot="founding">{FOUNDING_PRICE ?? c.price.onRequest}</p>
+              <p className="mt-3 text-3xl font-bold" data-price-slot="founding">{FOUNDING_PRICE ? shownPrice(FOUNDING_PRICE, locale) : c.price.onRequest}</p>
               <p className="mt-1 font-semibold">{c.price.unit}</p>
               <p className="mt-3">{c.price.note}</p>
             </div>

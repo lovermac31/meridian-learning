@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../config/storyClubOffer';
 import type { Locale } from '../i18n/locales';
 import { IELTS_MOVED_SECTION, PRODUCT_IMAGE_DIR, PRODUCTS, PRODUCTS_PATH } from '../i18n/content/products';
 import { STARTERS_IDS, STARTERS_VI_PUBLIC } from '../i18n/content/startersFlags';
@@ -10,6 +11,9 @@ import type { Product } from '../i18n/content/products';
 import sameAsSource from '../../docs/SAMEAS.json';
 
 const SITE_URL = 'https://jurassicenglish.com';
+/** Story Club is a waiting list until its next dates are set, so search engines must not be told it can be bought. */
+const enrolmentClosed = (productId: string) => productId === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN;
+
 /** Sister brand of World Wise Learning (IELTS migration P10). */
 const JURASSICIELTS_URL = 'https://jurassicielts.com';
 
@@ -302,7 +306,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
   const pageUrl = `${SITE_URL}${locale === 'vi' ? '/vi' : ''}${PRODUCTS_PATH}`;
   // IELTS migration P6: IELTS products are sold on jurassicielts.com and are no longer on /products.
   // The Vietnamese Starters copy is held until a native read (startersFlags.ts): not listed in the /vi/products structured data.
-  const live = PRODUCTS.filter((product) => product.live && product.section !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(product.id)));
+  const live = PRODUCTS.filter((product) => product.live && product.id !== 'baseline' && product.section !== IELTS_MOVED_SECTION && (locale === 'en' || STARTERS_VI_PUBLIC || !STARTERS_IDS.includes(product.id)));
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -323,7 +327,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
           '@type': 'Offer',
           price: vndPriceValue(product.price),
           priceCurrency: 'VND',
-          availability: product.paused ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+          availability: product.paused || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
           url: `${pageUrl}#${product.id}`,
           seller: { '@id': organizationId },
         },
@@ -377,7 +381,7 @@ export function createProductJsonLd(product: Product, locale: Locale, videoId?: 
     price,
     priceCurrency,
     // Paused products (audit fix 4, 11 Nov 2026) keep their page but cannot be bought.
-    availability: product.paused ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+    availability: product.paused || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     url: pageUrl,
     seller: { '@id': organizationId },
   });

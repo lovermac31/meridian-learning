@@ -108,6 +108,22 @@ type StaticRouteDefinition = {
 
 // Search discovery follows the live general-English catalogue. IELTS destination
 // pages remain on JurassicIELTS; no country-specific availability is implied.
+const privateLessonService = (locale: Locale) => locale === 'vi' ? {
+  name: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
+  description: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet, từ 6 tuổi. 800.000₫ một buổi học.',
+  url: 'https://jurassicenglish.com/vi/private-lessons',
+  serviceType: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
+  areaServed: 'Vietnam, Asia, Online',
+  audienceRole: 'student',
+} : {
+  name: 'Private English lessons for children',
+  description: 'One teacher, one child, 60 minutes live on Google Meet, from age 6. 800,000₫ for one lesson.',
+  url: 'https://jurassicenglish.com/private-lessons',
+  serviceType: 'One-to-one English lessons for children',
+  areaServed: 'Vietnam, Asia, Online',
+  audienceRole: 'student',
+};
+
 const homeTitle = 'English Tutors, Storybooks & Workbooks | Jurassic English™';
 const homeDescription =
   'Explore online English tutoring, original storybooks, printable workbooks and literature-based learning with Mr. Jay for children, families and teachers.';
@@ -209,24 +225,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     title: homeTitle,
     description: homeDescription,
     canonicalPath: '/',
-    jsonLd: [
+    jsonLdFor: (locale) => [
       createOrganizationJsonLd(),
       createWebsiteJsonLd(),
-      // Surface the B2C IELTS Speaking service from the homepage as well,
-      // not only from the static /young-learners-speaking/ landing page.
-      // This gives the entity-graph a Service block linked to the
-      // EducationalOrganization @id when the home URL is crawled.
-      createServiceJsonLd({
-        name: 'IELTS Speaking Coaching for Young Learners',
-        description:
-          'IELTS-aligned 1-to-1 and small-group speaking coaching for young learners, built around the public IELTS Speaking criteria, starting with a Live Speaking Baseline (690.000₫) for new families.',
-        // P10b (23 Nov 2026): the page moved to jurassicielts.com (308 from the old address); the structured data names its new home.
-        url: 'https://jurassicielts.com/young-learners-speaking/',
-        serviceType: 'IELTS Speaking coaching, English speaking evaluation, young-learner speaking coaching',
-        areaServed: 'Vietnam, Asia, Online',
-        audienceRole: 'student',
-      }),
-      createFaqJsonLd(homeFaqEntries('en')),
+      // The main family offer (ADR-20261223-FAMILY-SITE).
+      createServiceJsonLd(privateLessonService(locale)),
+      createFaqJsonLd(homeFaqEntries(locale === 'vi' ? 'vi' : 'en')),
     ],
     localized: {
       vi: {
@@ -234,7 +238,6 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
           'Truyện, sách bài tập & học tiếng Anh | Jurassic English™',
         description:
           'Khám phá truyện tiếng Anh, sách bài tập PDF, tài liệu giáo viên và lớp học trực tuyến cùng thầy Jay, dành cho trẻ em, gia đình và nhà trường.',
-        faqJsonLd: createFaqJsonLd(homeFaqEntries('vi')),
       },
     },
   },
@@ -285,15 +288,15 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/story-club/reserve': {
-    title: 'Reserve a Story Club seat — Jurassic English™',
-    description: 'Reserve a Story Club place with Mr. Jay for ages 5–8. Review the small online group, booking summary and refund rule before you pay.',
+    title: 'Story Club waiting list — Jurassic English™',
+    description: 'Join the waiting list for Story Club, a small online English story group for ages 5–8. The next dates are not set yet and no payment is needed now.',
     canonicalPath: '/story-club/reserve',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Story Club', path: '/story-club' }, { name: 'Reserve a seat', path: '/story-club/reserve' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Story Club', path: '/story-club' }, { name: 'Waiting list', path: '/story-club/reserve' }],
     localized: {
       vi: {
-        title: 'Đặt chỗ Câu lạc bộ Truyện — Jurassic English™',
-        description: 'Đặt chỗ Câu lạc bộ Truyện cùng thầy Jay cho trẻ 5–8 tuổi. Xem thông tin nhóm học trực tuyến và quy định hoàn tiền trước khi thanh toán.',
-        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Câu lạc bộ Truyện', path: '/story-club' }, { name: 'Đặt chỗ', path: '/story-club/reserve' }],
+        title: 'Danh sách chờ Câu lạc bộ Truyện — Jurassic English™',
+        description: 'Đăng ký danh sách chờ Câu lạc bộ Truyện, nhóm nhỏ học tiếng Anh qua truyện trực tuyến cho bé 5–8 tuổi. Lịch học tiếp theo chưa được ấn định, hiện chưa cần thanh toán.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Câu lạc bộ Truyện', path: '/story-club' }, { name: 'Danh sách chờ', path: '/story-club/reserve' }],
       },
     },
   },
@@ -582,6 +585,20 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Tiếng Anh cho công việc', path: '/business-english' }, { name: 'Thanh toán', path: '/business-english/checkout' }],
     } },
   },
+  '/private-lessons': {
+    title: 'Private English Lessons for Children | Jurassic English™',
+    description: 'One teacher, one child, 60 minutes live on Google Meet. Private English lessons from age 6: reading, stories, ideas and speaking. 800,000₫ for one lesson.',
+    canonicalPath: '/private-lessons',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Private English lessons', path: '/private-lessons' }],
+    jsonLdFor: (locale) => [createServiceJsonLd(privateLessonService(locale))],
+    localized: {
+      vi: {
+        title: 'Học tiếng Anh 1 kèm 1 cho con | Jurassic English™',
+        description: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet. Học tiếng Anh 1 kèm 1 từ 6 tuổi. 800.000₫ một buổi học.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Học tiếng Anh 1 kèm 1', path: '/private-lessons' }],
+      },
+    },
+  },
   '/pricing': {
     title: 'Prices | Jurassic English™',
     description: 'Prices for the Jurassic English speaking assessment and one-to-one lessons, in Vietnamese đồng, with a direct booking link for each.',
@@ -612,8 +629,8 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     shouldIndex: false,
   },
   '/live-speaking-check': {
-    title: 'Live Speaking Check, 30 Min, 250.000₫ | Jurassic English™',
-    description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250.000₫; counts toward the Baseline if you book within 14 days.',
+    title: 'Live Speaking Check, 30 Min, 250,000₫ | Jurassic English™',
+    description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250,000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
   '/mock-report-pass': {
@@ -1348,6 +1365,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
         '/live-speaking-check',
         '/products',
         '/pricing',
+        '/private-lessons',
         '/business-english',
         ...PRODUCT_PAGE_PATHS,
         '/series/compare',

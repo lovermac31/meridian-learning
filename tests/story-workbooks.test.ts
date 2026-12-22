@@ -161,7 +161,7 @@ test('audit fix 1: Mango has its page with real samples and a checkout, reachabl
   assert.equal(mango.sample, 'mango-l2');
   for (const route of ['/products', '/vi/products']) {
     const page = mainOf(await renderRoute(`${route}/mango-l2`)).replaceAll('<!-- -->', '');
-    assert.ok(page.includes('data-price="mango-l2">49.000₫'), `${route}: price`);
+    assert.ok(page.includes(`data-price="mango-l2">${route === '/products' ? '49,000₫' : '49.000₫'}`), `${route}: price`);
     assert.ok(page.includes('data-sample-link="mango-l2"'), `${route}: sample viewer button`);
     assert.ok(page.includes(`href="${route === '/vi/products' ? '/vi' : ''}/products/mango-l2?checkout=1" data-buy-now="mango-l2"`), `${route}: VietQR checkout`);
     assert.match(page, /data-order-code="mango-l2">[^<]*<strong>MANGO-L2<\/strong>/, `${route}: order code`);
