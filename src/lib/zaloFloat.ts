@@ -49,6 +49,16 @@ export function isZaloFloatHidden(pathname: string, search = '') {
   return false;
 }
 
+/**
+ * Pay steps where the phone price bar stays off, so the only fixed button is not a different product (dry run F5, 22 Dec 2026).
+ * Business English keeps the bar: there it carries that page's own "Pay by QR" button.
+ */
+export function isPriceBarHidden(pathname: string, search = '') {
+  const path = stripLocale(pathname).replace(/\/$/, '');
+  if (path === '/story-club/reserve' || path === '/live-speaking-check' || path === '/mock-report-pass') return true;
+  return new URLSearchParams(search).get('checkout') === '1' && !path.startsWith('/business-english');
+}
+
 export const zaloFloatCopy = {
   en: {
     pill: 'Chat on Zalo',
