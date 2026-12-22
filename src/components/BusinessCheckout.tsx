@@ -192,7 +192,7 @@ export function BusinessCheckout({ locale }: { locale: Locale }) {
             <li>{t('Mr. Jay checks the transfer by hand.', 'Thầy Jay trực tiếp kiểm tra giao dịch.')}</li>
             <li>{t('Your booking is confirmed when Mr. Jay replies.', 'Lịch học được xác nhận khi thầy Jay phản hồi.')}</li></ol>
           {current && <div className="co-actions"><button type="button" onClick={() => void copy('receipt', receipt)}>{t('Copy receipt message', 'Sao chép tin nhắn')}</button>
-            <a className="co-send" {...ZALO}>{t('Send your receipt on Zalo', 'Gửi biên lai qua Zalo')}</a><span role="status">{copyStatus('receipt')}</span></div>}</div>
+            <span role="status">{copyStatus('receipt')}</span></div>}</div>
       </section>
     </div>
     <div className="co-bar"><p><span>{t('Total', 'Tổng cộng')}</span><b>{money}</b></p><a href="#co-3">{t('Go to payment', 'Đến phần thanh toán')}</a></div>

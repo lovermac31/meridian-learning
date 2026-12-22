@@ -97,7 +97,6 @@
 .co-after{margin-top:40px;padding:28px 32px;background:#1e4d3b;color:#fff;border-radius:6px}
 .be.be-checkout .co-after h3{font:400 24px/1.2 Georgia,serif;color:#fff}
 .co-after ol{margin:14px 0 22px;padding-left:22px;display:grid;gap:8px}
-.be.be-checkout a.co-send{background:#a8440c;border-color:#a8440c}.be.be-checkout a.co-send:hover{background:#893700}
 .co-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .co-bar{display:none}
 @media(max-width:1040px){.co-grid{grid-template-columns:minmax(0,1fr) 330px;column-gap:32px;padding:0 24px}.co-hero>div{padding-right:360px}.co-pay-body{grid-template-columns:1fr}.be.be-checkout .co-qr{width:100%;max-width:320px;margin:6px}.co-formats fieldset{grid-template-columns:1fr}}
@@ -127,5 +126,4 @@ body:has(.be-checkout) [data-mobile-price-bar]{display:none}}
 .be.be-checkout .co-error{margin-top:14px;color:#8c2f0a;font-weight:700;font-size:16px}
 .be.be-checkout .co-note{margin-top:22px;font-size:15px;color:#55665e}
 .be.be-checkout .co-after .co-actions button{border-color:#fff;background:transparent;color:#fff}
-.be.be-checkout .co-after .co-actions a{color:#fff}
 .be.be-checkout .co-qr[data-live] [data-pay-status]{margin-top:20px}

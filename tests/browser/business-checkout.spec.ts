@@ -90,6 +90,8 @@ for (const base of ['', '/vi']) {
     await expect(page.getByRole('alert')).toContainText(base ? 'không chuyển khoản khi chưa có mã' : 'Do not transfer money without a code');
     await expect(page.locator('.co-after button')).toHaveCount(0);
     await page.locator('[data-get-payment-code]').click();
+    await expect(page.locator('.co-after a')).toHaveCount(0);
+    await expect(page.locator('[data-after-submit-zalo]')).toHaveCount(1);
     await page.locator('.co-after button').click();
     await expect(page.locator('.co-after [role="status"]')).toHaveText(base ? 'Đã sao chép' : 'Copied');
     const text = await page.evaluate(() => navigator.clipboard.readText());
