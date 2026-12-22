@@ -1,12 +1,12 @@
 import { AssetNextStep } from './AssetNextStep';
 import { Check, Minus } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
-import { getLocalizedHref } from '../i18n/localizedHref';
 import { STORY_CLUB_FREE_STORIES, storyClubContent } from '../i18n/content/storyClub';
 import { recordClientEvent } from '../lib/tracker';
 import { ToolHero } from './IeltsToolsPage';
 import { ProductVideo } from './ProductVideo';
 import { STORY_CLUB_WAITING } from '../config/storyClubOffer';
+import { privateLessonHref } from '../config/privateLessons';
 import { StoryClubLiveLine } from './StoryClubLiveLine';
 import { STORY_CLUB_VIDEOS, VIDEO_COPY } from '../i18n/content/productVideos';
 import { useFirstTouch, withFirstTouch, type FirstTouch } from '../lib/utmFirstTouch';
@@ -35,8 +35,8 @@ function ZaloButton({ label, className = 'insights-button-secondary', touch, hre
 
 export function StoryClubPage({ locale }: { locale: Locale }) {
   const c = storyClubContent[locale];
-  // 1-to-1 with Mr. Jay: the live lesson checkout (60 min, adults and young learners).
-  const oneToOne = getLocalizedHref('/ai-speaking/lessons', locale);
+  // The family private lesson page (ADR-20261223-FAMILY-SITE), not the adult lesson checkout.
+  const oneToOne = privateLessonHref(locale);
   // First-touch utm_* (funnel audit fix 2): the reserve and Zalo links carry the visit's campaign after hydration.
   const touch = useFirstTouch();
   const tryIt = storyClubTryItContent[locale];

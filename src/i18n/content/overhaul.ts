@@ -195,7 +195,7 @@ const en = {
       stallTitle: 'Why it stalls',
       stall: 'It uses general adjectives (brave, kind) without pointing to what actually happened in the text.',
       progressTitle: 'How parents see progress, without recording children',
-      progress: "Teachers share your child's written paragraph drafts, Word Fossil vocabulary notes and spoken sentences noted live during the lesson, in a written parent update.",
+      progress: "Your child's paragraph drafts and Word Fossil vocabulary notes show how their thinking grows. Lessons are not recorded.",
     },
     jay: {
       eyebrow: 'Meet your teacher',
@@ -224,7 +224,7 @@ const en = {
           ages: 'Ages 6–14',
           entry: [
             { name: 'Free Story Quest activity (ages 6–12)', price: '0₫', note: '' },
-            { name: '45-min Reading & Thinking Placement Consultation', price: '', note: 'Request by email or Zalo: we review a short reading & writing sample and send a written Level 1–5 placement note.' },
+            { name: '45-min Reading & Thinking Placement Consultation', price: '', note: 'Request by email or Zalo: we review a short reading & writing sample and suggest a level.' },
           ],
           ongoing: [
             { name: 'Small-group & 1-to-1 Kids Academy tuition', price: '', note: 'Placed by readiness (Levels 1–5) after your placement consultation.' },
@@ -395,7 +395,7 @@ const vi: OverhaulContent = {
       stallTitle: 'Vì sao câu trả lời dừng lại',
       stall: 'Con dùng tính từ chung chung (brave, kind) mà không chỉ ra điều thực sự đã xảy ra trong truyện.',
       progressTitle: 'Phụ huynh thấy tiến bộ thế nào, mà không cần ghi âm trẻ',
-      progress: 'Giáo viên gửi bản nháp đoạn văn của con, ghi chú từ vựng Word Fossil và những câu con nói được ghi lại trực tiếp trong buổi học, trong một bản cập nhật bằng văn bản cho phụ huynh.',
+      progress: 'Bản nháp đoạn văn và ghi chú từ vựng Word Fossil của con cho thấy cách con suy nghĩ tiến bộ ra sao. Buổi học không được ghi âm, ghi hình.',
     },
     jay: {
       eyebrow: 'Gặp giáo viên của bạn',
@@ -424,7 +424,7 @@ const vi: OverhaulContent = {
           ages: '6–14 tuổi',
           entry: [
             { name: 'Hoạt động Story Quest miễn phí (6–12 tuổi)', price: '0₫', note: '' },
-            { name: 'Buổi tư vấn xếp lớp Đọc & Tư duy 45 phút', price: '', note: 'Gửi yêu cầu qua email hoặc Zalo: chúng tôi xem một bài đọc & viết ngắn của con và gửi nhận xét xếp lớp Cấp 1–5 bằng văn bản.' },
+            { name: 'Buổi tư vấn xếp lớp Đọc & Tư duy 45 phút', price: '', note: 'Gửi yêu cầu qua email hoặc Zalo: chúng tôi xem một bài đọc & viết ngắn của con và gợi ý cấp độ phù hợp.' },
           ],
           ongoing: [
             { name: 'Học phí Học viện nhóm nhỏ & 1 kèm 1', price: '', note: 'Xếp lớp theo mức độ sẵn sàng (Cấp 1–5) sau buổi tư vấn xếp lớp.' },

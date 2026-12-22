@@ -695,7 +695,9 @@ export function relatedProducts(id: string, count = 3, locale: Locale = 'en'): P
   const product = PAGE_PRODUCTS.find((entry) => entry.id === id);
   if (!product) return [];
   // A held Vietnamese Starters page (no native read yet) is never suggested on a /vi page.
-  const pages = PAGE_PRODUCTS.filter((entry) => !(locale === 'vi' && isStartersVietnameseHeld(productPath(entry.id))));
+  // The IELTS Baseline is suggested only beside other IELTS products (ADR-20261223-FAMILY-SITE); its own page stays.
+  const pages = PAGE_PRODUCTS.filter((entry) => !(locale === 'vi' && isStartersVietnameseHeld(productPath(entry.id)))
+    && (entry.id !== 'baseline' || product.section === 'ielts'));
   const first = (RELATED_FIRST[id] ?? []).map((pick) => pages.find((entry) => entry.id === pick)).filter((entry): entry is Product => Boolean(entry));
   const sectionOrder = [product.section, ...PRODUCT_SECTIONS.filter((section) => section !== product.section)];
   const sameSection = pages.filter((entry) => entry.section === product.section);

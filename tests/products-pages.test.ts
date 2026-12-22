@@ -93,6 +93,7 @@ test('page: H1 distinguishes the localized offer, with the copy, sample viewer b
     assert.match(html, /aria-label="Breadcrumb"/);
     assert.equal(html.match(/data-related="/g)?.length, 3, `${p.id}: 3 related`);
     assert.ok(!relatedProducts(p.id).some((r) => r.id === p.id), `${p.id}: not related to itself`);
+    if (p.section !== 'ielts') assert.ok(!relatedProducts(p.id, 3, locale).some((r) => r.id === 'baseline'), `${p.id}: a family or school page never suggests the IELTS Baseline`);
     if (p.sample) assert.match(html, new RegExp(`data-sample-link="${p.id}"`));
     assert.doesNotMatch(html, /\.pdf/i, `${p.id}: no PDF link`);
     if (p.paypal && !p.paused) assert.match(html, new RegExp(`data-paypal-link="${p.id}"`));
