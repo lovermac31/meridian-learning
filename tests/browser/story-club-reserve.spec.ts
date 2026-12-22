@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { paymentAmount } from '../../src/config/payment';
-import { storyClubPriceAt } from '../../src/config/storyClubOffer';
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from '../../src/config/storyClubOffer';
 import { PRODUCTS } from '../../src/i18n/content/products';
 import { expectedInLocale } from '../helpers/starters-locale';
 
@@ -66,6 +66,7 @@ for (const [locale, path, payNow, refundWord, getCode] of [
   ['vi', '/story-club/reserve', 'Thanh toán ngay', 'trong vòng 24 giờ', 'Lấy mã thanh toán của tôi'],
 ] as const) {
   test(`reserve page ${locale}: no request on load, payment prepared only after the click, summary precedes Pay now, amount follows the dated launch offer`, async ({ page }) => {
+    test.skip(!STORY_CLUB_ENROLMENT_OPEN, 'Story Club enrolment is closed: the page is a waiting list');
     let qrAmount = '';
     const nonGet: string[] = [];
     const prepareBodies: Array<Record<string, unknown>> = [];
@@ -113,5 +114,25 @@ for (const [locale, path, payNow, refundWord, getCode] of [
       await expect(page.locator('[data-reserve-price]')).toContainText(paymentAmount(expected, locale));
       await checkAccessibility(page);
     }
+  });
+}
+
+// 23 Dec 2026: while enrolment is closed the same URLs show the waiting list and ask for no payment.
+for (const [locale, path] of [['en', '/en/story-club/reserve'], ['vi', '/story-club/reserve']] as const) for (const width of [320, 390, 1440]) {
+  test(`reserve page ${locale} ${width}: waiting list, no payment step and no order request`, async ({ page }) => {
+    test.skip(STORY_CLUB_ENROLMENT_OPEN, 'Story Club enrolment is open');
+    const orders: string[] = [];
+    page.on('request', request => { if (/\/api\/sample-pack|qr\.sepay\.vn/.test(request.url())) orders.push(request.url()); });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(path);
+    await expect(page.locator('[data-story-club-waiting]').first()).toContainText(STORY_CLUB_WAITING[locale].line);
+    const join = page.locator('[data-cta="story-club-waiting-list"]').first();
+    await expect(join).toBeVisible();
+    await expect(join).toHaveText(STORY_CLUB_WAITING[locale].cta);
+    await expect(join).toHaveAttribute('href', /^\/go\/zalo\?/);
+    await expect(page.locator('[data-already-paid]')).toBeVisible();
+    await expect(page.locator('[data-get-payment-code], [data-payment-qr], [data-reserve-form]')).toHaveCount(0);
+    await checkAccessibility(page);
+    expect(orders).toEqual([]);
   });
 }

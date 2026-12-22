@@ -29,6 +29,18 @@ export const STORY_CLUB_SESSIONS = 4;
 export type StoryClubSession = { isoDate: string; time: string; label: { en: string; vi: string } };
 export const STORY_CLUB_FIRST_SESSION: StoryClubSession | null = null;
 export const STORY_CLUB_NEXT_DATE_PENDING = { en: 'The next session date will be announced here.', vi: 'Ngày học tiếp theo sẽ được thông báo tại đây.' } as const;
+/**
+ * 23 Dec 2026 (Jay, ADR-20261223-FAMILY-SITE): no new Story Club payment is requested until the next dates are set.
+ * While false: the pages offer a waiting list, the reserve page shows no payment step, and api/sample-pack.ts makes no new code.
+ * Payments for codes that already exist are still matched (api/sepay-webhook.ts and the status routes do not read this).
+ * To reopen: set STORY_CLUB_FIRST_SESSION, check the page copy, then set this to true.
+ */
+export const STORY_CLUB_ENROLMENT_OPEN: boolean = false;
+/** The Vietnamese is AI-written and not checked by a native speaker. */
+export const STORY_CLUB_WAITING = {
+  en: { line: 'The next dates are not set yet. Join the waiting list and we will tell you when they are. No payment is needed now.', cta: 'Join the waiting list' },
+  vi: { line: 'Lịch học tiếp theo chưa được ấn định. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch. Hiện chưa cần thanh toán.', cta: 'Đăng ký danh sách chờ' },
+} as const;
 export const STORY_CLUB_WEEKLY_TIME = '09:00';
 /** A transfer that reaches the bank up to this long after a cut-off is still accepted at the price the QR carried (review fix 2, 12 Nov 2026). */
 export const STORY_CLUB_GRACE_MINUTES = 30;

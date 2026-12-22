@@ -285,15 +285,15 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     },
   },
   '/story-club/reserve': {
-    title: 'Reserve a Story Club seat — Jurassic English™',
-    description: 'Reserve a Story Club place with Mr. Jay for ages 5–8. Review the small online group, booking summary and refund rule before you pay.',
+    title: 'Story Club waiting list — Jurassic English™',
+    description: 'Join the waiting list for Story Club, a small online English story group for ages 5–8. The next dates are not set yet and no payment is needed now.',
     canonicalPath: '/story-club/reserve',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Story Club', path: '/story-club' }, { name: 'Reserve a seat', path: '/story-club/reserve' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Story Club', path: '/story-club' }, { name: 'Waiting list', path: '/story-club/reserve' }],
     localized: {
       vi: {
-        title: 'Đặt chỗ Câu lạc bộ Truyện — Jurassic English™',
-        description: 'Đặt chỗ Câu lạc bộ Truyện cùng thầy Jay cho trẻ 5–8 tuổi. Xem thông tin nhóm học trực tuyến và quy định hoàn tiền trước khi thanh toán.',
-        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Câu lạc bộ Truyện', path: '/story-club' }, { name: 'Đặt chỗ', path: '/story-club/reserve' }],
+        title: 'Danh sách chờ Câu lạc bộ Truyện — Jurassic English™',
+        description: 'Đăng ký danh sách chờ Câu lạc bộ Truyện, nhóm nhỏ học tiếng Anh qua truyện trực tuyến cho bé 5–8 tuổi. Lịch học tiếp theo chưa được ấn định, hiện chưa cần thanh toán.',
+        breadcrumbs: [{ name: 'Trang chủ', path: '/' }, { name: 'Câu lạc bộ Truyện', path: '/story-club' }, { name: 'Danh sách chờ', path: '/story-club/reserve' }],
       },
     },
   },

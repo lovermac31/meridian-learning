@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../src/config/storyClubOffer';
 import { expectedInLocale } from './helpers/starters-locale';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -67,7 +68,7 @@ test('JSON-LD: one Product with a VND Offer for every live card, in the page lan
       // Whole đồng, not thousands: the cheapest card is the Writing Baseline's Basic tier, 79.000₫.
       assert.ok(Number(product.offers.price) >= 10_000, `${path} ${p.id}: whole VND`);
       // Paused products (audit fix 4, 11 Nov 2026) keep a page but are not for sale.
-      assert.equal(product.offers.availability, p.paused ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock');
+      assert.equal(product.offers.availability, p.paused || (p.id === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock');
     });
   }
   const prices = Object.fromEntries((resolveRouteMetadata('/products').jsonLd as Array<Record<string, any>>)

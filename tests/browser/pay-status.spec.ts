@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
@@ -143,6 +144,7 @@ test('/live-speaking-check: PayPal stays during waiting and goes once the transf
 
 for (const locale of ['vi', 'en'] as const) for (const width of [390, 1440]) {
   test(`/story-club/reserve ${locale} ${width}: SC polls JE's own status route, never AI Speaking`, async ({ page }) => {
+    test.skip(!STORY_CLUB_ENROLMENT_OPEN, 'Story Club enrolment is closed: the page is a waiting list');
     await page.setViewportSize({ width, height: 900 });
     let paid = false;
     const seen = await setup(page, { memo: 'SC-AB12CD', product: 'story-club', ais: () => 'waiting', sc: () => paid ? 'received' : 'waiting' });

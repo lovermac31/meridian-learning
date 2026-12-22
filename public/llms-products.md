@@ -16,7 +16,7 @@
 - ID: `story-club`
 - English: https://jurassicenglish.com/products/story-club
 - Vietnamese: https://jurassicenglish.com/vi/products/story-club
-- English description: A small online English story group for ages 5–8: four 30-minute Saturday sessions, a task at home each week and Mr. Jay’s personal reply. 590.000₫.
+- English description: A small online English story group for ages 5–8: four 30-minute sessions, a task at home each week and Mr. Jay’s personal reply. 590.000₫.
 - Vietnamese title: Câu lạc bộ đọc truyện tiếng Anh online cho bé 5–8 tuổi
 - VND price: 590.000 VND
 - PayPal USD: not listed

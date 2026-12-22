@@ -24,6 +24,8 @@ export const STORY_CLUB_MIN_CHILDREN_FOR_TRY_IT = 2;
 
 /** The existing Zalo link mechanism (api/go/zalo.ts counts the click as `zalo_click`); only the utm_content is new. */
 export const STORY_CLUB_TRY_IT_ZALO_HREF = '/go/zalo?utm_source=story-club&utm_content=try-it-register';
+/** The waiting list (23 Dec 2026): the same Zalo mechanism; nothing is stored by the site. */
+export const STORY_CLUB_WAITING_HREF = '/go/zalo?utm_source=story-club&utm_content=waiting-list';
 export const STORY_CLUB_TRY_IT_ZALO_HREF_RESERVE = '/go/zalo?utm_source=reserve&utm_content=try-it-register';
 
 /** `live` facts re-render in the browser without the dates that have passed (StoryClubLiveLine); `suffix` follows the live text. */
@@ -51,7 +53,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Where', value: 'Google Meet. We send the link to registered parents on the morning of the session.' },
         { label: 'Who', value: `Children aged 5–8, at most ${STORY_CLUB_MAX_CHILDREN} children. A parent sits beside the child.` },
         { label: 'Rules', value: 'The session is not recorded.' },
-        { label: 'Questions', value: 'Message Mr. Jay on Zalo to ask about a place before you pay.' },
+        { label: 'Questions', value: 'Message us on Zalo. No payment is needed now.' },
       ],
       cta: 'Message Mr. Jay on Zalo to ask about a place',
       note: 'You can ask Mr. Jay on Zalo before paying.',
@@ -62,7 +64,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Price', value: storyClubOfferLine('en'), live: 'offer' },
         { label: 'When', value: `${storyClubScheduleLine('en')} 30 minutes on Google Meet.`, live: 'schedule', suffix: ' 30 minutes on Google Meet.' },
         { label: 'Who', value: `Children aged 5–8, up to ${STORY_CLUB_MAX_CHILDREN} children per group.` },
-        { label: 'Before you pay', value: 'You can join the paid round now, or ask Mr. Jay on Zalo first. There is no pressure to pay.' },
+        { label: 'Before you pay', value: 'No payment is needed now. Join the waiting list and we will tell you when the next dates open.' },
         { label: 'What it is', value: 'Story time, speaking practice and a personal reply from Mr. Jay. We do not promise exam scores or results.' },
       ],
     },
@@ -90,7 +92,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Ở đâu', value: 'Google Meet. Chúng tôi gửi đường dẫn cho phụ huynh đã đăng ký vào sáng ngày học.' },
         { label: 'Dành cho ai', value: `Bé 5–8 tuổi, tối đa ${STORY_CLUB_MAX_CHILDREN} bé. Phụ huynh ngồi cạnh bé.` },
         { label: 'Quy định', value: 'Buổi học không được ghi âm, ghi hình.' },
-        { label: 'Câu hỏi', value: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ trước khi thanh toán.' },
+        { label: 'Câu hỏi', value: 'Nhắn chúng tôi qua Zalo. Hiện chưa cần thanh toán.' },
       ],
       cta: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ',
       note: 'Bạn có thể hỏi thầy Jay qua Zalo trước khi thanh toán.',
@@ -101,7 +103,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Học phí', value: storyClubOfferLine('vi'), live: 'offer' },
         { label: 'Khi nào', value: `${storyClubScheduleLine('vi')} 30 phút qua Google Meet.`, live: 'schedule', suffix: ' 30 phút qua Google Meet.' },
         { label: 'Dành cho ai', value: `Bé 5–8 tuổi, tối đa ${STORY_CLUB_MAX_CHILDREN} bé mỗi nhóm.` },
-        { label: 'Trước khi thanh toán', value: 'Bạn có thể tham gia vòng học có phí ngay, hoặc hỏi thầy Jay qua Zalo trước. Không có áp lực phải thanh toán.' },
+        { label: 'Trước khi thanh toán', value: 'Hiện chưa cần thanh toán. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch.' },
         { label: 'Nội dung', value: 'Nghe kể chuyện, thực hành nói và phản hồi riêng từ thầy Jay. Chúng tôi không hứa trước điểm thi hay kết quả.' },
       ],
     },

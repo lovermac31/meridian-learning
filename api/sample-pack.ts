@@ -5,7 +5,7 @@ import { checkRateLimit, createThrottleLogContext, getClientHash, logRateLimited
 import { logEvent } from './_lib/observability.js';
 import { createStoryClubReservation } from './_lib/supabaseWriter.js';
 import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
-import { storyClubPriceAt } from '../src/config/storyClubOffer.js';
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from '../src/config/storyClubOffer.js';
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
 import { BUSINESS_FORMATS } from '../src/config/businessEnglish.js';
 import { isAutomatedRequest } from './_lib/automation.js';
@@ -365,6 +365,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ ok: false, error: 'Submission could not be accepted.' });
   }
 
+  // No new Story Club payment code until dates are set (storyClubOffer.ts). Checked before anything is stored.
+  if (input.intent === 'prepare_payment' && input.product === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN) {
+    logEvent({ event: 'validation_failed', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), errorFields: ['offer_closed'], errorFieldCount: 1 });
+    return res.status(400).json({ ok: false, error: 'offer_closed' });
+  }
+
   const codeRefusal = storyClubCodeRefusal(input, req.headers, req.method);
   if (codeRefusal) {
     logEvent({ event: 'spam_rejected', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), reason: codeRefusal });
@@ -433,6 +439,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!reservation.ok) {
       logEvent({ event: 'story_club_reservation_failed', route: '/api/sample-pack', status: 503, reason: reservation.reason });
       return res.status(503).json({ ok: false, error: 'reserve_temporarily_unavailable' });
+    }
+    // While enrolment is closed only a parent who already holds a code may send contact details; a new row gets no code back.
+    if (!STORY_CLUB_ENROLMENT_OPEN && reservation.reason === 'created') {
+      logEvent({ event: 'validation_failed', route: '/api/sample-pack', status: 400, clientHash: getClientHash(req), errorFields: ['offer_closed'], errorFieldCount: 1 });
+      return res.status(400).json({ ok: false, error: 'offer_closed', message: STORY_CLUB_WAITING[lead.locale].line });
     }
     storyClubMemo = reservation.memo;
   }

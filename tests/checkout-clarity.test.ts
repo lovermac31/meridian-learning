@@ -39,7 +39,7 @@ test('the phone price bar is off on pay steps only', () => {
 test('the checkout shows the order ticket and how paying works before any payment step, in both languages', async () => {
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { createElement } = await import('react');
-  const { StoryClubReservePage } = await import('../src/components/StoryClubReservePage');
+  const { CheckoutPage: StoryClubReservePage } = await import('../src/components/StoryClubReservePage');
   for (const locale of ['en', 'vi'] as const) for (const productId of ['teacher-pack-l1', 'one-to-one', 'story-club']) {
     const html = renderToStaticMarkup(createElement(StoryClubReservePage, { locale, productId }));
     const at = (needle: string) => { const i = html.indexOf(needle); assert.ok(i > 0, `${locale} ${productId}: ${needle}`); return i; };

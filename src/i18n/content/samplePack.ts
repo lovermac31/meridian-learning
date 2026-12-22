@@ -1,3 +1,4 @@
+import { STORY_CLUB_WAITING } from '../../config/storyClubOffer';
 import type { Locale } from '../locales';
 import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 
@@ -52,7 +53,7 @@ const en: SamplePackCopy = {
       // Phonics (15 Nov 2026, blueprint section 5): the Book 1 sample, the step before Level 1.
       { id: 'phonics-b1', label: 'Phonics Book 1 sample (ages 4–7)' },
     ],
-    next: 'Book Story Club on Zalo',
+    next: STORY_CLUB_WAITING.en.cta + ': Story Club',
   },
 };
 
@@ -85,7 +86,7 @@ const vi: SamplePackCopy = {
       { id: 'baseline', label: 'Báo cáo Nói mẫu' },
       { id: 'phonics-b1', label: 'Bản mẫu Phonics Quyển 1 (bé 4–7 tuổi)' },
     ],
-    next: 'Đăng ký giữ chỗ qua Zalo',
+    next: STORY_CLUB_WAITING.vi.cta + ' Story Club',
   },
 };
 

@@ -8,7 +8,7 @@
  * are never recorded; Google Meet; GMT+7). The Vietnamese is AI-written and awaits Jay's read.
  */
 import type { Locale } from '../locales';
-import { storyClubOfferLine, storyClubScheduleLine } from '../../config/storyClubOffer';
+import { STORY_CLUB_WAITING, storyClubOfferLine, storyClubScheduleLine } from '../../config/storyClubOffer';
 
 export const STORY_CLUB_ZALO = '/go/zalo/story-club';
 // The Student Academy story collections (W-1, Jay 27 Oct 2026): a quiet link under the price for parents who
@@ -41,15 +41,15 @@ const en: StoryClubCopy = {
   eyebrow: 'Ages 5–8 · Small group · Online',
   title: 'Story Club with Mr. Jay',
   lead:
-    'A small group of children meets Mr. Jay once a week for an original Jurassic English story, and Mr. Jay replies personally to one small piece of work from your child. Paid sessions run on Saturdays at 09:00 Vietnam time (dates and prices below); you can also ask Mr. Jay on Zalo first.',
+    'A small group of children meets Mr. Jay once a week for an original Jurassic English story, and Mr. Jay replies personally to one small piece of work from your child. The next dates are not set yet, so you can join the waiting list.',
   price: {
-    heading: 'The paid round',
+    heading: 'Price and next dates',
     amount: '590.000₫',
     unit: 'for 4 weeks',
-    note: 'Pay by bank transfer (VietQR) on the reserve page, after you have read the written summary there.',
+    note: STORY_CLUB_WAITING.en.line,
     seats: 'Up to 6 children per group',
     // Funnel audit fix 6 (2 Nov 2026): the day, time, length, place and the no-recording rule, from the product data.
-    schedule: 'Saturdays at 09:00 Vietnam time · 30 minutes on Google Meet · never recorded',
+    schedule: '30 minutes on Google Meet · never recorded',
     starts: `${storyClubScheduleLine('en')} ${storyClubOfferLine('en')}`,
     tryFree: 'Or read a free story at home first',
   },
@@ -96,13 +96,13 @@ const en: StoryClubCopy = {
   join: {
     heading: 'How to join',
     steps: [
-      { title: '1. Ask about a place on Zalo', body: 'Message Mr. Jay on Zalo with your child’s age to ask about a place. We send the Google Meet link to registered parents on the morning of the session.' },
-      { title: '2. Join with your child', body: 'A parent sits beside the child for 30 minutes. Nothing is recorded.' },
-      { title: '3. Decide, then reserve', body: 'If you want the paid 4-week round, the reserve page shows the written summary first, then the VietQR code. Full refund on request before the first paid session, within 24 hours of paying.' },
+      { title: '1. Join the waiting list', body: 'Message us on Zalo and we will tell you when the next dates are set. We send the Google Meet link to registered parents on the morning of the session.' },
+      { title: '2. Decide when the dates are set', body: 'No payment is needed now. When we tell you the dates, you can decide if they suit your family.' },
+      { title: '3. Join with your child', body: 'A parent sits beside the child for 30 minutes. Nothing is recorded.' },
     ],
     cta: 'Message Mr. Jay on Zalo',
     ctaNote: 'Zalo / phone: +84 396 085 076',
-    registerCta: 'Ask Mr. Jay about a place on Zalo',
+    registerCta: STORY_CLUB_WAITING.en.cta,
   },
   faq: {
     heading: 'Questions parents ask',
@@ -110,16 +110,16 @@ const en: StoryClubCopy = {
       { q: 'What if my child misses a session?', a: 'The story and the task are sent on Zalo the same day, so your child can still do the task and get a reply.' },
       { q: 'Does my child need to speak English well?', a: 'No. Some words and simple sentences are enough. Mr. Jay keeps the language simple and uses pictures.' },
       { q: 'Is this the same as a 1-to-1 lesson?', a: 'No. Story Club is a small group with a personal reply each week. For a full lesson with only your child, see the 1-to-1 options.' },
-      { q: 'How long is a session?', a: '30 minutes on Google Meet, with a parent beside the child. The paid round meets on Saturdays at 09:00 Vietnam time (dates and prices are above).' },
+      { q: 'How long is a session?', a: '30 minutes on Google Meet, with a parent beside the child. The next dates are not set yet.' },
       { q: 'Are sessions recorded?', a: 'No. Sessions are never recorded.' },
       { q: 'Can I get my money back?', a: 'Yes. You can ask for a full refund before the first paid session, within 24 hours of paying. If Mr. Jay cancels a session, we make it up or return a quarter of what you paid for that session.' },
-      { q: 'How do I pay?', a: 'By bank transfer with VietQR on the reserve page, after the written summary there. There is no card payment for Story Club.' },
+      { q: 'How do I pay?', a: STORY_CLUB_WAITING.en.line },
     ],
   },
   closing: {
     heading: 'Places are limited to 6 children per group.',
-    body: 'Message Mr. Jay on Zalo to ask about a place. We do not promise exam scores or results.',
-    cta: 'Ask Mr. Jay about a place on Zalo',
+    body: 'Join the waiting list on Zalo. We do not promise exam scores or results.',
+    cta: STORY_CLUB_WAITING.en.cta,
   },
 };
 
@@ -127,14 +127,14 @@ const vi: StoryClubCopy = {
   eyebrow: '5–8 tuổi · Nhóm nhỏ · Trực tuyến',
   title: 'Câu lạc bộ Truyện cùng thầy Jay',
   lead:
-    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic English sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Các buổi có phí diễn ra vào thứ Bảy lúc 09:00 giờ Việt Nam (ngày và giá ở bên dưới); bạn cũng có thể hỏi thầy Jay qua Zalo trước.',
+    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic English sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Lịch học tiếp theo chưa được ấn định, bạn có thể đăng ký danh sách chờ.',
   price: {
-    heading: 'Vòng học có phí',
+    heading: 'Học phí và lịch học tiếp theo',
     amount: '590.000₫',
     unit: 'cho 4 tuần',
-    note: 'Thanh toán bằng chuyển khoản (VietQR) trên trang đặt chỗ, sau khi bạn đọc bản tóm tắt bằng văn bản ở đó.',
+    note: STORY_CLUB_WAITING.vi.line,
     seats: 'Tối đa 6 bạn nhỏ mỗi nhóm',
-    schedule: 'Thứ Bảy lúc 09:00 giờ Việt Nam · 30 phút qua Google Meet · không bao giờ được ghi âm, ghi hình',
+    schedule: '30 phút qua Google Meet · không bao giờ được ghi âm, ghi hình',
     starts: `${storyClubScheduleLine('vi')} ${storyClubOfferLine('vi')}`,
     tryFree: 'Hoặc đọc thử một truyện miễn phí ở nhà trước',
   },
@@ -181,13 +181,13 @@ const vi: StoryClubCopy = {
   join: {
     heading: 'Cách đăng ký',
     steps: [
-      { title: '1. Hỏi về chỗ qua Zalo', body: 'Nhắn thầy Jay qua Zalo kèm tuổi của bé để hỏi về chỗ. Chúng tôi gửi đường dẫn Google Meet cho phụ huynh đã đăng ký vào sáng ngày học.' },
-      { title: '2. Cùng bé tham gia', body: 'Phụ huynh ngồi cạnh bé trong 30 phút. Không ghi âm, ghi hình.' },
-      { title: '3. Quyết định, rồi đặt chỗ', body: 'Nếu muốn tham gia vòng học có phí 4 tuần, trang đặt chỗ hiển thị bản tóm tắt bằng văn bản trước, sau đó mới đến mã VietQR. Hoàn tiền đầy đủ nếu bạn yêu cầu trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán.' },
+      { title: '1. Đăng ký danh sách chờ', body: 'Nhắn chúng tôi qua Zalo, chúng tôi sẽ báo cho bạn khi có lịch học tiếp theo. Chúng tôi gửi đường dẫn Google Meet cho phụ huynh đã đăng ký vào sáng ngày học.' },
+      { title: '2. Quyết định khi có lịch', body: 'Hiện chưa cần thanh toán. Khi chúng tôi báo lịch, bạn có thể quyết định xem lịch có phù hợp với gia đình không.' },
+      { title: '3. Cùng bé tham gia', body: 'Phụ huynh ngồi cạnh bé trong 30 phút. Không ghi âm, ghi hình.' },
     ],
     cta: 'Nhắn tin cho thầy Jay qua Zalo',
     ctaNote: 'Zalo / điện thoại: +84 396 085 076',
-    registerCta: 'Hỏi thầy Jay về chỗ qua Zalo',
+    registerCta: STORY_CLUB_WAITING.vi.cta,
   },
   faq: {
     heading: 'Câu hỏi phụ huynh thường hỏi',
@@ -195,16 +195,16 @@ const vi: StoryClubCopy = {
       { q: 'Nếu con vắng một buổi thì sao?', a: 'Câu chuyện và bài nhỏ được gửi qua Zalo ngay trong ngày, nên con vẫn làm bài và nhận phản hồi.' },
       { q: 'Con có cần nói tiếng Anh giỏi không?', a: 'Không. Biết một số từ và câu đơn giản là đủ. Thầy Jay dùng ngôn ngữ đơn giản và nhiều tranh minh hoạ.' },
       { q: 'Câu lạc bộ có giống học 1 kèm 1 không?', a: 'Không. Câu lạc bộ là nhóm nhỏ, mỗi tuần con có phản hồi riêng. Nếu muốn buổi học chỉ riêng con, hãy xem các lựa chọn học 1 kèm 1.' },
-      { q: 'Một buổi học kéo dài bao lâu?', a: '30 phút qua Google Meet, có phụ huynh ngồi cạnh bé. Vòng học có phí học vào thứ Bảy lúc 09:00 giờ Việt Nam (ngày và giá ở phía trên).' },
+      { q: 'Một buổi học kéo dài bao lâu?', a: '30 phút qua Google Meet, có phụ huynh ngồi cạnh bé. Lịch học tiếp theo chưa được ấn định.' },
       { q: 'Buổi học có được ghi âm không?', a: 'Không. Các buổi học không bao giờ được ghi âm, ghi hình.' },
       { q: 'Tôi có được hoàn tiền không?', a: 'Có. Bạn có thể yêu cầu hoàn tiền đầy đủ trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán. Nếu thầy Jay hủy một buổi, buổi đó sẽ được học bù hoặc hoàn lại một phần tư số tiền bạn đã trả cho buổi đó.' },
-      { q: 'Thanh toán như thế nào?', a: 'Chuyển khoản bằng VietQR trên trang đặt chỗ, sau bản tóm tắt bằng văn bản ở đó. Câu lạc bộ không nhận thanh toán bằng thẻ.' },
+      { q: 'Thanh toán như thế nào?', a: STORY_CLUB_WAITING.vi.line },
     ],
   },
   closing: {
     heading: 'Mỗi nhóm chỉ có tối đa 6 bạn nhỏ.',
-    body: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ. Chúng tôi không hứa trước điểm thi hay kết quả.',
-    cta: 'Hỏi thầy Jay về chỗ qua Zalo',
+    body: 'Đăng ký danh sách chờ qua Zalo. Chúng tôi không hứa trước điểm thi hay kết quả.',
+    cta: STORY_CLUB_WAITING.vi.cta,
   },
 };
 

@@ -21,11 +21,11 @@ test('story-club is released, indexable and paired EN/VI', () => {
   }
 });
 
-test('both locales state the same price, seat cap and payment method', () => {
+test('both locales state the same price, seat cap and waiting list, with no payment instruction', () => {
   for (const c of Object.values(storyClubContent)) {
     assert.equal(c.price.amount, '590.000₫');
     assert.match(c.price.seats, /6/);
-    assert.match(c.price.note, /VietQR/);
+    assert.doesNotMatch(JSON.stringify(c), /VietQR|bank transfer|chuyển khoản/i);
   }
   assert.equal(storyClubContent.vi.faq.items.length, storyClubContent.en.faq.items.length);
 });

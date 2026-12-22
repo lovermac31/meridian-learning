@@ -1,3 +1,4 @@
+import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -233,6 +234,7 @@ test('hidden on checkout pay steps and private portals; disappears when a produc
     ['/products/one-to-one?checkout=1', 1440, '1440-en-product-checkout-hidden.png'],
     ['/vi/products/one-to-one?checkout=1', 375, null],
   ] as const) {
+    if (path.includes('story-club') && !STORY_CLUB_ENROLMENT_OPEN) continue; // waiting list: there is no pay step
     await open(page, path, width);
     // Every checkout prepares the payment only after this click (audit fix 6, 11 Nov 2026; Story Club since 5 Nov).
     await page.locator('[data-get-payment-code]').click();

@@ -47,12 +47,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'online english story club for kids',
       title: 'Online English Story Club for Kids 5–8 | Mr. Jay',
-      description: 'A small online English story group for ages 5–8: four 30-minute Saturday sessions, a task at home each week and Mr. Jay’s personal reply. 590.000₫.',
+      description: 'A small online English story group for ages 5–8: four 30-minute sessions, a task at home each week and Mr. Jay’s personal reply. 590.000₫.',
     },
     vi: {
       keyword: 'câu lạc bộ đọc truyện tiếng anh cho bé',
       title: 'Câu lạc bộ đọc truyện tiếng Anh online cho bé 5–8 tuổi',
-      description: 'Nhóm nhỏ đọc truyện tiếng Anh trực tuyến cho bé 5–8 tuổi: 4 buổi thứ Bảy, bài nhỏ ở nhà mỗi tuần và thầy Jay phản hồi riêng từng bé. 590.000₫.',
+      description: 'Nhóm nhỏ đọc truyện tiếng Anh trực tuyến cho bé 5–8 tuổi: 4 buổi học, bài nhỏ ở nhà mỗi tuần và thầy Jay phản hồi riêng từng bé. 590.000₫.',
     },
   },
   baseline: {
