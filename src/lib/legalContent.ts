@@ -78,7 +78,7 @@ const termsAndConditions: LegalDocument = {
       heading: 'Eligibility and Account Registration',
       blocks: [
         sub('3.1 Eligibility', [
-          p('Our Services are intended for professional educators, educational institutions, and individuals aged 18 or over. Use of Our Services by or on behalf of minors (persons under 18) must be supervised by a qualified adult educator or parent/guardian. Institutional Clients are responsible for ensuring appropriate supervision of minor users within their premises.'),
+          p('Our Services are intended for professional educators, educational institutions, and individuals. Use of Our Services by or on behalf of minors (persons under 18) must be supervised by a qualified adult educator or parent/guardian. Institutional Clients are responsible for ensuring appropriate supervision of minor users within their premises.'),
         ]),
         sub('3.2 Account Registration', [
           p('Certain Services may require account registration. You agree to provide accurate, current, and complete information during registration and to keep that information up to date. You are responsible for maintaining the confidentiality of your account credentials and for all activity conducted under your account.'),

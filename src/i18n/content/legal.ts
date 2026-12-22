@@ -77,7 +77,7 @@ const termsVi: LegalDocument = {
     ]),
     section('3', 'Điều kiện đủ tư cách và đăng ký tài khoản', [
       sub('3.1 Điều kiện đủ tư cách', [
-        p('Dịch vụ của Chúng tôi dành cho các nhà giáo dục chuyên môn, tổ chức giáo dục và cá nhân từ 18 tuổi trở lên. Việc sử dụng Dịch vụ của Chúng tôi bởi hoặc thay mặt cho người chưa thành niên (dưới 18 tuổi) phải được giám sát bởi giáo viên có chuyên môn hoặc phụ huynh/người giám hộ. Khách hàng tổ chức chịu trách nhiệm bảo đảm việc giám sát phù hợp đối với người dùng chưa thành niên trong phạm vi cơ sở của mình.'),
+        p('Dịch vụ của Chúng tôi dành cho các nhà giáo dục chuyên môn, tổ chức giáo dục và cá nhân. Việc sử dụng Dịch vụ của Chúng tôi bởi hoặc thay mặt cho người chưa thành niên (dưới 18 tuổi) phải được giám sát bởi giáo viên có chuyên môn hoặc phụ huynh/người giám hộ. Khách hàng tổ chức chịu trách nhiệm bảo đảm việc giám sát phù hợp đối với người dùng chưa thành niên trong phạm vi cơ sở của mình.'),
       ]),
       sub('3.2 Đăng ký tài khoản', [
         p('Một số Dịch vụ có thể yêu cầu đăng ký tài khoản. Bạn đồng ý cung cấp thông tin chính xác, hiện hành và đầy đủ khi đăng ký, đồng thời duy trì cập nhật thông tin đó. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập tài khoản của mình và đối với toàn bộ hoạt động diễn ra dưới tài khoản đó.'),

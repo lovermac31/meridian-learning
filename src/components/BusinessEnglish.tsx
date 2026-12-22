@@ -32,7 +32,7 @@ export function BusinessEnglish({locale}:{locale:Locale}){
  return <main id="main-content" tabIndex={-1} lang={l}>
  <div className="be be-top">
  <section className="be-intro"><div>
- <p className="be-over">{t('For adult learners','Dành cho người lớn')}　/　Jurassic English</p>
+ <p className="be-over">Jurassic English</p>
  <h1>{t('Business English','Tiếng Anh')}<br/><em>{t('for real work.','cho công việc.')}</em></h1>
  <p className="be-lead">{t('From your first introduction to a difficult negotiation, practise the conversations you need at work with Mr. Jay.','Từ lần đầu tự giới thiệu đến một cuộc đàm phán khó, hãy luyện những tình huống bạn gặp trong công việc cùng thầy Jay.')}</p>
  <p className="be-rate">{t('Hanoi in person · Online across Vietnam','Trực tiếp ở Hà Nội · Trực tuyến toàn quốc')}<br/>{t('Private online','Cá nhân trực tuyến')} <strong>{money(base)}</strong> · {t('60 min','60 phút')}</p>
