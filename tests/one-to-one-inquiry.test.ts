@@ -15,7 +15,7 @@ test('vi page: one primary CTA "Hỏi lịch học 1 kèm 1", service-vs-Jurassi
   assert.equal(html.split('insights-button-primary').length - 1, 1, 'exactly one primary button');
   assert.match(html, /insights-button-primary"[^>]*href="\/go\/zalo\/one-to-one\?[^"]*utm_content=one-to-one-inquiry[^"]*"[^>]*>Hỏi lịch học 1 kèm 1</);
   assert.match(html, /data-service-note="one-to-one"[^>]*>[^<]*Jurassic English[^<]*JurassicIELTS/);
-  assert.ok(html.includes("Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng."));
+  assert.ok(html.includes("Buổi học tiếng Anh 1 kèm 1 của Jurassic English do thầy Jay hoặc một giáo viên bản ngữ khác trong đội ngũ của chúng tôi giảng dạy. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng."));
   assert.match(html, /800\.000₫/); assert.match(html, /5\.600\.000₫/);
   assert.match(html, /data-buy-now="one-to-one"/, 'existing payment link is still there');
 });
@@ -54,8 +54,8 @@ test('inquiry link never records checkout_start; it is counted server-side as za
 
 test('first screen: hourly price, confirm-before-paying line, no payment link; the 8-lesson package sits below', () => {
   for (const [locale, price, confirm, bundle] of [
-    ['vi', '800.000₫ / 60 phút · Google Meet', 'Xác nhận lịch với thầy Jay trước khi thanh toán.', 'Gói 8 buổi · 5.600.000₫'],
-    ['en', '₫800,000 / 60 minutes · Google Meet', 'Confirm a time with Mr. Jay before paying.', '8-lesson package · ₫5,600,000'],
+    ['vi', '800.000₫ / 60 phút · Google Meet', 'Xác nhận lịch với chúng tôi trước khi thanh toán.', 'Xem các gói buổi học · 8 buổi, 5.600.000₫'],
+    ['en', '₫800,000 / 60 minutes · Google Meet', 'Confirm a time with us before paying.', 'Explore lesson packages · 8 lessons, ₫5,600,000'],
   ] as const) {
     const html = renderToStaticMarkup(createElement(ProductPage, { product, locale }));
     const hero = html.slice(html.indexOf('data-one-to-one-first-screen'), html.indexOf('ielts-tool-content'));

@@ -14,7 +14,7 @@ const COPY = {
     files: 'Your files arrive by Google Drive within 24 hours.',
     refundDigital: 'Digital curriculum materials and downloaded resources are non-refundable once accessed.',
     refundLive: 'Refunds are assessed on a case-by-case basis. Please ask Mr. Jay on Zalo if you have a question before you pay.',
-    timeHeading: 'Agree a time first', time: 'Confirm a time with Mr. Jay before paying.', timeCta: 'Ask about lesson times on Zalo',
+    timeHeading: 'Agree a time first', time: 'Confirm a time with us before paying.', timeCta: 'Ask about lesson times on Zalo',
     accept: 'By pressing the button below you accept this order summary. Nothing is charged at that point.',
   },
   vi: {
@@ -24,7 +24,7 @@ const COPY = {
     files: 'Tài liệu được gửi qua Google Drive trong vòng 24 giờ.',
     refundDigital: 'Tài liệu chương trình số và các tài nguyên đã tải xuống sẽ không được hoàn tiền sau khi đã được truy cập.',
     refundLive: 'Yêu cầu hoàn tiền được xem xét theo từng trường hợp. Vui lòng hỏi thầy Jay qua Zalo nếu bạn có câu hỏi trước khi thanh toán.',
-    timeHeading: 'Thống nhất lịch trước', time: 'Xác nhận lịch với thầy Jay trước khi thanh toán.', timeCta: 'Hỏi lịch học qua Zalo',
+    timeHeading: 'Thống nhất lịch trước', time: 'Xác nhận lịch với chúng tôi trước khi thanh toán.', timeCta: 'Hỏi lịch học qua Zalo',
     accept: 'Khi bấm nút bên dưới, bạn đồng ý với bản tóm tắt đơn hàng này. Bạn chưa bị trừ tiền ở bước đó.',
   },
 } as const;

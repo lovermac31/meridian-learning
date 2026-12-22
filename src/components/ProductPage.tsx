@@ -25,8 +25,8 @@ const COPY: Record<Locale, { home: string; products: string; faq: string; relate
 // One-to-one (P1, 9 Dec 2026): one primary action, a Zalo inquiry about lesson times. The existing payment link stays,
 // as a quiet text link. Prices and payment config are untouched. UTM first touch rides on the /go/zalo link.
 const ONE_TO_ONE: Record<Locale, { inquiry: string; price: (price: string) => string; confirm: string; bundle: string; note: string }> = {
-  en: { inquiry: 'Ask about 1-to-1 lesson times', price: (price) => `₫${price.replace('₫', '').replaceAll('.', ',')} / 60 minutes · Google Meet`, confirm: 'Confirm a time with Mr. Jay before paying.', bundle: '8-lesson package · ₫5,600,000', note: 'This is Jurassic English teaching with Mr. Jay. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
-  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', price: (price) => `${price} / 60 phút · Google Meet`, confirm: 'Xác nhận lịch với thầy Jay trước khi thanh toán.', bundle: 'Gói 8 buổi · 5.600.000₫', note: 'Học tiếng Anh 1 kèm 1 với thầy Jay tại Jurassic English. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng.' },
+  en: { inquiry: 'Ask about 1-to-1 lesson times', price: (price) => `₫${price.replace('₫', '').replaceAll('.', ',')} / 60 minutes · Google Meet`, confirm: 'Confirm a time with us before paying.', bundle: 'Explore lesson packages · 8 lessons, ₫5,600,000', note: 'These are Jurassic English lessons, taught by Mr. Jay or another native English-speaking teacher from our team. Diagnostic IELTS checks are a separate product, JurassicIELTS.' },
+  vi: { inquiry: 'Hỏi lịch học 1 kèm 1', price: (price) => `${price} / 60 phút · Google Meet`, confirm: 'Xác nhận lịch với chúng tôi trước khi thanh toán.', bundle: 'Xem các gói buổi học · 8 buổi, 5.600.000₫', note: 'Buổi học tiếng Anh 1 kèm 1 của Jurassic English do thầy Jay hoặc một giáo viên bản ngữ khác trong đội ngũ của chúng tôi giảng dạy. Nếu bạn muốn đánh giá kỹ năng IELTS, JurassicIELTS cung cấp dịch vụ riêng.' },
 };
 
 // Phonics Book 1 (buy path, 12 Dec 2026): the decision sits above the cover. Order on Zalo, or read the free 14 pages.

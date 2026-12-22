@@ -16,7 +16,7 @@
  * Teacher Pack (690.000₫); the 11 factory packs' prices were approved the same day (relayed by the master session),
  * with the Curriculum Overview credited against a Centre Licence. Card copy (problem → what's inside → who it's for) is the Kids Academy session's P-3 copy
  * (Drive doc "08 /products page copy" v2, 27 Oct); the later teacher and centre packs follow the Selling Assets index, with two lines aligned to the live pages: the Baseline report as the
- * Baseline page describes it (no fee-credit promise), and 1-to-1 lessons "with Mr. Jay" as the checkout says.
+ * Baseline page describes it (no fee-credit promise), and 1-to-1 lessons name no single teacher (Jay, 23 Dec 2026).
  * The IELTS Speaking Ladder, Teacher Training Course and Curriculum Overview cards follow their cleared Drive 00 READ MEs
  * (27 Oct): the Ladder is 18 self-study lessons plus a separate 1-lesson One-to-One Starter, not a one-to-one course.
  * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic English's own storybooks are named;
@@ -578,20 +578,20 @@ export const PRODUCTS: Product[] = [
     sample: 'one-to-one',
     en: {
       label: 'Live online · private',
-      title: '1-to-1 lessons with Mr. Jay',
+      title: 'Private 1-to-1 English lessons',
       problem: 'Your child is shy in big classes, or needs one specific skill fixed, and group lessons move at someone else’s pace.',
       inside: '60-minute private lessons on Google Meet, planned around your child’s own goals.',
       forWho: 'From age 6. For families who need their own times.',
-      unit: 'per 60-minute lesson · 8 lessons 5,600,000₫',
+      unit: 'per 60-minute lesson',
       cta: 'Book a Private English Lesson',
     },
     vi: {
       label: 'Trực tuyến · học riêng',
-      title: 'Học 1 kèm 1 với thầy Jay',
+      title: 'Học tiếng Anh 1 kèm 1',
       problem: 'Con nhút nhát trong lớp đông, hoặc cần cải thiện đúng một kỹ năng, mà lớp nhóm lại đi theo tốc độ của người khác.',
       inside: 'Buổi học riêng 60 phút qua Google Meet, xây dựng theo mục tiêu của chính con.',
       forWho: 'Từ 6 tuổi. Phù hợp với gia đình cần lịch học riêng.',
-      unit: 'mỗi buổi 60 phút · 8 buổi 5.600.000₫',
+      unit: 'mỗi buổi 60 phút',
       cta: 'Đặt buổi học tiếng Anh 1 kèm 1',
     },
   },

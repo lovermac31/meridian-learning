@@ -13,24 +13,28 @@ export const PRIVATE_LESSONS_COPY = {
   en: {
     title: 'Private English lessons for your child',
     intro: 'One teacher, one child, 60 minutes live on Google Meet. Lessons can work on reading, understanding stories, explaining ideas or speaking with confidence.',
-    age: 'From age 6. The teacher adapts the lesson to your child\'s age and English level.',
+    age: 'From age 6.',
+    // Jay's own wording, 23 Dec 2026. Do not reword; it promises no particular teacher and no automatic allocation.
+    teacher: 'Your child will learn with Mr. Jay or another native English-speaking teacher from the Jurassic English teaching team. Each private lesson is adapted to your child\'s age, English level and learning needs.',
     price: '800,000₫ for one lesson',
     useBy: 'Use within 5 weeks of payment.',
     privacy: 'Lessons are not recorded.',
     changes: 'Cancel or move a lesson at least 24 hours ahead and it returns to your balance. After that, or if the lesson is missed, it counts as used.',
     before: 'You choose the time after payment.',
-    steps: ['Pay for one lesson by bank transfer.', 'Choose a time from the teacher\'s calendar.', 'Your teacher is confirmed when you book. Join on Google Meet.'],
+    steps: ['Pay for one lesson by bank transfer.', 'Choose a time from our lesson calendar.', 'Join on Google Meet.'],
   },
   vi: {
     title: 'Học tiếng Anh 1 kèm 1 cho con',
     intro: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet. Buổi học có thể tập trung vào đọc, hiểu truyện, giải thích ý kiến hoặc tự tin nói tiếng Anh.',
-    age: 'Từ 6 tuổi. Giáo viên điều chỉnh buổi học theo độ tuổi và trình độ tiếng Anh của con.',
+    age: 'Từ 6 tuổi.',
+    // AI-written draft: needs a native reading before publication.
+    teacher: 'Con bạn sẽ học với thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic English. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
     price: '800.000₫ một buổi học',
     useBy: 'Dùng trong 5 tuần kể từ khi thanh toán.',
     privacy: 'Buổi học không được ghi âm, ghi hình.',
     changes: 'Hủy hoặc đổi lịch trước giờ học ít nhất 24 giờ thì buổi học được hoàn lại vào số buổi còn lại. Muộn hơn, hoặc vắng mặt, buổi học được tính là đã dùng.',
     before: 'Bạn chọn giờ học sau khi thanh toán.',
-    steps: ['Thanh toán một buổi học bằng chuyển khoản.', 'Chọn giờ học theo lịch của giáo viên.', 'Giáo viên được xác nhận khi bạn đặt lịch. Vào học qua Google Meet.'],
+    steps: ['Thanh toán một buổi học bằng chuyển khoản.', 'Chọn giờ học theo lịch học của chúng tôi.', 'Vào học qua Google Meet.'],
   },
 } as const;
 
@@ -47,6 +51,7 @@ export function PrivateLessonsPage({ locale }: { locale: Locale }) {
             <h1 className="font-display text-4xl leading-tight text-sb-forest sm:text-5xl">{c.title}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sb-ink">{c.intro}</p>
             <p className="mt-4 max-w-2xl text-base font-bold text-sb-forest" data-lesson-age="">{c.age}</p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-sb-ink" data-lesson-teacher="">{c.teacher}</p>
           </div>
           <div className="rounded-2xl border border-sb-border bg-white p-6 shadow-warm">
             <p className="text-2xl font-extrabold text-sb-amber-deep">{c.price}</p>

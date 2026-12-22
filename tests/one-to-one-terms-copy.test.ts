@@ -42,11 +42,12 @@ test('long plans say their schedule and terms are agreed in writing before payme
   assert.match(read('src/yl/i18n.vi.json'), /thống nhất trong bản tóm tắt bằng văn bản trước khi bạn trả tiền/);
 });
 
-test('lessons are with Mr. Jay himself: no "team" wording on the home page (Jay\'s sole-teacher ruling, 2 Nov 2026)', () => {
+test('home page lessons name no single teacher (Jay, 23 Dec 2026: three native-speaking teachers; replaces the 2 Nov sole-teacher ruling)', () => {
   const home = read('src/i18n/content/home.ts');
   assert.doesNotMatch(home, /Mr\. Jay\\?'s team|đội ngũ của thầy Jay|đội ngũ giáo viên/);
-  assert.match(home, /60-minute lessons with Mr\. Jay · 800,000₫ each/);
-  assert.match(home, /Buổi học 60 phút với thầy Jay/);
+  assert.match(home, /60-minute private lessons · 800,000₫ each/);
+  assert.match(home, /Buổi học 1 kèm 1 60 phút · 800\.000₫\/buổi/);
+  assert.doesNotMatch(home, /60-minute lessons with Mr\. Jay|Buổi học 60 phút với thầy Jay/);
 });
 
 test('/legal/terms points lesson buyers to the lesson terms and keeps statutory rights (EN/VI)', () => {

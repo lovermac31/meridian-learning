@@ -5,10 +5,16 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PrivateLessonsPage } from '../src/components/PrivateLessonsPage';
 import { FAMILY_OPTIONS, MANGO_PRICE } from '../src/components/FamilyOptions';
 import { PRODUCTS } from '../src/i18n/content/products';
+import { LESSON_PACK_VND, paidOffer } from '../src/config/payment';
+import catalogue from '../src/data/catalogue.json';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 
 // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026).
-const page = (locale: 'en' | 'vi') => renderToStaticMarkup(createElement(PrivateLessonsPage, { locale })).replaceAll('&amp;', '&');
+const TEACHER = {
+  en: 'Your child will learn with Mr. Jay or another native English-speaking teacher from the Jurassic English teaching team. Each private lesson is adapted to your child\'s age, English level and learning needs.',
+  vi: 'Con bạn sẽ học với thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic English. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
+};
+const page = (locale: 'en' | 'vi') => renderToStaticMarkup(createElement(PrivateLessonsPage, { locale })).replaceAll('&amp;', '&').replaceAll('&#x27;', "'");
 
 test('private lessons: one 800,000₫ lesson from age 6, straight to payment with a child chosen (EN + VI)', () => {
   for (const [locale, price, age, button, href] of [
@@ -17,9 +23,16 @@ test('private lessons: one 800,000₫ lesson from age 6, straight to payment wit
   ] as const) {
     const html = page(locale);
     for (const text of [price, age, button, `href="${href}"`]) assert.ok(html.includes(text), `${locale}: ${text}`);
-    // No written deliverable, exam wording, adult age line, named teacher or 8-lesson pack.
-    assert.doesNotMatch(html.replace(/<[^>]*>/g, ' '), /IELTS|Baseline|assessment|written|report|\bband\b|guarantee|18\+|Mr\.? Jay|thầy Jay|5[.,]600[.,]000|690[.,]000/i, locale);
+    // Jay's exact teacher sentence, once. Apart from it: no written deliverable, exam wording, adult age line, named teacher or 8-lesson pack.
+    assert.equal(html.split(TEACHER[locale]).length - 1, 1, `${locale}: teacher sentence`);
+    assert.doesNotMatch(html.replace(TEACHER[locale], '').replace(/<[^>]*>/g, ' '), /IELTS|Baseline|assessment|written|report|\bband\b|guarantee|18\+|Mr\.? Jay|thầy Jay|5[.,]600[.,]000|690[.,]000/i, locale);
   }
+});
+
+test('8-lesson package: the amount charged is the catalogue price, whatever the display copy says', () => {
+  assert.equal(LESSON_PACK_VND, 5_600_000);
+  assert.equal(paidOffer('one-to-one')?.amount, LESSON_PACK_VND);
+  assert.ok(JSON.stringify(catalogue).includes('5600000'));
 });
 
 test('family options: sample, Mango, Story Club waiting list, lesson, in that order and at the live prices', () => {
