@@ -38,8 +38,8 @@ const stripLocale = (pathname: string) => pathname.replace(/^\/(en|vi)(?=\/|$)/,
  */
 export function isZaloFloatHidden(pathname: string, search = '') {
   const path = stripLocale(pathname);
-  // Business English uses an inline contact action so the launcher cannot cover a practice choice.
-  if (path.startsWith('/business-english')) return true;
+  // The Business English checkout shows the VietQR and has its own "Open Zalo" action beside the message to send.
+  if (path === '/business-english/checkout') return true;
   if (path === '/story-club/reserve') return true;
   if (path.startsWith('/products/') && new URLSearchParams(search).get('checkout') === '1') return true;
   // The unlisted school demo request page is for schools outside Vietnam: one form, no Vietnamese chat button.

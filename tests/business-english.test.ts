@@ -16,8 +16,9 @@ for(const locale of ['en','vi'] as const) test('business English '+locale+' enqu
  for (const row of stages) assert.equal(row[locale==='vi'?7:6].split(' • ').length,4);
 });
 import {isZaloFloatHidden} from '../src/lib/zaloFloat';
-test('business enquiry keeps Zalo inline only',()=>{
- for (const path of ['/business-english','/vi/business-english']) assert.equal(isZaloFloatHidden(path),true);
+test('Business English shows the Zalo button; its checkout keeps Zalo inline, clear of the QR',()=>{
+ for (const path of ['/business-english','/vi/business-english']) assert.equal(isZaloFloatHidden(path),false);
+ for (const path of ['/business-english/checkout','/vi/business-english/checkout']) assert.equal(isZaloFloatHidden(path),true);
 });
 import {existsSync} from 'node:fs';
 import {adultSamples} from '../src/i18n/content/adultSamples';
