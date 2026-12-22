@@ -17,7 +17,7 @@ export const PAYG: PaygConfig = {
     en: {
       headline: 'Pay as you go',
       unit: 'per 60-minute lesson',
-      summary: 'Private online English lesson with Mr. Jay on Google Meet.',
+      summary: 'Private online English lesson on Google Meet.',
       assure: 'Nothing is charged until you accept a written order.',
       closes: 'Book by 20 December (Vietnam time). First come, first served.',
       cta: 'Ask about one lesson',
@@ -30,7 +30,7 @@ export const PAYG: PaygConfig = {
     vi: {
       headline: 'Học buổi nào, trả buổi đó',
       unit: 'một buổi 60 phút',
-      summary: 'Học tiếng Anh online 1 kèm 1 với thầy Jay trên Google Meet.',
+      summary: 'Học tiếng Anh online 1 kèm 1 trên Google Meet.',
       assure: 'Chỉ tính phí khi bạn đồng ý đơn đặt bằng văn bản.',
       closes: 'Nhận đặt lịch đến hết ngày 20/12 (giờ Việt Nam). Ai đặt trước được xếp trước.',
       cta: 'Hỏi lịch học một buổi',

@@ -63,13 +63,15 @@ export const PRODUCT_MEMO_CODES: Record<string, string> = {
   'starters-practice-tests-pack': 'PR1K',
 };
 
-// The pack total is already published in the catalogue; keep it tied to that copy. Order-only products (Phonics, 15 Nov
+// The 8-lesson package total. Kept here, not read from display copy; tests/private-lessons.test.ts ties it to the catalogue price.
+// (A constant, because the API functions import this file and must not import JSON.)
+export const LESSON_PACK_VND = 5_600_000;
+
+// Order-only products (Phonics, 15 Nov
 // 2026; Starters Practice Tests, 27 Nov 2026) are not here: they are ordered on Zalo (written summary, then VietQR with Jay's PH- reference) or by PayPal.
 export const PAID_OFFERS = PRODUCTS.filter(product => !product.orderOnly).map(product => ({
   id: product.id,
-  amount: Number((product.id === 'one-to-one'
-    ? product.en.unit.match(/8 lessons ([\d.,]+)₫/)![1]
-    : product.price).replace(/[^0-9]/g, '')),
+  amount: product.id === 'one-to-one' ? LESSON_PACK_VND : Number(product.price.replace(/[^0-9]/g, '')),
   prefix: product.id === 'story-club' ? 'SC' : product.id === 'baseline' ? 'BL' : product.id === 'one-to-one' ? '1T'
     : PRODUCT_MEMO_CODES[product.id],
   title: product,

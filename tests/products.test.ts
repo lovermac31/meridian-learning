@@ -158,14 +158,14 @@ test('digital products state payment and delivery; the Teacher Pack names no pub
     }
   }
   assert.match(productsContent.en.sections[1].cards[0].forWho, /Students read the stories in the Level 1 Story Workbooks/);
-  // Lines aligned to the live pages: no Baseline fee-credit promise, and 1-to-1 lessons are with Mr. Jay.
+  // Lines aligned to the live pages: no Baseline fee-credit promise, and 1-to-1 lessons name no single teacher (Jay, 23 Dec 2026).
   // The only credit on the page is the one Jay approved (27 Oct): the Curriculum Overview against a Centre Licence.
   for (const c of Object.values(productsContent)) {
     const cards = c.sections.flatMap((s) => s.cards);
     const credited = cards.filter((card) => /credited|trừ vào/i.test(JSON.stringify(card))).map((card) => card.id);
     assert.deepEqual(credited, ['curriculum-overview']);
     assert.match(cards.find((card) => card.id === 'curriculum-overview')!.unit, /Centre Licence|Giấy phép Trung tâm/);
-    assert.match(cards.find((card) => card.id === 'one-to-one')!.title, /with Mr\. Jay$|với thầy Jay$/);
+    assert.match(cards.find((card) => card.id === 'one-to-one')!.title, /^Private 1-to-1 English lessons$|^Học tiếng Anh 1 kèm 1$/);
   }
 });
 

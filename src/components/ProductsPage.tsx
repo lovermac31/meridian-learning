@@ -1,7 +1,7 @@
 import { shownPrice } from '../lib/shownPrice';
 import { HolidaySetsBand } from './HolidaySetPage';
 import { BASELINE_PATH, baselineHref } from '../lib/baselineLink';
-import { buyCta, paymentHref, paidOffer } from '../config/payment';
+import { buyCta, paymentAmount, paymentHref, paidOffer } from '../config/payment';
 import { CrawlResources } from './CrawlResources';
 import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Eye, QrCode, Users, Video, X } from 'lucide-react';
@@ -690,9 +690,9 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
       {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{delivery}</p> : null}
       <div className="product-row-actions story-cta">
         {!lessonFirst && !card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
-        {/* 1-to-1: one lesson at 800.000₫ leads; the 8-lesson package is the second option (Raquel, 23 Dec 2026). */}
+        {/* 1-to-1: one lesson at 800.000₫ is the only button. The 8-lesson package stays reachable as a plain link (Jay, 23 Dec 2026). */}
         {lessonFirst ? <a className="insights-button-primary" href={href} data-cta={`product-${card.id}`}>{card.cta}</a> : null}
-        {lessonFirst ? <a className="insights-button-secondary" href={paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
+        {lessonFirst ? <a className="product-row-watch" href={paymentHref(card.id, locale)} data-buy-now={card.id} data-lesson-packages="">{locale === 'vi' ? 'Xem các gói buổi học' : 'Explore lesson packages'} · {locale === 'vi' ? '8 buổi' : '8 lessons'}, {paymentAmount(paidOffer(card.id)!.amount, locale)}</a> : null}
         {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}
         {isPortalBuyEnabled(card.id) ? (
           <a

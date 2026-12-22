@@ -70,13 +70,13 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   'one-to-one': {
     en: {
       keyword: 'online 1-to-1 english lessons',
-      title: 'Online English Tutor: Private 1-to-1 Lessons | Mr. Jay',
-      description: 'Private 60-minute online lessons with Mr. Jay Adams (CELTA, 120-hour TEFL), built on a speaking diagnosis. 800,000₫ a lesson, 8 lessons 5,600,000₫.',
+      title: 'Online English Tutor: Private 1-to-1 Lessons | From Age 6',
+      description: 'Private 60-minute online English lessons for children from age 6, live on Google Meet and adapted to age, English level and learning needs. 800,000₫ a lesson.',
     },
     vi: {
       keyword: 'học tiếng anh 1 kèm 1 online',
-      title: 'Học tiếng Anh 1 kèm 1 online với thầy Jay',
-      description: 'Buổi học riêng 60 phút trực tuyến với thầy Jay Adams (CELTA, TEFL 120 giờ), dựa trên đánh giá nói. 800.000₫/buổi, gói 8 buổi 5.600.000₫.',
+      title: 'Học tiếng Anh 1 kèm 1 online cho trẻ từ 6 tuổi',
+      description: 'Buổi học tiếng Anh riêng 60 phút qua Google Meet cho trẻ từ 6 tuổi, điều chỉnh theo độ tuổi, trình độ và nhu cầu học tập. 800.000₫/buổi.',
     },
   },
   'printable-pack': {
