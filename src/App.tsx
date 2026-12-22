@@ -193,6 +193,10 @@ function App() {
   const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
   const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
   const [homeSectionStage, setHomeSectionStage] = useState<HomeSectionStage>(0);
+  // The prerendered HTML never has a query string, so the first client render must ignore it too
+  // (otherwise /products/<id>?checkout=1 fails to hydrate: React #418). The live query applies right after.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const pathname = getCurrentLocation().pathname;
   const speedInsightsRoute = normalizeSpeedInsightsRoute(route);
   const localizedRoute = resolveLocalizedRoute(pathname);
@@ -706,7 +710,7 @@ function App() {
       {!hideSiteChrome && !routePathname.startsWith('/business-english') ? <GlobalContactPanel /> : null}
       {/* Floating Zalo button, bottom-right on every public page (owner, 1 Nov 2026). Off on checkout pay steps, where it
           would cover the VietQR, and on the private portals; it keeps clear of the assistant launcher and the privacy banner. */}
-      <ZaloFloat locale={locale} hidden={isZaloFloatHidden(routePathname, getCurrentLocation().search)} />
+      <ZaloFloat locale={locale} hidden={isZaloFloatHidden(routePathname, hydrated ? getCurrentLocation().search : '')} />
       {!hideSiteChrome ? <PaygPopup locale={locale} pathname={pathname} /> : null}
       {!hideSiteChrome ? <VietnameseBanner route={route} onNavigate={pushRoute} /> : null}
       {isBotUIPilotVisible ? (
