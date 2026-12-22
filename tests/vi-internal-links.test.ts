@@ -145,6 +145,8 @@ test('(b) no link on a Vietnamese page points to a noindex placeholder or a miss
       if (route === '/vi/free-stories' && path === '/free-stories') continue;
       // The holiday-set pages (28 Nov to 6 Dec 2026) are noindex too; each language switch links its own EN twin.
       if (HOLIDAY_SET_PATHS.includes(path) && route === `/vi${path}`) continue;
+      // The Business English checkout is noindex; the course page and its own language switch link to it.
+      if (path.endsWith('/business-english/checkout')) continue;
       const isViPath = path === '/vi' || path.startsWith('/vi/');
       const isPlaceholder = NOINDEX_PLACEHOLDERS.has(path) || (isViPath && !INDEXABLE.has(path) && !REWRITE_SERVED_VI.has(path));
       if (isPlaceholder && (chromeHrefs.has(href) || !KNOWN_CONTENT_PLACEHOLDER_LINK.test(href))) {

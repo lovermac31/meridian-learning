@@ -89,7 +89,12 @@ export function PricingMenu({ lang, className = '' }: { lang: CatalogueLang; cla
             if (!offers.length) return null;
             return (
               <div key={audience} className="mb-2">
-                <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wide text-sb-ink">{title[lang]}</p>
+                {audience === 'adult' ? (
+                  <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} onClick={() => setOpen(false)} data-pricing-heading="adult" className="flex min-h-11 items-center rounded-lg px-3 text-xs font-bold uppercase tracking-wide text-sb-forest underline underline-offset-4 hover:bg-sb-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber">{title[lang]}</a>
+                ) : (
+                  <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wide text-sb-ink">{title[lang]}</p>
+                )}
+                {audience === 'adult' && <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} onClick={() => setOpen(false)} className="block rounded-xl bg-sb-sage px-3 py-3 text-sm font-bold text-sb-forest underline">{lang === 'vi' ? 'Tiếng Anh cho công việc · Từ cơ bản đến nâng cao' : 'Business English · Beginner to advanced'} →</a>}
                 {offers.map((offer) => <OfferRow key={offer.offer_id} offer={offer} lang={lang} onPick={() => setOpen(false)} />)}
               </div>
             );

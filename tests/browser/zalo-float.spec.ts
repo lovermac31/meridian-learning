@@ -228,3 +228,14 @@ test('hidden on checkout pay steps and private portals; disappears when a produc
   await expect(payStep.first()).toBeVisible();
   await expect(launcher).toHaveCount(0);
 });
+
+// The prerendered page has no query string: a first render that reads ?checkout=1 breaks hydration (React #418).
+for (const locale of ['en', 'vi'] as const) for (const width of [390, 1440]) {
+  test(`checkout links hydrate cleanly and hide the float ${locale} ${width}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await open(page, `${locale === 'vi' ? '/vi' : ''}/products/mango-l2?checkout=1`, width);
+    await expect(page.locator('[data-zalo-float-launcher]')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}

@@ -16,6 +16,7 @@ import { paidOffer, paymentAmount, paymentHref } from '../config/payment';
 import { PRODUCTS } from '../i18n/content/products';
 import { ToolHero } from './IeltsToolsPage';
 import { FIXED_ORDER_CODES, ORDER_CODE_COPY, checkoutZaloHref } from '../lib/productsSource';
+import { OrderSummary } from './OrderSummary';
 import { PhoneNumberField } from './PhoneNumberField';
 import { CountryLocationField } from './CountryLocationField';
 
@@ -207,6 +208,8 @@ export function StoryClubReservePage({ locale, productId = 'story-club', intro, 
             </div>
           </section>
         )}
+
+        {!isStory && <OrderSummary productId={productId} locale={locale} accepted={Boolean(confirmation)} />}
 
         {confirmation ? (
           <section ref={confirmationRef} className="ielts-tool-card scroll-mt-28 rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="reserve-confirmation" data-payment-instructions>

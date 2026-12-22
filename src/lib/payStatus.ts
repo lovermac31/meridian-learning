@@ -11,6 +11,7 @@
 // Only status words are read. No payer data is requested, stored, logged or shown.
 
 import { HOLIDAY_SETS } from '../config/holidaySets';
+import { BUSINESS_FORMATS } from '../config/businessEnglish';
 export const PAY_STATUSES = ['waiting', 'received', 'underpaid', 'overpaid'] as const;
 export type PayStatus = typeof PAY_STATUSES[number];
 export type PayCheck = PayStatus | 'rate' | 'unknown' | 'error';
@@ -24,6 +25,8 @@ export const POLL = { fast: 5_000, fastFor: 120_000, slow: 15_000, max: 60_000, 
 // Holiday-set codes (28 Nov to 6 Dec 2026) are matched by hand: the AI Speaking app's PR status table has no row for them, so
 // polling it would only wait and then say "expired". The pay step shows no status line and keeps the Zalo button.
 const HOLIDAY_SET_MEMO = new RegExp(`^(?:${HOLIDAY_SETS.map((set) => set.prefix).join('|')})-[A-Z0-9]{6}$`);
+// Business English codes are confirmed by hand for the same reason.
+const BUSINESS_MEMO = new RegExp(`^(?:${BUSINESS_FORMATS.map((format) => format.prefix).join('|')})-[A-Z0-9]{6}$`);
 export const AIS_STATUS_PATH = '/ai-speaking/api/pay/status';
 export const STORY_CLUB_STATUS_PATH = '/api/story-club/status';
 
@@ -37,6 +40,7 @@ export function payStatusSource(memo: unknown): PayStatusSource {
   if (typeof memo !== 'string') return { kind: 'none' };
   const query = `?${new URLSearchParams({ code: memo })}`;
   if (/^PR1[GHJK]-[A-Z0-9]{6}$/.test(memo)) return { kind: 'manual' };
+  if (BUSINESS_MEMO.test(memo)) return { kind: 'manual' };
   if (HOLIDAY_SET_MEMO.test(memo)) return { kind: 'none' };
   // IELTS Mock Tests Full Report pass (PR1L): confirmed by the same AI Speaking status route, but the next step is on jurassicielts.com.
   if (/^PR1L-[A-Z0-9]{6}$/.test(memo)) return { kind: 'auto', family: 'mock-report', url: AIS_STATUS_PATH + query };

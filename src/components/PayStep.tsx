@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Locale } from '../i18n/locales';
+import { BUSINESS_FORMATS } from '../config/businessEnglish';
 import { BANK_CONFIG, paymentAmount, paymentQrUrl } from '../config/payment';
 import { FIXED_ORDER_CODES, ORDER_CODE_COPY, checkoutZaloHref } from '../lib/productsSource';
 import { isFinalPayState, payStatusSource, watchPayment, type PayState } from '../lib/payStatus';
@@ -11,6 +12,7 @@ export const PAY_STATUS_COPY = {
     waiting: 'Waiting for your transfer… This page updates by itself. Keep it open.',
     received: 'Payment received. Thank you!',
     manual: 'We confirm 1-to-1 payments by hand. We’ll message you on Zalo after we check it.',
+    manualLesson: 'We confirm this payment by hand. Message Mr. Jay on Zalo with your payment code after you pay.',
     // The delivery step each page already promises. With a contact already sent we deliver there; without one, Zalo with the code.
     next: {
       product: { sent: 'Next step: we’ll send your order to the email address you gave us.', zalo: { before: '', link: ['Message us on Zalo with your code ', ' to receive your files.'] } },
@@ -26,6 +28,7 @@ export const PAY_STATUS_COPY = {
     waiting: 'Đang chờ bạn chuyển khoản… Trang sẽ tự cập nhật, vui lòng giữ trang mở.',
     received: 'Đã nhận thanh toán. Cảm ơn bạn!',
     manual: 'Chúng tôi xác nhận thanh toán gói 1-1 thủ công. Chúng tôi sẽ nhắn bạn qua Zalo sau khi kiểm tra.',
+    manualLesson: 'Chúng tôi xác nhận khoản thanh toán này thủ công. Sau khi chuyển khoản, vui lòng nhắn Zalo cho thầy Jay kèm mã thanh toán.',
     next: {
       product: { sent: 'Bước tiếp theo: chúng tôi sẽ gửi đơn hàng đến địa chỉ email bạn đã cung cấp.', zalo: { before: '', link: ['Nhắn Zalo cho chúng tôi kèm mã ', ' để nhận tài liệu.'] } },
       'live-check': { sent: 'Bước tiếp theo: chúng tôi sẽ nhắn bạn qua Zalo để xác nhận giờ học.', zalo: { before: '', link: ['Nhắn Zalo cho chúng tôi kèm mã ', ' để đặt giờ học.'] } },
@@ -74,7 +77,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
     return <>{line.before}<a rel="nofollow" className="underline" href={checkoutZaloHref(productId, 'checkout', `pay-${key}`)} data-pay-zalo-line>{before}<strong data-pay-code>{memo}</strong>{after}</a></>;
   };
   let statusLine: ReactNode = null;
-  if (source.kind === 'manual') statusLine = <span data-pay-manual>{t.manual}</span>;
+  if (source.kind === 'manual') statusLine = <span data-pay-manual>{BUSINESS_FORMATS.some((format) => format.id === productId) ? t.manualLesson : t.manual}</span>;
   else if (source.kind === 'auto' && state === 'waiting') statusLine = <span data-pay-waiting>{t.waiting}</span>;
   else if (source.kind === 'auto' && state === 'received') {
     const next = t.next[source.family];

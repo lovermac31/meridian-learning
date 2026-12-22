@@ -1,15 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { catalogueOffer, offerData, pricingHref, PRICING_LABEL, type CatalogueLang } from '../lib/catalogue';
+import { isPriceBarHidden } from '../lib/zaloFloat';
 import type { HeaderCta } from '../lib/headerCta';
 
 // REVENUE-P1-20261222: a persistent bar on phones (below 768 px) with the Pricing link and the page's primary action
 // (the same button as the header). While it is mounted, <html> carries `has-price-bar`; index.css pads the page and
 // lifts the chat launcher, contact panel and language banner above it, and ZaloFloat measures it as an obstacle.
 export function MobilePriceBar({ lang, cta }: { lang: CatalogueLang; cta: HeaderCta }) {
+  // Read after mount: the prerendered HTML does not know ?checkout=1, so the first render must match it.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => { setHidden(isPriceBarHidden(window.location.pathname, window.location.search)); });
   useEffect(() => {
+    if (hidden) return;
     document.documentElement.classList.add('has-price-bar');
     return () => document.documentElement.classList.remove('has-price-bar');
-  }, []);
+  }, [hidden]);
+  if (hidden) return null;
   const data = cta.offerId ? offerData(catalogueOffer(cta.offerId), lang) : { 'data-lang': lang };
   return (
     <div

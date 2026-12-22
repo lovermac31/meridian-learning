@@ -38,6 +38,8 @@ const stripLocale = (pathname: string) => pathname.replace(/^\/(en|vi)(?=\/|$)/,
  */
 export function isZaloFloatHidden(pathname: string, search = '') {
   const path = stripLocale(pathname);
+  // The Business English checkout shows the VietQR and has its own "Open Zalo" action beside the message to send.
+  if (path === '/business-english/checkout') return true;
   if (path === '/story-club/reserve') return true;
   if (path.startsWith('/products/') && new URLSearchParams(search).get('checkout') === '1') return true;
   // The unlisted school demo request page is for schools outside Vietnam: one form, no Vietnamese chat button.
@@ -45,6 +47,16 @@ export function isZaloFloatHidden(pathname: string, search = '') {
   if (path === '/internal' || path.startsWith('/internal/')) return true;
   if (path === '/external' || path.startsWith('/external/')) return true;
   return false;
+}
+
+/**
+ * Pay steps where the phone price bar stays off, so the only fixed button is not a different product (dry run F5, 22 Dec 2026).
+ * Business English keeps the bar: there it carries that page's own "Pay by QR" button.
+ */
+export function isPriceBarHidden(pathname: string, search = '') {
+  const path = stripLocale(pathname).replace(/\/$/, '');
+  if (path === '/story-club/reserve' || path === '/live-speaking-check' || path === '/mock-report-pass') return true;
+  return new URLSearchParams(search).get('checkout') === '1' && !path.startsWith('/business-english');
 }
 
 export const zaloFloatCopy = {
