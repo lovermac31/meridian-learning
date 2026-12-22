@@ -12,7 +12,7 @@ import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/l
 // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026).
 const TEACHER = {
   en: 'Your child will learn with Mr. Jay or another native English-speaking teacher from the Jurassic English teaching team. Each private lesson is adapted to your child\'s age, English level and learning needs.',
-  vi: 'Con bạn sẽ học với thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic English. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
+  vi: 'Con sẽ học cùng thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic English. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
 };
 const page = (locale: 'en' | 'vi') => renderToStaticMarkup(createElement(PrivateLessonsPage, { locale })).replaceAll('&amp;', '&').replaceAll('&#x27;', "'");
 

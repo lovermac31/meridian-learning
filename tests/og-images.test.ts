@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { PAGE_PRODUCTS, productPath } from '../src/i18n/content/productSeo';
@@ -63,6 +64,8 @@ test('EducationalOrganization has the required identity and only approved sameAs
   assert.equal(organization.name, 'Jurassic English™');
   assert.equal(organization.alternateName, 'Jurassic English');
   assert.equal(organization.url, 'https://jurassicenglish.com');
-  assert.equal(organization.logo, 'https://jurassicenglish.com/icon-512.png');
+  assert.equal(organization.logo, 'https://jurassicenglish.com/jurassic-english-logo-200.png');
+  // Owner rule, 23 Dec 2026: only the official badge file, byte for byte.
+  assert.equal(createHash('sha256').update(readFileSync('public/jurassic-english-logo-200.png')).digest('hex').slice(0, 8), '1e674b75');
   assert.deepEqual(organization.sameAs ?? [], source.sameAs);
 });
