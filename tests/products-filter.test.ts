@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ProductsPage, productAnchor } from '../src/components/ProductsPage';
 import { IELTS_MOVED_SECTION, PAUSED_COPY, PRODUCTS, PRODUCT_SECTIONS, PRODUCT_SEGMENTS, PRODUCT_FORMER_IDS, WORKBOOKS_SEGMENT, WORKBOOK_AGES, productsPage } from '../src/i18n/content/products';
 import { FEATURED_PRODUCTS } from '../src/components/ProductsPage';
+import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts';
 
 // Stitch layout (Jay's mock, 2 Nov 2026) with featured-first (Jay, "tighten"): a segment filter row over one wide card
 // per product. SSR renders all 45 cards (search engines and deep links see them) but only the six featured cards show;
@@ -87,7 +88,8 @@ for (const locale of ['en', 'vi'] as const) {
       if (product.delivery) assert.ok(at(`data-price="${product.id}"`) < at(`data-delivery="${product.id}"`) && at(`data-delivery="${product.id}"`) < at(firstButton), `${product.id}: payment line between price and buttons`);
       assert.doesNotMatch(card, /paypal\.com to Jurassic English|paypal\.com cho Jurassic English/, `${product.id}: no PayPal paragraph on the card`);
       if (product.paypal) assert.ok(card.includes(`data-paypal-link="${product.id}"`));
-      if (product.video) assert.ok(card.includes(`data-watch="${product.id}"`));
+      // A film shows a Watch link only while its page is here; a page moved to jurassicielts.com has no film to open.
+      if (product.video) assert.equal(card.includes(`data-watch="${product.id}"`), !isMovedToJurassicielts(`/products/${product.id}`), `${product.id}: Watch link`);
       assert.doesNotMatch(card, /aria-expanded|data-open=|inert=/, `${product.id}: no fold, the card is open`);
     }
   });

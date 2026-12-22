@@ -37,6 +37,7 @@ import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT as PHONICS_NEW } from '../i1
 import { ieltsAppHref } from '../lib/ieltsApp';
 import { IeltsAppEntrance } from './IeltsAppEntrance';
 import { PRODUCT_VIDEO_ANCHOR, VIDEO_COPY } from '../i18n/content/productVideos';
+import { isMovedToJurassicielts } from '../config/movedToJurassicielts';
 import { ORDER_CODE_COPY, PAYPAL_CARD_COPY, REGIONAL_COPY, orderCode, productPaypalHref, productUsd, readVisitorSource, zaloHref } from '../lib/productsSource';
 import { MARKET_IDS, MARKET_LABELS, OTHER_MARKET, hasRegionalPrice, regionalUsdRange } from '../lib/regionalPrice';
 import { recordClientEvent } from '../lib/tracker';
@@ -44,6 +45,9 @@ import { trackCtaClick } from '../lib/analytics';
 import { isPortalBuyEnabled, getPortalBuyUrl } from '../config/portalBuy';
 import { useFirstTouch, withFirstTouch, type FirstTouch } from '../lib/utmFirstTouch';
 import { LEMONSQUEEZY_COPY, isLemonSqueezyEnabled, lemonSqueezyCheckout, lemonSqueezyHref } from '../config/lemonSqueezy';
+
+/** The film plays on the product page here. A page that moved to jurassicielts.com has no film, so its card gets no Watch link. */
+const showsWatch = (card: { id: string; video?: string }) => Boolean(card.video) && !isMovedToJurassicielts(productPath(card.id));
 
 /** The visit's utm_source, read after hydration so the prerendered page and the first client render match. */
 export function useVisitorSource(): string | null {
@@ -677,7 +681,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
       {card.paused ? (
         <div className="product-row-actions story-cta">
           {card.sample ? <button type="button" className="insights-button-secondary" onClick={() => { onOpenSample(card); recordClientEvent({ event: 'sample_open', product_id: card.id }); }} data-sample-open={card.id}>{sample.heading}</button> : null}
-          {card.video ? <a href={`${getLocalizedHref(productPath(card.id), locale)}#${PRODUCT_VIDEO_ANCHOR}`} className="product-row-watch" data-watch={card.id}><span aria-hidden="true">▶</span> {VIDEO_COPY[locale].watch}</a> : null}
+          {showsWatch(card) ? <a href={`${getLocalizedHref(productPath(card.id), locale)}#${PRODUCT_VIDEO_ANCHOR}`} className="product-row-watch" data-watch={card.id}><span aria-hidden="true">▶</span> {VIDEO_COPY[locale].watch}</a> : null}
           <PausedNote card={card} locale={locale} />
         </div>
       ) : <>
@@ -698,7 +702,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
           </a>
         ) : null}
         <a className="insights-button-secondary" href={href} data-cta={`product-${card.id}`} onClick={() => { if (external) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }} {...(external ? { target: '_blank', rel: 'noopener noreferrer nofollow' } : {})}>{card.cta}</a>
-        {card.video ? <a href={`${getLocalizedHref(productPath(card.id), locale)}#${PRODUCT_VIDEO_ANCHOR}`} className="product-row-watch" data-watch={card.id}><span aria-hidden="true">▶</span> {VIDEO_COPY[locale].watch}</a> : null}
+        {showsWatch(card) ? <a href={`${getLocalizedHref(productPath(card.id), locale)}#${PRODUCT_VIDEO_ANCHOR}`} className="product-row-watch" data-watch={card.id}><span aria-hidden="true">▶</span> {VIDEO_COPY[locale].watch}</a> : null}
         {external ? <p className="mt-2 text-xs" data-order-code={card.id}>{code.before} <strong>{orderCode(source, card.id)}</strong>{code.after}</p> : null}
         {card.paypal ? <PayPalOption card={card} locale={locale} source={source} compact /> : null}
         {isLemonSqueezyEnabled(card.id) ? <LemonSqueezyOption card={card} locale={locale} source={source} touch={touch} compact /> : null}

@@ -191,6 +191,32 @@ test('en 1440: static halo under reduced motion; hidden while the assistant pane
   await expect(float).toBeVisible();
 });
 
+for (const locale of ['en', 'vi'] as const) {
+  for (const width of [320, 360, 390, 430]) {
+    test(`${locale} ${width}: hidden while the mobile menu is open, so the language button gets its tap; back when it closes`, async ({ page }) => {
+      await open(page, locale === 'vi' ? '/vi' : '/', width);
+      await page.setViewportSize({ width, height: 800 });
+      const float = page.locator('[data-zalo-float]');
+      await expect(float).toBeVisible();
+      await page.locator('button[aria-controls="root-mobile-nav"]').click();
+      await expect(float).toBeHidden();
+      const language = page.locator('#root-mobile-nav').getByRole('group').locator('button:enabled');
+      await language.scrollIntoViewIfNeeded();
+      await expect(language).toBeInViewport();
+      const hit = await language.evaluate((el) => {
+        const b = el.getBoundingClientRect();
+        return [[.5, .5], [.9, .7], [.1, .7], [.9, .3], [.1, .3]].map(([x, y]) => el.contains(document.elementFromPoint(b.left + b.width * x, b.top + b.height * y)));
+      });
+      expect(hit).toEqual([true, true, true, true, true]);
+      await page.keyboard.press('Escape');
+      await expect(float).toBeVisible();
+      await page.locator('button[aria-controls="root-mobile-nav"]').click();
+      await language.click();
+      await expect(page).toHaveURL(locale === 'vi' ? /4177\/$/ : /\/vi\/?$/);
+    });
+  }
+}
+
 test('hidden on checkout pay steps and private portals; disappears when a product page enters checkout', async ({ page }) => {
   await page.route('**/api/sample-pack', route => {
     const product = route.request().postDataJSON().product as string;
