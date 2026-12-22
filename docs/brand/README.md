@@ -1,4 +1,23 @@
-# Jurassic English logo and site icons (11 Nov 2026)
+# Jurassic English logo and site icons
+
+**Owner rule, 23 Dec 2026: use only the official badge.** Never redraw, generate or enlarge it.
+
+Official file: `jurassic-english-logo-200.png` (200 x 178, SHA-256 starts `1e674b75`), from the approved Google Drive folder.
+A larger master was not available, so no file here shows the badge above 200 px.
+
+| File | Made from the official file |
+|---|---|
+| `public/jurassic-english-logo-200.png` | Exact copy. The Organization logo in the structured data |
+| `public/favicon*.png`, `favicon.ico`, `apple-touch-icon.png` | Reduced by `official-icons.sh <logo> <public folder>` |
+| `public/favicon.svg` | The official file embedded unchanged |
+| `public/icon-192.png`, `icon-512.png` | Reduced to 192 px; 200 px badge centred on a clear 512 px canvas |
+| `public/images/og/*.jpg` | Official badge at 200 px on the navy panel |
+
+The lettering cannot be read at 16 and 32 px. That is a limit of the full badge at that size.
+
+## Retired, kept for the record: do not use
+
+`jurassic-english-logo-1024.png`, `jurassic-english-mark-512.png` and the three Python scripts made the flat badge used from 11 Nov to 23 Dec 2026. The original notes follow.
 
 Source: the Jurassic English badge Jay supplied on 11 Nov 2026 (a JPEG with a checkerboard background baked in).
 
