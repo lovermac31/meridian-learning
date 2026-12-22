@@ -1,6 +1,7 @@
 /* Phase 1B: core text uses local stacks; decorative display font loads asynchronously from index.html. */
 @import "tailwindcss";
 @import "./styles/business-english.css";
+@import "./styles/checkout-page.css";
 @import "./components/search-insights.css";
 @import "./styles/products.css";
 @import "./styles/free-stories.css";

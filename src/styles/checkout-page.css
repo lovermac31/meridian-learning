@@ -1,0 +1,57 @@
+/* The shared product checkout, in the Business English checkout design. Everything is scoped to .cp-page. */
+.cp-page.cp-page{padding:0 0 88px;background:#f4f0e8;color:#19382e}
+.cp-page :is(a,button,input,select):focus-visible{outline:3px solid #d97706;outline-offset:3px}
+.cp-hero{background:#1e4d3b;color:#fff;padding:120px 32px 128px}
+.cp-hero>div{max-width:1120px;margin:0 auto;padding-right:436px}
+.cp-eyebrow{font-size:14px;font-weight:700;color:#f3c98b}
+.cp-hero h1{margin:14px 0;color:#fff;font:400 clamp(34px,4.2vw,54px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-wrap:balance}
+.cp-lead{max-width:50ch;font-size:18px;line-height:1.55;color:#dfedda}
+.cp-language{display:flex;gap:4px;margin-top:20px}
+.cp-language a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;color:#dfedda;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.cp-language a[aria-current]{background:#143a2c;color:#fff;font-weight:700;text-decoration:none}
+.cp-grid{max-width:1184px;margin:-72px auto 0;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:56px;align-items:start}
+.cp-main{grid-column:1;grid-row:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.cp-ticket{grid-column:2;grid-row:1;position:sticky;top:92px;margin-top:-196px;filter:drop-shadow(0 22px 26px rgba(15,40,30,.28))}
+.cp-picture{height:250px;overflow:hidden;border-radius:10px 10px 0 0;background:#12382f}
+.cp-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cp-ticket-body{padding:24px 24px 20px;background:#fff;font-size:15px;line-height:1.5}
+.cp-page .cp-ticket-body h2{font:400 28px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.015em;color:#1e4d3b}
+.cp-ticket-body p{margin-top:10px}
+.cp-ticket-body .cp-licence{padding:10px 12px;border-radius:6px;background:#eef4ea;font-size:14px}
+.cp-stub{position:relative;padding:22px 24px;border-radius:0 0 10px 10px;background:radial-gradient(circle at 0 0,transparent 11px,#fff 11.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#fff 11.5px) 100% 0/51% 100% no-repeat}
+.cp-stub:before{content:"";position:absolute;top:-1px;left:20px;right:20px;border-top:2px dashed #cfc8b8}
+.cp-total,.cp-ref{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cp-total strong{font:400 36px/1.1 Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:-.02em;color:#1e4d3b;text-align:right}
+.cp-total small{display:block;margin-top:4px;font:400 15px/1.4 Arial,sans-serif;letter-spacing:0;color:#55665e}
+.cp-ref{margin-top:12px;font-size:15px}.cp-ref span{color:#55665e}.cp-ref b{text-align:right}
+.cp-page.cp-page .ielts-tool-card,.cp-care{padding:32px;border:0;border-radius:6px;background:#fff;box-shadow:0 18px 40px -28px rgba(20,50,38,.5)}
+.cp-page.cp-page .cp-main h2{font:400 28px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.015em;color:#1e4d3b}
+.cp-page .cp-main h3{color:#19382e}
+.cp-care ul{display:grid;gap:16px;margin:20px 0 14px;padding:0;list-style:none}
+.cp-care li{position:relative;padding-left:40px}
+.cp-care li:before{content:"";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#1e4d3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7.5 13.5 3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+.cp-care li b{display:block;font-size:17px}.cp-care li span{color:#3d5148}
+.cp-care>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1e4d3b;text-decoration:underline;text-underline-offset:4px}
+.cp-page [data-order-summary] dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;margin:0;padding:14px 0;border-top:1px solid #e6dfd0}
+.cp-page [data-order-summary] dt{font-size:15px;color:#55665e}
+.cp-page [data-order-summary-row=price] dd{font-weight:700}
+.cp-page [data-agree-time-first]{border:0;border-radius:6px;background:#eef4ea;color:#19382e}
+.cp-page [data-checkout-steps] li{border:0;border-radius:6px;background:#f4f0e8;padding:12px;color:#3d5148}
+.cp-page [data-checkout-steps] li[aria-current]{background:#1e4d3b;color:#fff}
+.cp-page.cp-page.cp-page :is(a,button).insights-button-primary{border:1px solid #1e4d3b;border-radius:6px;background:#1e4d3b;color:#fff;font-weight:700}
+.cp-page.cp-page.cp-page :is(a,button).insights-button-primary:hover{background:#143a2c}
+.cp-page.cp-page.cp-page :is(a,button).insights-button-secondary{border:1px solid #1e4d3b;border-radius:6px;background:#fff;color:#1e4d3b}
+.cp-page.cp-page [data-get-payment-code]{min-height:56px;max-width:none;font-size:18px}
+.cp-page [data-payment-amount]{font:400 36px/1.1 Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;color:#1e4d3b}
+.cp-page [data-payment-qr]{padding:8px;border:6px solid #1e4d3b;border-radius:10px;background:#fff}
+/* A ticket with a list of terms can be taller than a laptop screen: let it scroll so the total is never cut off. */
+.cp-ticket:has(ul){position:relative;top:auto}
+@media(max-height:760px){.cp-picture{height:170px}}
+@media(max-width:1040px){.cp-hero>div{padding-right:360px}.cp-grid{grid-template-columns:minmax(0,1fr) 320px;column-gap:32px;padding:0 24px}}
+@media(max-width:900px){
+.cp-hero{padding:96px 20px 72px}.cp-hero>div{padding:0}
+.cp-grid{display:block;margin-top:-44px;padding:0 14px}
+.cp-ticket{position:static;margin:0 0 24px}.cp-picture{height:200px}
+.cp-page.cp-page .ielts-tool-card,.cp-care{padding:24px 20px}
+.cp-page [data-order-summary] dl>div{grid-template-columns:1fr}
+}
