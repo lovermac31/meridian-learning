@@ -50,3 +50,11 @@ test('private lessons: both addresses are public pages with their own title', ()
   assert.match(resolveRouteMetadata('/private-lessons').title, /Private English Lessons/);
   assert.match(resolveRouteMetadata('/vi/private-lessons').title, /1 kèm 1/);
 });
+
+test('every parent-managed lesson link in the price catalogue opens the child booking page', () => {
+  const lessons = catalogue.offers.filter((o) => o.audience === 'parent-managed' && /\/lessons\?/.test(o.destination?.en ?? ''));
+  assert.deepEqual(lessons.map((o) => o.price_vnd).sort((a, b) => a - b), [800_000, 5_600_000]);
+  for (const o of lessons) for (const href of [o.destination!.en, o.destination!.vi]) {
+    assert.equal(new URL(href).searchParams.get('for'), 'child', `${o.offer_id}: ${href}`);
+  }
+});

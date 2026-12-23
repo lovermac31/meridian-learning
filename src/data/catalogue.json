@@ -83,8 +83,8 @@
       },
       "audience": "parent-managed",
       "destination": {
-        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_month",
-        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_month"
+        "en": "https://jurassicielts.com/ai-speaking/lessons?pack=lesson_month&for=child",
+        "vi": "https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_month&for=child"
       },
       "status": "live"
     },
