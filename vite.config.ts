@@ -3,6 +3,12 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+// Components compile against src/money, so every price is rendered in both currencies (server and browser alike).
+const moneyRuntime = {
+  '@money/jsx-runtime': path.resolve(__dirname, 'src/money/jsx-runtime.ts'),
+  '@money/jsx-dev-runtime': path.resolve(__dirname, 'src/money/jsx-dev-runtime.ts'),
+};
+
 export default defineConfig(({ isSsrBuild }) => {
   /**
    * SSR build (`vite build --ssr src/entry-server.tsx --outDir dist-ssr`) is
@@ -13,10 +19,11 @@ export default defineConfig(({ isSsrBuild }) => {
    */
   if (isSsrBuild) {
     return {
-      plugins: [react(), tailwindcss()],
+      plugins: [react({ jsxImportSource: '@money' }), tailwindcss()],
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
+        ...moneyRuntime,
         },
       },
       build: {
@@ -29,12 +36,13 @@ export default defineConfig(({ isSsrBuild }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react({ jsxImportSource: '@money' }), tailwindcss()],
     // SECURITY: No API keys are injected into the client bundle.
     // All Gemini API calls go through the Express server proxy at /api/*.
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        ...moneyRuntime,
       },
     },
     build: {

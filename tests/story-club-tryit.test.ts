@@ -1,3 +1,4 @@
+import { addSecondCurrency } from '../src/money/currency';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
@@ -53,7 +54,7 @@ test('reserve page: the written summary comes before "Pay now" and any payment i
     const written = html.slice(summary, html.indexOf('data-payment-instructions'));
     const c = storyClubTryItContent[locale];
     for (const text of [...c.tryIt.facts.map((f) => f.value), ...c.paid.facts.map((f) => f.value), ...c.refund.points, c.summary.readFirst]) {
-      assert.ok(written.includes(text), `${locale}: summary states "${text.slice(0, 50)}"`);
+      assert.ok((written.includes(text) || written.includes(addSecondCurrency(text, { vi: locale === 'vi' }))), `${locale}: summary states "${text.slice(0, 50)}"`);
     }
     assert.ok(html.includes('data-pay-rules'), `${locale}: the refund rule is repeated next to the payment instructions`);
     assert.ok(html.indexOf('data-pay-rules') > heading, `${locale}: ...right after the Pay now heading`);
@@ -110,7 +111,7 @@ test('/story-club leads with the waiting list; the price and refund rule follow,
     assert.ok(firstZalo > -1 && firstZalo < heroEnd, `${locale}: the first action in the hero is the waiting list`);
     assert.ok(html.slice(0, heroEnd).includes(storyClubTryItContent[locale].heroLine), `${locale}: hero states the free try-it`);
     assert.ok(heroEnd < tryItCard && tryItCard < price && price < refund, `${locale}: order is hero, try-it, paid round, refund`);
-    assert.ok(html.includes(c.price.starts), `${locale}: the paid round states its start`);
+    assert.ok(html.includes(addSecondCurrency(c.price.starts, { vi: locale === 'vi' })), `${locale}: the paid round states its start`);
     for (const point of storyClubTryItContent[locale].refund.points) assert.ok(html.includes(point), `${locale}: refund point shown`);
     assert.ok(!html.includes(paymentHref('story-club', locale)), `${locale}: no reserve link while enrolment is closed`);
   }

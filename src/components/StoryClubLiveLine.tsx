@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Locale } from '../i18n/locales';
 import { storyClubOfferLine, storyClubScheduleLine } from '../config/storyClubOffer';
+import { addSecondCurrency } from '../money/currency';
 
 /** `null` on the server and on the first client render (so prerendered HTML and hydration match), the real time after mount. */
 export function useNow(): Date | null {
@@ -16,5 +17,5 @@ export function useNow(): Date | null {
 export function StoryClubLiveLine({ locale, kind }: { locale: Locale; kind: 'schedule' | 'offer' | 'both' }) {
   const now = useNow() ?? undefined;
   const parts = [kind !== 'offer' ? storyClubScheduleLine(locale, now) : '', kind !== 'schedule' ? storyClubOfferLine(locale, now) : ''];
-  return <>{parts.filter(Boolean).join(' ')}</>;
+  return <>{addSecondCurrency(parts.filter(Boolean).join(' '), { vi: locale === 'vi' })}</>;
 }
