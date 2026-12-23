@@ -266,8 +266,11 @@ export function SampleViewer({ card, locale, source, copy, onClose, initialPage 
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Hides the floating Zalo button (zalo-float.css): on phones it covered the next-page arrow.
+    document.documentElement.toggleAttribute('data-je-sample-open', true);
     dialog.current?.focus();
     return () => {
+      document.documentElement.removeAttribute('data-je-sample-open');
       document.body.style.overflow = overflow;
       opener?.focus();
     };
