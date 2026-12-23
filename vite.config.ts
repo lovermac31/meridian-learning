@@ -1,39 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import type { Plugin } from 'vite';
 import {defineConfig} from 'vite';
-
-/**
- * P1-A: Convert Vite's render-blocking CSS <link rel="stylesheet"> into an
- * async preload so FCP fires immediately after HTML parse rather than waiting
- * for the 97KB stylesheet to download. The stylesheet loads in parallel with
- * JS but no longer gates first paint.
- *
- * A tiny inline <style> covers the dark background so there is no FOUC:
- * the loading spinner already uses 100% inline styles, and the CSS file
- * finishes downloading well before React mounts on any real connection.
- *
- * Server-rendered routes: scripts/prerender-route-metadata.mjs turns this
- * back into a plain render-blocking <link rel="stylesheet"> in every route
- * whose #root carries the server-rendered (Tailwind-styled) page body —
- * painting that markup before the stylesheet arrives would flash unstyled
- * content. Only the client-only fallback routes keep the async preload.
- */
-function asyncCssPlugin(): Plugin {
-  return {
-    name: 'async-css',
-    apply: 'build',
-    transformIndexHtml(html: string) {
-      return html.replace(
-        /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/g,
-        (_, href: string) =>
-          `<link rel="preload" as="style" crossorigin href="${href}" onload="this.onload=null;this.rel='stylesheet'">` +
-          `<noscript><link rel="stylesheet" href="${href}"></noscript>`,
-      );
-    },
-  };
-}
 
 export default defineConfig(({ isSsrBuild }) => {
   /**
@@ -61,7 +29,7 @@ export default defineConfig(({ isSsrBuild }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss(), asyncCssPlugin()],
+    plugins: [react(), tailwindcss()],
     // SECURITY: No API keys are injected into the client bundle.
     // All Gemini API calls go through the Express server proxy at /api/*.
     resolve: {

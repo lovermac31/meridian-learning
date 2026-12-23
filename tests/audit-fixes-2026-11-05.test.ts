@@ -95,7 +95,7 @@ test('Young Learners runtime language switch re-points the Products links', () =
 test('One Change challenge: header Products link (EN and VI) and contrast of the three small texts', () => {
   const html = read('public/challenges/one-change/index.html');
   assert.match(html, /<header>[\s\S]*<a id="products-link" class="hdr-link" href="\/products">Books &amp; Prices<\/a>[\s\S]*<\/header>/);
-  assert.match(html, /\$\('products-link'\)\.textContent=l\?'Sách & Bảng giá':'Books & Prices';\$\('products-link'\)\.href=l\?'\/vi\/products':'\/products';/);
+  assert.match(read('public/challenges/one-change/app.js'), /\$\('products-link'\)\.textContent=l\?'Sách & Bảng giá':'Books & Prices';\$\('products-link'\)\.href=l\?'\/vi\/products':'\/products';/);
   const channel = (hex: string) => { const v = parseInt(hex, 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const luminance = (rgb: string) => 0.2126 * channel(rgb.slice(0, 2)) + 0.7152 * channel(rgb.slice(2, 4)) + 0.0722 * channel(rgb.slice(4, 6));
   const ratio = (a: string, b: string) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };

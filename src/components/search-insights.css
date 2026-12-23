@@ -139,3 +139,7 @@
 @media (max-width: 767px) {
   body:has([data-phonics-first-screen], [data-one-to-one-first-screen]) .zf:not([data-zf-past-hero]) { visibility: hidden; }
 }
+
+@media (max-width: 639.98px) {
+  .insights-cta-note, .insights-closing .insights-cta-note { font-size: 1rem; }
+}

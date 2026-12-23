@@ -54,3 +54,23 @@ test('optional trailing slash and nested lookahead groups match as they do on Ve
   assert.equal(matchVercelSource(guarded, '/ai-speaking/pricing/')?.groups.path, 'pricing');
   assert.equal(matchVercelSource(guarded, '/ai-speaking/api/x/'), null);
 });
+
+test('every page gets exactly one CSP, and only separately built apps may run inline scripts', () => {
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {
+    headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+  };
+  const policies = (pathname: string) => config.headers
+    .filter((entry) => compileVercelSource(entry.source).regex.test(pathname))
+    .flatMap((entry) => entry.headers.filter((h) => h.key === 'Content-Security-Policy').map((h) => h.value));
+  const inlineAllowed = (pathname: string) => {
+    const found = policies(pathname);
+    assert.equal(found.length, 1, `${pathname}: ${found.length} policies`);
+    return /script-src[^;]*'unsafe-inline'/.test(found[0]);
+  };
+  for (const page of ['/', '/vi', '/pricing', '/vi/products', '/young-learners-speaking', '/challenges/one-change', '/evidence-based', '/vi/student-academy-info']) {
+    assert.equal(inlineAllowed(page), false, page);
+  }
+  for (const page of ['/student-academy', '/student-academy/stories', '/vi/student-academy/stories', '/school-framework', '/digital-reasoning-engine', '/interactive-demo', '/evidence', '/evidence/x', '/book-diagnostic', '/ai-speaking', '/ai-speaking/exam']) {
+    assert.equal(inlineAllowed(page), true, page);
+  }
+});
