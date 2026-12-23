@@ -218,6 +218,27 @@ for (const locale of ['en', 'vi'] as const) {
   }
 }
 
+for (const path of ['/products/holiday-reading-challenge', '/vi/products/holiday-reading-challenge', '/products/student-workbook-l1']) {
+  for (const width of [375, 390, 430]) {
+    test(`${path} ${width}: hidden while the sample is open, so the arrow turns the page; back when it closes`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path);
+      const float = page.locator('[data-zalo-float]');
+      await expect(float).toBeVisible();
+      await page.getByRole('button', { name: /sample|mẫu/i }).first().click();
+      const viewer = page.getByRole('dialog');
+      await expect(viewer).toBeVisible();
+      await expect(float).toBeHidden();
+      const next = viewer.getByRole('button', { name: /next|sau|tiếp/i }).last();
+      await next.click(); // Playwright fails here if anything covers the middle of the arrow
+      await expect(viewer).toContainText(/(Page 2 of|Trang 2\/)/);
+      await page.keyboard.press('Escape');
+      await expect(viewer).toBeHidden();
+      await expect(float).toBeVisible();
+    });
+  }
+}
+
 test('hidden on checkout pay steps and private portals; disappears when a product page enters checkout', async ({ page }) => {
   await page.route('**/api/sample-pack', route => {
     const product = route.request().postDataJSON().product as string;

@@ -51,7 +51,8 @@ const OBSTACLES = '[data-privacy-controls], .je-botui-shell > button, [data-mobi
  *   an outside click close it, and focus returns to the launcher.
  * - It measures the privacy banner (full-width on phones) and the assistant launcher (bottom-right on English
  *   routes) and lifts itself above whichever is there (--zf-lift), so it never covers them; it hides while the
- *   assistant panel is open (html[data-je-assistant-open], set by BotUIChat).
+ *   assistant panel is open (html[data-je-assistant-open], set by BotUIChat) and while a product sample is open
+ *   (html[data-je-sample-open], set by SampleViewer), where it would cover the next-page arrow.
  */
 export function ZaloFloat({ locale, hidden = false }: ZaloFloatProps) {
   const t = zaloFloatCopy[locale] ?? zaloFloatCopy.en;
