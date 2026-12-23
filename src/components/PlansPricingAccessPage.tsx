@@ -157,7 +157,7 @@ function AccessStatePanel({ state }: { state: AccessState }) {
           <div>
             <h1 className="text-3xl font-bold tracking-tight">{config.title}</h1>
             <p className="mt-3 max-w-2xl text-white/70 leading-relaxed">{config.body}</p>
-            <p className="mt-6 text-sm text-white/45">
+            <p className="mt-6 text-sm text-white/70 wrap-anywhere">
               For manual assistance, contact{' '}
               <a
                 href="mailto:info@jurassicenglish.com"

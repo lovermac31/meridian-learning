@@ -33,7 +33,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-4xl">
         <p className="text-sm font-bold uppercase tracking-wide text-sb-amber-deep">{c.eyebrow}</p>
         <h1 className="mt-2 font-display text-4xl font-bold text-sb-forest">{c.title}</h1>
-        <p className="mt-3 max-w-2xl text-base text-sb-ink">{c.lead}</p>
+        <p className="mt-3 max-w-[68ch] text-base text-sb-ink">{c.lead}</p>
         {PRICING_GROUPS.map(({ audience, title }) => {
           const offers = liveOffers(audience);
           if (!offers.length) return null;

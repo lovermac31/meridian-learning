@@ -338,7 +338,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-sb-amber-deep">{jay.eyebrow}</p>
             <h2 id="jay-heading" className="mt-2 text-3xl font-extrabold leading-tight text-sb-forest">{jay.title}</h2>
             <p className="mt-1 text-sm text-sb-slate">{jay.credentials}</p>
-            <p className="mt-4 leading-relaxed">{jay.intro}</p>
+            <p className="mt-4 max-w-[68ch] leading-relaxed">{jay.intro}</p>
             <FounderFilmLink locale={locale} variant="inline" />
             <p className="mt-4 font-bold text-sb-forest">{jay.expectTitle}</p>
             <ul className="mt-2 space-y-2">

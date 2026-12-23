@@ -888,7 +888,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
         <section id={PRACTICE_TESTS_SEGMENT} aria-labelledby={`${PRACTICE_TESTS_SEGMENT}-h`} className="products-workbooks products-practice-tests scroll-mt-24 max-md:scroll-mt-36" hidden={filter !== null && filter !== PRACTICE_TESTS_SEGMENT} data-practice-tests-band="">
           <div className="products-workbooks-inner">
             <h2 id={`${PRACTICE_TESTS_SEGMENT}-h`}>{c.practiceBand.heading}</h2>
-            <p data-practice-tests-intro="">{c.practiceBand.intro}</p>
+            <p data-practice-tests-intro="" className="max-w-[62ch]">{c.practiceBand.intro}</p>
             <ul aria-label={c.practiceBand.tests}>
               {practiceCards.map((card) => (
                 <li key={card.id}>

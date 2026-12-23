@@ -85,3 +85,24 @@ No code changes required.
 The header block intentionally lives ahead of the per-route header blocks
 in the same `headers` array so it can be removed in one contiguous edit
 without touching the cache-control or `X-Robots-Tag` entries below it.
+
+## 2026-12-23: inline scripts refused on our own pages
+
+The enforced policy lives in `vercel.json`. `script-src` no longer carries
+`'unsafe-inline'` on pages built from this repository:
+
+- The deferred loader for `main.js` is a hashed file,
+  `/assets/deferred-entry-<hash>.js`, written by
+  `scripts/prerender-route-metadata.mjs`.
+- The main stylesheet is a plain `<link>`, with no inline `onload`.
+- `/challenges/one-change` loads `app.js`.
+- JSON-LD blocks are data, not scripts, so the policy does not affect them.
+
+Two sections keep the older policy because other Vercel projects serve them and
+their pages use inline scripts: the `je-ecosystem-landing-preview` paths
+(`/student-academy`, `/school-framework`, `/evidence` and the others listed in
+the `source` pattern) and `/ai-speaking`. The patterns must stay mutually
+exclusive: a page that receives two policies must satisfy both.
+
+Do not add inline `<script>` blocks or `on…=` attributes to a page.
+`tests/ga4.test.ts` guards the header; the build validator guards the markup.

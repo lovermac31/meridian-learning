@@ -36,6 +36,13 @@ const OUTLINED_BOUNDARY_PATTERNS = [
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '..', 'dist');
 
+/** Code of the deferred-entry file a page loads; empty when it has none. */
+function deferredEntryCode(html) {
+  const src = /<script src="(\/assets\/deferred-entry-[^"]+\.js)"><\/script>/.exec(html)?.[1];
+  const file = src && path.join(distDir, src);
+  return file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+}
+
 function sortRoutes(routes) {
   return [...new Set(routes)].sort((a, b) => a.localeCompare(b));
 }
@@ -102,17 +109,22 @@ for (const route of prerenderRoutes) {
     if (pattern.test(html)) fallbackErrors.push(`${route}: contains a ${label}`);
   }
 
-  // / and /vi start main.js from an inline bootstrap after the hero paints
+  // / and /vi start main.js from a deferred-entry file after the hero paints
   // (scripts/prerender-route-metadata.mjs). It must also start when the LCP
   // element is not the hero (narrow phones), and replay toggle taps made
   // before hydration.
   if (route === '/' || route === '/vi') {
     if (/<script type="module"[^>]*src="\/assets\/main-/.test(html)) {
       fallbackErrors.push(`${route}: main.js is a <script type="module"> tag; expected the deferred bootstrap`);
-    } else if (!html.includes("addEventListener('je:hydrated'") || !html.includes('else if(!f){f=true;start()}')) {
+    } else if (!deferredEntryCode(html).includes("addEventListener('je:hydrated'") || !deferredEntryCode(html).includes('else if(!f){f=true;start()}')) {
       fallbackErrors.push(`${route}: deferred main.js bootstrap lacks the tap replay or the non-hero LCP fallback`);
     }
   }
+
+  // vercel.json refuses inline scripts, so one in the markup would silently not run.
+  const inlineScript = /<script(?![^>]*\b(?:src=|type="application\/(?:ld\+)?json"))[^>]*>/.exec(html)?.[0];
+  if (inlineScript) fallbackErrors.push(`${route}: inline script ${inlineScript} is blocked by the Content-Security-Policy`);
+  if (/<[a-z][^>]*\son[a-z]+="/i.test(html)) fallbackErrors.push(`${route}: inline event handler is blocked by the Content-Security-Policy`);
 
   const words = countVisibleWords(html);
   const main = countMainContentWords(html);

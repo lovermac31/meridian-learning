@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 // Execute the exact shipped bootstrap against a small event/DOM harness.
 function replay(replacements: number) {
   const source = readFileSync('scripts/prerender-route-metadata.mjs', 'utf8');
-  const expression = source.match(/const bootstrap =([\s\S]*?);\n  return html/)![1];
-  const html = runInNewContext(expression, { src: '/assets/main-test.js' }) as string;
+  const expression = source.match(/const bootstrap =([\s\S]*?);\n\n?  \/\/ Shipped as a file/)![1];
+  const bootstrap = runInNewContext(expression, { src: '/assets/main-test.js' }) as string;
   const listeners: Record<string, (event?: unknown) => void> = {};
   const timers: Array<{ fn: () => void; ms: number }> = [];
   let intendedClicks = 0;
@@ -24,7 +24,7 @@ function replay(replacements: number) {
     querySelectorAll: () => current, querySelector: () => null,
     addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; }, removeEventListener() {},
   };
-  runInNewContext(html.slice('<script>'.length, -'</script>'.length), {
+  runInNewContext(bootstrap, {
     document, window: {}, setTimeout: (fn: () => void, ms: number) => timers.push({ fn, ms }),
     addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; }, requestAnimationFrame() {},
   });
@@ -41,4 +41,32 @@ test('pre-hydration consent tap follows its intended control after reordered DOM
 test('pre-hydration tap is safely dropped when the intended control disappears or becomes ambiguous', () => {
   assert.deepEqual(replay(0), { intendedClicks: 0, wrongClicks: 0 });
   assert.deepEqual(replay(2), { intendedClicks: 0, wrongClicks: 0 });
+});
+
+test('a tap while the page is still arriving starts the app only once the whole page is parsed', () => {
+  const source = readFileSync('scripts/prerender-route-metadata.mjs', 'utf8');
+  const expression = source.match(/const bootstrap =([\s\S]*?);\n\n?  \/\/ Shipped as a file/)![1];
+  const bootstrap = runInNewContext(expression, { src: '/assets/main-test.js' }) as string;
+  for (const interaction of ['pointerdown', 'click', 'submit', 'none']) {
+    const listeners: Record<string, (event?: unknown) => void> = {};
+    const timers: Array<() => void> = [];
+    const target = { id: '', textContent: 'Menu', getAttribute: () => null, closest: () => target };
+    let started = 0;
+    const document = {
+      readyState: 'loading', head: { appendChild() { started++; } }, createElement: () => ({}),
+      querySelectorAll: () => [], querySelector: () => null, removeEventListener() {},
+      addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; },
+    };
+    runInNewContext(bootstrap, {
+      document, window: {}, setTimeout: (fn: () => void) => timers.push(fn),
+      addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; }, requestAnimationFrame: (fn: () => void) => fn(),
+    });
+    if (interaction !== 'none') listeners[interaction]({ target, stopPropagation() {}, preventDefault() {} });
+    while (timers.length) timers.shift()!();
+    assert.equal(started, 0, `${interaction}: must not start on a half-received page`);
+    document.readyState = 'interactive';
+    listeners.DOMContentLoaded();
+    while (timers.length) timers.shift()!();
+    assert.equal(started, 1, `${interaction}: starts exactly once after parsing`);
+  }
 });

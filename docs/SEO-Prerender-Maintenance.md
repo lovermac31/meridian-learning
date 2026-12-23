@@ -102,11 +102,11 @@ client-rendered. The list must stay a subset of the private routes
 - **Build-time React render, no headless browser.** `react-dom/server`
   `renderToPipeableStream` + `onAllReady` over the Vite SSR bundle; nothing new
   runs on Vercel besides a second `vite build`.
-- **Main stylesheet is render-blocking on server-rendered routes.** The base
-  build loads it asynchronously (`asyncCssPlugin`) because the old fallback was
-  styled inline. With a Tailwind-styled body in the HTML, async CSS would paint
-  unstyled content first, so the prerender switches those routes back to a plain
-  `<link rel="stylesheet">`. Trade-off: first paint waits for the CSS file
+- **Main stylesheet is render-blocking on every route.** With a Tailwind-styled
+  body in the HTML, async CSS would paint unstyled content first. The earlier
+  async preload (`asyncCssPlugin`) was removed on 2026-12-23: its inline
+  `onload` handler needs `script-src 'unsafe-inline'`, which our pages no longer
+  allow (docs/security-headers.md). Trade-off: first paint waits for the CSS file
   (cached immutably after the first visit); in exchange the first paint is the
   real page instead of a stub that React later replaces. Watch Speed Insights
   (FCP/LCP) after deploy.

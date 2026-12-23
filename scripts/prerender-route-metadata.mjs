@@ -16,6 +16,7 @@
  * Run after `vite build` and `vite build --ssr src/entry-server.tsx --outDir
  * dist-ssr` (see the `build` script in package.json).
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -29,6 +30,8 @@ import { resolveLocalizedRoute } from '../src/i18n/routing.ts';
 import { readFileSync as readTranscriptFile } from 'node:fs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+/** URL path -> code of the deferred-entry script(s) the pages load. */
+const bootstrapFiles = new Map();
 const distDir = path.resolve(__dirname, '..', 'dist');
 const baseIndexPath = path.join(distDir, 'index.html');
 const ssrEntryPath = path.resolve(__dirname, '..', 'dist-ssr', 'entry-server.js');
@@ -134,19 +137,6 @@ function assertStaticMarkup(pathname, ssrHtml) {
   }
 }
 
-/**
- * The base build loads the main stylesheet asynchronously (asyncCssPlugin in
- * vite.config.ts) because the old fallback was styled inline. A server-rendered
- * body is styled by that stylesheet, so loading it async would paint unstyled
- * content first (FOUC). Server-rendered routes therefore load it render-blocking.
- */
-function makeStylesheetsRenderBlocking(html) {
-  return html.replace(
-    /<link rel="preload" as="style" crossorigin href="([^"]+\.css)" onload="this\.onload=null;this\.rel='stylesheet'"><noscript><link rel="stylesheet" href="\1"><\/noscript>/g,
-    (_, href) => `<link rel="stylesheet" crossorigin href="${href}">`,
-  );
-}
-
 const HERO_PRELOAD_ROUTES = new Set(['/', '/vi']);
 
 /**
@@ -171,7 +161,6 @@ function injectServerRenderedRoute(html, pathname, ssrHtml) {
     html,
     `<div id="root" data-prerendered-route-path="${attribute}" data-ssr-route="${attribute}">${body}</div>`,
   );
-  output = makeStylesheetsRenderBlocking(output);
 
   let newHeadTags = headTags.filter((tag) => {
     const href = /href="([^"]*)"/.exec(tag)?.[1];
@@ -248,7 +237,7 @@ function deferAppScriptUntilHeroPaint(html, pathname) {
   // query string and no lead sent. They are held too and re-submitted 1.6 s
   // after hydration (/api/sample-pack rejects a submit < 1.5 s after the form mounts).
   const bootstrap =
-    `<script>(function(){var d=false,h=false,q=[],fq=[];function go(){if(d)return;d=true;var s=document.createElement('script');` +
+    `(function(){var d=false,w=false,h=false,q=[],fq=[];function go(){if(document.readyState==='loading'){w=true;return}if(d)return;d=true;var s=document.createElement('script');` +
     `s.type='module';s.crossOrigin='anonymous';s.src=${JSON.stringify(src)};document.head.appendChild(s)}` +
     `function T(){return document.querySelectorAll('#root button[type="button"]')}` +
     `function K(b){return [b.id,b.getAttribute('aria-label')||'',b.getAttribute('name')||'',b.textContent.trim()].join('|')}` +
@@ -260,19 +249,26 @@ function deferAppScriptUntilHeroPaint(html, pathname) {
     `addEventListener('je:hydrated',function(){h=true;document.removeEventListener('click',tap,true);document.removeEventListener('submit',sub,true);` +
     `if(fq.length)setTimeout(function(){fq.forEach(function(f){if(f.isConnected&&f.requestSubmit)f.requestSubmit()})},1600);` +
     `setTimeout(function r(){var x=q.shift();if(!x)return;var a=[].filter.call(T(),function(b){return K(b)===x[1]});var b=x[0].isConnected&&K(x[0])===x[1]?x[0]:a.length===1?a[0]:null;if(b)b.click();setTimeout(r,50)},0)},{once:true});` +
-    `setTimeout(go,3000);addEventListener('pointerdown',go,{once:true,passive:true});addEventListener('keydown',go,{once:true});` +
+    `addEventListener('pointerdown',go,{once:true,passive:true});addEventListener('keydown',go,{once:true});` +
     `function hero(){return document.querySelector('#root img[fetchpriority="high"]')}` +
     `function next(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}` +
     `function start(){var i=hero();if(!i||!i.decode){next();return}i.decode().then(next,next)}` +
-    `var P=window.PerformanceObserver,t=P&&P.supportedEntryTypes;` +
+    `function boot(){if(w){go();return}setTimeout(go,3000);var P=window.PerformanceObserver,t=P&&P.supportedEntryTypes;` +
     `if(t&&t.indexOf('largest-contentful-paint')>-1){var f=false;new P(function(l,o){var i=hero();` +
     `if(!i||l.getEntries().some(function(e){return e.element===i})){o.disconnect();setTimeout(go,0)}else if(!f){f=true;start()}})` +
     `.observe({type:'largest-contentful-paint',buffered:true});return}` +
-    `if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})()</script>`;
+    `start()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})()`;
+  // Shipped as a file, not inline, so the Content-Security-Policy in vercel.json
+  // can refuse inline scripts. It blocks in the head, beside the stylesheet that
+  // already gates first paint, so no tap or form submit can happen before the
+  // listeners that hold them exist. The app itself waits for DOMContentLoaded:
+  // started on a half-received page it hydrates partial markup (React error 418).
+  const bootstrapPath = `/assets/deferred-entry-${createHash('sha256').update(bootstrap).digest('hex').slice(0, 10)}.js`;
+  bootstrapFiles.set(bootstrapPath, bootstrap);
   return html
     .replace(entryPattern, '')
     .replace(/\s*<link rel="modulepreload" crossorigin href="\/assets\/[^"]+\.js">/g, '')
-    .replace('</body>', `  ${bootstrap}\n  </body>`);
+    .replace(/<link rel="stylesheet"/, `<script src="${bootstrapPath}"></script>\n    <link rel="stylesheet"`);
 }
 
 
@@ -440,6 +436,10 @@ function injectMetadata(html, pathname) {
   return { html: output, metadata, locale };
 }
 
+async function writeBootstrapFiles() {
+  for (const [urlPath, code] of bootstrapFiles) await fs.writeFile(path.join(distDir, urlPath), code, 'utf8');
+}
+
 async function writeRouteHtml(route, html) {
   const filePath =
     route === '/'
@@ -494,6 +494,7 @@ async function main() {
     }
     await writeRouteHtml(route, html);
   }
+  await writeBootstrapFiles();
 
   console.log(
     `[prerender-route-metadata] generated ${routes.length} route HTML files ` +

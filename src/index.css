@@ -324,3 +324,10 @@ html {
     bottom: max(calc(4rem + env(safe-area-inset-bottom)), var(--zf-lift, 0px));
   }
 }
+
+/* Reading size on phones: `text-sm` paragraphs and lists are 14px, too small to
+   read comfortably, so they step up to 16px below Tailwind's `sm`. Labels, buttons
+   and `text-xs` captions keep their size. */
+@media (max-width: 639.98px) {
+  :is(p, li, dl, dd, ul, ol, blockquote).text-sm { font-size: 1rem; }
+}

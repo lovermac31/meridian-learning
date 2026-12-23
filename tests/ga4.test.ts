@@ -28,7 +28,9 @@ test('the measurement ID is the jurassicenglish.com stream', () => {
 test('the site CSP allows gtag.js and the GA4 collection endpoints (not the AI Speaking CSP)', () => {
   const v = JSON.parse(read('vercel.json')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
   const csp = (source: string) => v.headers.find((h) => h.source === source)?.headers.find((x) => x.key.toLowerCase() === 'content-security-policy')?.value ?? '';
-  const site = csp('/((?!ai-speaking).*)');
+  const site = csp(v.headers.find((h) => h.source.startsWith('/((?!ai-speaking|'))?.source ?? '');
+  const scripts = site.split(';').find((d) => d.trim().startsWith('script-src ')) ?? '';
+  assert.doesNotMatch(scripts, /unsafe-inline/, 'our own pages must not allow inline scripts');
   const directive = (name: string) => site.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${name} `)) ?? '';
   assert.match(directive('script-src'), /https:\/\/www\.googletagmanager\.com/);
   for (const host of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) {

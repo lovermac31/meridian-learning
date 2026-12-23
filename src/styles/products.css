@@ -210,3 +210,8 @@
 .products-library-card a:focus-visible { outline: 3px solid #9B1C31; outline-offset: 2px; }
 .products-library { max-width: 1100px; margin: .9rem auto 0; padding: 0 1rem; scroll-margin-top: 6rem; }
 .products-library p { margin-top: .25rem; }
+
+/* Reading size on phones: supporting lines are body text there, not captions. */
+@media (max-width: 639.98px) {
+  .products-also, .product-row-meta, .product-row-pay { font-size: 1rem; }
+}

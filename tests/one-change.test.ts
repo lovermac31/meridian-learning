@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const html = fs.readFileSync(new URL('../public/challenges/one-change/index.html', import.meta.url), 'utf8');
-const code = html.match(/<script>([\s\S]*?)<\/script>/)![1];
+const code = fs.readFileSync(new URL('../public/challenges/one-change/app.js', import.meta.url), 'utf8');
 test('brand is self-contained, transparent and never stretched or placed on a white panel', () => {
   assert.match(html, /id="brand-logo" src="data:image\/webp;base64,/);
   assert.match(html, /width="96" height="94"/);
