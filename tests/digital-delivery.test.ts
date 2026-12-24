@@ -596,6 +596,28 @@ test('watchdog: every unpaid order is checked, not only the newest', async () =>
   assert.deepEqual(w.mails.map((m) => m.to), [[EMAIL]]);
 });
 
+test('watchdog: an alert whose answer was lost, or two checks at once, use one mail key, so the owner gets it once', async () => {
+  const w = world();
+  await w.bank();
+  await w.shift("paid_at = now() - interval '6 minutes'");
+  w.state.mail = 'lost';
+  assert.equal((await w.check()).body.alert, 'failed');
+  await w.check();
+  w.state.mail = 'ok';
+  assert.equal((await w.check()).body.alert, 'sent');
+  assert.equal(w.mails.length, 3);
+  assert.ok(w.mails[0]!.key?.startsWith('je-order-alert/'));
+  assert.deepEqual([new Set(w.mails.map((m) => m.key)).size, new Set(w.mails.map((m) => m.text)).size], [1, 1]);
+  assert.equal((await w.check()).body.alert, 'none');
+});
+
+test('another email: a first alert that fails is tried once more with the same key', async () => {
+  const w = await paidOrder();
+  w.state.mail = 'lost';
+  assert.equal((await w.contact(OTHER)).body.emailUnchanged, true);
+  assert.deepEqual([w.mails.length, new Set(w.mails.slice(1).map((m) => m.key)).size], [3, 1]);
+});
+
 test('watchdog: a failed receipt is sent again, and an alert that could not be emailed is not marked as told', async () => {
   const w = world();
   await w.prepare(); await w.contact();

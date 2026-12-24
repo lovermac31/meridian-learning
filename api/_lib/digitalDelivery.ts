@@ -17,6 +17,7 @@ export const DIGITAL_BUCKET = 'je-digital-orders';
 /** Vercel refuses a response above 4.5 MB. */
 const MAX_FILE_BYTES = 4_400_000;
 const EMAIL_TIMEOUT_MS = 8_000;
+const ALERT_TIMEOUT_MS = 4_000;
 const STATUS_TIMEOUT_MS = 5_000;
 const UNPAID_BATCH = 40;
 const UNPAID_CHECK_MS = 30_000;
@@ -96,13 +97,13 @@ export async function confirmedByPaymentApp(code: string): Promise<boolean> {
   } catch { return false; }
 }
 
-async function sendMail(mail: { to: string; subject: string; html: string; text: string }, idempotencyKey?: string): Promise<boolean> {
+async function sendMail(mail: { to: string; subject: string; html: string; text: string }, idempotencyKey?: string, timeoutMs = EMAIL_TIMEOUT_MS): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.GET_STARTED_FROM_EMAIL?.trim();
   if (!apiKey || !from) { console.error('[digital-order] email_not_configured'); return false; }
   try {
     const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST', signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
+      method: 'POST', signal: AbortSignal.timeout(timeoutMs),
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
       body: JSON.stringify({ from, to: [mail.to], reply_to: SUPPORT_EMAIL, subject: mail.subject, html: mail.html, text: mail.text }),
     });
@@ -126,7 +127,9 @@ export async function alertEmailChange(code: string, email: string): Promise<boo
     'If the first one was a mistake, check with the buyer who paid, then send the files by hand.', '', `Full record: ${SITE}/internal/digital-orders`,
   ].join('\n');
   const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const sent = Boolean(to) && await sendMail({ to: to!, subject: `Action needed: ${code}, the buyer entered another email after the receipt`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${escaped}</pre>` }, mailKey('je-email-change', code, email));
+  // The buyer's page waits at most 15 seconds, so two short tries. The same key means a lost answer is not a second email.
+  const send = () => sendMail({ to: to!, subject: `Action needed: ${code}, the buyer entered another email after the receipt`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${escaped}</pre>` }, mailKey('je-email-change', code, email), ALERT_TIMEOUT_MS);
+  const sent = Boolean(to) && (await send() || await send());
   console.info('[digital-order] email_change_alert', { code, outcome: sent ? 'sent' : 'failed' });
   return sent;
 }
@@ -245,8 +248,8 @@ export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: num
   if (unchecked) console.error('[digital-order] unpaid_check_incomplete');
   const left = await due();
   if (!left.ok) return failed;
-  const noReceipt = left.data.no_receipt.map((o) => `${o.code}${o.has_email ? '' : ' (the buyer left no email)'}`);
-  const notDownloaded = left.data.not_downloaded.map((o) => o.code);
+  const noReceipt = left.data.no_receipt.map((o) => `${o.code}${o.has_email ? '' : ' (the buyer left no email)'}`).sort();
+  const notDownloaded = left.data.not_downloaded.map((o) => o.code).sort();
   const result = { ok: true, repaired: repaired.filter(Boolean).length, unchecked, noReceipt, notDownloaded };
   if (!noReceipt.length && !notDownloaded.length) return { ...result, alert: 'none' };
   const to = ownerEmail();
@@ -255,7 +258,8 @@ export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: num
     ...(notDownloaded.length ? ['PAID, NOT DOWNLOADED 24 HOURS AFTER THE RECEIPT', ...notDownloaded.map((c) => `- ${c}`), 'Ask the buyer if they need help. They can ask for new access themselves on the order page.', ''] : []),
     `Full record: ${SITE}/internal/digital-orders`, 'Each order is reported once for each reason.',
   ].join('\n');
-  const sent = Boolean(to) && await sendMail({ to: to!, subject: `Action needed: ${noReceipt.length + notDownloaded.length} paid order(s) not delivered or not downloaded`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${text}</pre>` });
+  const sent = Boolean(to) && await sendMail({ to: to!, subject: `Action needed: ${noReceipt.length + notDownloaded.length} paid order(s) not delivered or not downloaded`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${text}</pre>` },
+    `je-order-alert/${sha256(text).slice(0, 32)}`); // the same orders, the same key: a lost answer or two checks at once is one email
   if (sent) await Promise.all(([['no_receipt', left.data.no_receipt], ['not_downloaded', left.data.not_downloaded]] as const)
     .filter(([, rows]) => rows.length).map(([reason, rows]) => callStoryClubRpc('mark_digital_alert', { p_reason: reason, p_codes: rows.map((o) => o.code) })));
   console.info('[digital-order] check', { repaired: result.repaired, noReceipt: noReceipt.length, notDownloaded: notDownloaded.length, alert: sent ? 'sent' : 'failed' });
