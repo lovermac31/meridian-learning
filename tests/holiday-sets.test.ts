@@ -21,6 +21,9 @@ import { getExpectedPublicIndexableRoutes, getPrivateOrNonIndexableRoutes, getPr
 import { resolveLocalizedRoute, getLocalizedPathname } from '../src/i18n/routing';
 import { createPaidMemo, isMisroutableMemo, toSampleLead, coerceSampleInput } from '../api/sample-pack';
 import { callSamplePack, callWebhook, formBody, prepareBody } from '../scripts/lib/holiday-harness.mjs';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 const T = {
   beforeLast: '2026-11-27T23:59:59.999+07:00',

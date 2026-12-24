@@ -13,6 +13,9 @@ import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/l
 import { PRODUCTS_ZALO, productsContent } from '../src/i18n/content/products';
 import { Footer } from '../src/components/Footer';
 import { setServerLocation } from '../src/lib/ssrLocation';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // /products (P-1, Jay 27 Oct 2026), built on the JE Page Infrastructure Standard: one hub, audience sections with
 // anchors, cards with one CTA each, EN/VI twins, utm_source=products on every outbound link (query before #).

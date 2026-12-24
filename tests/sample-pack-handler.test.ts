@@ -2,6 +2,9 @@ import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING } from '../src/config/sto
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/sample-pack';
+import { sellEverything } from './helpers/everything-on-sale';
+
+const pauseAgain = sellEverything(); // tests of products on sale; the pause is tested last, below
 
 const schema = {
   'Lead Name': { type: 'title' },
@@ -320,18 +323,24 @@ test('non-SC checkout fails closed without a stored memo even when email works',
   assert.equal(result.reservationCalls, 0);
 });
 
-// Paused 11 Nov 2026 (audit fix 4), back on sale 13 Nov 2026 once rewritten onto original Jurassic English stories:
-// each now gets a payment code again (the pause mechanism itself stays for the next time).
-const RESTORED = ['teacher-pack-l2', 'teacher-pack-l3', 'teacher-pack-l4', 'teacher-pack-l5', 'teacher-bundle', 'student-workbook-l2', 'student-workbook-l3', 'student-workbook-l4', 'student-workbook-l5'];
-for (const [i, product] of RESTORED.entries()) {
-  test(`${product}: on sale again, so a payment code is created (no longer paused)`, async () => {
-    const { PAUSED_PRODUCTS } = await import('../api/sample-pack');
-    assert.equal(PAUSED_PRODUCTS.has(product), false);
-    const prepare = await submit({ intent: 'prepare_payment', product, submissionKey: `66666666-6666-4666-8666-66666666666${i}`, website: '' }, `198.51.100.${200 + i}`);
-    assert.equal(prepare.statusCode, 200);
-    assert.match(String(prepare.responseBody?.memo), /^PR[A-Z0-9]{2}-[A-Z0-9]{6}$/);
-  });
-}
+// Jay, 24 Dec 2026: no sale without proven delivery. A paused product gets no payment code, whichever site asks for it.
+test('no paused product gets a payment code; the automatically delivered workbook still does', async () => {
+  const { PAUSED_PRODUCTS } = await import('../api/sample-pack');
+  pauseAgain();
+  // Everything else about the request is valid (email and consent included), so a refusal here is the pause itself.
+  const ask = (product: string, i: number) => submit({ intent: 'prepare_payment', product, email: 'buyer@example.invalid', consent: true, submissionKey: `66666666-6666-4666-8666-6666666666${String(i).padStart(2, '0')}`, startedAt: new Date(Date.now() - 2000).toISOString(), website: '' }, `198.51.100.${i + 1}`);
+  assert.ok(PAUSED_PRODUCTS.size > 40);
+  for (const [i, product] of [...PAUSED_PRODUCTS].entries()) {
+    const refused = await ask(product, i);
+    assert.equal(refused.statusCode, 400, product);
+    assert.match(String(refused.responseBody?.error), /product|invalid_order/, `${product}: refused because it is paused`);
+    assert.equal(refused.responseBody?.memo, undefined, product);
+  }
+  const open = await ask('rr-l1-wind-sun-yellow-coat', 90);
+  assert.equal(open.statusCode, 200);
+  assert.match(String(open.responseBody?.memo), /^PR1B-[A-Z0-9]{6}$/);
+  sellEverything();
+});
 
 test('audit fix 6: prepare_payment has its own rate-limit key with a higher ceiling; the forms keep 5 per 10 minutes', async () => {
   const { RATE_LIMITS, rateLimitFor } = await import('../api/sample-pack');

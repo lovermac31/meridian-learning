@@ -12,6 +12,9 @@ import { PRODUCTS } from '../src/i18n/content/products';
 import { setServerLocation } from '../src/lib/ssrLocation';
 import handler, { _resetLemonSqueezyWebhook, summarizeLemonSqueezyEvent, verifyLemonSqueezySignature } from '../api/lemonsqueezy-webhook.js';
 import { _resetPaymentAlerts } from '../api/_lib/paymentAlert.js';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Lemon Squeezy card / Alipay / WeChat payments (Jay + CEO, 2 Nov 2026). Phase 1: a hosted-checkout link on English
 // digital product pages, hidden unless the product's URL is configured, order reference and first-touch utm in the
