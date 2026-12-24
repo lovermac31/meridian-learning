@@ -45,6 +45,8 @@ export function isZaloFloatHidden(pathname: string, search = '') {
   if (path.startsWith('/products/') && new URLSearchParams(search).get('checkout') === '1') return true;
   // The unlisted school demo request page is for schools outside Vietnam: one form, no Vietnamese chat button.
   if (path === '/schools/demo-request') return true;
+  // The buyer's download page (opened from the receipt email) shows the files and the support address only.
+  if (path === '/my-order') return true;
   if (path === '/internal' || path.startsWith('/internal/')) return true;
   if (path === '/external' || path.startsWith('/external/')) return true;
   return false;

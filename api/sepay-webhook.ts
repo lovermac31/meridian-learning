@@ -4,6 +4,7 @@ import { holidayWindowStatus, isHolidaySetMemo } from '../src/config/holidaySets
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { timingSafeEqual } from 'node:crypto';
 import { markStoryClubReservationPaid } from './_lib/supabaseWriter.js';
+import { deliverReceipt, digitalDeliveryOn, digitalProductForCode, recordDigitalPayment } from './_lib/digitalDelivery.js';
 import { alertPaymentEvent, sepayAlertEvent } from './_lib/paymentAlert.js';
 
 const MAX_BODY_BYTES = 4_096;
@@ -28,8 +29,9 @@ function matchesConfiguredKey(header: unknown, configuredKey: string): boolean {
 /** What the delivery decided, for the owner alert that runs after the response (funnel audit fix 3). */
 type Decision = { status: number; memo: string; outcome: string };
 
-function complete(res: VercelResponse, status: number, success: boolean) {
-  return res.status(status).json({ success });
+/** `delivery` is in the answer only for a product this site delivers. The payment app may say "delivered" for 'sent' and nothing else. */
+function complete(res: VercelResponse, status: number, success: boolean, delivery?: 'sent' | 'no_email') {
+  return res.status(status).json({ success, ...(delivery ? { delivery } : {}) });
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -49,9 +51,9 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     decision.outcome = status;
     console.info(channel, { memo, status });
   };
-  const done = (status: number, success: boolean) => {
+  const done = (status: number, success: boolean, delivery?: 'sent' | 'no_email') => {
     decision.status = status;
-    return complete(res, status, success);
+    return complete(res, status, success, delivery);
   };
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -83,6 +85,40 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     return done(200, true);
   }
 
+  const amount = typeof body.transferAmount === 'number' ? body.transferAmount
+    : typeof body.transferAmount === 'string' && /^\d{1,12}(?:\.0+)?$/.test(body.transferAmount) ? Number(body.transferAmount)
+    : Number.NaN;
+
+  // A product with automatic delivery: only the exact price delivers. The AI Speaking app forwards these after recording them.
+  const digital = digitalProductForCode(memo);
+  if (digital && amount === digital.amount && digitalDeliveryOn(digital.id)) {
+    const paid = await recordDigitalPayment(memo, digital.id, bankTransactionTime(body.transactionDate, new Date()));
+    if (paid === 'failed') {
+      note('sepay_product_payment', memo, 'retry');
+      return done(503, false);
+    }
+    if (paid !== 'mismatch') {
+      // A failed email never undoes the payment: 503 asks for the delivery again, and the receipt is sent once at most.
+      let receipt = await deliverReceipt(memo);
+      // Another request is sending it. Its result is not known yet, so wait briefly and never report it as sent early.
+      for (let wait = 0; receipt === 'sending' && wait < 2; wait += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        receipt = await deliverReceipt(memo);
+      }
+      if (receipt === 'sent' || receipt === 'already_sent') {
+        note('sepay_product_payment', memo, 'delivered');
+        return done(200, true, 'sent');
+      }
+      if (receipt === 'no_email') {
+        // Paid, but there is no address to send to. Asking again cannot help, so the owner is told now.
+        note('sepay_product_payment', memo, 'paid_no_receipt');
+        return done(200, true, 'no_email');
+      }
+      note('sepay_product_payment', memo, 'retry');
+      return done(503, false);
+    }
+  }
+
   if (!memo.startsWith('SC-')) {
     // Holiday sets (28 Nov to 6 Dec 2026) are matched by hand like every PR product. The outcome says whether the transfer reached the
     // bank inside the dated window, so the owner alert tells Jay at a glance if a set payment arrived late (a refund, not a sale).
@@ -95,9 +131,6 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     return done(200, true);
   }
 
-  const amount = typeof body.transferAmount === 'number' ? body.transferAmount
-    : typeof body.transferAmount === 'string' && /^\d{1,12}(?:\.0+)?$/.test(body.transferAmount) ? Number(body.transferAmount)
-    : Number.NaN;
   const minimum = storyClubMinimumAmountAt(sepayTransactionTime(body.transactionDate, new Date()));
   if (!Number.isSafeInteger(amount) || amount < minimum) {
     note('sepay_story_club_payment', memo, 'needs_review');

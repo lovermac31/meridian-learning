@@ -35,7 +35,7 @@ add('/student-academy/', { kind: 'redirect' });
 add('/pilot/demo-parity', { kind: 'rewrite' });
 
 // 4. Header rule sources and real static files.
-for (const p of ['/plans-pricing-access', '/external/pilot', '/internal/pilot-requests', '/pilot/x']) add(p, { kind: 'header' });
+for (const p of ['/plans-pricing-access', '/external/pilot', '/internal/pilot-requests', '/internal/digital-orders', '/pilot/x']) add(p, { kind: 'header' });
 const assets = readdirSync(path.join(dist, 'assets')).sort();
 for (const f of assets.filter((f) => /\.(js|css)$/.test(f)).slice(0, 6)) add(`/assets/${f}`, { kind: 'asset' });
 for (const f of assets.filter((f) => /\.(png|jpg|webp|svg|woff2?)$/.test(f)).slice(0, 3)) add(`/assets/${f}`, { kind: 'asset' });

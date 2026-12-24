@@ -91,6 +91,12 @@ function replaceRouteContent(html, rootElement) {
   );
 }
 
+/** The operator screens and the buyer's order page have no brand header, so the wordmark font is never used there. */
+const NO_WORDMARK_ROUTES = new Set(['/internal/pilot-requests', '/internal/digital-orders', '/my-order']);
+const dropUnusedWordmarkFont = (html, pathname) => NO_WORDMARK_ROUTES.has(pathname)
+  ? html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="\/fonts\/neuland-inline\.woff2")[^>]*>\s*/g, '')
+  : html;
+
 /** Client-only routes: static fallback inside #root, replaced by createRoot. */
 function injectRouteFallback(html, pathname, metadata, locale) {
   const fallback = buildRouteFallback(pathname, metadata, locale);
@@ -100,10 +106,7 @@ function injectRouteFallback(html, pathname, metadata, locale) {
     html,
     `<div id="root" data-prerendered-route-path="${escapeAttribute(pathname)}">\n${fallback}\n    </div>`,
   );
-  // The private operator screen uses the system stack and has no brand header.
-  return pathname === '/internal/pilot-requests'
-    ? output.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="\/fonts\/neuland-inline\.woff2")[^>]*>\s*/g, '')
-    : output;
+  return output;
 }
 
 /**
@@ -487,9 +490,9 @@ async function main() {
     const { html: withMetadata, metadata, locale } = injectMetadata(baseHtml, route);
     let html;
     if (CLIENT_ONLY_ROUTES.has(route)) {
-      html = injectRouteFallback(withMetadata, route, metadata, locale);
+      html = injectRouteFallback(dropUnusedWordmarkFont(withMetadata, route), route, metadata, locale);
     } else {
-      html = injectServerRenderedRoute(withMetadata, route, await renderRoute(route));
+      html = injectServerRenderedRoute(dropUnusedWordmarkFont(withMetadata, route), route, await renderRoute(route));
       serverRendered += 1;
     }
     await writeRouteHtml(route, html);

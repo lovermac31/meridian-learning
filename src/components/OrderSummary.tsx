@@ -4,7 +4,7 @@ import { checkoutZaloHref } from '../lib/productsSource';
 import { useFirstTouch, withFirstTouch } from '../lib/utmFirstTouch';
 
 // Shown on every product checkout before the payment code button. One-to-one lessons also ask the buyer to agree a time first.
-export function OrderSummary({ productId, locale, accepted }: { productId: string; locale: Locale; accepted: boolean }) {
+export function OrderSummary({ productId, locale, accepted, delivered = false }: { productId: string; locale: Locale; accepted: boolean; delivered?: boolean }) {
   const firstTouch = useFirstTouch();
   const summary = orderSummary(productId, locale);
   if (!summary) return null;
@@ -21,7 +21,8 @@ export function OrderSummary({ productId, locale, accepted }: { productId: strin
         </div>
       ) : null}
       <dl className="mt-4 space-y-3">
-        {rows.map((row) => (
+        {/* Once the files are on the page, "within 24 hours" is no longer true for this order. */}
+        {rows.filter((row) => !(delivered && row.key === 'delivery')).map((row) => (
           <div key={row.key} data-order-summary-row={row.key}>
             <dt className="font-semibold">{row.label}</dt>
             <dd>{row.value}</dd>

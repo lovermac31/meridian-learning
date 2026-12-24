@@ -12,6 +12,10 @@
     {
       "path": "/api/health",
       "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/order-check",
+      "schedule": "30 1 * * *"
     }
   ],
   "redirects": [
@@ -1500,6 +1504,18 @@
     "api/health.ts": {
       "maxDuration": 5
     },
+    "api/order-download.ts": {
+      "maxDuration": 30
+    },
+    "api/order-file.ts": {
+      "maxDuration": 60
+    },
+    "api/order-check.ts": {
+      "maxDuration": 60
+    },
+    "api/sepay-webhook.ts": {
+      "maxDuration": 30
+    },
     "api/verify-pricing-access.ts": {
       "maxDuration": 5
     },
@@ -1679,6 +1695,15 @@
     },
     {
       "source": "/external/pilot(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/internal/digital-orders",
       "headers": [
         {
           "key": "X-Robots-Tag",

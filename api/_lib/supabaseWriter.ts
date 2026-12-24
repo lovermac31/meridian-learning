@@ -115,7 +115,8 @@ function supabaseHeaders(writeKey: SupabaseWriteKey): Record<string, string> {
   return headers;
 }
 
-async function callStoryClubRpc<T>(name: string, body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: string }> {
+/** Shared by the digital order store (digitalDelivery.ts). Logs the function name and status only, never the body. */
+export async function callStoryClubRpc<T>(name: string, body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: string }> {
   const config = resolveConfig();
   if (!config) return { ok: false, reason: 'not_configured' };
   try {
@@ -650,4 +651,18 @@ export async function writeSupabaseSchoolDemoRequest(
   const id = rows[0]?.id ?? '';
   logEvent({ event: 'supabase_write_succeeded', table: 'je_school_demo_requests', reason: 'created', submissionId: request.submissionId });
   return { ok: true, id, reason: 'created' };
+}
+
+/** One file from a private bucket, for the server to send on. The path is never logged. */
+export async function readPrivateFile(bucket: string, path: string): Promise<Uint8Array | null> {
+  const config = resolveConfig();
+  if (!config) return null;
+  try {
+    const response = await fetch(`${config.url}/storage/v1/object/authenticated/${bucket}/${path}`, { headers: supabaseHeaders(config.writeKey), signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) throw new Error(`read_${response.status}`);
+    return new Uint8Array(await response.arrayBuffer());
+  } catch (error) {
+    console.error('[supabase] private file read failed', { bucket, reason: error instanceof Error && error.message.startsWith('read_') ? error.message : 'network_error' });
+    return null;
+  }
 }

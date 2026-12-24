@@ -32,7 +32,7 @@ const seen = new Map<string, number>();
 /** Tests only. */
 export function _resetPaymentAlerts() { seen.clear(); }
 
-const NEVER_OUTCOMES = new Set(['ignored_outgoing', 'already_paid', 'retry']);
+const NEVER_OUTCOMES = new Set(['ignored_outgoing', 'already_paid', 'retry', 'delivered']); // delivered: the AI Speaking app already told the owner
 const clip = (v: unknown, n = 64) => (typeof v === 'string' || typeof v === 'number' ? String(v).replace(/[^\w.:\-]/g, '').slice(0, n) : '');
 export const formatVnd = (amount: number) => `${new Intl.NumberFormat('de-DE').format(amount)}₫`;
 
@@ -47,7 +47,7 @@ export function sepayAlertEvent(httpStatus: number, outcome: string, memo: strin
 }
 
 const providerName = (e: PaymentAlertEvent) => (e.provider === 'lemonsqueezy' ? 'Lemon Squeezy (card / Alipay / WeChat)' : 'SePay (bank transfer, main site)');
-const subjectOf = (e: PaymentAlertEvent) => `[Payments] ${e.provider === 'lemonsqueezy' ? 'Lemon Squeezy' : 'SePay'} ${e.outcome === 'paid' ? 'paid' : 'needs review'}: ${e.memo}${e.amount ? ` (${e.amount})` : ''}`;
+const subjectOf = (e: PaymentAlertEvent) => `[Payments] ${e.provider === 'lemonsqueezy' ? 'Lemon Squeezy' : 'SePay'} ${e.outcome === 'paid' ? 'paid' : e.outcome === 'paid_no_receipt' ? 'PAID, NOTHING SENT' : 'needs review'}: ${e.memo}${e.amount ? ` (${e.amount})` : ''}`;
 
 /** Email the owner once per transaction + outcome. Never throws. */
 export async function alertPaymentEvent(e: PaymentAlertEvent | null, deps: AlertDeps = {}): Promise<PaymentAlertResult | null> {
@@ -76,6 +76,8 @@ export async function alertPaymentEvent(e: PaymentAlertEvent | null, deps: Alert
       '',
       e.outcome === 'paid'
         ? (e.provider === 'lemonsqueezy' ? 'Lemon Squeezy took the payment and delivers the files itself. Nothing to do unless the LS dashboard disagrees.' : 'A Story Club seat was confirmed automatically. Nothing to do unless the bank app disagrees.')
+        : e.outcome === 'paid_no_receipt'
+        ? 'ACT NOW: the exact price arrived, but this order has no buyer email, so no receipt and no files were sent. Find the buyer in the bank app and the reservations list, then deliver by hand.'
         : 'This transfer was not confirmed automatically. Match it by hand in the bank app and the reservations list.',
     ];
     // Capped two ways: the request is aborted, and the race resolves "timeout" even if a transport ignores the signal.

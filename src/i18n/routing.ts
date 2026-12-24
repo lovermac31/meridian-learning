@@ -50,10 +50,12 @@ const SEO_EN_PATHS = Object.fromEntries(seoPathPairs.map(([en, vi]) => [vi, en])
 const NON_LOCALIZED_PATHS = new Set([
   '/plans-pricing-access',
   '/schools/demo-request',
+  '/my-order',
   '/live-speaking-check',
   '/mock-report-pass',
   '/external/pilot',
   '/internal/pilot-requests',
+  '/internal/digital-orders',
 ]);
 
 const LOCALIZABLE_PUBLIC_PATHS = new Set([
