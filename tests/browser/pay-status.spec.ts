@@ -2,6 +2,7 @@ import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { PAUSED_PRODUCT_IDS } from '../../src/config/pausedProducts';
 
 // P5c (15 Nov 2026), muted (playwright.story-club-status.config.ts launches chromium with --mute-audio) and offline: every
 // request that is not this dev server is aborted; sample-pack, the QR image and both status endpoints are intercepted.
@@ -66,6 +67,7 @@ test.beforeAll(async () => { await mkdir(SCREENS, { recursive: true }); });
 
 for (const locale of ['en', 'vi'] as const) for (const width of [390, 1440]) {
   test(`/products checkout ${locale} ${width}: waiting, then received replaces the QR`, async ({ page }) => {
+    test.skip(PAUSED_PRODUCT_IDS.includes('printable-pack'), 'printable-pack is off sale until delivery is proven');
     await page.setViewportSize({ width, height: 900 });
     const memo = 'PR03-AB12CD';
     let paid = false;
@@ -100,6 +102,7 @@ for (const locale of ['en', 'vi'] as const) for (const width of [390, 1440]) {
 }
 
 test('/products checkout: a contact already sent turns the next step into email delivery', async ({ page }) => {
+  test.skip(PAUSED_PRODUCT_IDS.includes('printable-pack'), 'printable-pack is off sale until delivery is proven');
   const memo = 'PR03-AB12CD';
   let paid = false;
   await setup(page, { memo, product: 'printable-pack', ais: () => paid ? 'received' : 'waiting' });
@@ -120,6 +123,7 @@ test('/products checkout: a contact already sent turns the next step into email 
 
 for (const [word, text] of [['underpaid', 'We received less than the price. Message us on Zalo with your code PR03-AB12CD and we’ll sort it out.'], ['overpaid', 'We received more than the price. Message us on Zalo with your code PR03-AB12CD for a refund of the difference.']] as const) {
   test(`/products checkout: ${word} shows the Zalo step with the code`, async ({ page }) => {
+    test.skip(PAUSED_PRODUCT_IDS.includes('printable-pack'), 'printable-pack is off sale until delivery is proven');
     let n = 0;
     await setup(page, { memo: 'PR03-AB12CD', product: 'printable-pack', ais: () => (++n > 1 ? word : 'waiting') });
     await open(page, '/products/printable-pack?checkout=1');
