@@ -621,6 +621,13 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
   },
   // Unlisted school demo request (Ali's Pakistan schools trip, drafted 29 Nov 2026): reached from a printed QR code or a
   // partner's link only. noindex, no canonical or alternates, out of the sitemap, no price anywhere in the page.
+  // The buyer's download page, opened from the receipt email (24 Dec 2026). noindex, linked from nowhere on the site.
+  '/my-order': {
+    title: 'Your order | Jurassic English™',
+    description: 'Download the files from your Jurassic English order.',
+    canonicalPath: '/my-order',
+    shouldIndex: false,
+  },
   '/schools/demo-request': {
     title: 'Request a school demo | Jurassic English™',
     description:

@@ -92,6 +92,7 @@ const LegalPage = lazy(() =>
 const PlansPricingAccessPage = lazy(() =>
   import('./components/PlansPricingAccessPage').then(m => ({ default: m.PlansPricingAccessPage }))
 );
+const MyOrderPage = lazy(() => import('./components/MyOrderPage').then(m => ({ default: m.MyOrderPage })));
 const SchoolDemoRequestPage = lazy(() =>
   import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
 );
@@ -237,6 +238,7 @@ function App() {
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
   const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
   const isMockReportPassView = routePathname === '/mock-report-pass';
+  const isMyOrderView = routePathname === '/my-order';
   const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
   const isInternalPilotRequestsView = routePathname === '/internal/pilot-requests';
@@ -296,6 +298,7 @@ function App() {
     isLiveSpeakingCheckView ||
     isMockReportPassView ||
     isSchoolDemoRequestView ||
+    isMyOrderView ||
     isExternalPilotPortalView ||
     isInternalPilotRequestsView ||
     isPilotHoldingView ||
@@ -321,7 +324,7 @@ function App() {
     isLegalView;
   // The unlisted centre-licence page (shared in Zalo) has one call to action, so it renders without the site
   // header, footer and contact launcher, like the internal operator page.
-  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isSchoolDemoRequestView || isZhPreviewView;
+  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isSchoolDemoRequestView || isMyOrderView || isZhPreviewView;
   const isUnknownRouteView = !isSubpageView && routePathname !== '/';
   const isHomeView = !isSubpageView && !isUnknownRouteView;
 
@@ -623,6 +626,8 @@ function App() {
         />
       ) : isPlansPricingAccessView ? (
         <PlansPricingAccessPage onBack={() => navigateTo('/')} />
+      ) : isMyOrderView ? (
+        <MyOrderPage />
       ) : isSchoolDemoRequestView ? (
         <SchoolDemoRequestPage />
       ) : isLiveSpeakingCheckView ? (

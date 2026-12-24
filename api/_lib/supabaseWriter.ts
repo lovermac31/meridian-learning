@@ -115,7 +115,8 @@ function supabaseHeaders(writeKey: SupabaseWriteKey): Record<string, string> {
   return headers;
 }
 
-async function callStoryClubRpc<T>(name: string, body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: string }> {
+/** Shared by the digital order store (digitalDelivery.ts). Logs the function name and status only, never the body. */
+export async function callStoryClubRpc<T>(name: string, body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: string }> {
   const config = resolveConfig();
   if (!config) return { ok: false, reason: 'not_configured' };
   try {
@@ -650,4 +651,27 @@ export async function writeSupabaseSchoolDemoRequest(
   const id = rows[0]?.id ?? '';
   logEvent({ event: 'supabase_write_succeeded', table: 'je_school_demo_requests', reason: 'created', submissionId: request.submissionId });
   return { ok: true, id, reason: 'created' };
+}
+
+/**
+ * Short-lived signed links for files in a private bucket. `null` when any file cannot be signed, so a buyer never gets half
+ * an order. The path and link are never logged.
+ */
+export async function signPrivateFiles(bucket: string, files: ReadonlyArray<{ path: string; downloadName: string }>, expiresIn: number): Promise<string[] | null> {
+  const config = resolveConfig();
+  if (!config) return null;
+  try {
+    return await Promise.all(files.map(async (file) => {
+      const response = await fetch(`${config.url}/storage/v1/object/sign/${bucket}/${file.path}`, {
+        method: 'POST', headers: supabaseHeaders(config.writeKey), body: JSON.stringify({ expiresIn }), signal: AbortSignal.timeout(5_000),
+      });
+      if (!response.ok) throw new Error(`sign_${response.status}`);
+      const signed = (await response.json() as { signedURL?: unknown }).signedURL;
+      if (typeof signed !== 'string' || !signed.startsWith('/object/sign/')) throw new Error('sign_invalid');
+      return `${config.url}/storage/v1${signed}&download=${encodeURIComponent(file.downloadName)}`;
+    }));
+  } catch (error) {
+    console.error('[supabase] private file signing failed', { bucket, reason: error instanceof Error && error.message.startsWith('sign_') ? error.message : 'network_error' });
+    return null;
+  }
 }

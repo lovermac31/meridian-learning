@@ -11,6 +11,8 @@ import { storyClubTryItContent, STORY_CLUB_WAITING_HREF, STORY_CLUB_TRY_IT_ZALO_
 import { StoryClubPaidRound, StoryClubRefund, StoryClubTryIt } from './StoryClubSummary';
 import { CheckoutSteps } from './CheckoutSteps';
 import { PayStep } from './PayStep';
+import { OrderDownload } from './OrderDownload';
+import { AUTO_DELIVERED_PRODUCTS, readOrder, saveOrder } from '../lib/orderDownload';
 import { isFinalPayState, type PayState } from '../lib/payStatus';
 import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_LIST_PRICE_VND, STORY_CLUB_WAITING, storyClubPriceAt, storyClubTierForAmount, STORY_CLUB_GRACE_MINUTES, STORY_CLUB_TIME_ZONE_LABEL } from '../config/storyClubOffer';
 import { StoryClubLiveLine, useNow } from './StoryClubLiveLine';
@@ -146,6 +148,8 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
   const [startedAt] = useState(() => new Date().toISOString());
   const submissionKey = useRef<string | null>(null);
   const submitting = useRef(false);
+  const autoDelivered = AUTO_DELIVERED_PRODUCTS.has(productId);
+  const [filesShown, setFilesShown] = useState(false);
   const trackedView = useRef(false);
   const trackedPay = useRef(false);
   const confirmationRef = useRef<HTMLElement | null>(null);
@@ -173,6 +177,7 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
       // Story Club: the server returns the dated launch-offer amount (storyClubOffer.ts); a missing value falls back to the same function here.
       const amount = typeof result.amount === 'number' && Number.isSafeInteger(result.amount) && result.amount > 0 ? result.amount : isStory ? storyClubPriceAt(new Date()).priceVnd : offer.amount;
       setConfirmation({ memo: result.memo, amount });
+      if (autoDelivered) saveOrder(window.sessionStorage, productId, { key, memo: result.memo, amount });
       setPayState(null);
     } catch {
       setPrepareError(locale === 'vi' ? 'Chưa tạo được mã thanh toán. Vui lòng thử lại.' : 'We could not prepare the payment code. Please try again.');
@@ -181,6 +186,15 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
       setPreparing(false);
     }
   };
+
+  // A reload, or a phone that dropped the tab while the buyer was in the banking app, keeps the same code and its download.
+  useEffect(() => {
+    if (!autoDelivered || !offer || submissionKey.current) return;
+    const saved = readOrder(window.sessionStorage, productId, offer.prefix);
+    if (!saved) return;
+    submissionKey.current = saved.key;
+    setConfirmation({ memo: saved.memo, amount: saved.amount });
+  }, [autoDelivered, offer, productId]);
 
   // Every product prepares its payment only after an explicit click on "Get my payment code" (audit fix 6, 11 Nov 2026;
   // Story Club since 4 Nov), so page loads by bots, crawlers and audits create no payment memo and no Notion lead.
@@ -203,7 +217,7 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
   // opens the contact form, as the 20-second poll did before.
   const onPayState = (state: PayState) => {
     setPayState(state);
-    if (state === 'received' && isStory) setContactFormOpen(true);
+    if (state === 'received' && (isStory || autoDelivered)) setContactFormOpen(true);
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -317,14 +331,15 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
           </section>
         )}
 
-        {!isStory && <OrderSummary productId={productId} locale={locale} accepted={Boolean(confirmation)} />}
+        {!isStory && <OrderSummary productId={productId} locale={locale} accepted={Boolean(confirmation)} delivered={filesShown} />}
 
         {confirmation ? (
           <section ref={confirmationRef} className="ielts-tool-card scroll-mt-28 rounded-2xl bg-white p-6 shadow-sm" aria-labelledby="reserve-confirmation" data-payment-instructions>
             <h2 id="reserve-confirmation" className="text-2xl font-bold">{t.pay}</h2>
             {contactSent ? null : <CheckoutSteps locale={locale} current={contactFormOpen || payFinal ? 3 : 2} paidLabel={t.ivePaid} />}
             {isStory && <p className="mt-2 font-semibold" data-pay-rules>{summary.beforePaying} {storyClubTryItContent[locale].refund.points[0]}</p>}
-            <PayStep key={confirmation.memo} locale={locale} amount={confirmation.amount} memo={confirmation.memo} productId={productId} contactSent={contactSent} onPayState={onPayState} />
+            <PayStep key={confirmation.memo} locale={locale} amount={confirmation.amount} memo={confirmation.memo} productId={productId} contactSent={contactSent} onPayState={onPayState} delivered={filesShown}
+              delivery={autoDelivered && submissionKey.current ? <OrderDownload quiet proof={{ code: confirmation.memo, key: submissionKey.current }} refresh={contactSent} onReady={() => setFilesShown(true)} /> : undefined} />
             {isStory && !payFinal && storyClubTierForAmount(confirmation.amount) ? <p className="mt-3 font-semibold" data-payment-valid-until>{locale === 'vi'
               ? `Số tiền này có hiệu lực đến ${storyClubTierForAmount(confirmation.amount)!.untilLabel.vi} ${STORY_CLUB_TIME_ZONE_LABEL.vi}. Khoản chuyển đến muộn tối đa ${STORY_CLUB_GRACE_MINUTES} phút vẫn được chấp nhận; muộn hơn sẽ được thầy Jay kiểm tra thủ công qua Zalo.`
               : `This amount is valid until ${storyClubTierForAmount(confirmation.amount)!.untilLabel.en} ${STORY_CLUB_TIME_ZONE_LABEL.en}. A payment that arrives up to ${STORY_CLUB_GRACE_MINUTES} minutes later is still accepted; after that Mr. Jay checks it by hand on Zalo.`}</p> : null}

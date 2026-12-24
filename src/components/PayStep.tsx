@@ -54,10 +54,14 @@ function usePayState(memo: string, onPayState?: (state: PayState) => void): PayS
   return state;
 }
 
-export function PayStep({ locale, amount, memo, productId, contactSent = false, onPayState }: {
+export function PayStep({ locale, amount, memo, productId, contactSent = false, delivery, delivered = false, onPayState }: {
   locale: Locale; amount: number; memo: string; productId: string;
   /** The buyer already sent contact details on this checkout, so the thank-you can say where delivery goes. */
   contactSent?: boolean;
+  /** The buyer's files (OrderDownload), shown under the thank-you once the payment is received. */
+  delivery?: ReactNode;
+  /** The files are on the page, so the "we will send your order" next step no longer applies. */
+  delivered?: boolean;
   onPayState?: (state: PayState) => void;
 }) {
   const dynamic = paymentQrUrl(amount, memo);
@@ -82,7 +86,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
   else if (source.kind === 'auto' && state === 'received') {
     const next = t.next[source.family];
     const step = contactSent ? next.sent : next.zalo ? zaloLine(next.zalo, 'received') : 'form' in next ? next.form : null;
-    statusLine = <><span data-pay-thanks>{t.received}</span> <span data-pay-next>{step}</span></>;
+    statusLine = <><span data-pay-thanks>{t.received}</span> {delivered ? null : <span data-pay-next>{step}</span>}</>;
   } else if (state === 'underpaid' || state === 'overpaid' || state === 'expired') statusLine = zaloLine(t[state], state);
 
   return <div data-pay-step={productId} data-pay-state={state ?? undefined}>
@@ -115,6 +119,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
       {statusLine ? <span data-pay-status-line>{statusLine}</span> : null}
       {copied && !final ? <span className={statusLine ? 'ms-2 font-normal' : 'font-normal'} data-copy-feedback>{copied}</span> : null}
     </p>
+    {state === 'received' ? delivery : null}
     <a rel="nofollow" className="insights-button-primary mt-5" href={checkoutZaloHref(productId, 'reserve', 'after-submit')} data-after-submit-zalo>{vi ? 'Hỏi thầy Jay qua Zalo' : 'Ask Mr. Jay on Zalo'}</a>
     {FIXED_ORDER_CODES[productId] ? <p className="mt-2 text-sm" data-checkout-order-code={productId}>{ORDER_CODE_COPY[locale].before} <strong>{FIXED_ORDER_CODES[productId]}</strong>{ORDER_CODE_COPY[locale].after}</p> : null}
   </div>;

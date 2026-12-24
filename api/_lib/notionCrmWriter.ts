@@ -41,6 +41,9 @@ const ALIGNMENT_NOTION_LABELS: Record<AlignmentStatus, string> = {
 };
 
 /** The "Leads" database in the Jurassic English B2C RevOps Hub (NOTION_LEADS_DB_ID overrides it). */
+/** A product order's ID ends in the buyer's private order key, which opens the download: logs get its first eight characters only. */
+export const logId = (id: string) => id.replace(/^(JE-PR[A-Z0-9]{2}-[0-9a-f]{8})-[0-9a-f-]{27}$/, '$1');
+
 export const LEADS_DB_ID = 'b5dcf12081844218a5d0d1bd0ea1ce0e';
 
 const PREFERRED_CHANNEL: Partial<Record<string, string>> = { email: 'Email', phone_whatsapp: 'WhatsApp' };
@@ -306,13 +309,13 @@ async function createLeadPage(
     const changes = options.update?.(existing, schema);
     if (changes) return updateLeadPage(token, existing.id, submissionId, changes);
     console.info('[notion] duplicate — record already exists, skipping', {
-      submissionId,
+      submissionId: logId(submissionId),
     });
-    logEvent({ event: 'notion_write_succeeded', reason: 'duplicate_skipped', submissionId });
+    logEvent({ event: 'notion_write_succeeded', reason: 'duplicate_skipped', submissionId: logId(submissionId) });
     return { ok: true, pageId: '', reason: 'duplicate_skipped' };
   }
   if (existing === null && options.duplicateGuard === 'strict') {
-    logEvent({ event: 'notion_write_failed', reason: 'duplicate_check_failed', submissionId });
+    logEvent({ event: 'notion_write_failed', reason: 'duplicate_check_failed', submissionId: logId(submissionId) });
     return { ok: false, reason: 'duplicate_check_failed' };
   }
 
@@ -330,10 +333,10 @@ async function createLeadPage(
     });
   } catch (err) {
     console.error('[notion] page create request threw (network error)', {
-      submissionId,
+      submissionId: logId(submissionId),
       error: String(err),
     });
-    logEvent({ event: 'notion_write_failed', reason: 'network_error', submissionId });
+    logEvent({ event: 'notion_write_failed', reason: 'network_error', submissionId: logId(submissionId) });
     return { ok: false, reason: 'network_error' };
   }
 
@@ -342,16 +345,16 @@ async function createLeadPage(
     console.error('[notion] page create failed', {
       status:       createRes.status,
     });
-    logEvent({ event: 'notion_write_failed', status: createRes.status, reason: `api_${createRes.status}`, submissionId });
+    logEvent({ event: 'notion_write_failed', status: createRes.status, reason: `api_${createRes.status}`, submissionId: logId(submissionId) });
     return { ok: false, reason: `api_${createRes.status}` };
   }
 
   const page = await createRes.json() as { id: string };
   console.info('[notion] lead record created', {
-    submissionId,
+    submissionId: logId(submissionId),
     pageId:       page.id,
   });
-  logEvent({ event: 'notion_write_succeeded', reason: 'created', submissionId });
+  logEvent({ event: 'notion_write_succeeded', reason: 'created', submissionId: logId(submissionId) });
   return { ok: true, pageId: page.id, reason: 'created' };
 }
 
@@ -365,7 +368,7 @@ async function updateLeadPage(token: string, pageId: string, submissionId: strin
       body:    JSON.stringify({ properties }),
     });
     if (res.ok) {
-      logEvent({ event: 'notion_write_succeeded', reason: 'updated', submissionId });
+      logEvent({ event: 'notion_write_succeeded', reason: 'updated', submissionId: logId(submissionId) });
       return { ok: true, pageId, reason: 'updated' };
     }
     reason = `api_${res.status}`;
@@ -373,8 +376,8 @@ async function updateLeadPage(token: string, pageId: string, submissionId: strin
     reason = 'network_error';
   }
   // Metadata only: Notion error payloads may echo submitted fields.
-  console.error('[notion] page update failed', { submissionId, reason });
-  logEvent({ event: 'notion_write_failed', reason, submissionId });
+  console.error('[notion] page update failed', { submissionId: logId(submissionId), reason });
+  logEvent({ event: 'notion_write_failed', reason, submissionId: logId(submissionId) });
   return { ok: false, reason };
 }
 

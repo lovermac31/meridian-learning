@@ -32,7 +32,7 @@ const seen = new Map<string, number>();
 /** Tests only. */
 export function _resetPaymentAlerts() { seen.clear(); }
 
-const NEVER_OUTCOMES = new Set(['ignored_outgoing', 'already_paid', 'retry']);
+const NEVER_OUTCOMES = new Set(['ignored_outgoing', 'already_paid', 'retry', 'delivered']); // delivered: the AI Speaking app already told the owner
 const clip = (v: unknown, n = 64) => (typeof v === 'string' || typeof v === 'number' ? String(v).replace(/[^\w.:\-]/g, '').slice(0, n) : '');
 export const formatVnd = (amount: number) => `${new Intl.NumberFormat('de-DE').format(amount)}₫`;
 

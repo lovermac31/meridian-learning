@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { sampleLeadNotes, writeNotionSampleLead, type SampleLead } from './_lib/notionCrmWriter.js';
+import { logId, sampleLeadNotes, writeNotionSampleLead, type SampleLead } from './_lib/notionCrmWriter.js';
 import { checkRateLimit, createThrottleLogContext, getClientHash, logRateLimited } from './_lib/requestSecurity.js';
 import { logEvent } from './_lib/observability.js';
 import { createStoryClubReservation, hasStoryClubReservation } from './_lib/supabaseWriter.js';
@@ -9,6 +9,7 @@ import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from 
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
 import { BUSINESS_FORMATS } from '../src/config/businessEnglish.js';
 import { isAutomatedRequest } from './_lib/automation.js';
+import { deliverReceipt, digitalDeliveryOn, registerDigitalOrder, setDigitalOrderContact } from './_lib/digitalDelivery.js';
 
 // Reserved memo prefixes of the Starters Practice Tests (27 Nov 2026): manual order path only (Zalo, then VietQR sent by Jay, or PayPal),
 // so these are deliberately excluded from PRODUCT_MAP and paidOffer: the site mints no payment code and no QR for them.
@@ -417,9 +418,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     };
     // Wait for the save (NOTION_TIMEOUT_MS at most): work left running after the response can be stopped by the host.
     // A failed save never costs the customer the payment code; it is logged with the order reference only.
-    const saved = await safeNotion(lead);
+    // An automatically delivered product also ties the code to this browser's key, so only this buyer can open the download.
+    const [saved] = await Promise.all([
+      safeNotion(lead),
+      digitalDeliveryOn(input.product!) ? registerDigitalOrder(memo, input.product!, submissionId) : null,
+    ]);
     if (!saved.ok) {
-      logEvent({ event: 'notion_write_failed', route: '/api/sample-pack', reason: `payment_lead_${saved.reason}`, submissionId });
+      logEvent({ event: 'notion_write_failed', route: '/api/sample-pack', reason: `payment_lead_${saved.reason}`, submissionId: logId(submissionId) });
     }
 
     return res.status(200).json({ ok: true, submissionId, memo, amount });
@@ -462,12 +467,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     lead.paymentMemo = storyClubMemo;
     lead.paymentAmount = offer.amount;
   }
+  // Side by side with Notion, so neither waits for the other. When the payment is already in, the receipt goes out now.
+  const orderPromise = (async () => {
+    if (!lead.product || !lead.email || !lead.paymentMemo || !digitalDeliveryOn(lead.product)) return false;
+    if (!await setDigitalOrderContact(lead.paymentMemo, lead.product, lead.submissionId, lead.email, lead.name || '')) return false;
+    await deliverReceipt(lead.paymentMemo);
+    return true;
+  })();
   const notionPromise = safeNotion(lead);
   const emailPromise = notionPromise.then((result) =>
     result.ok && result.reason === 'duplicate_skipped' ? 'skipped' : sendEmail(lead));
-  const [notion, email] = await Promise.all([notionPromise, emailPromise]);
+  const [notion, email, orderSaved] = await Promise.all([notionPromise, emailPromise, orderPromise]);
   console.info('[sample-pack] submission', {
-    submissionId: lead.submissionId,
+    submissionId: logId(lead.submissionId),
     contactKind: lead.zalo ? 'zalo' : 'email',
     teacher: lead.teacher,
     placement: lead.placement,
@@ -475,6 +487,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     notionReason: notion.reason,
     email,
   });
-  if (notion.ok || ((!lead.product || lead.product === 'story-club') && email === 'sent')) return res.status(200).json({ ok: true, submissionId: lead.submissionId, ...(storyClubMemo ? { memo: storyClubMemo } : {}) });
+  if (notion.ok || orderSaved || ((!lead.product || lead.product === 'story-club') && email === 'sent')) return res.status(200).json({ ok: true, submissionId: lead.submissionId, ...(storyClubMemo ? { memo: storyClubMemo } : {}) });
   return res.status(502).json({ ok: false, error: 'not_stored' });
 }

@@ -4,6 +4,7 @@ import { holidayWindowStatus, isHolidaySetMemo } from '../src/config/holidaySets
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { timingSafeEqual } from 'node:crypto';
 import { markStoryClubReservationPaid } from './_lib/supabaseWriter.js';
+import { deliverReceipt, digitalDeliveryOn, digitalProductForCode, recordDigitalPayment } from './_lib/digitalDelivery.js';
 import { alertPaymentEvent, sepayAlertEvent } from './_lib/paymentAlert.js';
 
 const MAX_BODY_BYTES = 4_096;
@@ -83,6 +84,26 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     return done(200, true);
   }
 
+  const amount = typeof body.transferAmount === 'number' ? body.transferAmount
+    : typeof body.transferAmount === 'string' && /^\d{1,12}(?:\.0+)?$/.test(body.transferAmount) ? Number(body.transferAmount)
+    : Number.NaN;
+
+  // A product with automatic delivery: only the exact price delivers. The AI Speaking app forwards these after recording them.
+  const digital = digitalProductForCode(memo);
+  if (digital && amount === digital.amount && digitalDeliveryOn(digital.id)) {
+    const paid = await recordDigitalPayment(memo, digital.id, bankTransactionTime(body.transactionDate, new Date()));
+    if (paid === 'failed') {
+      note('sepay_product_payment', memo, 'retry');
+      return done(503, false);
+    }
+    if (paid !== 'mismatch') {
+      // A failed email never undoes the payment: 503 asks for the delivery again, and the receipt is sent once at most.
+      const receipt = await deliverReceipt(memo);
+      note('sepay_product_payment', memo, receipt === 'failed' ? 'retry' : 'delivered');
+      return done(receipt === 'failed' ? 503 : 200, receipt !== 'failed');
+    }
+  }
+
   if (!memo.startsWith('SC-')) {
     // Holiday sets (28 Nov to 6 Dec 2026) are matched by hand like every PR product. The outcome says whether the transfer reached the
     // bank inside the dated window, so the owner alert tells Jay at a glance if a set payment arrived late (a refund, not a sale).
@@ -95,9 +116,6 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     return done(200, true);
   }
 
-  const amount = typeof body.transferAmount === 'number' ? body.transferAmount
-    : typeof body.transferAmount === 'string' && /^\d{1,12}(?:\.0+)?$/.test(body.transferAmount) ? Number(body.transferAmount)
-    : Number.NaN;
   const minimum = storyClubMinimumAmountAt(sepayTransactionTime(body.transactionDate, new Date()));
   if (!Number.isSafeInteger(amount) || amount < minimum) {
     note('sepay_story_club_payment', memo, 'needs_review');

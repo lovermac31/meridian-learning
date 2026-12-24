@@ -1500,6 +1500,12 @@
     "api/health.ts": {
       "maxDuration": 5
     },
+    "api/order-download.ts": {
+      "maxDuration": 30
+    },
+    "api/sepay-webhook.ts": {
+      "maxDuration": 30
+    },
     "api/verify-pricing-access.ts": {
       "maxDuration": 5
     },

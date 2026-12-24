@@ -16,6 +16,7 @@ import event from '../../api/event.js';
 import go from '../../api/go.js';
 import goZalo from '../../api/go/zalo.js';
 import lemonsqueezyWebhook from '../../api/lemonsqueezy-webhook.js';
+import orderDownload from '../../api/order-download.js';
 import samplePack from '../../api/sample-pack.js';
 import sepayWebhook from '../../api/sepay-webhook.js';
 import storyClubPaid from '../../api/story-club-paid.js';
@@ -39,6 +40,7 @@ export const vercelFunctionRoutes: ReadonlyArray<{ path: string; handler: Vercel
   { path: '/api/go', handler: go },
   { path: '/api/go/zalo', handler: goZalo },
   { path: '/api/lemonsqueezy-webhook', handler: lemonsqueezyWebhook, rawBody: true },
+  { path: '/api/order-download', handler: orderDownload },
   { path: '/api/sample-pack', handler: samplePack },
   { path: '/api/sepay-webhook', handler: sepayWebhook },
   { path: '/api/story-club-paid', handler: storyClubPaid },

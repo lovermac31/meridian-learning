@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { AppRoot } from './AppRoot';
+import { takeOrderToken } from './lib/orderDownload';
 import './index.css';
 // Scoped under .je-testimonials — safe to load globally; only the testimonials
 // section consumes it. Imported here (not in the component) so the component
@@ -9,6 +10,9 @@ import './styles/testimonials.css';
 import './styles/zalo-float.css';
 // Pay-as-you-go pop-up (src/components/PaygPopup.tsx).
 import './styles/payg.css';
+
+// Before anything renders or measures the page: the private order token leaves the address bar.
+takeOrderToken(window);
 
 const container = document.getElementById('root')!;
 
