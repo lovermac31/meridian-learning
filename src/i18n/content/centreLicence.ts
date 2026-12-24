@@ -53,7 +53,7 @@ const en: CentreLicenceCopy = {
   eyebrow: 'For centre owners · Ages 4–8 · Level 1 Foundation',
   title: 'A full school year of thinking-English for ages 4–\u20608, Monday-ready.',
   lead:
-    'The Jurassic English Level 1 Centre Licence gives your campus 40 lessons scripted minute by minute, teacher training and three original storybooks no other centre has. A new teacher can run it next week.',
+    'The Jurassic English Level 1 Centre Licence gives your campus 40 lessons scripted minute by minute, teacher training and ten original Jurassic English storybooks. A new teacher can run it next week.',
   cta: 'Message Mr. Jay on Zalo',
   ctaNote: 'Mr. Jay replies personally and can walk you through a full lesson on your phone.',
   why: {
@@ -69,7 +69,7 @@ const en: CentreLicenceCopy = {
       },
       {
         title: 'Thinking-English parents can see',
-        body: 'Original Jurassic English storybooks with read-aloud, activity books and printables, and the “I think … because …” thinking routine that shows in children’s work.',
+        body: 'Original Jurassic English storybooks, activity books and printables, and the “I think … because …” thinking routine that shows in children’s work.',
       },
     ],
   },
@@ -81,7 +81,7 @@ const en: CentreLicenceCopy = {
       '40 lesson plans, scripted minute by minute (38 story lessons and 2 review lessons)',
       'Teacher Training Manual and training slides',
       'A sample unit with student and teacher handbooks, built on our original story The Lantern With Two Handles',
-      'The 3 original Level 1 storybooks, each with read-aloud, an activity book and student and teacher print editions',
+      '10 original Level 1 storybooks, each with an activity book and student and teacher print editions',
     ],
     note: 'Your copy carries your centre’s name: every PDF reads “Licensed to [your centre], [campus]”.',
   },
@@ -135,8 +135,8 @@ const en: CentreLicenceCopy = {
     ],
   },
   books: {
-    heading: 'Three original storybooks, included',
-    intro: 'Written for Jurassic English, with original art. Children hear each story read aloud, then work through its activity book.',
+    heading: 'Ten original storybooks, included',
+    intro: 'Written for Jurassic English, with original art. The teacher reads each story aloud from the printed edition, then children work through its activity book. Three of the ten are shown here.',
     items: [
       {
         id: 'mina-and-the-midnight-drum',
@@ -166,7 +166,7 @@ const en: CentreLicenceCopy = {
       'For use inside your campus only: no resale, sharing or uploading elsewhere.',
       'Shared to your centre’s named Gmail accounts.',
       'Every PDF footer reads “Licensed to [your centre], [campus], [school year]”.',
-      'Lessons 1–40 use 10 widely available picture books, which your centre provides. The storybooks and the sample unit are Jurassic English originals.',
+      'Every story and lesson is a Jurassic English original. The ten storybooks are included, so your centre buys no picture books.',
     ],
   },
   price: {
@@ -189,7 +189,7 @@ const en: CentreLicenceCopy = {
     items: [
       {
         q: 'Do we need to buy any books?',
-        a: 'Lessons 1–40 use 10 widely available picture books, which your centre provides. The three storybooks and the sample unit are Jurassic English originals and come with the licence.',
+        a: 'No. The ten storybooks the lessons use are Jurassic English originals and come with the licence, ready to print.',
       },
       {
         q: 'Can a teacher who is new to the course teach it?',
@@ -225,7 +225,7 @@ const vi: CentreLicenceCopy = {
   eyebrow: 'Dành cho chủ trung tâm · Bé 4–8 tuổi · Level 1 Foundation',
   title: 'Trọn một năm “tiếng Anh tư duy” cho bé 4–\u20608 tuổi — giáo viên mới dạy được ngay từ thứ Hai.',
   lead:
-    'Giấy phép Trung tâm Level 1 của Jurassic English mang đến cho cơ sở của bạn 40 giáo án soạn sẵn từng phút, tài liệu đào tạo giáo viên và ba truyện tranh gốc mà không trung tâm nào khác có. Giáo viên mới có thể dạy ngay tuần sau.',
+    'Giấy phép Trung tâm Level 1 của Jurassic English mang đến cho cơ sở của bạn 40 giáo án soạn sẵn từng phút, tài liệu đào tạo giáo viên và mười truyện tranh gốc của Jurassic English. Giáo viên mới có thể dạy ngay tuần sau.',
   cta: 'Nhắn thầy Jay qua Zalo',
   ctaNote: 'Thầy Jay trả lời trực tiếp và có thể cho bạn xem trọn một bài học ngay trên điện thoại.',
   why: {
@@ -241,7 +241,7 @@ const vi: CentreLicenceCopy = {
       },
       {
         title: '“Tiếng Anh tư duy” phụ huynh nhìn thấy được',
-        body: 'Truyện tranh gốc của Jurassic English kèm đọc mẫu, sách hoạt động và tài liệu in, cùng thói quen tư duy “I think … because …” thể hiện qua bài làm của bé.',
+        body: 'Truyện tranh gốc của Jurassic English, sách hoạt động và tài liệu in, cùng thói quen tư duy “I think … because …” thể hiện qua bài làm của bé.',
       },
     ],
   },
@@ -253,7 +253,7 @@ const vi: CentreLicenceCopy = {
       '40 giáo án soạn sẵn từng phút (38 bài theo truyện và 2 bài ôn tập)',
       'Sổ tay đào tạo giáo viên và slide đào tạo',
       'Một đơn vị bài học mẫu, có sổ tay cho học sinh và giáo viên, xây dựng trên truyện gốc The Lantern With Two Handles',
-      '3 truyện tranh gốc Level 1, mỗi truyện có đọc mẫu, sách hoạt động và bản in cho học sinh và giáo viên',
+      '10 truyện tranh gốc Level 1, mỗi truyện có sách hoạt động và bản in cho học sinh và giáo viên',
     ],
     note: 'Bản của bạn mang tên trung tâm: mỗi tệp PDF đều ghi “Licensed to [trung tâm], [cơ sở]”.',
   },
@@ -307,8 +307,8 @@ const vi: CentreLicenceCopy = {
     ],
   },
   books: {
-    heading: 'Ba truyện tranh gốc, đi kèm giấy phép',
-    intro: 'Viết riêng cho Jurassic English, với tranh minh họa gốc. Bé nghe đọc mẫu từng truyện, rồi làm sách hoạt động đi kèm.',
+    heading: 'Mười truyện tranh gốc, đi kèm giấy phép',
+    intro: 'Viết riêng cho Jurassic English, với tranh minh họa gốc. Giáo viên đọc từng truyện cho bé nghe từ bản in, rồi bé làm sách hoạt động đi kèm. Dưới đây là ba trong mười truyện.',
     items: [
       {
         id: 'mina-and-the-midnight-drum',
@@ -337,7 +337,7 @@ const vi: CentreLicenceCopy = {
       'Chỉ dùng trong cơ sở của bạn: không bán lại, chia sẻ hay tải lên nơi khác.',
       'Chia sẻ tới các tài khoản Gmail có tên của trung tâm.',
       'Chân trang mỗi tệp PDF ghi “Licensed to [trung tâm], [cơ sở], [năm học]”.',
-      'Bài 1–40 dùng 10 cuốn truyện tranh phổ biến, trung tâm tự chuẩn bị. Truyện tranh và đơn vị bài mẫu là bản gốc của Jurassic English.',
+      'Mọi truyện và bài học đều là bản gốc của Jurassic English. Mười truyện tranh đã có trong giấy phép, nên trung tâm không cần mua thêm truyện.',
     ],
   },
   price: {
@@ -360,7 +360,7 @@ const vi: CentreLicenceCopy = {
     items: [
       {
         q: 'Trung tâm có cần mua sách không?',
-        a: 'Bài 1–40 dùng 10 cuốn truyện tranh phổ biến, trung tâm tự chuẩn bị. Ba truyện tranh và đơn vị bài mẫu là bản gốc của Jurassic English, đi kèm giấy phép.',
+        a: 'Không. Mười truyện tranh dùng trong các bài học là bản gốc của Jurassic English, đi kèm giấy phép và sẵn sàng để in.',
       },
       {
         q: 'Giáo viên mới với chương trình có dạy được không?',
