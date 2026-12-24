@@ -67,7 +67,7 @@ type NotionDatabaseSchema = Record<string, NotionPropertyType>;
 // ─── Result type ──────────────────────────────────────────────────────────────
 
 export type NotionWriteResult =
-  | { ok: true;  pageId: string; reason: 'created' | 'duplicate_skipped' }
+  | { ok: true;  pageId: string; reason: 'created' | 'updated' | 'duplicate_skipped' }
   | { ok: false; reason: string };
 
 // ─── Internal helpers ─────────────────────────────────────────────────────────
@@ -218,12 +218,18 @@ export function buildPageBody(r: NormalizedPricingRegistration): unknown[] {
 
 // ─── Duplicate guard ──────────────────────────────────────────────────────────
 
-/** Check whether a record with this Registration ID already exists. Null means the check failed. */
-async function isDuplicate(
+type ExistingLead = { id: string; properties?: Record<string, NotionPropertyValue | undefined> };
+type NotionPropertyValue = {
+  title?: NotionTextRun[]; rich_text?: NotionTextRun[]; email?: string | null; phone_number?: string | null; select?: { name?: string } | null;
+};
+type NotionTextRun = { plain_text?: string; text?: { content?: string } };
+
+/** The record that already carries this Registration ID, or undefined when there is none. Null means the check failed. */
+async function findExistingLead(
   token: string,
   dbId: string,
   submissionId: string,
-): Promise<boolean | null> {
+): Promise<ExistingLead | undefined | null> {
   try {
     const res = await fetch(`${NOTION_BASE}/databases/${encodeURIComponent(dbId)}/query`, {
       method:  'POST',
@@ -239,8 +245,8 @@ async function isDuplicate(
       return null;
     }
 
-    const data = await res.json() as { results: unknown[] };
-    return Array.isArray(data.results) && data.results.length > 0;
+    const data = await res.json() as { results?: ExistingLead[] };
+    return Array.isArray(data.results) ? data.results[0] : undefined;
   } catch (err) {
     console.warn('[notion] duplicate check threw', { error: err instanceof Error ? err.name : 'unknown' });
     return null;
@@ -277,7 +283,12 @@ export async function writeNotionLead(
   });
 }
 
-type LeadPageOptions = { duplicateGuard: 'off' | 'best-effort' | 'strict'; children?: unknown[] };
+type LeadPageOptions = {
+  duplicateGuard: 'off' | 'best-effort' | 'strict';
+  children?: unknown[];
+  /** The properties to change on a record that already exists, or null to leave it as it is (the default). */
+  update?: (existing: ExistingLead, schema: NotionDatabaseSchema | null) => Record<string, unknown> | null;
+};
 
 /** Create one page in the "Leads" database (duplicate-guarded by the registration id unless told not to). Never throws. */
 async function createLeadPage(
@@ -289,16 +300,18 @@ async function createLeadPage(
 ): Promise<NotionWriteResult> {
   const schema = await fetchDatabaseSchema(token, dbId);
 
-  // Duplicate guard (pricing registrations: the registration id kept in "UTM / Raw Source") — skip if it already exists
-  const duplicate = options.duplicateGuard !== 'off' ? await isDuplicate(token, dbId, submissionId) : false;
-  if (duplicate) {
+  // Duplicate guard (the registration id kept in "UTM / Raw Source") — an existing record is completed or left alone, never doubled
+  const existing = options.duplicateGuard !== 'off' ? await findExistingLead(token, dbId, submissionId) : undefined;
+  if (existing) {
+    const changes = options.update?.(existing, schema);
+    if (changes) return updateLeadPage(token, existing.id, submissionId, changes);
     console.info('[notion] duplicate — record already exists, skipping', {
       submissionId,
     });
     logEvent({ event: 'notion_write_succeeded', reason: 'duplicate_skipped', submissionId });
     return { ok: true, pageId: '', reason: 'duplicate_skipped' };
   }
-  if (duplicate === null && options.duplicateGuard === 'strict') {
+  if (existing === null && options.duplicateGuard === 'strict') {
     logEvent({ event: 'notion_write_failed', reason: 'duplicate_check_failed', submissionId });
     return { ok: false, reason: 'duplicate_check_failed' };
   }
@@ -340,6 +353,29 @@ async function createLeadPage(
   });
   logEvent({ event: 'notion_write_succeeded', reason: 'created', submissionId });
   return { ok: true, pageId: page.id, reason: 'created' };
+}
+
+/** Change properties of one existing page. Never throws; a failed change is reported as a failed write. */
+async function updateLeadPage(token: string, pageId: string, submissionId: string, properties: Record<string, unknown>): Promise<NotionWriteResult> {
+  let reason: string;
+  try {
+    const res = await fetch(`${NOTION_BASE}/pages/${encodeURIComponent(pageId)}`, {
+      method:  'PATCH',
+      headers: notionHeaders(token),
+      body:    JSON.stringify({ properties }),
+    });
+    if (res.ok) {
+      logEvent({ event: 'notion_write_succeeded', reason: 'updated', submissionId });
+      return { ok: true, pageId, reason: 'updated' };
+    }
+    reason = `api_${res.status}`;
+  } catch {
+    reason = 'network_error';
+  }
+  // Metadata only: Notion error payloads may echo submitted fields.
+  console.error('[notion] page update failed', { submissionId, reason });
+  logEvent({ event: 'notion_write_failed', reason, submissionId });
+  return { ok: false, reason };
 }
 
 // ─── Free sample pack leads (website assessment, 27 Oct 2026) ────────────────
@@ -432,6 +468,53 @@ export function sampleLeadProperties(l: SampleLead, schema: NotionDatabaseSchema
   return props;
 }
 
+const plainText = (runs?: NotionTextRun[]) => (runs ?? []).map((run) => run.plain_text ?? run.text?.content ?? '').join('');
+
+/** The new notes, plus every part of the stored notes the site did not write itself. The amount stays the one shown on the buyer's QR. */
+function mergeLeadNotes(stored: string, fresh: string): string {
+  const key = (part: string) => part.split(': ')[0];
+  const parts = stored.split(' · ').filter(Boolean);
+  const amount = parts.find((part) => /^payment amount VND: \d+$/.test(part));
+  const next = fresh.split(' · ').map((part) => (amount && key(part) === key(amount) ? amount : part));
+  const written = new Set(next.map(key));
+  // "consent" is the last part the site writes, so text typed straight after the notes sits in it.
+  const typedInto = (part: string) => part.includes('\n') || (key(part) === 'consent' && !next.includes(part));
+  return [...next, ...parts.filter((part) => !written.has(key(part)) || typedInto(part))].join(' · ');
+}
+
+/**
+ * An order's lead is first stored when the buyer asks for the payment code ("(QR prepared)", no contact details). When the
+ * contact form follows with the same order reference, this returns what to change on that lead. Null (leave it alone) when
+ * this step has no contact details, or the lead already holds the same ones (a second click). What the team changed by hand is
+ * kept: the lifecycle stage is never touched, and the name, parent name, source and next action only replace the site's own text.
+ */
+export function sampleLeadUpdate(l: SampleLead, existing: ExistingLead, schema: NotionDatabaseSchema | null): Record<string, unknown> | null {
+  if (!l.email && !l.zalo) return null;
+  const held = existing.properties ?? {};
+  const name = plainText(held['Lead Name']?.title);
+  const isPlaceholder = (value: string) => !value || value.startsWith('(QR prepared)');
+  const placeholder = isPlaceholder(name);
+  const sameEmail = !l.email || held['Email']?.email?.toLowerCase() === l.email;
+  const samePhone = !l.zalo || held['Contact (Zalo / Phone)']?.phone_number === l.zalo;
+  if (!placeholder && sameEmail && samePhone) return null;
+
+  const props = sampleLeadProperties(l, schema);
+  delete props['Lifecycle Stage'];
+  if (!placeholder) delete props['Lead Name'];
+  if (!isPlaceholder(plainText(held['Parent Name']?.rich_text))) delete props['Parent Name'];
+  const enquiry = held['Enquiry Type']?.select?.name;
+  if (enquiry && enquiry !== 'Parent') delete props['Enquiry Type'];
+  const source = held['Source']?.select?.name;
+  if (source && source !== 'Other') delete props['Source'];
+  const nextAction = plainText(held['Next Action']?.rich_text);
+  if (nextAction && !nextAction.startsWith(`Reply to the ${l.product} reserve request`)) delete props['Next Action'];
+  if (props['UTM / Raw Source']) {
+    const notes = mergeLeadNotes(plainText(held['UTM / Raw Source']?.rich_text), sampleLeadNotes(l));
+    props['UTM / Raw Source'] = { rich_text: (notes.match(/[\s\S]{1,2000}/g) ?? []).flatMap(rt) };
+  }
+  return props;
+}
+
 /**
  * Write a sample-pack lead to the "Leads" database (master, 27 Oct 2026: no Supabase change; Notion + an email to Jay).
  * Uses the site's NOTION_TOKEN, so that integration needs access to "Leads". Never throws.
@@ -445,5 +528,6 @@ export async function writeNotionSampleLead(lead: SampleLead): Promise<NotionWri
   }
   return createLeadPage(token, dbId, lead.submissionId, (schema) => sampleLeadProperties(lead, schema), {
     duplicateGuard: lead.product ? 'strict' : 'off',
+    update: (existing, schema) => sampleLeadUpdate(lead, existing, schema),
   });
 }

@@ -14,7 +14,8 @@ const schema = {
   'Next Action': { type: 'rich_text' },
 };
 
-type MockNotion = { ids: Set<string> };
+// `pages` keeps what was stored, because Notion returns the whole page from a query.
+type MockNotion = { ids: Set<string>; pages?: Map<string, unknown> };
 
 async function submit(body: Record<string, unknown>, ip: string, options: { notion?: 'up' | 'down' | 'slow' | 'hang'; database?: MockNotion; email?: boolean; reservation?: 'up' | 'down' | 'new'; codes?: Set<string>; userAgent?: string | null } = {}) {
   const originalFetch = globalThis.fetch;
@@ -63,7 +64,7 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
       if (options.notion === 'down') return new Response('Synthetic Notion outage', { status: 503 });
       const payload = JSON.parse(String(init?.body)) as { filter?: { property?: string; rich_text?: { contains?: string } } };
       const id = payload.filter?.rich_text?.contains?.replace('registration_id: ', '') ?? '';
-      return new Response(JSON.stringify({ results: database.ids.has(id) ? [{ id: 'mock-existing' }] : [] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ results: database.ids.has(id) ? [{ id: 'mock-existing', properties: database.pages?.get(id) }] : [] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     if (url.includes('/databases/')) {
       if (options.notion === 'down') return new Response('Synthetic Notion outage', { status: 503 });
@@ -75,7 +76,7 @@ async function submit(body: Record<string, unknown>, ip: string, options: { noti
       const record = writes.at(-1) as { properties?: { 'UTM / Raw Source'?: { rich_text?: Array<{ text?: { content?: string } }> } } };
       const notes = record.properties?.['UTM / Raw Source']?.rich_text?.[0]?.text?.content ?? '';
       const match = notes.match(/registration_id: ([^ ·]+)/);
-      if (match) database.ids.add(match[1]);
+      if (match) { database.ids.add(match[1]); (database.pages ??= new Map()).set(match[1], record.properties); }
       return new Response(JSON.stringify({ id: 'mock-notion-page' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     throw new Error('Unexpected network request in sample-pack handler test');
