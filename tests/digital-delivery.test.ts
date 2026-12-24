@@ -1,66 +1,75 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
+import { PGlite } from '@electric-sql/pglite';
+import { PDFArray, PDFDocument, PDFRawStream } from 'pdf-lib';
 import samplePack, { createPaidMemo } from '../api/sample-pack.js';
 import sepayWebhook from '../api/sepay-webhook.js';
 import orderDownload from '../api/order-download.js';
+import orderFile from '../api/order-file.js';
+import orderCheck from '../api/order-check.js';
+import digitalOrders from '../api/internal/digital-orders.js';
 import { _resetPaymentAlerts } from '../api/_lib/paymentAlert.js';
 import { DIGITAL_PRODUCTS } from '../api/_lib/digitalDelivery.js';
-import { receiptHtml, receiptText } from '../api/_lib/digitalReceipt.js';
+import { codeEmail, receiptHtml, receiptText } from '../api/_lib/digitalReceipt.js';
 import { paidOffer } from '../src/config/payment';
-import { AUTO_DELIVERED_PRODUCTS, readOrder, readOrderToken, saveOrder, takeOrderToken } from '../src/lib/orderDownload';
+import { AUTO_DELIVERED_PRODUCTS, readGrant, readOrder, readOrderToken, saveGrant, saveOrder, takeOrderToken } from '../src/lib/orderDownload';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { isZaloFloatHidden } from '../src/lib/zaloFloat';
 
-// ADR-20261224-BUILD-LEADCAPTURE: a confirmed exact payment gives the buyer the files on the page and by email, with a receipt.
-// Synthetic buyer, fake Resend, Notion, storage and payment app; no network. The order store is an in-memory copy of
-// supabase/migrations/20261224000001_digital_orders.sql. Set DIGITAL_PG="<psql connection>" to run the same tests on the real SQL.
+// ADR-20261224-BUILD-LEADCAPTURE: a confirmed exact payment gives the buyer a receipt and, after a one-time code sent to the
+// purchase email, 24 hours of stamped downloads. Synthetic buyer; fake Resend, Notion, storage and payment app; no network.
+// The order store is the real SQL of supabase/migrations/20261224000001_digital_orders.sql, run in PGlite as service_role.
 
 const PRODUCT = 'rr-l1-wind-sun-yellow-coat';
 const EMAIL = 'buyer@example.invalid';
 const NAME = 'Synthetic <b>Buyer</b>';
-const PG = process.env.DIGITAL_PG;
 const sha = (v: string) => createHash('sha256').update(v).digest('hex');
-type Row = { code: string; product: string; amount: number; key: string | null; tokens: string[]; email: string | null; name: string | null; paid: string | null; state: 'none' | 'sending' | 'sent'; claimed: number };
 
-function memoryStore() {
-  const rows = new Map<string, Row>();
-  const fresh = (b: any): Row => ({ code: b.p_code, product: b.p_product, amount: b.p_amount, key: null, tokens: [], email: null, name: null, paid: null, state: 'none', claimed: 0 });
-  return (fn: string, b: any): unknown => {
-    const row = rows.get(b.p_code);
-    switch (fn) {
-      case 'register_digital_order': { const r = row ?? fresh(b); r.key ??= b.p_key_hash; rows.set(r.code, r); return { bound: r.key === b.p_key_hash }; }
-      case 'set_digital_order_contact': { if (!row || row.key !== b.p_key_hash || row.state !== 'none') return { saved: false }; row.email = b.p_email; row.name = b.p_name; return { saved: true }; }
-      case 'record_digital_payment': { const r = row ?? fresh(b); rows.set(r.code, r); if (r.amount !== b.p_amount || r.product !== b.p_product) return { status: 'mismatch' }; if (r.paid) return { status: 'already_paid' }; r.paid = b.p_paid_at; return { status: 'paid' }; }
-      case 'get_digital_order': { const r = [...rows.values()].find((x) => b.p_token_hash ? x.tokens.includes(b.p_token_hash) : x.code === b.p_code && x.key === b.p_key_hash); return r ? { code: r.code, product: r.product, amount: r.amount, paid_at: r.paid, has_email: Boolean(r.email), receipt_state: r.state } : null; }
-      case 'claim_digital_receipt': { if (!row?.paid || !row.email || !(row.state === 'none' || (row.state === 'sending' && Date.now() - row.claimed > 120_000))) return null; row.state = 'sending'; row.claimed = Date.now(); row.tokens.unshift(b.p_token_hash); return { email: row.email, name: row.name, product: row.product, amount: row.amount, paid_at: row.paid }; }
-      case 'finish_digital_receipt': { if (row?.state !== 'sending') return { updated: false }; row.state = b.p_sent ? 'sent' : 'none'; return { updated: true }; }
-      default: throw new Error(`unexpected function ${fn}`);
-    }
-  };
+const db = new PGlite();
+test.before(async () => {
+  await db.exec(`create role anon; create role authenticated; create role service_role; create schema storage;
+    create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);`);
+  await db.exec(readFileSync('supabase/migrations/20261224000001_digital_orders.sql', 'utf8'));
+});
+test.after(() => db.close());
+const quote = (v: unknown): string => v === null || v === undefined ? 'null' : Array.isArray(v) ? `array[${v.map(quote).join(',')}]::text[]` : typeof v === 'number' || typeof v === 'boolean' ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
+const store = (fn: string, body: Record<string, unknown>) => db.transaction(async (tx) => {
+  await tx.exec('set local role service_role');
+  const args = Object.entries(body).map(([k, v]) => `${k} => ${quote(v)}`).join(', ');
+  return (await tx.query<{ r: unknown }>(`select public.${fn}(${args}) r`)).rows[0]!.r;
+});
+const events = async (code: string, kind: string) => (await db.query<{ outcome: string }>('select outcome from je_digital_events where code = $1 and kind = $2 order by id', [code, kind])).rows.map((r) => r.outcome);
+
+let masterPdf: Uint8Array;
+test.before(async () => { const d = await PDFDocument.create(); d.addPage([420, 595]); d.addPage([595, 420]); d.addPage(); masterPdf = await d.save(); });
+/** The text drawn on each page (pdf-lib writes it as hex). */
+async function pageTexts(bytes: Uint8Array): Promise<string[]> {
+  const doc = await PDFDocument.load(bytes);
+  return doc.getPages().map((page) => {
+    const contents = page.node.Contents();
+    const streams = contents instanceof PDFArray ? contents.asArray().map((r) => doc.context.lookup(r)) : [contents];
+    const raw = streams.filter((x): x is PDFRawStream => x instanceof PDFRawStream).map((x) => { const b = Buffer.from(x.contents); try { return inflateSync(b).toString('latin1'); } catch { return b.toString('latin1'); } }).join('\n');
+    return [...raw.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)].map((m) => Buffer.from(m[1]!, 'hex').toString('latin1')).join(' ');
+  });
 }
-const quote = (v: unknown) => v === null || v === undefined ? 'null' : typeof v === 'number' || typeof v === 'boolean' ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
-const pgStore = () => (fn: string, b: any): unknown => {
-  const args = Object.entries(b).map(([k, v]) => `${k} => ${quote(v)}`).join(', ');
-  const out = execFileSync('psql', [PG!, '-qAtX', '-v', 'ON_ERROR_STOP=1', '-c', 'set role service_role', '-c', `select public.${fn}(${args})`], { encoding: 'utf8' }).trim();
-  return out ? JSON.parse(out) : null;
-};
 
 let ip = 0;
 function world(options: { on?: boolean } = {}) {
-  const store = PG ? pgStore() : memoryStore();
   const mails: Array<{ to: string[]; subject: string; html: string; text: string; key: string | null }> = [];
   const logs: string[] = [];
   const calls: string[] = [];
-  const state = { mail: 'ok' as 'ok' | 'fail' | 'lost' | 'used' | 'busy', db: true, sign: true, app: 'waiting', notion: true };
+  const state = { mail: 'ok' as 'ok' | 'fail' | 'lost' | 'used' | 'busy', db: true, files: 'ok' as 'ok' | 'missing' | 'huge', drop: false, app: 'waiting', notion: true };
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
   const fakeFetch = (async (input: unknown, init?: RequestInit) => {
     const url = String(input);
     calls.push(url);
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
     if (url === 'https://api.resend.com/emails') {
-      if (body.to[0] === EMAIL) {
+      if (body.to[0] === EMAIL || body.subject.startsWith('Action needed')) {
         if (state.mail === 'fail') return json({}, 500);
         if (state.mail === 'busy') return json({ name: 'concurrent_idempotent_requests' }, 409);
         if (state.mail === 'used') return json({ name: 'invalid_idempotent_request' }, 409);
@@ -69,27 +78,32 @@ function world(options: { on?: boolean } = {}) {
       }
       return json({ id: 'mail' });
     }
-    if (url.includes('/rest/v1/rpc/')) return state.db ? json(store(url.split('/').pop()!, body)) : json({}, 503);
-    if (url.includes('/storage/v1/object/sign/')) return state.sign ? json({ signedURL: `/object/sign/${url.split('/object/sign/')[1]}?token=synthetic` }) : json({}, 400);
+    if (url.includes('/rest/v1/rpc/')) return state.db ? json(await store(url.split('/').pop()!, body)) : json({}, 503);
+    if (url.includes('/storage/v1/object/authenticated/je-digital-orders/')) return state.files === 'ok' ? new Response(masterPdf as BodyInit) : state.files === 'huge' ? new Response(new Uint8Array(5_000_000) as BodyInit) : json({}, 404);
     if (url.includes('/ai-speaking/api/pay/status')) return json({ status: state.app });
     if (url.includes('api.notion.com')) return url.endsWith('/query') ? json({ results: [] }) : json({ id: 'page', properties: {} }, state.notion ? 200 : 503);
     throw new Error(`Unexpected request ${url}`);
   }) as typeof fetch;
 
-  const call = async (handler: any, body: unknown, headers: Record<string, string> = {}, method = 'POST') => {
+  const call = async (handler: any, body: unknown, headers: Record<string, string> = {}, method = 'POST', query: Record<string, string> = {}) => {
     const env: Record<string, string | undefined> = {
       JE_DIGITAL_DELIVERY: options.on === false ? undefined : '1', SUPABASE_URL: 'http://127.0.0.1:55421', SUPABASE_WRITE_KEY: 'sb_secret_synthetic-write-key', RESEND_API_KEY: 're_synthetic',
-      GET_STARTED_FROM_EMAIL: 'orders@example.invalid', GET_STARTED_NOTIFY_EMAIL: 'owner@example.invalid', NOTION_TOKEN: 'synthetic-token', SEPAY_WEBHOOK_KEY: 'synthetic-sepay-webhook-key-32chars', SEPAY_AUTOCONFIRM: '1',
+      GET_STARTED_FROM_EMAIL: 'orders@example.invalid', GET_STARTED_NOTIFY_EMAIL: 'owner@example.invalid', NOTION_TOKEN: 'synthetic-token', SEPAY_WEBHOOK_KEY: 'synthetic-sepay-webhook-key-32chars', SEPAY_AUTOCONFIRM: '1', CRON_SECRET: 'synthetic-cron-secret-1234', ORDER_CHECK_KEY: 'synthetic-order-check-key-1234', DIGITAL_ORDERS_OPERATOR_KEY: 'synthetic-operator-key-1234567890',
+      ORDER_NOTIFY_EMAIL: undefined, OPERATOR_IP_ALLOWLIST: undefined, PRICING_ACCESS_OPERATOR_KEY: undefined,
     };
     const before = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
     const set = (values: Record<string, string | undefined>) => { for (const [k, v] of Object.entries(values)) if (v === undefined) delete process.env[k]; else process.env[k] = v; };
     const real = { fetch: globalThis.fetch, info: console.info, warn: console.warn, error: console.error };
     const out = { status: 200, body: undefined as any, headers: {} as Record<string, string> };
-    const res = { setHeader(k: string, v: string) { out.headers[k.toLowerCase()] = v; return this; }, status(c: number) { out.status = c; return this; }, json(v: unknown) { out.body = v; return this; } };
+    const res = Object.assign(new EventEmitter(), {
+      writableFinished: false,
+      setHeader(k: string, v: string) { out.headers[k.toLowerCase()] = v; return res; }, status(c: number) { out.status = c; return res; }, json(v: unknown) { out.body = v; return res; },
+      end(v: unknown) { out.body = v; setImmediate(() => { if (!state.drop) { res.writableFinished = true; res.emit('finish'); } res.emit('close'); }); return res; },
+    });
     set(env);
     globalThis.fetch = fakeFetch;
     for (const m of ['info', 'warn', 'error'] as const) console[m] = (...a: unknown[]) => { logs.push(JSON.stringify(a)); };
-    try { await handler({ method, headers: { 'x-forwarded-for': `198.51.100.${++ip % 250}`, 'content-type': 'application/json', 'content-length': '100', 'user-agent': 'Mozilla/5.0 (iPhone)', ...headers }, body }, res); }
+    try { await handler({ method, headers: { 'x-forwarded-for': `198.51.100.${++ip % 250}`, 'content-type': 'application/json', 'content-length': '100', 'user-agent': 'Mozilla/5.0 (iPhone)', ...headers }, body, query }, res); }
     finally { globalThis.fetch = real.fetch; Object.assign(console, { info: real.info, warn: real.warn, error: real.error }); set(before); }
     return out;
   };
@@ -102,17 +116,33 @@ function world(options: { on?: boolean } = {}) {
     contact: () => call(samplePack, { name: NAME, phone: '+84912345678', email: EMAIL, location: 'VN', childAge: '', group: '', teacher: false, consent: true, locale: 'en', placement: 'home', source: 'reserve', submissionKey: key, product: PRODUCT, website: '', startedAt: startedAt() }),
     bank: (amount = 49_000, id: number = 5_000 + ++ip) => call(sepayWebhook, { id, transferType: 'in', content: `Payment ${code}`, transferAmount: amount, transactionDate: '2026-12-24 07:37:00' }, { authorization: 'Apikey synthetic-sepay-webhook-key-32chars' }),
     open: (body: unknown = { code, key }, method = 'POST') => call(orderDownload, body, {}, method),
+    ask: (action: string, extra: Record<string, unknown> = {}, proof: Record<string, unknown> = { code, key }) => call(orderDownload, { ...proof, action, ...extra }),
+    file: (url: string, method = 'GET') => call(orderFile, undefined, {}, method, Object.fromEntries(new URL(url, 'https://x.invalid').searchParams)),
+    check: (auth = 'Bearer synthetic-order-check-key-1234') => call(orderCheck, undefined, { authorization: auth }, 'GET'),
+    log: (auth = 'Bearer synthetic-operator-key-1234567890') => call(digitalOrders, undefined, { authorization: auth }, 'GET'),
+    shift: (sql: string) => db.query(`update je_digital_orders set ${sql} where code = $1`, [code]),
+    /** Moves this order's code requests back, as if time had passed. */
+    wait: (interval: string) => db.query(`update je_digital_events set at = at - interval '${interval}' where code = $1 and kind = 'code_request'`, [code]),
   };
 }
+type World = ReturnType<typeof world>;
+const paidOrder = async () => { const w = world(); await w.prepare(); await w.contact(); await w.bank(); assert.equal(w.mails.length, 1); return w; };
+const otpOf = (w: World) => /Your download code is (\d{3}) (\d{3})/.exec(w.mails.at(-1)!.text)!.slice(1).join('');
+const grantOf = async (w: World, proof?: Record<string, unknown>): Promise<string> => {
+  assert.deepEqual((await w.ask('send_code', {}, proof)).body, { status: 'code_sent' });
+  const r = await w.ask('check_code', { otp: otpOf(w) }, proof);
+  assert.equal(r.body.status, 'open');
+  return r.body.grant;
+};
 const tokenOf = (mail: { text: string }) => /\/my-order#t=([A-Za-z0-9_-]{43})/.exec(mail.text)![1]!;
-test.beforeEach(() => _resetPaymentAlerts());
+test.beforeEach(async () => { _resetPaymentAlerts(); await db.exec('truncate je_digital_orders cascade; truncate je_digital_events'); });
 
 test('server, price list and browser agree on what is delivered automatically', () => {
   assert.deepEqual(new Set(DIGITAL_PRODUCTS.map((p) => p.id)), new Set(AUTO_DELIVERED_PRODUCTS));
   for (const p of DIGITAL_PRODUCTS) { const offer = paidOffer(p.id)!; assert.deepEqual([offer.prefix, offer.amount], [p.prefix, p.amount]); }
 });
 
-test('details first, then payment: one receipt with a working link, and the files on the page', async () => {
+test('details first, then payment: one receipt with a working link, and no file before the code', async () => {
   const w = world();
   const prepared = await w.prepare();
   assert.deepEqual([prepared.status, prepared.body.memo], [200, w.code]);
@@ -124,8 +154,8 @@ test('details first, then payment: one receipt with a working link, and the file
   assert.deepEqual([w.mails[0]!.to, w.mails[0]!.key], [[EMAIL], `je-receipt/${w.code}`]);
   const page = await w.open();
   assert.equal(page.body.status, 'ready');
-  assert.deepEqual(page.body.files.map((f: any) => f.label), ['Story reader', 'Workbook', 'Teacher and parent guide']);
-  assert.ok(page.body.files.every((f: any) => f.url.includes('/sign/je-digital-orders/pr1b/') && f.url.includes('&download=Wind-Sun')));
+  assert.deepEqual(Object.keys(page.body).sort(), ['accessEnded', 'email', 'order', 'receipt', 'status'], 'no file address before the code');
+  assert.equal(page.body.accessEnded, false);
   assert.equal(page.body.email, 'sent');
   assert.equal(page.headers['cache-control'], 'no-store, max-age=0');
   const fromMail = await w.open({ token: tokenOf(w.mails[0]!) });
@@ -207,8 +237,6 @@ test('outages: the order step still gives a code, the bank notice is retried, an
   w.state.db = true;
   assert.equal((await w.bank()).status, 200);
   assert.equal((await w.open()).body.status, 'ready', 'a row made by the bank notice is bound to the browser that made the order');
-  w.state.sign = false;
-  assert.equal((await w.open()).status, 503);
 });
 
 test('switched off: no order record, no receipt, and the bank notice is answered as before', async () => {
@@ -217,30 +245,226 @@ test('switched off: no order record, no receipt, and the bank notice is answered
   await w.contact();
   assert.deepEqual([(await w.bank()).status, (await w.open()).status], [200, 503]);
   assert.equal(w.mails.length, 0);
-  assert.ok(!w.calls.some((url) => /digital|object\/sign/.test(url)));
+  assert.ok(!w.calls.some((url) => /digital|storage/.test(url)));
 });
 
-test('logs and request addresses carry no email, name, key, token or signed link', async () => {
+test('one-time code, then stamped files: the whole way, and every step in the record', async () => {
+  const w = await paidOrder();
+  const token = tokenOf(w.mails[0]!);
+  const grant = await grantOf(w, { token });
+  assert.deepEqual(w.mails.at(-1)!.to, [EMAIL], 'the code goes to the purchase email');
+  const files = await w.open({ action: 'files', grant });
+  assert.deepEqual(files.body.files, ['Story reader', 'Workbook', 'Teacher and parent guide']);
+  const left = new Date(files.body.until).getTime() - Date.now();
+  assert.ok(left > 23.9 * 3_600_000 && left <= 24 * 3_600_000, 'open for 24 hours from the receipt');
+  for (const file of [0, 1, 2]) {
+    const { url } = (await w.open({ action: 'ticket', grant, file })).body;
+    assert.match(url, /^\/api\/order-file\?ticket=[A-Za-z0-9_-]{43}$/);
+    const got = await w.file(url);
+    assert.equal(got.status, 200);
+    assert.equal(got.headers['content-type'], 'application/pdf');
+    assert.match(got.headers['content-disposition']!, /^attachment; filename="[A-Za-z0-9._-]+\.pdf"$/);
+    assert.equal(got.headers['content-length'], String(got.body.length));
+    const pages = await pageTexts(got.body);
+    assert.equal(pages.length, 3);
+    for (const text of pages) assert.ok(text.includes(EMAIL) && text.includes(w.code), text);
+  }
+  assert.deepEqual(await events(w.code, 'file'), ['started', 'completed', 'started', 'completed', 'started', 'completed']);
+  const record = await w.log();
+  assert.equal(record.status, 200);
+  assert.deepEqual(record.body.orders[0].events.map((e: any) => `${e.kind}:${e.outcome}`).reverse().slice(0, 4), ['receipt:sent', 'code_request:accepted', 'code_email:sent', 'code_check:ok']);
+  assert.ok(!JSON.stringify(record.body).includes(EMAIL) && !JSON.stringify(record.body).includes('Synthetic'), 'the record shows no buyer details');
+  assert.equal((await w.log('Bearer wrong-key-wrong-key-wrong-key')).status === 200, false);
+});
+
+test('code: single use, five tries, ten minutes, and only the newest one works', async () => {
+  const w = await paidOrder();
+  await w.ask('send_code');
+  const first = otpOf(w);
+  const wrong = first === '000000' ? '111111' : '000000';
+  assert.equal((await w.ask('check_code', { otp: wrong })).body.error, 'code_wrong');
+  assert.equal((await w.ask('check_code', { otp: 'abc' })).body.error, 'code_wrong');
+  assert.equal((await w.ask('check_code', { otp: first })).body.status, 'open');
+  assert.equal((await w.ask('check_code', { otp: first })).body.error, 'code_expired', 'a used code is dead');
+  await w.wait('1 minute');
+  await w.ask('send_code');
+  const second = otpOf(w);
+  for (let n = 0; n < 5; n++) assert.equal((await w.ask('check_code', { otp: second === '000000' ? '111111' : '000000' })).body.error, 'code_wrong');
+  assert.equal((await w.ask('check_code', { otp: second })).body.error, 'code_locked', 'the right code no longer helps after five wrong tries');
+  await w.wait('1 minute');
+  await w.ask('send_code');
+  await w.shift("otp_expires = now() - interval '1 second'");
+  assert.equal((await w.ask('check_code', { otp: otpOf(w) })).body.error, 'code_expired');
+});
+
+test('code requests: 45 seconds apart, five an hour, ten a day', async () => {
+  const w = await paidOrder();
+  assert.equal((await w.ask('send_code')).status, 200);
+  assert.equal((await w.ask('send_code')).status, 429);
+  for (let n = 1; n < 5; n++) { await w.wait('1 minute'); assert.equal((await w.ask('send_code')).status, 200); }
+  await w.wait('1 minute');
+  assert.equal((await w.ask('send_code')).status, 429, 'sixth in an hour');
+  await w.wait('1 hour');
+  for (let n = 0; n < 5; n++) { assert.equal((await w.ask('send_code')).status, 200); await w.wait('1 minute'); }
+  await w.wait('1 hour');
+  assert.equal((await w.ask('send_code')).status, 429, 'eleventh in a day');
+  await w.wait('1 day');
+  assert.equal((await w.ask('send_code')).status, 200);
+});
+
+test('after 24 hours the pass and tickets stop; the buyer renews alone, by code to the same email', async () => {
+  const w = await paidOrder();
+  const token = tokenOf(w.mails[0]!);
+  const grant = await grantOf(w);
+  const { url } = (await w.open({ action: 'ticket', grant, file: 0 })).body;
+  await w.shift("access_until = now() - interval '1 second'");
+  await db.query("update je_digital_grants set expires = now() - interval '1 second' where code = $1", [w.code]);
+  await db.query("update je_digital_tickets set expires = now() - interval '1 second' where code = $1", [w.code]);
+  assert.equal((await w.open({ action: 'files', grant })).status, 404);
+  assert.equal((await w.open({ action: 'ticket', grant, file: 0 })).status, 404);
+  assert.equal((await w.file(url)).status, 404);
+  assert.equal((await w.open({ token })).body.accessEnded, true, 'the old link still opens the page, not the files');
+  await w.wait('1 minute');
+  const again = await grantOf(w, { code: w.code, email: ` ${EMAIL.toUpperCase()} ` });
+  assert.deepEqual(w.mails.at(-1)!.to, [EMAIL]);
+  const until = new Date((await w.open({ action: 'files', grant: again })).body.until).getTime();
+  assert.ok(until > Date.now() + 23.9 * 3_600_000);
+});
+
+test('order code plus email: a wrong email, an unknown order and an unpaid order look the same, and only real pairs get mail', async () => {
+  const w = await paidOrder();
+  const unpaid = world();
+  await unpaid.prepare(); await unpaid.contact();
+  for (const proof of [{ code: w.code, email: 'thief@example.invalid' }, { code: 'PR1B-AAAAAA', email: EMAIL }, { code: 'nonsense', email: 'x' }, { code: unpaid.code, email: EMAIL }]) {
+    const sent = await w.ask('send_code', {}, proof);
+    assert.deepEqual([sent.status, sent.body], [200, { status: 'code_sent' }]);
+    const tried = await w.ask('check_code', { otp: '123456' }, proof);
+    assert.deepEqual([tried.status, tried.body], [400, { error: 'code_wrong' }]);
+    assert.equal((await w.open(proof)).status, 404, 'the pair alone never shows the order or receipt');
+  }
+  assert.equal(w.mails.length, 1);
+  assert.deepEqual(await events(w.code, 'code_request'), ['wrong_email']);
+});
+
+test('one order opens only itself: a code or pass from another order does nothing here', async () => {
+  const a = await paidOrder(); const b = await paidOrder();
+  await a.ask('send_code');
+  assert.notEqual((await b.ask('check_code', { otp: otpOf(a) })).body.status, 'open');
+  for (const grant of ['C'.repeat(43), 'x', 5, null]) assert.equal((await a.open({ action: 'files', grant })).status, 404);
+  const grant = (await a.ask('check_code', { otp: otpOf(a) })).body.grant;
+  assert.equal((await a.open({ action: 'files', grant })).body.order.code, a.code);
+  for (const file of [3, -1, 0.5, '0', null]) assert.equal((await a.open({ action: 'ticket', grant, file })).status, 404);
+  assert.equal((await a.open({ action: 'other' })).status, 404);
+});
+
+test('ticket: three uses, sixty a day, five minutes; a cut-off or missing file is recorded and never "completed"', async () => {
+  const w = await paidOrder();
+  const grant = await grantOf(w);
+  const make = async () => (await w.open({ action: 'ticket', grant, file: 0 })).body.url as string;
+  const url = await make();
+  for (let n = 0; n < 3; n++) assert.equal((await w.file(url)).status, 200);
+  assert.equal((await w.file(url)).status, 404);
+  assert.equal((await w.file('/api/order-file?ticket=x')).status, 404);
+  assert.equal((await w.file(url, 'POST')).status, 405);
+  const count = (await events(w.code, 'file')).length;
+  w.state.drop = true;
+  await w.file(await make());
+  w.state.drop = false;
+  w.state.files = 'missing';
+  assert.equal((await w.file(await make())).status, 503);
+  w.state.files = 'huge';
+  assert.equal((await w.file(await make())).status, 503);
+  assert.deepEqual((await events(w.code, 'file')).slice(count), ['started', 'failed', 'started', 'failed', 'started', 'failed']);
+  w.state.files = 'ok';
+  const late = await make();
+  await db.query("update je_digital_tickets set expires = now() - interval '1 second'");
+  assert.equal((await w.file(late)).status, 404);
+  await db.query("insert into je_digital_tickets (ticket_hash, code, file, expires) select encode(sha256(n::text::bytea), 'hex'), $1, 0, now() from generate_series(1, 60) n", [w.code]);
+  assert.equal((await w.open({ action: 'ticket', grant, file: 0 })).status, 429);
+});
+
+test('watchdog: repairs what it can, reports the rest once, and closes to strangers', async () => {
+  const w = world();
+  assert.equal((await w.check('Bearer nope')).status, 401);
+  assert.equal((await w.check('')).status, 401);
+  assert.deepEqual((await w.check('Bearer synthetic-cron-secret-1234')).body, { ok: true, repaired: 0, noReceipt: [], notDownloaded: [], alert: 'none' });
+  // The bank notice never arrived, but the payment app has the money.
+  await w.prepare(); await w.contact();
+  w.state.app = 'received';
+  assert.equal((await w.check()).body.repaired, 1);
+  assert.equal(w.mails.length, 1);
+  // Paid, no email left: five minutes later a person must look.
+  const silent = world();
+  await silent.prepare(); await silent.bank();
+  await silent.shift('paid_at = now()');
+  assert.deepEqual((await silent.check()).body.noReceipt, [], 'not yet five minutes');
+  await silent.shift("paid_at = now() - interval '6 minutes'");
+  const told = await silent.check();
+  assert.deepEqual([told.body.noReceipt, told.body.alert], [[`${silent.code} (the buyer left no email)`], 'sent']);
+  assert.ok(silent.mails[0]!.text.includes(silent.code) && !silent.mails[0]!.text.includes('@example'));
+  assert.equal((await silent.check()).body.alert, 'none', 'once for each reason');
+  // Receipt sent, nothing downloaded for 24 hours.
+  await w.shift("receipt_sent_at = now() - interval '25 hours'");
+  assert.deepEqual((await w.check()).body.notDownloaded, [w.code]);
+  assert.deepEqual((await w.check()).body.notDownloaded, []);
+  // A finished download is not reported.
+  const done = await paidOrder();
+  await done.file((await done.open({ action: 'ticket', grant: await grantOf(done), file: 1 })).body.url);
+  await done.shift("receipt_sent_at = now() - interval '25 hours'");
+  assert.deepEqual((await done.check()).body.notDownloaded, []);
+  done.state.db = false;
+  assert.equal((await done.check()).status, 503, 'a broken store is not "all well"');
+});
+
+test('watchdog: a failed receipt is sent again, and an alert that could not be emailed is not marked as told', async () => {
+  const w = world();
+  await w.prepare(); await w.contact();
+  w.state.mail = 'fail';
+  await w.bank();
+  await w.shift("paid_at = now() - interval '6 minutes'");
+  const bad = await w.check();
+  assert.deepEqual([bad.status, bad.body.alert, bad.body.noReceipt], [503, 'failed', [w.code]]);
+  w.state.mail = 'ok';
+  assert.deepEqual([(await w.check()).body.repaired, w.mails.length], [1, 1]);
+});
+
+test('the database refuses the browser roles', async () => {
+  for (const role of ['anon', 'authenticated']) for (const sql of ['select public.digital_orders_due()', 'select * from public.je_digital_orders', 'select * from public.je_digital_events']) {
+    await assert.rejects(db.transaction(async (tx) => { await tx.exec(`set local role ${role}`); await tx.query(sql); }), /permission denied/);
+  }
+});
+
+test('logs and request addresses carry no email, name, key, code, pass or ticket', async () => {
   const w = world();
   await w.prepare(); await w.contact();
   assert.ok(!w.logs.join('\n').includes(w.code), 'the checkout step does not log the payment code');
   await w.bank(); await w.open();
   const token = tokenOf(w.mails[0]!);
-  for (const secret of [EMAIL, 'Synthetic', w.key, token, sha(token), 'token=synthetic']) {
+  const grant = await grantOf(w, { token });
+  const otp = otpOf(w);
+  const { url } = (await w.open({ action: 'ticket', grant, file: 0 })).body;
+  await w.file(url);
+  const ticket = url.split('=')[1];
+  for (const secret of [EMAIL, 'Synthetic', w.key, token, sha(token), grant, sha(grant), ticket, sha(ticket), otp]) {
     assert.deepEqual(w.logs.filter((line) => line.includes(secret)), []);
     assert.ok(!w.calls.join('\n').includes(secret), `address: ${secret}`);
   }
+  const held = JSON.stringify((await db.query('select * from je_digital_orders, je_digital_grants, je_digital_tickets')).rows);
+  for (const secret of [token, grant, ticket, `"${otp}"`]) assert.ok(!held.includes(secret), 'the database holds hashes only');
 });
 
-test('receipt: items, amount, Vietnam date, code, button, support; escaped name; no VAT claim', async () => {
-  const data = { code: 'PR1B-SAMPLE', product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-23T18:30:00Z'), name: `${NAME}\r\nBcc: x`, orderUrl: 'https://jurassicenglish.com/my-order#t=x', linkUntil: new Date('2027-06-22T00:00:00Z') };
+test('receipt and code email: what was bought, amount, Vietnam time, code, button and support; no name, no VAT claim', () => {
+  const data = { code: 'PR1B-SAMPLE', product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-23T18:30:00Z'), orderUrl: 'https://jurassicenglish.com/my-order#t=x', openUntil: new Date('2026-12-24T18:31:00Z') };
   for (const out of [receiptHtml(data), receiptText(data)]) {
-    for (const part of ['PR1B-SAMPLE', '49,000₫', '24 December 2026, 01:30 (Vietnam time)', 'The Wind, the Sun and the Yellow Coat', 'Story reader', 'Workbook', 'Teacher and parent guide', '/my-order#t=x', '22 June 2027', 'info@jurassicenglish.com', 'not a VAT invoice']) assert.ok(out.includes(part), part);
+    for (const part of ['PR1B-SAMPLE', '49,000₫', '24 December 2026', '25 December 2026, 01:31 (Vietnam time)', 'The Wind, the Sun and the Yellow Coat', '/my-order#t=x']) assert.ok(out.includes(part), part);
+    assert.match(out, /not a VAT invoice/i);
+    assert.ok(!/drive\.google|undefined|null|NaN/.test(out));
   }
-  assert.ok(!receiptHtml(data).includes('<b>Buyer'));
-  assert.ok(!/\nBcc/.test(receiptText(data)));
-  const saved = receiptHtml({ ...data, orderUrl: undefined });
-  assert.ok(!saved.includes('Download your files') && !saved.includes('/my-order'));
+  const saved = receiptHtml({ ...data, orderUrl: undefined, openUntil: undefined });
+  assert.ok(!saved.includes('/my-order'));
+  for (const out of [saved, receiptText(data)]) assert.ok(out.includes('info@jurassicenglish.com'), 'the email itself says "reply", and replies go to this address');
+  const mail = codeEmail('PR1B-SAMPLE', '012345', data.openUntil);
+  assert.ok(mail.html.includes('012 345') && mail.text.includes('012 345') && !mail.subject.includes('012'));
 });
 
 test('browser: the email link token leaves the address bar, and a reload keeps the order', () => {
@@ -258,8 +482,20 @@ test('browser: the email link token leaves the address bar, and a reload keeps t
   assert.equal(readOrder(sessionStorage, PRODUCT, 'PR04'), null);
 });
 
+test('browser: the pass is kept for its own order only', () => {
+  const map = new Map<string, string>();
+  const tab = { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => void map.set(k, v) };
+  saveGrant(tab, 'order-a', 'G');
+  assert.deepEqual([readGrant(tab, 'order-a'), readGrant(tab, 'order-b')], ['G', null]);
+});
+
 test('/my-order is noindex, outside the public list, and has no floating chat button', () => {
   assert.equal(resolveRouteMetadata('/my-order').robots, 'noindex, nofollow');
   assert.ok(!getExpectedPublicIndexableRoutes().includes('/my-order'));
   assert.equal(isZaloFloatHidden('/my-order', ''), true);
+});
+
+test('/internal/digital-orders is noindex and private', () => {
+  assert.equal(resolveRouteMetadata('/internal/digital-orders').robots, 'noindex, nofollow');
+  assert.ok(!getExpectedPublicIndexableRoutes().includes('/internal/digital-orders'));
 });

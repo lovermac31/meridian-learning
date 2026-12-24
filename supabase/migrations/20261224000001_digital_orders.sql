@@ -258,7 +258,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       (select o.code, o.product from public.je_digital_orders o where o.paid_at is null and o.created_at > now() - interval '48 hours' order by o.created_at desc limit 20) x),
     'no_receipt', (select coalesce(jsonb_agg(jsonb_build_object('code', o.code, 'has_email', o.buyer_email is not null)), '[]'::jsonb) from public.je_digital_orders o
       where o.paid_at < now() - interval '5 minutes' and o.receipt_state <> 'sent' and o.alerted_receipt is null
-        and (o.receipt_claimed is null or o.receipt_claimed < now() - interval '2 minutes')),
+        and (o.receipt_state = 'none' or o.receipt_claimed < now() - interval '2 minutes')),
     'not_downloaded', (select coalesce(jsonb_agg(jsonb_build_object('code', o.code)), '[]'::jsonb) from public.je_digital_orders o
       where o.receipt_sent_at < now() - interval '24 hours' and o.alerted_download is null
         and not exists (select 1 from public.je_digital_events e where e.code = o.code and e.kind = 'file' and e.outcome = 'completed')));
