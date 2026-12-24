@@ -86,7 +86,7 @@ function world(options: { on?: boolean } = {}) {
       return json({ id: 'mail' });
     }
     if (url.includes('/rest/v1/rpc/')) return state.db ? json(await store(url.split('/').pop()!, body)) : json({}, 503);
-    if (url.includes('/storage/v1/object/authenticated/je-digital-orders/')) return state.files === 'ok' ? new Response(masterPdf as BodyInit) : state.files === 'large' ? new Response(await largePdf() as BodyInit) : state.files === 'huge' ? new Response(new Uint8Array(5_000_000) as BodyInit) : json({}, 404);
+    if (/\/storage\/v1\/object\/authenticated\/je-(digital-orders|product-masters)\//.test(url)) return state.files === 'ok' ? new Response(masterPdf as BodyInit) : state.files === 'large' ? new Response(await largePdf() as BodyInit) : state.files === 'huge' ? new Response(new Uint8Array(5_000_000) as BodyInit) : json({}, 404);
     if (url.includes('/ai-speaking/api/pay/status')) return json({ status: state.app });
     if (url.includes('api.notion.com')) return url.endsWith('/query') ? json({ results: [] }) : json({ id: 'page', properties: {} }, state.notion ? 200 : 503);
     throw new Error(`Unexpected request ${url}`);

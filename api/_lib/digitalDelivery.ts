@@ -11,7 +11,7 @@ import { callStoryClubRpc, readPrivateFile } from './supabaseWriter.js';
 import { codeEmail, receiptHtml, receiptSubject, receiptText, SUPPORT_EMAIL } from './digitalReceipt.js';
 import { FILE_PRODUCTS } from './digitalProducts.js';
 
-export type DigitalFile = { label: string; path: string; downloadName: string };
+export type DigitalFile = { label: string; path: string; bucket?: string; downloadName: string };
 export type DigitalProduct = { id: string; prefix: string; amount: number; title: string; files: readonly DigitalFile[] };
 
 export const DIGITAL_BUCKET = 'je-digital-orders';
@@ -214,7 +214,7 @@ export async function openTicket(ticket: string): Promise<{ name: string; bytes:
     return logEvent(code, 'file', index, completed ? 'completed' : 'failed');
   };
   try {
-    const master = file && await readPrivateFile(DIGITAL_BUCKET, file.path);
+    const master = file && await readPrivateFile(file.bucket ?? DIGITAL_BUCKET, file.path);
     const bytes = master && await (await import('./stampPdf.js')).stampPdf(master, email, code);
     if (file && bytes && bytes.length <= MAX_FILE_BYTES) return { name: file.downloadName, bytes, done };
   } catch { /* an unreadable PDF: recorded as failed below */ }
