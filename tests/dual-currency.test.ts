@@ -40,7 +40,7 @@ test('no built page or text file shows a price in only one currency', { skip: !e
     const text = readFileSync(join(dist, file), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
     for (const m of text.matchAll(money)) {
       const around = text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40);
-      const other = /₫|越南盾|VND|VNĐ/.test(m[0]) ? /US\$|USD/ : /₫|越南盾|VND|VNĐ/;
+      const other = /₫|越南盾|VND|VNĐ/.test(m[0]) ? /US\$|USD|~\$/ : /₫|越南盾|VND|VNĐ/; // "~$" is the approved PayPal figure
       if (!other.test(around)) alone.push(`${file}: ${m[0]}`);
     }
   }

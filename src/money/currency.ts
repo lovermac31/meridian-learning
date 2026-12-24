@@ -53,7 +53,7 @@ const usdValue = (s: string) => Number(s.replace(/,(?=\d{3})/g, '').replace(',',
 const group = (n: number, sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 
 const DONG_NEAR = /₫|越南盾|VNĐ|VND|đồng/u;
-const USD_NEAR = /US\$|USD/u;
+const USD_NEAR = /US\$|USD|~\$/u; // "~$27" is an approved estimate already on the page: add nothing beside it
 const VIETNAMESE = /[ăđơưạảấầẩậắằẳặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/iu;
 
 export type Options = { vi?: boolean; productId?: string | null };

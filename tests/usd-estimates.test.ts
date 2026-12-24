@@ -28,11 +28,14 @@ test('USD estimates next to VND prices match the PayPal amount', () => {
   assert.ok(checked >= 12, `expected at least 12 estimates, found ${checked}`);
 });
 
-test('the stated reference rate is the checkout rate', async () => {
+test('a stated reference rate is the rate behind the figures it describes', async () => {
   const { VND_PER_USD } = await import('../src/lib/paypal.ts');
-  const shown = ['en-US', 'de-DE'].map((l) => `1 USD ≈ ${VND_PER_USD.toLocaleString(l)}₫`); // 25,897₫ on English pages, 25.897₫ in Vietnamese
-  for (const file of FILES) {
-    const text = readFileSync(resolve(ROOT, file), 'utf8');
-    for (const m of text.matchAll(/1 USD ≈ [\d.,]+₫/g)) assert.ok(shown.includes(m[0]), `${file}: ${m[0]}`);
+  const { RATE_VND_PER_USD } = await import('../src/money/currency.ts');
+  // The two young learners footnotes describe the "≈" conversions (the ~$ figures are checked above); overhaul.ts records the checkout rate.
+  for (const [file, rate] of [['young-learners-speaking/index.html', RATE_VND_PER_USD], ['src/yl/i18n.vi.json', RATE_VND_PER_USD], ['src/i18n/content/overhaul.ts', VND_PER_USD]] as const) {
+    const shown = ['en-US', 'de-DE'].map((l) => `1 USD ≈ ${rate.toLocaleString(l)}₫`); // comma on English pages, point in Vietnamese
+    const stated = readFileSync(resolve(ROOT, file), 'utf8').match(/1 USD ≈ [\d.,]+₫/g) ?? [];
+    assert.ok(stated.length > 0, `${file}: states no rate`);
+    for (const line of stated) assert.ok(shown.includes(line), `${file}: ${line}`);
   }
 });

@@ -154,3 +154,7 @@ test('reserve page while enrolment is closed: Raquel’s waiting-list words, the
     assert.doesNotMatch(html, /Saturdays|thứ Bảy|09:00/i);
   }
 });
+
+test('a price that already has an approved "~$" estimate gets no second dollar figure', () => {
+  for (const line of ['690.000₫ (~$27)', '5,600,000₫ total (~$217)', '575.000–800.000₫ (~$23–$31)']) assert.equal(addSecondCurrency(line), line);
+});
