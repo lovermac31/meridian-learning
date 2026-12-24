@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import handler from '../api/sample-pack';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // ADR-20261224-BUILD-LEADCAPTURE: "Get my payment code" stores a "(QR prepared)" lead with no contact details. The contact form
 // sent after paying carries the same order reference, so it must complete that lead and email the owner, not be dropped as a duplicate.

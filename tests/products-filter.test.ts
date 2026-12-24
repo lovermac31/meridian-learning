@@ -8,6 +8,9 @@ import { ProductsPage, productAnchor } from '../src/components/ProductsPage';
 import { IELTS_MOVED_SECTION, PAUSED_COPY, PRODUCTS, PRODUCT_SECTIONS, PRODUCT_SEGMENTS, PRODUCT_FORMER_IDS, WORKBOOKS_SEGMENT, WORKBOOK_AGES, productsPage } from '../src/i18n/content/products';
 import { FEATURED_PRODUCTS } from '../src/components/ProductsPage';
 import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Stitch layout (Jay's mock, 2 Nov 2026) with featured-first (Jay, "tighten"): a segment filter row over one wide card
 // per product. SSR renders all 45 cards (search engines and deep links see them) but only the six featured cards show;

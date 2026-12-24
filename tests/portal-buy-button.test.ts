@@ -11,6 +11,9 @@ import {
 import { ProductsPage } from '../src/components/ProductsPage';
 import { ProductPage } from '../src/components/ProductPage';
 import { PRODUCTS, type Product } from '../src/i18n/content/products';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 test('portal buy button feature flags default to false for every product', () => {
   for (const [productId, enabled] of Object.entries(PORTAL_BUY_FLAGS)) {

@@ -139,12 +139,12 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   let submittedPhone = '';
   await page.route('**/api/sample-pack', async route => {
     const body = route.request().postDataJSON();
-    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
+    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'BL-AB12CD' } });
     submittedPhone = body.phone;
-    return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
+    return route.fulfill({ json: { ok: true, memo: 'BL-AB12CD' } });
   });
   await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'story-club.png'), contentType: 'image/png' }));
-  await page.goto(paymentHref('mango-l2', 'vi'));
+  await page.goto(paymentHref('baseline', 'vi'));
   const reject = page.getByRole('button', { name: /reject analytics|từ chối phân tích/i });
   if (await reject.isVisible()) await reject.click();
   await page.locator('[data-get-payment-code]').click();
@@ -158,7 +158,7 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   await page.locator('[name="email"]').fill('parent@example.test');
   await page.locator('[name="consent"]').check();
   await page.locator('[data-reserve-form] [type="submit"]').click();
-  await expect(page.locator('[data-transfer-memo]')).toHaveText('PR1A-AB12CD');
+  await expect(page.locator('[data-transfer-memo]')).toHaveText('BL-AB12CD');
   expect(submittedPhone).toBe('+14155552671');
 });
 
@@ -246,10 +246,11 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) {
 }
 
 // Audit fix 6 (11 Nov 2026): loading a checkout creates no payment code and no CRM lead; only the click does.
-for (const id of ['mango-l2', 'story-workbooks-l1', 'baseline']) test(`${id}: no prepare_payment call before "Get my payment code" is pressed`, async ({ page }) => {
+// 24 Dec 2026: unproven file products are paused, so this uses products still on sale.
+for (const id of ['one-to-one', 'baseline']) test(`${id}: no prepare_payment call before "Get my payment code" is pressed`, async ({ page }) => {
   const calls: string[] = [];
   await page.route('**/api/sample-pack', route => { calls.push(route.request().postDataJSON().intent ?? 'form'); return route.fulfill({ json: { ok: true, memo: `${PAID_OFFERS.find(o => o.id === id)!.prefix}-AB12CD` } }); });
-  await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', `${id}.png`), contentType: 'image/png' }));
+  await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'baseline.png'), contentType: 'image/png' }));
   await page.goto(paymentHref(id, 'en'));
   await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
   await page.waitForTimeout(3_000);

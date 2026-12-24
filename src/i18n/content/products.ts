@@ -22,6 +22,7 @@
  * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic English's own storybooks are named;
  * the Teacher Packs are built on the original Jurassic English stories (13 Nov 2026).
  */
+import { PAUSED_PRODUCT_IDS } from '../../config/pausedProducts.js';
 import { shownPrice } from '../../lib/shownPrice.js';
 import type { Locale } from '../locales';
 import { SAMPLE_PAGE_COUNTS, SAMPLE_PAGE_REVISIONS } from './samplePages.js';
@@ -195,10 +196,11 @@ export const CT_LICENCE = {
   en: "Personal licence — one learner. This digital workbook is licensed for use by one individual learner. A parent or guardian may assist that learner and print copies for that learner's personal educational use. This licence does not permit sharing, redistribution, resale, or reproduction for multiple learners, families, classrooms, schools or organisations. Separate licences are required for additional learners or classroom use.",
   vi: 'Giấy phép sử dụng cá nhân — một học viên. Sách bài tập điện tử này được cấp phép sử dụng cho một học viên duy nhất. Cha mẹ hoặc người giám hộ có thể hỗ trợ và in bản phục vụ việc học cá nhân của học viên đó. Giấy phép không cho phép chia sẻ, phân phối lại, bán lại hoặc sao chép để sử dụng cho nhiều học viên, gia đình, lớp học, trường học hoặc tổ chức. Cần có giấy phép riêng cho học viên bổ sung hoặc việc sử dụng trong lớp học.',
 };
-/** Paused products (audit fix 4, 11 Nov 2026): shown instead of every buy button. */
+/** Paused products (audit fix 4, 11 Nov 2026): shown instead of every buy button. The Vietnamese is the second half of the line
+ *  published in Nov 2026; the reason is English only until a native reader approves Vietnamese wording (24 Dec 2026). */
 export const PAUSED_COPY: Record<Locale, { note: string; cta: string }> = {
-  en: { note: 'Being rewritten onto original Jurassic English stories: ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
-  vi: { note: 'Đang được viết lại trên các truyện gốc của Jurassic English: hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
+  en: { note: 'Not on sale at the moment. Ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
+  vi: { note: 'Hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
 };
 // utm_source=products comes last, as on every /products link (tests/products.test.ts).
 export const pausedWaitlistHref = (id: string) => `/go/zalo/${id}?utm_content=${id}-waitlist&utm_source=products`;
@@ -510,7 +512,7 @@ const STARTERS_PRODUCTS: Product[] = [
     },
   },
 ];
-export const PRODUCTS: Product[] = [
+const PRODUCT_LIST: Product[] = [
   {
     id: 'story-club',
     video: 'story-club',
@@ -1844,6 +1846,8 @@ export const PRODUCTS: Product[] = [
     },
   },
 ];
+// Off sale while delivery to a paying buyer is unproven: one list, shared with the server (src/config/pausedProducts.ts).
+export const PRODUCTS: Product[] = PRODUCT_LIST.map((product) => (PAUSED_PRODUCT_IDS.includes(product.id) ? { ...product, paused: true } : product));
 
 type PageCopy = {
   eyebrow: string;

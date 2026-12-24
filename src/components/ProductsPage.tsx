@@ -555,7 +555,8 @@ function AudienceHeroes({ locale, sections, sampleOpen, categoryNames, countLabe
               ) : (
                 <>
                   <p className="pa-intro mt-2 text-sm">{section.intro}</p>
-                  <p className="pa-price mt-2 text-sm"><a href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-audience-ielts-app="">{IELTS_APP_CARD[locale].title}</a></p>
+                  {/* The app link belongs to a hero with no product of its own, never to one whose lead is paused. */}
+                  {'lead' in hero ? null : <p className="pa-price mt-2 text-sm"><a href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-audience-ielts-app="">{IELTS_APP_CARD[locale].title}</a></p>}
                   <p className="pa-cta mt-auto pt-4"><a href={`#${section.id}`} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[#13294B] px-5 py-2 text-center text-sm font-bold no-underline" style={{ color: '#F3E8CF' }} data-audience-section={section.id}>{categoryNames[section.id]} · {section.cards.length} {countLabel}</a></p>
                 </>
               )}

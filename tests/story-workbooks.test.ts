@@ -6,6 +6,9 @@ import digitalPricing from '../src/content/digitalPricing.json';
 import { PRODUCTS } from '../src/i18n/content/products';
 import { MARKET_IDS, hasRegionalPrice, regionalUsd, regionalUsdRange } from '../src/lib/regionalPrice';
 import { productPaypalHref, productUsd } from '../src/lib/productsSource';
+import { sellEverything } from './helpers/everything-on-sale';
+
+sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Story Workbooks L1-L5 and regional US$ prices (Jay, 3 Nov 2026).
 const IDS = [1, 2, 3, 4, 5].map((n) => `story-workbooks-l${n}`);
