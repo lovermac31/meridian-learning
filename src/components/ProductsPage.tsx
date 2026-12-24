@@ -555,8 +555,7 @@ function AudienceHeroes({ locale, sections, sampleOpen, categoryNames, countLabe
               ) : (
                 <>
                   <p className="pa-intro mt-2 text-sm">{section.intro}</p>
-                  {/* The app link belongs to a hero with no product of its own, never to one whose lead is paused. */}
-                  {'lead' in hero ? null : <p className="pa-price mt-2 text-sm"><a href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-audience-ielts-app="">{IELTS_APP_CARD[locale].title}</a></p>}
+                  <p className="pa-price mt-2 text-sm"><a href={ieltsAppHref('products', locale)} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-audience-ielts-app="">{IELTS_APP_CARD[locale].title}</a></p>
                   <p className="pa-cta mt-auto pt-4"><a href={`#${section.id}`} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[#13294B] px-5 py-2 text-center text-sm font-bold no-underline" style={{ color: '#F3E8CF' }} data-audience-section={section.id}>{categoryNames[section.id]} · {section.cards.length} {countLabel}</a></p>
                 </>
               )}
@@ -691,7 +690,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
         </div>
       ) : <>
       {/* One payment line under the price (the delivery line's own wording); the PayPal link stays in the footer row. */}
-      {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{delivery}</p> : null}
+      {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{card.deliveryLine ?? delivery}</p> : null}
       <div className="product-row-actions story-cta">
         {!lessonFirst && !card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
         {/* 1-to-1: one lesson at 800.000₫ is the only button. The 8-lesson package stays reachable as a plain link (Jay, 23 Dec 2026). */}

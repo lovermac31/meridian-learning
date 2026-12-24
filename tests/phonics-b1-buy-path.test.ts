@@ -5,9 +5,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PRODUCTS, phonicsReaderHref } from '../src/i18n/content/products';
 import { ProductPage } from '../src/components/ProductPage';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Buy path (12 Dec 2026): Phonics Book 1's decision sits above the cover. Order-only; no new checkout.
 const product = PRODUCTS.find((p) => p.id === 'phonics-b1')!;

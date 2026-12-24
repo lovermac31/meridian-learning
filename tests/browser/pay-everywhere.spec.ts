@@ -1,7 +1,7 @@
 import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { PAID_OFFERS, paymentAmount, paymentHref, reserveCta } from '../../src/config/payment';
 import { AUTO_DELIVERED_PRODUCTS } from '../../src/lib/orderDownload';
@@ -135,19 +135,30 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) for
   });
 }
 
+// File products ask for the delivery email before the payment code is made (24 Dec 2026).
+const getPaymentCode = async (page: Page) => {
+  await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
+  const emailFirst = page.locator('[data-buyer-email-form]');
+  if (await emailFirst.count()) {
+    await emailFirst.locator('input[type="email"]').fill('parent@example.test');
+    await emailFirst.locator('input[type="checkbox"]').check();
+  }
+  await page.locator('[data-get-payment-code]').click();
+};
+
 test('reserve checkout accepts a selected non-Vietnam country and submits E.164', async ({ page }) => {
   let submittedPhone = '';
   await page.route('**/api/sample-pack', async route => {
     const body = route.request().postDataJSON();
-    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'BL-AB12CD' } });
+    if (body.intent === 'prepare_payment') return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
     submittedPhone = body.phone;
-    return route.fulfill({ json: { ok: true, memo: 'BL-AB12CD' } });
+    return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } });
   });
   await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'story-club.png'), contentType: 'image/png' }));
-  await page.goto(paymentHref('baseline', 'vi'));
+  await page.goto(paymentHref('mango-l2', 'vi'));
   const reject = page.getByRole('button', { name: /reject analytics|từ chối phân tích/i });
   if (await reject.isVisible()) await reject.click();
-  await page.locator('[data-get-payment-code]').click();
+  await getPaymentCode(page);
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
   await expect(page.locator('[data-reserve-form]')).toHaveCount(0);
   await page.locator('[data-open-contact-form]').click();
@@ -158,7 +169,7 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   await page.locator('[name="email"]').fill('parent@example.test');
   await page.locator('[name="consent"]').check();
   await page.locator('[data-reserve-form] [type="submit"]').click();
-  await expect(page.locator('[data-transfer-memo]')).toHaveText('BL-AB12CD');
+  await expect(page.locator('[data-transfer-memo]')).toHaveText('PR1A-AB12CD');
   expect(submittedPhone).toBe('+14155552671');
 });
 
@@ -246,17 +257,16 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) {
 }
 
 // Audit fix 6 (11 Nov 2026): loading a checkout creates no payment code and no CRM lead; only the click does.
-// 24 Dec 2026: unproven file products are paused, so this uses products still on sale.
-for (const id of ['one-to-one', 'baseline']) test(`${id}: no prepare_payment call before "Get my payment code" is pressed`, async ({ page }) => {
+for (const id of ['mango-l2', 'story-workbooks-l1', 'baseline']) test(`${id}: no prepare_payment call before "Get my payment code" is pressed`, async ({ page }) => {
   const calls: string[] = [];
   await page.route('**/api/sample-pack', route => { calls.push(route.request().postDataJSON().intent ?? 'form'); return route.fulfill({ json: { ok: true, memo: `${PAID_OFFERS.find(o => o.id === id)!.prefix}-AB12CD` } }); });
-  await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', 'baseline.png'), contentType: 'image/png' }));
+  await page.route('https://qr.sepay.vn/img?**', route => route.fulfill({ path: resolve(shots, 'qr-fixtures', `${id}.png`), contentType: 'image/png' }));
   await page.goto(paymentHref(id, 'en'));
   await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
   await page.waitForTimeout(3_000);
   expect(calls, 'no call on load (the old flow fired after 2 s)').toEqual([]);
   await expect(page.locator('[data-payment-qr]')).toHaveCount(0);
-  await page.locator('[data-get-payment-code]').click();
+  await getPaymentCode(page);
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
   expect(calls).toEqual(['prepare_payment']);
 });

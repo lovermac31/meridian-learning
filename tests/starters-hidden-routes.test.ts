@@ -6,9 +6,6 @@ import { PAGE_PRODUCTS, PRODUCT_PAGE_PATHS, getProductByPath, relatedProducts } 
 import { STARTERS_HELD_IDS, STARTERS_IDS, STARTERS_TEST3_AND_SET_PUBLIC, STARTERS_VI_PUBLIC, isStartersVietnameseHeld } from '../src/i18n/content/startersFlags';
 import { isPublicContentReleased } from '../src/i18n/content';
 import { getExpectedPublicIndexableRoutes, getPrerenderRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 /**
  * Starters (27 Nov 2026). What a visitor sees on production after this PR (Jay: "Make the Test 3 and set pages live"):

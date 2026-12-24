@@ -9,9 +9,6 @@ import { productPaypalHref, productUsd } from '../src/lib/productsSource';
 import { createProductJsonLd } from '../src/lib/structuredData';
 import { PRODUCTS_NEW_HIGHLIGHT } from '../src/i18n/content/overhaul';
 import { setServerLocation } from '../src/lib/ssrLocation';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Jurassic English Phonics on the site (Jay, 15 Nov 2026: "GO, your recommendations D1 to D9"; brief WW-20261115-02).
 const APPROVED: Record<string, { vnd: number; usd: number }> = { 'phonics-b1': { vnd: 79000, usd: 7.99 }, 'phonics-b2': { vnd: 129000, usd: 7.99 } };

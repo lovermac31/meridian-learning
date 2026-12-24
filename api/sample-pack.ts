@@ -8,7 +8,6 @@ import { applyCors, handlePreflight } from './_lib/corsSecurity.js';
 import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from '../src/config/storyClubOffer.js';
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
 import { BUSINESS_FORMATS } from '../src/config/businessEnglish.js';
-import { PAUSED_PRODUCT_IDS } from '../src/config/pausedProducts.js';
 import { isAutomatedRequest } from './_lib/automation.js';
 import { deliverReceipt, digitalDeliveryOn, digitalProduct, registerDigitalOrder, alertEmailChange, setDigitalOrderContact } from './_lib/digitalDelivery.js';
 
@@ -88,9 +87,10 @@ const PRODUCT_MAP: Record<string, { prefix: string; amount: number }> = {
   ...Object.fromEntries(BUSINESS_FORMATS.map((format) => [format.id, { prefix: format.prefix, amount: format.amountVnd }])),
 };
 
-// Paused for sale (audit fix 4, 11 Nov 2026): no new payment code or order, on this site or on jurassicielts.com, which asks this
-// endpoint for its codes. The page reads the same list, so the two cannot differ.
-export const PAUSED_PRODUCTS = new Set<string>(PAUSED_PRODUCT_IDS);
+// Paused for sale (audit fix 4, 11 Nov 2026): no new payment code or order. Mirrors `paused: true` in products.ts (a test checks).
+// Empty since 13 Nov 2026: the Level 2-5 Teacher Packs, Student Workbooks and the Teacher Bundle were rewritten onto original
+// Jurassic English stories and are on sale again (task WW-20261113-07). The mechanism stays for the next pause.
+export const PAUSED_PRODUCTS = new Set<string>();
 
 // Audit fix 6 (11 Nov 2026): payment codes are made only when a buyer presses "Get my payment code", and that click has
 // its own rate-limit key with a higher ceiling, because Vietnamese mobile carriers put many buyers behind one IP. The

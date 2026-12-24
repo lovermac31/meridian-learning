@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
@@ -47,6 +47,7 @@ const store = (fn: string, body: Record<string, unknown>) => db.transaction(asyn
 const events = async (code: string, kind: string) => (await db.query<{ outcome: string }>('select outcome from je_digital_events where code = $1 and kind = $2 order by id', [code, kind])).rows.map((r) => r.outcome);
 
 let masterPdf: Uint8Array;
+const largePdf = async () => { const d = await PDFDocument.create(); d.addPage(); await d.attach(randomBytes(6_000_000), 'x.bin'); return d.save(); };
 test.before(async () => { const d = await PDFDocument.create(); d.addPage([420, 595]); d.addPage([595, 420]); d.addPage(); masterPdf = await d.save(); });
 /** The text drawn on each page (pdf-lib writes it as hex). */
 async function pageTexts(bytes: Uint8Array): Promise<string[]> {
@@ -67,7 +68,7 @@ function world(options: { on?: boolean } = {}) {
   const ownerMails: Array<{ subject: string; text: string }> = []; // the payment alerts
   const logs: string[] = [];
   const calls: string[] = [];
-  const state = { mail: 'ok' as 'ok' | 'fail' | 'lost' | 'used' | 'busy', db: true, files: 'ok' as 'ok' | 'missing' | 'huge', drop: false, app: 'waiting', notion: true };
+  const state = { mail: 'ok' as 'ok' | 'fail' | 'lost' | 'used' | 'busy', db: true, files: 'ok' as 'ok' | 'missing' | 'huge' | 'large', drop: false, parts: 0, app: 'waiting', notion: true };
   const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
   const fakeFetch = (async (input: unknown, init?: RequestInit) => {
     const url = String(input);
@@ -85,7 +86,7 @@ function world(options: { on?: boolean } = {}) {
       return json({ id: 'mail' });
     }
     if (url.includes('/rest/v1/rpc/')) return state.db ? json(await store(url.split('/').pop()!, body)) : json({}, 503);
-    if (url.includes('/storage/v1/object/authenticated/je-digital-orders/')) return state.files === 'ok' ? new Response(masterPdf as BodyInit) : state.files === 'huge' ? new Response(new Uint8Array(5_000_000) as BodyInit) : json({}, 404);
+    if (/\/storage\/v1\/object\/authenticated\/je-(digital-orders|product-masters)\//.test(url)) return state.files === 'ok' ? new Response(masterPdf as BodyInit) : state.files === 'large' ? new Response(await largePdf() as BodyInit) : state.files === 'huge' ? new Response(new Uint8Array(5_000_000) as BodyInit) : json({}, 404);
     if (url.includes('/ai-speaking/api/pay/status')) return json({ status: state.app });
     if (url.includes('api.notion.com')) return url.endsWith('/query') ? json({ results: [] }) : json({ id: 'page', properties: {} }, state.notion ? 200 : 503);
     throw new Error(`Unexpected request ${url}`);
@@ -101,10 +102,12 @@ function world(options: { on?: boolean } = {}) {
     const set = (values: Record<string, string | undefined>) => { for (const [k, v] of Object.entries(values)) if (v === undefined) delete process.env[k]; else process.env[k] = v; };
     const real = { fetch: globalThis.fetch, info: console.info, warn: console.warn, error: console.error };
     const out = { status: 200, body: undefined as any, headers: {} as Record<string, string> };
+    const parts: Uint8Array[] = [];
     const res = Object.assign(new EventEmitter(), {
       writableFinished: false,
       setHeader(k: string, v: string) { out.headers[k.toLowerCase()] = v; return res; }, status(c: number) { out.status = c; return res; }, json(v: unknown) { out.body = v; return res; },
-      end(v: unknown) { out.body = v; setImmediate(() => { if (!state.drop) { res.writableFinished = true; res.emit('finish'); } res.emit('close'); }); return res; },
+      write(part: Uint8Array) { parts.push(part); state.parts = parts.length; return true; }, // a file arrives in parts
+      end(v?: unknown) { out.body = v ?? Buffer.concat(parts); setImmediate(() => { if (!state.drop) { res.writableFinished = true; res.emit('finish'); } res.emit('close'); }); return res; },
     });
     set(env);
     globalThis.fetch = fakeFetch;
@@ -516,6 +519,29 @@ test('one order opens only itself: a code or pass from another order does nothin
   assert.equal((await a.open({ action: 'files', grant })).body.order.code, a.code);
   for (const file of [3, -1, 0.5, '0', null]) assert.equal((await a.open({ action: 'ticket', grant, file })).status, 404);
   assert.equal((await a.open({ action: 'other' })).status, 404);
+});
+
+test('a file over the host limit of 4.5 MB arrives whole, in parts', async () => {
+  const w = await paidOrder();
+  const grant = await grantOf(w);
+  w.state.files = 'large';
+  const got = await w.file((await w.open({ action: 'ticket', grant, file: 0 })).body.url as string);
+  assert.equal(got.status, 200);
+  assert.ok(got.body.length > 4_500_000 && w.state.parts > 1);
+  assert.equal(Number(got.headers['content-length']), got.body.length);
+  assert.equal((await PDFDocument.load(got.body)).getPageCount(), 1);
+  assert.equal((await events(w.code, 'file')).at(-1), 'completed');
+});
+
+test('every product with a payment code is delivered as files or named here as sent another way', () => {
+  const byHand = ['baseline', 'centre-licence', 'ielts-mock-report', 'live-speaking-check', 'one-to-one', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', 'story-club', 'writing-baseline'];
+  const sold = [...readFileSync('api/sample-pack.ts', 'utf8').matchAll(/'([a-z0-9-]+)': \{ prefix: '[A-Z0-9]+', amount: \d+ \}/g)].map((m) => m[1]);
+  assert.deepEqual([...sold].sort(), [...DIGITAL_PRODUCTS.map((p) => p.id), ...byHand].sort());
+  assert.deepEqual([...AUTO_DELIVERED_PRODUCTS].sort(), DIGITAL_PRODUCTS.map((p) => p.id).sort());
+  for (const p of DIGITAL_PRODUCTS) {
+    assert.ok(p.files.length >= 1 && p.files.length <= 12, p.id);
+    for (const key of ['label', 'path', 'downloadName'] as const) assert.equal(new Set(p.files.map((f) => f[key])).size, p.files.length, `${p.id} ${key}`);
+  }
 });
 
 test('ticket: three uses, sixty a day, five minutes; a cut-off or missing file is recorded and never "completed"', async () => {

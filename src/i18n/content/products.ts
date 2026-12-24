@@ -22,7 +22,6 @@
  * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic English's own storybooks are named;
  * the Teacher Packs are built on the original Jurassic English stories (13 Nov 2026).
  */
-import { PAUSED_PRODUCT_IDS } from '../../config/pausedProducts.js';
 import { shownPrice } from '../../lib/shownPrice.js';
 import type { Locale } from '../locales';
 import { SAMPLE_PAGE_COUNTS, SAMPLE_PAGE_REVISIONS } from './samplePages.js';
@@ -196,11 +195,10 @@ export const CT_LICENCE = {
   en: "Personal licence — one learner. This digital workbook is licensed for use by one individual learner. A parent or guardian may assist that learner and print copies for that learner's personal educational use. This licence does not permit sharing, redistribution, resale, or reproduction for multiple learners, families, classrooms, schools or organisations. Separate licences are required for additional learners or classroom use.",
   vi: 'Giấy phép sử dụng cá nhân — một học viên. Sách bài tập điện tử này được cấp phép sử dụng cho một học viên duy nhất. Cha mẹ hoặc người giám hộ có thể hỗ trợ và in bản phục vụ việc học cá nhân của học viên đó. Giấy phép không cho phép chia sẻ, phân phối lại, bán lại hoặc sao chép để sử dụng cho nhiều học viên, gia đình, lớp học, trường học hoặc tổ chức. Cần có giấy phép riêng cho học viên bổ sung hoặc việc sử dụng trong lớp học.',
 };
-/** Paused products (audit fix 4, 11 Nov 2026): shown instead of every buy button. The Vietnamese is the second half of the line
- *  published in Nov 2026; the reason is English only until a native reader approves Vietnamese wording (24 Dec 2026). */
+/** Paused products (audit fix 4, 11 Nov 2026): shown instead of every buy button. */
 export const PAUSED_COPY: Record<Locale, { note: string; cta: string }> = {
-  en: { note: 'Not on sale at the moment. Ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
-  vi: { note: 'Hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
+  en: { note: 'Being rewritten onto original Jurassic English stories: ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
+  vi: { note: 'Đang được viết lại trên các truyện gốc của Jurassic English: hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
 };
 // utm_source=products comes last, as on every /products link (tests/products.test.ts).
 export const pausedWaitlistHref = (id: string) => `/go/zalo/${id}?utm_content=${id}-waitlist&utm_source=products`;
@@ -239,6 +237,11 @@ export const PHONICS_CREDIT = {
 export const phonicsReaderHref = (product: { id: string; reader?: string }, source = 'products') =>
   `${READER_URL}/book.html?utm_content=${product.id}&utm_source=${source}#${product.reader}`;
 
+/** Sold with an order on Zalo and sent by hand: Phonics and the centre licence (24 Dec 2026). */
+export const HAND_DELIVERY = {
+  en: 'Pay by VietQR after a written order summary; your files arrive by Google Drive within 24 hours.',
+  vi: 'Thanh toán qua VietQR sau khi nhận bản tóm tắt đơn hàng; tài liệu được gửi qua Google Drive trong vòng 24 giờ.',
+};
 // Jurassic English Phonics, Books 1 and 2 (Jay, 14 Nov 2026: "GO, these prices"; 15 Nov: D1 to D9). Books 3 to 5 and the
 // Complete Series join one PR each as their gates clear: a book with no PASS has no card at all. Series name as on the
 // covers, no ™; nothing about who holds the rights (record still open). Copy from PHONICS-LISTING-PACK-2026-11-14 ("what the buyer
@@ -257,6 +260,7 @@ const phonicsBook = (n: 1 | 2, title: { en: string; vi: string }, price: string,
   reader: `phonics-b${n}-sample`,
   clip: { src: `/audio/phonics/phonics-b${n}-clip.mp3`, seconds: clipSeconds },
   delivery: true,
+  deliveryLine: HAND_DELIVERY,
   paypal: true,
   credit: PHONICS_CREDIT,
   en: {
@@ -512,7 +516,7 @@ const STARTERS_PRODUCTS: Product[] = [
     },
   },
 ];
-const PRODUCT_LIST: Product[] = [
+export const PRODUCTS: Product[] = [
   {
     id: 'story-club',
     video: 'story-club',
@@ -1290,6 +1294,7 @@ const PRODUCT_LIST: Product[] = [
     image: 'centre-licence',
     sample: 'centre-licence',
     delivery: true,
+    deliveryLine: HAND_DELIVERY,
     en: {
       label: 'Founding price',
       title: 'Level 1 Centre Licence',
@@ -1846,8 +1851,6 @@ const PRODUCT_LIST: Product[] = [
     },
   },
 ];
-// Off sale while delivery to a paying buyer is unproven: one list, shared with the server (src/config/pausedProducts.ts).
-export const PRODUCTS: Product[] = PRODUCT_LIST.map((product) => (PAUSED_PRODUCT_IDS.includes(product.id) ? { ...product, paused: true } : product));
 
 type PageCopy = {
   eyebrow: string;
@@ -1879,7 +1882,7 @@ const PAGE: Record<Locale, PageCopy> = {
     title: 'Jurassic English products',
     lead: 'Small, personal English for children who need to think, explain and speak, not just memorise. Pick the problem you want solved.',
     back: 'Jurassic English home',
-    delivery: 'Pay by VietQR after a written order summary; your files arrive by Google Drive within 24 hours.',
+    delivery: 'Pay by VietQR and we email you a download link once your payment is confirmed. For orders on Zalo or by PayPal, your files arrive by Google Drive within 24 hours.',
     leadIns: { problem: 'The problem', inside: 'What’s inside', forWho: 'Who it’s for', books: 'The books' },
     sample: { heading: 'See a sample', note: 'See exactly what you get before you pay.', open: 'See the sample pages', cover: '{title} cover', page: '{title}, sample page {n}' },
     viewer: { title: 'Sample pages', prev: 'Previous page', next: 'Next page', close: 'Close', counter: 'Page {n} of {total}', end: 'That’s the sample. Ready to order?', viewOnly: 'Sample pages are for viewing only.', textVersion: 'Text version', hideText: 'Hide text version', pageText: 'Sample page text', textLoading: 'Loading the sample page text…', textError: 'The text version could not load. Close the sample and try again.' },

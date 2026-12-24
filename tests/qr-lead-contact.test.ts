@@ -2,9 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import handler from '../api/sample-pack';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
+import { digitalProduct } from '../api/_lib/digitalDelivery';
 
 // ADR-20261224-BUILD-LEADCAPTURE: "Get my payment code" stores a "(QR prepared)" lead with no contact details. The contact form
 // sent after paying carries the same order reference, so it must complete that lead and email the owner, not be dropped as a duplicate.
@@ -86,9 +84,9 @@ function world() {
 
 const text = (page: Page, name: string): string => (page.properties[name]?.[TYPES[name]] ?? []).map((run: any) => run.plain_text).join('');
 const KEY = '12345678-1234-4234-8234-123456789012';
-const PRODUCT = 'mango-l2';
+const PRODUCT = 'writing-baseline'; // a service: nothing to download, so the code needs no address
 const EMAILED = 'rr-l1-wind-sun-yellow-coat'; // files are sent by email, so the address comes before the code
-const prepare = (product = PRODUCT) => ({ ...(product === EMAILED ? { email: 'buyer@example.test', consent: true } : {}), intent: 'prepare_payment', product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString() });
+const prepare = (product = PRODUCT) => ({ ...(digitalProduct(product) ? { email: 'buyer@example.test', consent: true } : {}), intent: 'prepare_payment', product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString() });
 const contact = (product = PRODUCT, extra: Record<string, unknown> = {}) => ({
   product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString(), consent: true, teacher: false, locale: 'en', placement: 'home',
   name: 'Synthetic Buyer', phone: '0396085076', email: 'buyer@example.test', location: 'VN', childAge: '', group: '', source: 'fb', utm_source: 'fb', utm_campaign: 'launch', ...extra,
@@ -115,7 +113,7 @@ test('QR then contact form: the same lead gets the buyer details, the owner is e
   assert.equal(lead.properties.Source.select.name, 'Facebook');
   const notes = text(lead, 'UTM / Raw Source');
   assert.match(notes, new RegExp(`payment memo: ${code.response.memo}`));
-  assert.match(notes, /payment amount VND: 49000/);
+  assert.match(notes, /payment amount VND: 79000/);
   assert.match(notes, /utm_campaign: launch/);
   assert.equal(notes.match(/registration_id: /g)?.length, 1);
   assert.equal(w.emails.length, 1, 'owner emailed');

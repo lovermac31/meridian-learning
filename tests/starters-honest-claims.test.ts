@@ -10,9 +10,6 @@ import { STARTERS_IDS } from '../src/i18n/content/startersFlags';
 import { ProductPage } from '../src/components/ProductPage';
 import { productPaypalHref } from '../src/lib/productsSource';
 import { validateSampleText } from '../src/lib/sampleText';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 /**
  * The launch copy of the four Starters products (27 Nov 2026), rendered the way a visitor gets it. The product copy is the "approved for

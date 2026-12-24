@@ -760,9 +760,8 @@ export function productFaq(product: Product, locale: Locale): Array<{ question: 
   const q = FAQ_QUESTIONS[locale];
   return [
     ...(product.sample ? [{ question: q.sample, answer: `${page.sample.note} ${page.viewer.viewOnly}` }] : []),
-    // Off sale: nothing on the page may say how to pay or when files arrive.
-    ...(product.delivery && !product.paused ? [{ question: q.pay, answer: product.deliveryLine?.[locale] ?? page.delivery }] : []),
-    ...(product.paypal && !product.paused ? [{ question: q.abroad, answer: PAYPAL_CARD_COPY[locale].note }] : []),
+    ...(product.delivery ? [{ question: q.pay, answer: product.deliveryLine?.[locale] ?? page.delivery }] : []),
+    ...(product.paypal ? [{ question: q.abroad, answer: PAYPAL_CARD_COPY[locale].note }] : []),
     ...(product.category === 'phonics' ? [
       { question: PHONICS_FAQ[locale].audio, answer: PHONICS_FAQ[locale].audioAnswer(product.en.inside.match(/\((\d+) MP3s\)/)?.[1] ?? '') },
       { question: PHONICS_FAQ[locale].age, answer: PHONICS_FAQ[locale].ageAnswer },

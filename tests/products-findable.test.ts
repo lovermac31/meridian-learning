@@ -15,9 +15,6 @@ import { seriesLevels } from '../src/lib/seriesContent';
 import { syllabusData } from '../src/lib/syllabusContent';
 import { thinkingCycleStages } from '../src/lib/thinkingCycleContent';
 import * as levelBooksModule from '../docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src/lib/academy/levelBooks.ts';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // Making /products findable (master, 27 Oct 2026): fresh meta + Product/Offer JSON-LD, the Level 1 card on
 // #teacher-pack-l1 (old #teacher-pack kept), contextual card links from teacher, centre and level pages, and the

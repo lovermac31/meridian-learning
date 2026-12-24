@@ -75,7 +75,7 @@ export async function callSamplePack(body: Record<string, unknown>, at: string):
 }
 
 /** The prepare-payment request the checkout page sends when the buyer presses "Get my payment code". */
-export const prepareBody = (product: string, n: number) => ({ intent: 'prepare_payment', product, submissionKey: uuid4(n), startedAt: '', website: '' });
+export const prepareBody = (product: string, n: number) => ({ intent: 'prepare_payment', product, submissionKey: uuid4(n), startedAt: '', website: '', email: 'probe@example.invalid', consent: true });
 /** The contact-form request the checkout page sends after the buyer has paid. `at` is only used to set a believable startedAt. */
 export const formBody = (product: string, n: number, at: string) => ({
   name: 'Local Probe', phone: '0396085076', email: 'probe@example.invalid', location: 'VN', teacher: false, consent: true, locale: 'en',

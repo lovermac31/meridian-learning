@@ -10,12 +10,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { getLocalizedPathname, resolveLocalizedRoute } from '../src/i18n/routing';
 import { isPublicContentReleased } from '../src/i18n/content';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
-import { PRODUCTS_ZALO, productsContent } from '../src/i18n/content/products';
+import { PRODUCTS, PRODUCTS_ZALO, productsContent } from '../src/i18n/content/products';
 import { Footer } from '../src/components/Footer';
 import { setServerLocation } from '../src/lib/ssrLocation';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // /products (P-1, Jay 27 Oct 2026), built on the JE Page Infrastructure Standard: one hub, audience sections with
 // anchors, cards with one CTA each, EN/VI twins, utm_source=products on every outbound link (query before #).
@@ -145,7 +142,7 @@ test('digital products state payment and delivery; the Teacher Pack names no pub
   const { renderRoute } = await import('../src/entry-server');
   const { IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   for (const [route, line] of [
-    [EN, 'Pay by VietQR after a written order summary; your files arrive by Google Drive within 24 hours.'],
+    [EN, 'Pay by VietQR and we email you a download link once your payment is confirmed. For orders on Zalo or by PayPal, your files arrive by Google Drive within 24 hours.'],
     [VI, 'Thanh toán qua VietQR sau khi nhận bản tóm tắt đơn hàng; tài liệu được gửi qua Google Drive trong vòng 24 giờ.'],
   ]) {
     const main = mainOf(await renderRoute(route));
@@ -154,7 +151,10 @@ test('digital products state payment and delivery; the Teacher Pack names no pub
     assert.deepEqual(delivered.map((m) => m[1]), ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge', 'thinking-expeditions-l1', 'thinking-expeditions-l2', 'phonics-b1', 'phonics-b2', 'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', ...SHOWN.teachers.map(([id]) => id).filter((id) => !PAUSED.has(id)), ...SHOWN.centres.map(([id]) => id)], route);
     // IELTS migration P6: the IELTS cards (and their delivery lines) left /products.
     for (const [id] of SHOWN[IELTS_MOVED_SECTION]) assert.ok(!main.includes(`data-delivery="${id}"`), `${route} ${id}: no IELTS delivery line`);
-    for (const m of delivered) assert.equal(m[2], line, route);
+    // Sent by hand after an order on Zalo (24 Dec 2026): Phonics, Starters and the centre licence keep their own line.
+    const byHand = PRODUCTS.filter((p) => p.deliveryLine).map((p) => p.id);
+    assert.ok(['phonics-b1', 'phonics-b2', 'starters-practice-test-1', 'centre-licence'].every((id) => byHand.includes(id)));
+    for (const m of delivered) assert.equal(m[2], PRODUCTS.find((p) => p.id === m[1])?.deliveryLine?.[route === EN ? 'en' : 'vi'] ?? line, `${route} ${m[1]}`);
     const html = await renderRoute(route);
     for (const name of ['Wild Things', 'Giving Tree', 'Snowy Day', 'Sylvester', 'Stellaluna', 'Frog and Toad', 'Owl at Home', 'Rumphius', 'Sneetches', 'Frederick', 'Hungry Caterpillar']) {
       assert.ok(!html.includes(name), `${route}: "${name}"`);

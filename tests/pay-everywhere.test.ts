@@ -3,9 +3,6 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PAID_OFFERS, BANK_CONFIG, canonicalPaymentMemo, paymentQrUrl, paymentHref } from '../src/config/payment';
-import { PROVEN_DELIVERY_IDS } from '../src/config/pausedProducts';
-import { BUSINESS_FORMATS } from '../src/config/businessEnglish';
-import { digitalProduct } from '../api/_lib/digitalDelivery';
 import { PAUSED_PRODUCTS, createPaidMemo, coerceSampleInput, toSampleLead } from '../api/sample-pack';
 import { PRODUCTS } from '../src/i18n/content/products';
 import { sampleLeadNotes } from '../api/_lib/notionCrmWriter';
@@ -109,10 +106,7 @@ test('meeting CTAs use attributed Zalo links and never render payment instructio
 
 test('paused products: the server list matches products.ts, and no paused product takes a new order (audit fix 4)', () => {
   assert.deepEqual([...PAUSED_PRODUCTS].sort(), PRODUCTS.filter(p => p.paused).map(p => p.id).sort());
-  // Jay, 24 Dec 2026: no sale without proven delivery. A product that promises files is either proven or paused, and nothing else is.
-  assert.deepEqual([...PAUSED_PRODUCTS].sort(), PRODUCTS.filter(p => p.delivery && !PROVEN_DELIVERY_IDS.includes(p.id)).map(p => p.id).sort());
-  for (const id of PROVEN_DELIVERY_IDS) assert.ok(digitalProduct(id), `${id}: proven means the automatic delivery covers it`);
-  for (const id of ['story-club', 'baseline', 'one-to-one', 'writing-baseline', 'live-speaking-check', 'ielts-mock-report', ...BUSINESS_FORMATS.map(f => f.id)]) assert.equal(PAUSED_PRODUCTS.has(id), false, `${id}: a service stays on sale`);
+  assert.deepEqual([...PAUSED_PRODUCTS].sort(), [], 'nothing is paused since 13 Nov 2026');
 });
 
 test('Mango pilot: 49000₫ with order code MANGO-L2 and its own memo namespace (audit fix 1)', async () => {

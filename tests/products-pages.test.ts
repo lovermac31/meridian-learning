@@ -13,9 +13,6 @@ import { ProductPage } from '../src/components/ProductPage';
 import { ProductsPage } from '../src/components/ProductsPage';
 import { usdFromVnd } from '../src/lib/paypal';
 import { hasRegionalPrice, regionalUsd } from '../src/lib/regionalPrice';
-import { sellEverything } from './helpers/everything-on-sale';
-
-sellEverything(); // tests of products on sale; the live pause is in paused-products.test.ts
 
 // One indexable page per product (Jay, 27 Oct 2026): /products/<id> and /vi/products/<id> for every live card.
 const SITE = 'https://jurassicenglish.com';
