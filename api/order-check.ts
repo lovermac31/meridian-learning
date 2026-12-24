@@ -3,7 +3,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { checkDigitalOrders } from './_lib/digitalDelivery.js';
 
 // Finds paid orders that were not delivered or not downloaded, repairs what it can and emails the owner about the rest.
-// Callers: the daily cron (CRON_SECRET) and the five-minute watchdog, which has its own key (ORDER_CHECK_KEY).
+// Callers: the five-minute cron in vercel.json (CRON_SECRET) and an outside watchdog, if one is switched on (ORDER_CHECK_KEY).
 const digest = (value: string) => createHash('sha256').update(value).digest();
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

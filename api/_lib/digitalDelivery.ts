@@ -46,10 +46,13 @@ export async function registerDigitalOrder(code: string, productId: string, subm
   return !r.ok ? 'failed' : r.data?.bound === true ? 'bound' : 'refused';
 }
 
-/** Changes the contact on an order this browser made. It never creates or binds an order. */
-export async function setDigitalOrderContact(code: string, submissionId: string, email: string, name: string): Promise<boolean> {
-  const r = await callStoryClubRpc<{ saved?: unknown }>('set_digital_order_contact', { p_code: code, p_key_hash: sha256(submissionId), p_email: email, p_name: name });
-  return r.ok && r.data?.saved === true;
+/**
+ * Changes the contact on an order this browser made. It never creates or binds an order. `other_email`: the receipt has gone
+ * (or is going) to a different address, which stays. `unchanged`: nothing to save, such as the same address sent again.
+ */
+export async function setDigitalOrderContact(code: string, submissionId: string, email: string, name: string): Promise<'saved' | 'other_email' | 'unchanged' | 'failed'> {
+  const r = await callStoryClubRpc<{ saved?: unknown; other_email?: unknown }>('set_digital_order_contact', { p_code: code, p_key_hash: sha256(submissionId), p_email: email, p_name: name });
+  return !r.ok ? 'failed' : r.data?.saved === true ? 'saved' : r.data?.other_email === true ? 'other_email' : 'unchanged';
 }
 
 export async function recordDigitalPayment(code: string, productId: string, paidAt: Date): Promise<'paid' | 'already_paid' | 'mismatch' | 'failed'> {
@@ -105,8 +108,27 @@ async function sendMail(mail: { to: string; subject: string; html: string; text:
     });
     // Each try carries a new link, so after an answer was lost the provider refuses the second try as "same key, other content".
     // That refusal means the first email went out, and its link still works: every link of the order is kept.
+    // The key names the address too (mailKey), so it never stands for an email that went to another address.
     return r.ok || (idempotencyKey !== undefined && r.status === 409 && (await r.json().catch(() => null) as { name?: unknown } | null)?.name === 'invalid_idempotent_request');
   } catch { return false; }
+}
+
+const ownerEmail = () => process.env.ORDER_NOTIFY_EMAIL?.trim() || process.env.GET_STARTED_NOTIFY_EMAIL?.trim();
+/** Same order and address, same key: a repeat within a day is not sent again. The key carries a hash, never the address. */
+const mailKey = (kind: string, code: string, email: string) => `${kind}/${code}/${sha256(`${code}:${email.toLowerCase()}`).slice(0, 16)}`;
+
+/** Tells the owner that a buyer sent another email after the receipt. It is not changed automatically: a person checks who paid. */
+export async function alertEmailChange(code: string, email: string): Promise<boolean> {
+  const to = ownerEmail();
+  const text = [
+    `Order ${code}: the buyer sent another email after the receipt had gone.`, `Email they entered now: ${email}`, '',
+    'Nothing was sent to that email, and the order still has the first one.',
+    'If the first one was a mistake, check with the buyer who paid, then send the files by hand.', '', `Full record: ${SITE}/internal/digital-orders`,
+  ].join('\n');
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const sent = Boolean(to) && await sendMail({ to: to!, subject: `Action needed: ${code}, the buyer entered another email after the receipt`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${escaped}</pre>` }, mailKey('je-email-change', code, email));
+  console.info('[digital-order] email_change_alert', { code, outcome: sent ? 'sent' : 'failed' });
+  return sent;
 }
 
 export type ReceiptResult = 'sent' | 'already_sent' | 'sending' | 'no_email' | 'unpaid' | 'failed';
@@ -124,7 +146,7 @@ export async function deliverReceipt(code: string): Promise<ReceiptResult> {
   let sent = false;
   if (typeof email === 'string' && product && typeof amount === 'number' && typeof paidAt === 'string' && typeof until === 'string') {
     const data = { code, product, amount, paidAt: new Date(paidAt), orderUrl: `${SITE}/my-order#t=${token}`, openUntil: new Date(until) };
-    sent = await sendMail({ to: email, subject: receiptSubject(code), html: receiptHtml(data), text: receiptText(data) }, `je-receipt/${code}`);
+    sent = await sendMail({ to: email, subject: receiptSubject(code), html: receiptHtml(data), text: receiptText(data) }, mailKey('je-receipt', code, email));
   }
   const finished = await callStoryClubRpc('finish_digital_receipt', { p_code: code, p_sent: sent });
   console.info('[digital-order] receipt', { code, outcome: sent ? 'sent' : 'failed', recorded: finished.ok });
@@ -199,7 +221,7 @@ export async function openTicket(ticket: string): Promise<{ name: string; bytes:
 
 /**
  * Finds paid orders that were not delivered. First repairs what it can (a payment notice that never came, a receipt that was
- * not sent), then emails the owner once about the rest. Called by the daily cron and by the watchdog.
+ * not sent), then emails the owner once about the rest. Called every five minutes (vercel.json).
  */
 export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: number; unchecked: boolean; noReceipt: string[]; notDownloaded: string[]; alert: 'none' | 'sent' | 'failed' }> {
   const failed = { ok: false, repaired: 0, unchecked: true, noReceipt: [], notDownloaded: [], alert: 'none' as const };
@@ -227,7 +249,7 @@ export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: num
   const notDownloaded = left.data.not_downloaded.map((o) => o.code);
   const result = { ok: true, repaired: repaired.filter(Boolean).length, unchecked, noReceipt, notDownloaded };
   if (!noReceipt.length && !notDownloaded.length) return { ...result, alert: 'none' };
-  const to = process.env.ORDER_NOTIFY_EMAIL?.trim() || process.env.GET_STARTED_NOTIFY_EMAIL?.trim();
+  const to = ownerEmail();
   const text = [
     ...(noReceipt.length ? ['PAID, RECEIPT NOT SENT', ...noReceipt.map((c) => `- ${c}`), 'Find the order in the reservations list and contact the buyer.', ''] : []),
     ...(notDownloaded.length ? ['PAID, NOT DOWNLOADED 24 HOURS AFTER THE RECEIPT', ...notDownloaded.map((c) => `- ${c}`), 'Ask the buyer if they need help. They can ask for new access themselves on the order page.', ''] : []),

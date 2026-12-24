@@ -9,7 +9,7 @@ import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from 
 import { HOLIDAY_SETS, holidaySetClosedAt } from '../src/config/holidaySets.js';
 import { BUSINESS_FORMATS } from '../src/config/businessEnglish.js';
 import { isAutomatedRequest } from './_lib/automation.js';
-import { deliverReceipt, digitalDeliveryOn, digitalProduct, registerDigitalOrder, setDigitalOrderContact } from './_lib/digitalDelivery.js';
+import { deliverReceipt, digitalDeliveryOn, digitalProduct, registerDigitalOrder, alertEmailChange, setDigitalOrderContact } from './_lib/digitalDelivery.js';
 
 // Reserved memo prefixes of the Starters Practice Tests (27 Nov 2026): manual order path only (Zalo, then VietQR sent by Jay, or PayPal),
 // so these are deliberately excluded from PRODUCT_MAP and paidOffer: the site mints no payment code and no QR for them.
@@ -481,15 +481,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   // Side by side with Notion, so neither waits for the other. When the payment is already in, the receipt goes out now.
   const orderPromise = (async () => {
-    if (!lead.product || !lead.email || !lead.paymentMemo || !digitalDeliveryOn(lead.product)) return false;
-    if (!await setDigitalOrderContact(lead.paymentMemo, lead.submissionId, lead.email, lead.name || '')) return false;
-    await deliverReceipt(lead.paymentMemo);
-    return true;
+    if (!lead.product || !lead.email || !lead.paymentMemo || !digitalDeliveryOn(lead.product)) return 'off';
+    const saved = await setDigitalOrderContact(lead.paymentMemo, lead.submissionId, lead.email, lead.name || '');
+    if (saved === 'saved') await deliverReceipt(lead.paymentMemo);
+    if (saved === 'other_email') return await alertEmailChange(lead.paymentMemo, lead.email) ? 'other_email_told' : 'other_email';
+    return saved;
   })();
   const notionPromise = safeNotion(lead);
   const emailPromise = notionPromise.then((result) =>
     result.ok && result.reason === 'duplicate_skipped' ? 'skipped' : sendEmail(lead));
-  const [notion, email, orderSaved] = await Promise.all([notionPromise, emailPromise, orderPromise]);
+  const [notion, email, order] = await Promise.all([notionPromise, emailPromise, orderPromise]);
   console.info('[sample-pack] submission', {
     submissionId: logId(lead.submissionId),
     contactKind: lead.zalo ? 'zalo' : 'email',
@@ -498,7 +499,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     notionOk: notion.ok,
     notionReason: notion.reason,
     email,
+    order,
   });
-  if (notion.ok || orderSaved || ((!lead.product || lead.product === 'story-club') && email === 'sent')) return res.status(200).json({ ok: true, submissionId: lead.submissionId, ...(storyClubMemo ? { memo: storyClubMemo } : {}) });
+  // The order store did not answer: the email may not be the one on the order, so the buyer is asked to try again.
+  if (order === 'failed') return res.status(502).json({ ok: false, error: 'not_stored' });
+  if (notion.ok || order === 'saved' || order === 'other_email_told' || ((!lead.product || lead.product === 'story-club') && email === 'sent')) return res.status(200).json({ ok: true, submissionId: lead.submissionId, ...(storyClubMemo ? { memo: storyClubMemo } : {}), ...(order.startsWith('other_email') ? { emailUnchanged: true } : {}) });
   return res.status(502).json({ ok: false, error: 'not_stored' });
 }

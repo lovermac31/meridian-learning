@@ -22,7 +22,7 @@ const LOG = [{ code: CODE, product: PRODUCT, amount: 49_000, paid_at: at(37), ha
   { at: at(39), kind: 'code_email', file: null, outcome: 'sent' }, { at: at(39), kind: 'code_request', file: null, outcome: 'accepted' }, { at: at(38), kind: 'receipt', file: null, outcome: 'sent' }] }];
 const SIZES = [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phone', width: 390, height: 844 }, { name: 'small-phone', width: 320, height: 640 }];
 
-type State = { pay: 'waiting' | 'received'; order: 'off' | 'waiting' | 'ready' | 'not_found'; email: 'needed' | 'sent'; ended?: boolean; closed?: boolean; limited?: boolean; codeTaken?: boolean };
+type State = { pay: 'waiting' | 'received'; order: 'off' | 'waiting' | 'ready' | 'not_found'; email: 'needed' | 'sent'; ended?: boolean; closed?: boolean; limited?: boolean; codeTaken?: boolean; emailUnchanged?: boolean };
 async function setup(page: Page, state: State) {
   const seen = { order: [] as any[], steps: [] as any[], contact: [] as any[], urls: [] as string[], prepares: [] as any[], prepared: 0 };
   page.on('request', r => seen.urls.push(r.url()));
@@ -39,7 +39,7 @@ async function setup(page: Page, state: State) {
       const body = route.request().postDataJSON();
       if (body.intent === 'prepare_payment') { seen.prepared++; seen.prepares.push(body); if (state.codeTaken && seen.prepared === 1) return route.fulfill({ status: 409, json: { ok: false, error: 'code_taken' } }); return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE, amount: 49_000 } }); }
       seen.contact.push(body); state.email = 'sent';
-      return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE } });
+      return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE, ...(state.emailUnchanged ? { emailUnchanged: true } : {}) } });
     }
     if (url.pathname === '/api/order-download') {
       const body = route.request().postDataJSON();
@@ -143,6 +143,32 @@ test('checkout: a code that is already taken gives a clear retry with a new orde
   await page.locator('[data-buyer-email-form] [data-get-payment-code]').click();
   await expect(page.locator('[data-payment-instructions]')).toContainText(CODE);
   expect(seen.prepares[1].submissionKey).not.toBe(seen.prepares[0].submissionKey);
+});
+
+for (const emailUnchanged of [true, false]) test(`checkout: details sent, ${emailUnchanged ? 'and another email after the receipt is said not to have changed the order' : 'and the buyer is thanked'}`, async ({ page }) => {
+  await page.setViewportSize(SIZES[2]!);
+  await setup(page, { pay: 'waiting', order: 'waiting', email: 'needed', emailUnchanged });
+  await page.goto(`/products/${PRODUCT}?checkout=1`);
+  await getCode(page);
+  await page.getByRole('button', { name: /paid/i }).first().click();
+  const form = page.locator('[data-reserve-form]');
+  await form.locator('#reserve-name').fill('Test Buyer');
+  await form.locator('#reserve-email').fill('second@example.invalid');
+  await form.locator('#reserve-location').selectOption('VN');
+  await form.locator('#reserve-phone').fill('396085076');
+  await form.locator('input[name="consent"]').check();
+  await form.locator('button[type="submit"]').click();
+  const notice = page.locator('[data-email-unchanged]');
+  const thanks = page.getByText('Thank you. Your request has been received.');
+  await expect(emailUnchanged ? notice : thanks).toBeVisible();
+  await expect(emailUnchanged ? thanks : notice).toHaveCount(0);
+  if (emailUnchanged) {
+    await expect(notice).toContainText(CODE);
+    await expect(notice).not.toContainText('@example');
+    await notice.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${SHOTS}/email-unchanged.png` });
+  }
+  await noSideScroll(page);
 });
 
 test('checkout: when delivery is off, the page keeps today\'s next step', async ({ page }) => {
