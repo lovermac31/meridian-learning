@@ -64,13 +64,14 @@ const COPY = {
 
 test.beforeAll(async () => { await mkdir(SCREENS, { recursive: true }); });
 
+// centre-licence: a file product still sent by hand. Products emailed automatically show the download panel (digital-delivery.spec.ts).
 for (const locale of ['en', 'vi'] as const) for (const width of [390, 1440]) {
   test(`/products checkout ${locale} ${width}: waiting, then received replaces the QR`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    const memo = 'PR03-AB12CD';
+    const memo = 'PR0N-AB12CD';
     let paid = false;
-    const seen = await setup(page, { memo, product: 'printable-pack', ais: () => paid ? 'received' : 'waiting' });
-    await open(page, `${locale === 'vi' ? '/vi' : ''}/products/printable-pack?checkout=1`);
+    const seen = await setup(page, { memo, product: 'centre-licence', ais: () => paid ? 'received' : 'waiting' });
+    await open(page, `${locale === 'vi' ? '/vi' : ''}/products/centre-licence?checkout=1`);
     const status = page.locator('[data-pay-status]');
     await expect(page.locator('[data-payment-qr]')).toBeVisible();
     await expect(status).toHaveText(COPY[locale].waiting);
@@ -100,10 +101,10 @@ for (const locale of ['en', 'vi'] as const) for (const width of [390, 1440]) {
 }
 
 test('/products checkout: a contact already sent turns the next step into email delivery', async ({ page }) => {
-  const memo = 'PR03-AB12CD';
+  const memo = 'PR0N-AB12CD';
   let paid = false;
-  await setup(page, { memo, product: 'printable-pack', ais: () => paid ? 'received' : 'waiting' });
-  await open(page, '/products/printable-pack?checkout=1');
+  await setup(page, { memo, product: 'centre-licence', ais: () => paid ? 'received' : 'waiting' });
+  await open(page, '/products/centre-licence?checkout=1');
   await expect(page.locator('[data-pay-status]')).toHaveText(COPY.en.waiting);
   await page.locator('[data-open-contact-form]').click();
   const form = page.locator('[data-reserve-form]');
@@ -118,11 +119,11 @@ test('/products checkout: a contact already sent turns the next step into email 
   await expect(page.locator('[data-pay-status]')).not.toContainText('parent@example.test'); // never echo payer data
 });
 
-for (const [word, text] of [['underpaid', 'We received less than the price. Message us on Zalo with your code PR03-AB12CD and we’ll sort it out.'], ['overpaid', 'We received more than the price. Message us on Zalo with your code PR03-AB12CD for a refund of the difference.']] as const) {
+for (const [word, text] of [['underpaid', 'We received less than the price. Message us on Zalo with your code PR0N-AB12CD and we’ll sort it out.'], ['overpaid', 'We received more than the price. Message us on Zalo with your code PR0N-AB12CD for a refund of the difference.']] as const) {
   test(`/products checkout: ${word} shows the Zalo step with the code`, async ({ page }) => {
     let n = 0;
-    await setup(page, { memo: 'PR03-AB12CD', product: 'printable-pack', ais: () => (++n > 1 ? word : 'waiting') });
-    await open(page, '/products/printable-pack?checkout=1');
+    await setup(page, { memo: 'PR0N-AB12CD', product: 'centre-licence', ais: () => (++n > 1 ? word : 'waiting') });
+    await open(page, '/products/centre-licence?checkout=1');
     await expect(page.locator('[data-pay-status]')).toHaveText(text);
     await expect(page.locator('[data-payment-qr]')).toHaveCount(0);
     await expect(politeRegions(page)).toHaveCount(1);

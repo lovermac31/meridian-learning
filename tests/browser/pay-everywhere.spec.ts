@@ -1,7 +1,7 @@
 import { STORY_CLUB_ENROLMENT_OPEN } from '../../src/config/storyClubOffer';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { PAID_OFFERS, paymentAmount, paymentHref, reserveCta } from '../../src/config/payment';
 import { AUTO_DELIVERED_PRODUCTS } from '../../src/lib/orderDownload';
@@ -135,6 +135,17 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) for
   });
 }
 
+// File products ask for the delivery email before the payment code is made (24 Dec 2026).
+const getPaymentCode = async (page: Page) => {
+  await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
+  const emailFirst = page.locator('[data-buyer-email-form]');
+  if (await emailFirst.count()) {
+    await emailFirst.locator('input[type="email"]').fill('parent@example.test');
+    await emailFirst.locator('input[type="checkbox"]').check();
+  }
+  await page.locator('[data-get-payment-code]').click();
+};
+
 test('reserve checkout accepts a selected non-Vietnam country and submits E.164', async ({ page }) => {
   let submittedPhone = '';
   await page.route('**/api/sample-pack', async route => {
@@ -147,7 +158,7 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   await page.goto(paymentHref('mango-l2', 'vi'));
   const reject = page.getByRole('button', { name: /reject analytics|từ chối phân tích/i });
   if (await reject.isVisible()) await reject.click();
-  await page.locator('[data-get-payment-code]').click();
+  await getPaymentCode(page);
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
   await expect(page.locator('[data-reserve-form]')).toHaveCount(0);
   await page.locator('[data-open-contact-form]').click();
@@ -255,7 +266,7 @@ for (const id of ['mango-l2', 'story-workbooks-l1', 'baseline']) test(`${id}: no
   await page.waitForTimeout(3_000);
   expect(calls, 'no call on load (the old flow fired after 2 s)').toEqual([]);
   await expect(page.locator('[data-payment-qr]')).toHaveCount(0);
-  await page.locator('[data-get-payment-code]').click();
+  await getPaymentCode(page);
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
   expect(calls).toEqual(['prepare_payment']);
 });
