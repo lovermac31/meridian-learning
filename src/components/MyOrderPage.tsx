@@ -39,7 +39,7 @@ export function MyOrderPage() {
   return (
     <main id="main-content" tabIndex={-1} lang="en" className="min-h-screen bg-sb-cream px-4 py-10 text-sb-ink" data-my-order>
       <div className="mx-auto max-w-3xl rounded-2xl border border-sb-border bg-white p-5 sm:p-10">
-        <a href="/" aria-label="Jurassic English home" className="inline-block rounded-xl bg-sb-forest p-3"><img src="/jurassic-english-logo-200.png" alt="Jurassic English" width={88} className="h-auto w-22" /></a>
+        <a href="/" aria-label="Jurassic English home" className="inline-block rounded-xl bg-sb-forest p-3"><img src="/jurassic-english-logo-200.png" alt="Jurassic English" width={88} height={78} className="h-auto w-22" /></a>
         <h1 className="mt-6 text-3xl font-bold text-sb-forest">Your order</h1>
         {token === undefined ? null : token ? <>
           <OrderDownload proof={{ token }} />
