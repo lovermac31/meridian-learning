@@ -83,8 +83,9 @@ function world() {
 
 const text = (page: Page, name: string): string => (page.properties[name]?.[TYPES[name]] ?? []).map((run: any) => run.plain_text).join('');
 const KEY = '12345678-1234-4234-8234-123456789012';
-const PRODUCT = 'rr-l1-wind-sun-yellow-coat';
-const prepare = (product = PRODUCT) => ({ intent: 'prepare_payment', product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString() });
+const PRODUCT = 'mango-l2';
+const EMAILED = 'rr-l1-wind-sun-yellow-coat'; // files are sent by email, so the address comes before the code
+const prepare = (product = PRODUCT) => ({ ...(product === EMAILED ? { email: 'buyer@example.test', consent: true } : {}), intent: 'prepare_payment', product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString() });
 const contact = (product = PRODUCT, extra: Record<string, unknown> = {}) => ({
   product, submissionKey: KEY, website: '', startedAt: new Date(Date.now() - 20_000).toISOString(), consent: true, teacher: false, locale: 'en', placement: 'home',
   name: 'Synthetic Buyer', phone: '0396085076', email: 'buyer@example.test', location: 'VN', childAge: '', group: '', source: 'fb', utm_source: 'fb', utm_campaign: 'launch', ...extra,
@@ -117,6 +118,18 @@ test('QR then contact form: the same lead gets the buyer details, the owner is e
   assert.equal(w.emails.length, 1, 'owner emailed');
   assert.deepEqual(w.emails[0].to, ['owner@example.invalid']);
   assert.match(w.emails[0].text, /buyer@example\.test/);
+  assert.doesNotMatch(w.logs.join('\n'), /buyer@example|396085076|Synthetic Buyer/);
+});
+
+test('files sent by email: the address is on the lead before the code, and the contact form completes the same lead', async () => {
+  const w = world();
+  assert.equal((await w.send(prepare(EMAILED), '203.0.113.9')).statusCode, 200);
+  assert.equal(w.pages[0].properties.Email.email, 'buyer@example.test');
+  assert.equal(w.emails.length, 0, 'nobody has paid yet');
+  assert.equal((await w.send(contact(EMAILED), '203.0.113.9')).statusCode, 200);
+  assert.deepEqual([w.pages.length, w.emails.length], [1, 1]);
+  assert.equal(text(w.pages[0], 'Lead Name'), 'Synthetic Buyer');
+  assert.equal(w.pages[0].properties['Contact (Zalo / Phone)'].phone_number, '+84396085076');
   assert.doesNotMatch(w.logs.join('\n'), /buyer@example|396085076|Synthetic Buyer/);
 });
 

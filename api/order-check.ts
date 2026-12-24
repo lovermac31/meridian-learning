@@ -14,7 +14,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!allowed.some((k) => timingSafeEqual(given, digest(`Bearer ${k}`)))) return res.status(401).json({ error: 'unauthorized' });
   if (process.env.JE_DIGITAL_DELIVERY?.trim() !== '1') return res.status(200).json({ ok: true, off: true });
   const result = await checkDigitalOrders();
-  // Not ok when the store is down or the alert could not be sent, so the watchdog raises it itself.
-  const ok = result.ok && result.alert !== 'failed';
+  // Not ok when the store is down, some unpaid orders were not checked, or the alert could not be sent, so the watchdog raises it itself.
+  const ok = result.ok && result.alert !== 'failed' && !result.unchecked;
   return res.status(ok ? 200 : 503).json({ ...result, ok });
 }

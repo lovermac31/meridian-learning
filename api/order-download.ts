@@ -5,7 +5,7 @@ import { checkRateLimit, logRateLimited } from './_lib/requestSecurity.js';
 import { receiptHtml } from './_lib/digitalReceipt.js';
 import {
   checkAccessCode, confirmedByPaymentApp, deliverReceipt, digitalDeliveryOn, digitalProductForCode, fileTicket, findDigitalOrder, openGrant,
-  recordDigitalPayment, registerDigitalOrder, sendAccessCode, type OrderProof,
+  recordDigitalPayment, sendAccessCode, type OrderProof,
 } from './_lib/digitalDelivery.js';
 
 // The buyer's order page. POST only, so no proof ever sits in a URL or an access log. Proofs:
@@ -105,12 +105,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   if ('email' in proof) return notFound();
 
+  // An order is tied to a browser only when its payment code is made. A code nobody registered is never bound here,
+  // because knowing a code does not prove who paid.
   let order = await findDigitalOrder(proof);
-  if (order === null && 'code' in proof) {
-    // The order step could not save the row, or the bank notice made it first: bind it to this browser now.
-    if (!await registerDigitalOrder(proof.code, digitalProductForCode(proof.code)!.id, proof.submissionId)) return notFound();
-    order = await findDigitalOrder(proof);
-  }
   if (order === undefined) return unavailable();
   if (order === null) return notFound();
   if (!digitalDeliveryOn(order.product.id)) return unavailable();

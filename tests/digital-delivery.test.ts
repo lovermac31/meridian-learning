@@ -60,6 +60,7 @@ async function pageTexts(bytes: Uint8Array): Promise<string[]> {
 let ip = 0;
 function world(options: { on?: boolean } = {}) {
   const mails: Array<{ to: string[]; subject: string; html: string; text: string; key: string | null }> = [];
+  const ownerMails: Array<{ subject: string; text: string }> = []; // the payment alerts
   const logs: string[] = [];
   const calls: string[] = [];
   const state = { mail: 'ok' as 'ok' | 'fail' | 'lost' | 'used' | 'busy', db: true, files: 'ok' as 'ok' | 'missing' | 'huge', drop: false, app: 'waiting', notion: true };
@@ -76,6 +77,7 @@ function world(options: { on?: boolean } = {}) {
         mails.push({ ...body, key: new Headers(init?.headers).get('idempotency-key') });
         if (state.mail === 'lost') throw new Error('synthetic timeout');
       }
+      if (body.subject.startsWith('[Payments]')) ownerMails.push(body);
       return json({ id: 'mail' });
     }
     if (url.includes('/rest/v1/rpc/')) return state.db ? json(await store(url.split('/').pop()!, body)) : json({}, 503);
@@ -111,8 +113,8 @@ function world(options: { on?: boolean } = {}) {
   const code = createPaidMemo(PRODUCT, `JE-PR1B-${key}`);
   const startedAt = () => new Date(Date.now() - 60_000).toISOString();
   return {
-    state, mails, logs, calls, key, code,
-    prepare: () => call(samplePack, { intent: 'prepare_payment', product: PRODUCT, submissionKey: key, startedAt: startedAt(), website: '' }),
+    state, mails, ownerMails, logs, calls, key, code,
+    prepare: (extra: Record<string, unknown> = {}) => call(samplePack, { intent: 'prepare_payment', product: PRODUCT, submissionKey: key, startedAt: startedAt(), website: '', email: EMAIL, consent: true, ...extra }),
     contact: () => call(samplePack, { name: NAME, phone: '+84912345678', email: EMAIL, location: 'VN', childAge: '', group: '', teacher: false, consent: true, locale: 'en', placement: 'home', source: 'reserve', submissionKey: key, product: PRODUCT, website: '', startedAt: startedAt() }),
     bank: (amount = 49_000, id: number = 5_000 + ++ip) => call(sepayWebhook, { id, transferType: 'in', content: `Payment ${code}`, transferAmount: amount, transactionDate: '2026-12-24 07:37:00' }, { authorization: 'Apikey synthetic-sepay-webhook-key-32chars' }),
     open: (body: unknown = { code, key }, method = 'POST') => call(orderDownload, body, {}, method),
@@ -162,16 +164,82 @@ test('details first, then payment: one receipt with a working link, and no file 
   assert.equal(fromMail.body.order.code, w.code);
 });
 
-test('payment first, then details (the 24 December order): the receipt goes as soon as the buyer gives an email', async () => {
+const register = (code: string, key: string, email = 'thief@example.invalid') => store('register_digital_order', { p_code: code, p_product: PRODUCT, p_amount: 49_000, p_key_hash: sha(key), p_email: email });
+const saved = async (code: string) => (await db.query<{ key_hash: string | null; buyer_email: string | null }>('select key_hash, buyer_email from je_digital_orders where code = $1', [code])).rows[0];
+
+test('no payment code without a valid email and consent, whether delivery is on or off', async () => {
+  for (const on of [true, false]) {
+    const w = world({ on });
+    for (const [extra, field] of [[{ email: '' }, 'email'], [{ email: 'not-an-email' }, 'email'], [{ email: undefined }, 'email'], [{ consent: false }, 'consent'], [{ consent: undefined }, 'consent']] as const) {
+      const r = await w.prepare(extra);
+      assert.deepEqual([r.status, r.body.error, r.body.memo, r.body.amount], [400, field, undefined, undefined]);
+    }
+    assert.equal(await saved(w.code), undefined);
+    assert.equal(w.calls.filter((url) => url.includes('api.notion.com')).length, 0, 'nothing saved for a refused request');
+  }
+});
+
+test('the email given before the code is enough: payment alone sends the receipt, with no contact form', async () => {
   const w = world();
-  await w.prepare();
-  await w.bank();
-  assert.equal(w.mails.length, 0);
-  assert.equal((await w.open()).body.email, 'needed');
-  w.state.notion = false;
-  assert.equal((await w.contact()).status, 200, 'the receipt does not depend on Notion');
+  assert.equal((await w.prepare({ email: `  ${EMAIL.toUpperCase()} ` })).body.memo, w.code);
+  assert.equal((await saved(w.code))!.buyer_email, EMAIL);
+  const told = await w.bank();
+  assert.deepEqual([told.status, told.body], [200, { success: true, delivery: 'sent' }]);
+  assert.deepEqual(w.mails.map((m) => m.to), [[EMAIL]]);
+  assert.deepEqual((await w.bank()).body, { success: true, delivery: 'sent' }, 'a repeat says the same');
   assert.equal(w.mails.length, 1);
   assert.equal((await w.open()).body.email, 'sent');
+});
+
+test('a paid order without a buyer email is never called delivered, and the owner is told at once', async () => {
+  const w = world();
+  const told = await w.bank();
+  assert.deepEqual([told.status, told.body], [200, { success: true, delivery: 'no_email' }]);
+  assert.deepEqual([w.mails.length, w.ownerMails.length], [0, 1]);
+  assert.match(w.ownerMails[0]!.subject + w.ownerMails[0]!.text, /PAID, NOTHING SENT[\s\S]*ACT NOW/);
+  assert.ok(w.ownerMails[0]!.text.includes(w.code));
+});
+
+test('a receipt that is still being sent, or failed, is a retry and never a success', async () => {
+  const w = world();
+  await w.prepare();
+  w.state.mail = 'fail';
+  const failed = await w.bank();
+  assert.deepEqual([failed.status, failed.body], [503, { success: false }]);
+  w.state.mail = 'ok';
+  assert.deepEqual((await w.bank()).body, { success: true, delivery: 'sent' });
+  const busy = world();
+  await busy.prepare();
+  await store('record_digital_payment', { p_code: busy.code, p_product: PRODUCT, p_amount: 49_000, p_paid_at: new Date().toISOString() });
+  assert.equal(((await store('claim_digital_receipt', { p_code: busy.code, p_token_hash: sha('other request') })) as { state: string }).state, 'claimed');
+  const waiting = await busy.bank();
+  assert.deepEqual([waiting.status, waiting.body], [503, { success: false }]);
+  assert.equal(busy.mails.length, 0);
+});
+
+test('a paid order nobody registered can never be taken over by someone who knows the code', async () => {
+  const w = world();
+  await w.bank();
+  assert.deepEqual(await register(w.code, crypto.randomUUID()), { bound: false });
+  assert.equal((await w.open()).status, 404, 'not even the key that made the code binds it afterwards');
+  const late = await w.prepare();
+  assert.deepEqual([late.status, late.body.error, late.body.memo], [409, 'code_taken', undefined]);
+  assert.equal((await w.contact()).status, 200, 'the contact form still saves the lead');
+  assert.deepEqual(await saved(w.code), { key_hash: null, buyer_email: null });
+  assert.equal(w.mails.length, 0);
+});
+
+test('another key can neither take an order nor change its email, before or after payment; the buyer can correct it before paying', async () => {
+  const w = world();
+  await w.prepare({ email: 'typo@example.invalid' });
+  assert.deepEqual(await register(w.code, crypto.randomUUID()), { bound: false });
+  assert.equal((await saved(w.code))!.buyer_email, 'typo@example.invalid');
+  await w.prepare();
+  assert.equal((await saved(w.code))!.buyer_email, EMAIL);
+  await w.bank();
+  assert.deepEqual(await register(w.code, crypto.randomUUID()), { bound: false });
+  await w.prepare({ email: 'later@example.invalid' });
+  assert.equal((await saved(w.code))!.buyer_email, EMAIL, 'fixed once paid');
 });
 
 test('the page works when the bank notice has not reached this site: the payment app is asked directly', async () => {
@@ -228,22 +296,25 @@ test('someone else gets the same 404 whatever they try, and nobody gets the buye
   assert.ok(!answer.includes(EMAIL) && !answer.includes('Synthetic'));
 });
 
-test('outages: the order step still gives a code, the bank notice is retried, and no half order is shown', async () => {
+test('outages: no payment code while the order cannot be saved, the bank notice is retried, and no half order is shown', async () => {
   const w = world();
   w.state.db = false;
-  assert.equal((await w.prepare()).body.memo, w.code);
+  const refused = await w.prepare();
+  assert.deepEqual([refused.status, refused.body.memo], [503, undefined]);
   assert.equal((await w.bank()).status, 503);
   assert.equal((await w.open()).status, 503);
   w.state.db = true;
+  assert.equal((await w.prepare()).body.memo, w.code);
   assert.equal((await w.bank()).status, 200);
-  assert.equal((await w.open()).body.status, 'ready', 'a row made by the bank notice is bound to the browser that made the order');
+  assert.equal((await w.open()).body.status, 'ready');
 });
 
 test('switched off: no order record, no receipt, and the bank notice is answered as before', async () => {
   const w = world({ on: false });
   assert.equal((await w.prepare()).body.memo, w.code);
   await w.contact();
-  assert.deepEqual([(await w.bank()).status, (await w.open()).status], [200, 503]);
+  const told = await w.bank();
+  assert.deepEqual([told.status, told.body.delivery, (await w.open()).status], [200, undefined, 503]);
   assert.equal(w.mails.length, 0);
   assert.ok(!w.calls.some((url) => /digital|storage/.test(url)));
 });
@@ -344,6 +415,9 @@ test('order code plus email: a wrong email, an unknown order and an unpaid order
   }
   assert.equal(w.mails.length, 1);
   assert.deepEqual(await events(w.code, 'code_request'), ['wrong_email']);
+  // A stranger cannot fill the record: ten refusals of one kind a day are kept.
+  for (let i = 0; i < 14; i += 1) await w.ask('send_code', {}, { code: w.code, email: `thief${i}@example.invalid` });
+  assert.equal((await events(w.code, 'code_request')).filter((o) => o === 'wrong_email').length, 10);
 });
 
 test('one order opens only itself: a code or pass from another order does nothing here', async () => {
@@ -387,7 +461,7 @@ test('watchdog: repairs what it can, reports the rest once, and closes to strang
   const w = world();
   assert.equal((await w.check('Bearer nope')).status, 401);
   assert.equal((await w.check('')).status, 401);
-  assert.deepEqual((await w.check('Bearer synthetic-cron-secret-1234')).body, { ok: true, repaired: 0, noReceipt: [], notDownloaded: [], alert: 'none' });
+  assert.deepEqual((await w.check('Bearer synthetic-cron-secret-1234')).body, { ok: true, repaired: 0, unchecked: false, noReceipt: [], notDownloaded: [], alert: 'none' });
   // The bank notice never arrived, but the payment app has the money.
   await w.prepare(); await w.contact();
   w.state.app = 'received';
@@ -395,7 +469,7 @@ test('watchdog: repairs what it can, reports the rest once, and closes to strang
   assert.equal(w.mails.length, 1);
   // Paid, no email left: five minutes later a person must look.
   const silent = world();
-  await silent.prepare(); await silent.bank();
+  await silent.bank();
   await silent.shift('paid_at = now()');
   assert.deepEqual((await silent.check()).body.noReceipt, [], 'not yet five minutes');
   await silent.shift("paid_at = now() - interval '6 minutes'");
@@ -414,6 +488,20 @@ test('watchdog: repairs what it can, reports the rest once, and closes to strang
   assert.deepEqual((await done.check()).body.notDownloaded, []);
   done.state.db = false;
   assert.equal((await done.check()).status, 503, 'a broken store is not "all well"');
+});
+
+test('watchdog: every unpaid order is checked, not only the newest', async () => {
+  const w = world();
+  await w.prepare();
+  await w.shift("created_at = now() - interval '30 hours'");
+  await db.exec(`insert into je_digital_orders (code, product, amount_vnd, key_hash, buyer_email) select 'PR1B-' || lpad(to_hex(n), 6, 'A'), '${PRODUCT}', 49000, repeat('a', 64), 'other@example.invalid' from generate_series(1, 95) n`.replace("lpad(to_hex(n), 6, 'A')", "upper(lpad(to_hex(n), 6, 'A'))"));
+  const checked = await w.check();
+  assert.equal(w.calls.filter((url) => url.includes('/pay/status')).length, 96);
+  assert.equal(checked.status, 200);
+  w.state.app = 'received';
+  await w.shift("checked_at = now() - interval '11 minutes'");
+  assert.equal((await w.check()).body.repaired, 1);
+  assert.deepEqual(w.mails.map((m) => m.to), [[EMAIL]]);
 });
 
 test('watchdog: a failed receipt is sent again, and an alert that could not be emailed is not marked as told', async () => {

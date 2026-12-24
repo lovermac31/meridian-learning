@@ -29,8 +29,9 @@ function matchesConfiguredKey(header: unknown, configuredKey: string): boolean {
 /** What the delivery decided, for the owner alert that runs after the response (funnel audit fix 3). */
 type Decision = { status: number; memo: string; outcome: string };
 
-function complete(res: VercelResponse, status: number, success: boolean) {
-  return res.status(status).json({ success });
+/** `delivery` is in the answer only for a product this site delivers. The payment app may say "delivered" for 'sent' and nothing else. */
+function complete(res: VercelResponse, status: number, success: boolean, delivery?: 'sent' | 'no_email') {
+  return res.status(status).json({ success, ...(delivery ? { delivery } : {}) });
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -50,9 +51,9 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     decision.outcome = status;
     console.info(channel, { memo, status });
   };
-  const done = (status: number, success: boolean) => {
+  const done = (status: number, success: boolean, delivery?: 'sent' | 'no_email') => {
     decision.status = status;
-    return complete(res, status, success);
+    return complete(res, status, success, delivery);
   };
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -98,9 +99,23 @@ async function respond(req: VercelRequest, res: VercelResponse, decision: Decisi
     }
     if (paid !== 'mismatch') {
       // A failed email never undoes the payment: 503 asks for the delivery again, and the receipt is sent once at most.
-      const receipt = await deliverReceipt(memo);
-      note('sepay_product_payment', memo, receipt === 'failed' ? 'retry' : 'delivered');
-      return done(receipt === 'failed' ? 503 : 200, receipt !== 'failed');
+      let receipt = await deliverReceipt(memo);
+      // Another request is sending it. Its result is not known yet, so wait briefly and never report it as sent early.
+      for (let wait = 0; receipt === 'sending' && wait < 2; wait += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        receipt = await deliverReceipt(memo);
+      }
+      if (receipt === 'sent' || receipt === 'already_sent') {
+        note('sepay_product_payment', memo, 'delivered');
+        return done(200, true, 'sent');
+      }
+      if (receipt === 'no_email') {
+        // Paid, but there is no address to send to. Asking again cannot help, so the owner is told now.
+        note('sepay_product_payment', memo, 'paid_no_receipt');
+        return done(200, true, 'no_email');
+      }
+      note('sepay_product_payment', memo, 'retry');
+      return done(503, false);
     }
   }
 

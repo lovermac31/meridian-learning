@@ -22,9 +22,9 @@ const LOG = [{ code: CODE, product: PRODUCT, amount: 49_000, paid_at: at(37), ha
   { at: at(39), kind: 'code_email', file: null, outcome: 'sent' }, { at: at(39), kind: 'code_request', file: null, outcome: 'accepted' }, { at: at(38), kind: 'receipt', file: null, outcome: 'sent' }] }];
 const SIZES = [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phone', width: 390, height: 844 }, { name: 'small-phone', width: 320, height: 640 }];
 
-type State = { pay: 'waiting' | 'received'; order: 'off' | 'waiting' | 'ready' | 'not_found'; email: 'needed' | 'sent'; ended?: boolean; closed?: boolean; limited?: boolean };
+type State = { pay: 'waiting' | 'received'; order: 'off' | 'waiting' | 'ready' | 'not_found'; email: 'needed' | 'sent'; ended?: boolean; closed?: boolean; limited?: boolean; codeTaken?: boolean };
 async function setup(page: Page, state: State) {
-  const seen = { order: [] as any[], steps: [] as any[], contact: [] as any[], urls: [] as string[], prepared: 0 };
+  const seen = { order: [] as any[], steps: [] as any[], contact: [] as any[], urls: [] as string[], prepares: [] as any[], prepared: 0 };
   page.on('request', r => seen.urls.push(r.url()));
   await page.addInitScript(() => {
     const real = window.setTimeout.bind(window);
@@ -37,7 +37,7 @@ async function setup(page: Page, state: State) {
     if (url.pathname === '/ai-speaking/api/pay/status') return route.fulfill({ json: { status: state.pay } });
     if (url.pathname === '/api/sample-pack') {
       const body = route.request().postDataJSON();
-      if (body.intent === 'prepare_payment') { seen.prepared++; return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE, amount: 49_000 } }); }
+      if (body.intent === 'prepare_payment') { seen.prepared++; seen.prepares.push(body); if (state.codeTaken && seen.prepared === 1) return route.fulfill({ status: 409, json: { ok: false, error: 'code_taken' } }); return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE, amount: 49_000 } }); }
       seen.contact.push(body); state.email = 'sent';
       return route.fulfill({ json: { ok: true, submissionId: `JE-PR1B-${body.submissionKey}`, memo: CODE } });
     }
@@ -72,14 +72,33 @@ const enterCode = async (page: Page, otp = '123456') => {
   await page.locator('[data-order-otp]').fill(otp);
   await page.locator('[data-order-check-code]').click();
 };
+const getCode = async (page: Page, email = EMAIL) => {
+  const form = page.locator('[data-buyer-email-form]');
+  await form.locator('input[type="email"]').fill(email);
+  await form.locator('input[type="checkbox"]').check();
+  await form.locator('[data-get-payment-code]').click();
+};
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
-for (const size of SIZES) test(`checkout ${size.name}: receipt and email form appear when the payment is confirmed, then code and files, and all survive a reload`, async ({ page }) => {
+for (const size of SIZES) test(`checkout ${size.name}: email first, receipt when the payment is confirmed, then code and files, and all survive a reload`, async ({ page }) => {
   await page.setViewportSize(size);
-  const state: State = { pay: 'waiting', order: 'ready', email: 'needed' };
+  const state: State = { pay: 'waiting', order: 'ready', email: 'sent' };
   const seen = await setup(page, state);
   await page.goto(`/products/${PRODUCT}?checkout=1`);
-  await page.locator('[data-prepare-payment], button:has-text("Get my payment code")').first().click();
+  // No email, no consent, no payment code and no QR.
+  const form = page.locator('[data-buyer-email-form]');
+  await expect(form).toBeVisible();
+  await noSideScroll(page);
+  await page.screenshot({ path: `${SHOTS}/checkout-email-${size.name}.png`, fullPage: true });
+  await form.locator('[data-get-payment-code]').click();
+  await expect(form.getByRole('alert')).toBeVisible();
+  await form.locator('input[type="email"]').fill('not-an-email');
+  await form.locator('input[type="checkbox"]').check();
+  await form.locator('[data-get-payment-code]').click();
+  await expect(form.getByRole('alert')).toBeVisible();
+  expect(seen.prepared).toBe(0);
+  await expect(page.locator('[data-payment-instructions], [data-payment-qr]')).toHaveCount(0);
+  await getCode(page);
   await expect(page.locator('[data-payment-instructions]')).toContainText(CODE);
   await expect(page.locator('[data-order-download]')).toHaveCount(0);
   expect(seen.order).toHaveLength(0);
@@ -87,11 +106,12 @@ for (const size of SIZES) test(`checkout ${size.name}: receipt and email form ap
   state.pay = 'received';
   const panel = page.locator('[data-order-download]');
   await expect(panel).toBeVisible();
-  await expect(panel.locator('[data-order-file], [data-order-code-step]')).toHaveCount(0);
+  await expect(panel.locator('[data-order-send-code]')).toBeVisible();
+  await expect(panel.locator('[data-order-file]')).toHaveCount(0);
   await expect(page.locator('[data-pay-next]')).toHaveCount(0);
   await expect(page.locator('[data-order-summary-row="delivery"]')).toHaveCount(0);
-  await expect(page.locator('[data-order-email]')).toHaveAttribute('data-order-email', 'needed');
-  await expect(page.locator('input[type="email"]')).toBeVisible();
+  expect(seen.prepares[0]).toMatchObject({ email: EMAIL, consent: true });
+  await expect(page.locator('[data-order-email]')).toHaveAttribute('data-order-email', 'sent');
   await noSideScroll(page);
   await panel.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${SHOTS}/checkout-${size.name}.png`, fullPage: true });
@@ -114,10 +134,21 @@ for (const size of SIZES) test(`checkout ${size.name}: receipt and email form ap
   expect(seen.urls.filter(u => u.includes(key))).toEqual([]);
 });
 
+test('checkout: a code that is already taken gives a clear retry with a new order, and never a QR', async ({ page }) => {
+  const seen = await setup(page, { pay: 'waiting', order: 'ready', email: 'sent', codeTaken: true });
+  await page.goto(`/products/${PRODUCT}?checkout=1`);
+  await getCode(page);
+  await expect.poll(() => seen.prepared).toBe(1);
+  await expect(page.locator('[data-payment-instructions], [data-payment-qr]')).toHaveCount(0);
+  await page.locator('[data-buyer-email-form] [data-get-payment-code]').click();
+  await expect(page.locator('[data-payment-instructions]')).toContainText(CODE);
+  expect(seen.prepares[1].submissionKey).not.toBe(seen.prepares[0].submissionKey);
+});
+
 test('checkout: when delivery is off, the page keeps today\'s next step', async ({ page }) => {
   const seen = await setup(page, { pay: 'received', order: 'off', email: 'needed' });
   await page.goto(`/products/${PRODUCT}?checkout=1`);
-  await page.locator('[data-prepare-payment], button:has-text("Get my payment code")').first().click();
+  await getCode(page);
   await expect(page.locator('[data-pay-next]')).toBeVisible();
   await expect.poll(() => seen.order.length).toBe(5);
   await expect(page.locator('[data-order-download], [data-order-status]')).toHaveCount(0);

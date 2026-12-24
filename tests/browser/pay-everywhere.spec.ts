@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { PAID_OFFERS, paymentAmount, paymentHref, reserveCta } from '../../src/config/payment';
+import { AUTO_DELIVERED_PRODUCTS } from '../../src/lib/orderDownload';
 import { storyClubPriceAt } from '../../src/config/storyClubOffer';
 import { PAUSED_COPY, PRODUCTS } from '../../src/i18n/content/products';
 import { HOME_PRIMARY_OPTION, getOverhaulContent } from '../../src/i18n/content/overhaul';
@@ -72,6 +73,16 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) for
     // Every product prepares the payment only after an explicit click (audit fix 6, 11 Nov 2026; Story Club since 5 Nov).
     await expect(page.locator('[data-get-payment-code]')).toBeVisible();
     expect(submissions, 'no payment code before the click').toBe(0);
+    // Files sent by email: the address and consent come before the code, and nothing is sent without them.
+    const emailFirst = page.locator('[data-buyer-email-form]');
+    await expect(emailFirst).toHaveCount(AUTO_DELIVERED_PRODUCTS.has(offer.id) ? 1 : 0);
+    if (AUTO_DELIVERED_PRODUCTS.has(offer.id)) {
+      await page.locator('[data-get-payment-code]').click();
+      await expect(emailFirst.getByRole('alert')).toBeVisible();
+      expect(submissions, 'no payment code without an email').toBe(0);
+      await emailFirst.locator('input[type="email"]').fill('parent@example.test');
+      await emailFirst.locator('input[type="checkbox"]').check();
+    }
     await page.locator('[data-get-payment-code]').click();
     await expect(page.locator('[data-payment-qr]')).toBeVisible();
     const form = page.locator('[data-reserve-form]');

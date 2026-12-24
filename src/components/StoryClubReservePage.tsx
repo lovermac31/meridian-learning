@@ -1,7 +1,7 @@
 import { readFirstTouch, useFirstTouch, withFirstTouch } from '../lib/utmFirstTouch';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { Locale } from '../i18n/locales';
-import { normalizeVietnamesePhone } from '../i18n/content/samplePack';
+import { isValidContactEmail, normalizeVietnamesePhone } from '../i18n/content/samplePack';
 import { productImageSources } from '../i18n/content/products';
 import { HOLIDAY_SETS } from '../config/holidaySets';
 import { recordClientEvent } from '../lib/tracker';
@@ -150,12 +150,18 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
   const submitting = useRef(false);
   const autoDelivered = AUTO_DELIVERED_PRODUCTS.has(productId);
   const [filesShown, setFilesShown] = useState(false);
+  // Files sent by email: the address is asked for before the payment code, so nobody pays without a way to receive them.
+  const [buyerEmail, setBuyerEmail] = useState('');
+  const [buyerConsent, setBuyerConsent] = useState(false);
+  const [emailError, setEmailError] = useState('');
   const trackedView = useRef(false);
   const trackedPay = useRef(false);
   const confirmationRef = useRef<HTMLElement | null>(null);
 
   const preparePayment = async () => {
     if (!offer || confirmation || preparing) return;
+    if (autoDelivered && (!isValidContactEmail(buyerEmail) || !buyerConsent)) { setPrepareError(''); setEmailError(isValidContactEmail(buyerEmail) ? t.required : locale === 'vi' ? 'Vui lòng nhập địa chỉ email hợp lệ.' : 'Enter a valid email address.'); return; }
+    setEmailError('');
     setPreparing(true);
     setPrepareError('');
     setOfferClosed(false);
@@ -165,11 +171,13 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
     try {
       const response = await fetch('/api/sample-pack', {
         method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ intent: 'prepare_payment', product: productId, submissionKey: key, startedAt, website: '' }),
+        body: JSON.stringify({ intent: 'prepare_payment', product: productId, submissionKey: key, startedAt, website: '', ...(autoDelivered ? { email: buyerEmail.trim(), consent: buyerConsent, locale } : {}) }),
       });
       if (!response.ok) {
         const refusal = await response.json().catch(() => null) as { error?: unknown } | null;
         if (refusal?.error === 'offer_closed') { setOfferClosed(true); return; }
+        // This code already belongs to another order: the next try makes a new one.
+        if (refusal?.error === 'code_taken') submissionKey.current = null;
         throw new Error('Could not prepare payment');
       }
       const result = await response.json() as { memo?: unknown; amount?: unknown };
@@ -214,10 +222,10 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
   }, [confirmation, locale, productId, isStory]);
 
   // P5c (15 Nov 2026): the pay step polls the code's status itself (src/lib/payStatus.ts); a received Story Club payment
-  // opens the contact form, as the 20-second poll did before.
+  // opens the contact form, as the 20-second poll did before. A file order already has its email.
   const onPayState = (state: PayState) => {
     setPayState(state);
-    if (state === 'received' && (isStory || autoDelivered)) setContactFormOpen(true);
+    if (state === 'received' && isStory) setContactFormOpen(true);
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -343,7 +351,7 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
             {isStory && !payFinal && storyClubTierForAmount(confirmation.amount) ? <p className="mt-3 font-semibold" data-payment-valid-until>{locale === 'vi'
               ? `Số tiền này có hiệu lực đến ${storyClubTierForAmount(confirmation.amount)!.untilLabel.vi} ${STORY_CLUB_TIME_ZONE_LABEL.vi}. Khoản chuyển đến muộn tối đa ${STORY_CLUB_GRACE_MINUTES} phút vẫn được chấp nhận; muộn hơn sẽ được thầy Jay kiểm tra thủ công qua Zalo.`
               : `This amount is valid until ${storyClubTierForAmount(confirmation.amount)!.untilLabel.en} ${STORY_CLUB_TIME_ZONE_LABEL.en}. A payment that arrives up to ${STORY_CLUB_GRACE_MINUTES} minutes later is still accepted; after that Mr. Jay checks it by hand on Zalo.`}</p> : null}
-            {payFinal ? null : <><p className="mt-4">{locale === 'vi' ? 'Quét mã bằng ứng dụng ngân hàng và kiểm tra đúng số tiền trước khi xác nhận. Thông tin cá nhân chỉ cần nhập sau khi thanh toán.' : 'Scan with your banking app and verify the exact amount before confirming. You only need to enter personal details after paying.'}</p>
+            {payFinal ? null : <><p className="mt-4">{locale === 'vi' ? 'Quét mã bằng ứng dụng ngân hàng và kiểm tra đúng số tiền trước khi xác nhận.' : 'Scan with your banking app and verify the exact amount before confirming.'}{autoDelivered ? null : locale === 'vi' ? ' Thông tin cá nhân chỉ cần nhập sau khi thanh toán.' : ' You only need to enter personal details after paying.'}</p>
             <a rel="nofollow" className="mt-3 inline-block underline" href={withFirstTouch(checkoutZaloHref(productId, 'checkout', 'prepayment-question'), firstTouch)}>{t.question}</a></>}
             {!contactFormOpen && <button type="button" className="insights-button-primary mt-5 block" onClick={() => setContactFormOpen(true)} data-open-contact-form>{t.ivePaid}</button>}
           </section>
@@ -352,7 +360,15 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
             <h2 className="text-2xl font-bold">{t.getCodeHeading}</h2>
             <CheckoutSteps locale={locale} current={1} paidLabel={t.ivePaid} />
             <p className="mt-2">{isStory ? t.getCodeText : t.getCodeTextProduct}</p>
-            <button type="button" className="insights-button-primary mt-4 w-full max-w-md" onClick={() => void preparePayment()} disabled={preparing} aria-busy={preparing} data-get-payment-code>{preparing ? t.getCodePreparing : t.getCode}</button>
+            {autoDelivered ? (
+              <form className="mt-4 max-w-md space-y-4" method="post" noValidate onSubmit={(event) => { event.preventDefault(); void preparePayment(); }} data-buyer-email-form>
+                <label htmlFor="buyer-email" className="block font-semibold">{t.email}<input className={FIELD} id="buyer-email" name="email" type="email" autoComplete="email" maxLength={254} required value={buyerEmail} onChange={(event) => setBuyerEmail(event.target.value)} aria-invalid={emailError ? true : undefined} aria-describedby={emailError ? 'buyer-email-error' : locale === 'en' ? 'buyer-email-hint' : undefined} /></label>
+                {locale === 'en' ? <p id="buyer-email-hint" className="-mt-2 text-sm text-sb-muted">Your receipt and download link go to this address. Please check it before you pay.</p> : null}
+                <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" name="consent" required checked={buyerConsent} onChange={(event) => setBuyerConsent(event.target.checked)} /><span>{t.consent} <a className="underline" href={locale === 'vi' ? '/vi/legal/privacy' : '/legal/privacy'}>{t.privacy}</a></span></label>
+                {emailError ? <p id="buyer-email-error" role="alert" className="font-semibold text-red-700">{emailError}</p> : null}
+                <button type="submit" className="insights-button-primary mt-4 w-full max-w-md" disabled={preparing} aria-busy={preparing} data-get-payment-code>{preparing ? t.getCodePreparing : t.getCode}</button>
+              </form>
+            ) : <button type="button" className="insights-button-primary mt-4 w-full max-w-md" onClick={() => void preparePayment()} disabled={preparing} aria-busy={preparing} data-get-payment-code>{preparing ? t.getCodePreparing : t.getCode}</button>}
             {offerClosed ? <><p role="alert" className="mt-3 font-semibold text-red-700" data-offer-closed>{t.closed}</p><p className="mt-3"><a rel="nofollow" className="underline" href={withFirstTouch(checkoutZaloHref(productId, 'checkout', 'offer-closed'), firstTouch)}>{t.zalo}</a></p></> : null}
             {prepareError ? <><p role="alert" className="mt-3 font-semibold text-red-700">{prepareError}</p><p className="mt-3" data-prepare-fallback>{t.qrFallback}: <a rel="nofollow" className="underline" href={withFirstTouch(checkoutZaloHref(productId, 'checkout', 'prepare-failed'), firstTouch)}>{t.zalo}</a></p></> : null}
             {FIXED_ORDER_CODES[productId] ? <p className="mt-3 text-sm" data-checkout-order-code={productId}>{ORDER_CODE_COPY[locale].before} <strong>{FIXED_ORDER_CODES[productId]}</strong>{ORDER_CODE_COPY[locale].after}</p> : null}
@@ -365,7 +381,7 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
             <p className="mt-2">{t.formDetails}</p>
             <form className="mt-4 space-y-4" aria-labelledby="reserve-form-heading" method="post" onSubmit={onSubmit} noValidate data-reserve-form>
               <label htmlFor="reserve-name" className="block font-semibold">{t.name}<input className={FIELD} id="reserve-name" name="name" autoComplete="name" maxLength={120} required /></label>
-              <label htmlFor="reserve-email" className="block font-semibold">{t.email}<input className={FIELD} id="reserve-email" name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+              <label htmlFor="reserve-email" className="block font-semibold">{t.email}<input className={FIELD} id="reserve-email" name="email" type="email" autoComplete="email" maxLength={254} required defaultValue={buyerEmail} /></label>
               <CountryLocationField id="reserve-location" name="location" label={t.location} locale={locale} required />
               <div className="block font-semibold"><span>{t.phone}</span><PhoneNumberField id="reserve-phone" name="phone" label={t.phone} locale={locale} className="mt-1" placeholder={locale === 'vi' ? 'Nhập số điện thoại' : 'Enter phone number'} required describedBy={error ? 'reserve-phone-hint reserve-error' : 'reserve-phone-hint'} /></div>
               <p id="reserve-phone-hint" className="-mt-2 text-sm text-sb-muted">{t.phoneHint}</p>

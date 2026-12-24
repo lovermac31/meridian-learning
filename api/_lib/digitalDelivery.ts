@@ -18,6 +18,8 @@ export const DIGITAL_BUCKET = 'je-digital-orders';
 const MAX_FILE_BYTES = 4_400_000;
 const EMAIL_TIMEOUT_MS = 8_000;
 const STATUS_TIMEOUT_MS = 5_000;
+const UNPAID_BATCH = 40;
+const UNPAID_CHECK_MS = 30_000;
 const SITE = 'https://jurassicenglish.com';
 
 // Prices repeat PRODUCT_MAP in api/sample-pack.ts; tests/digital-delivery.test.ts fails if the two differ.
@@ -36,15 +38,16 @@ export const digitalProduct = (id: string) => DIGITAL_PRODUCTS.find((p) => p.id 
 export const digitalProductForCode = (code: string) => DIGITAL_PRODUCTS.find((p) => code.startsWith(`${p.prefix}-`));
 export const digitalDeliveryOn = (id: string) => process.env.JE_DIGITAL_DELIVERY?.trim() === '1' && Boolean(digitalProduct(id));
 
-export async function registerDigitalOrder(code: string, productId: string, submissionId: string): Promise<boolean> {
+/** Saves the order with this browser's key and the receipt email, before the buyer sees a payment code. `refused`: the code is taken. */
+export async function registerDigitalOrder(code: string, productId: string, submissionId: string, email: string): Promise<'bound' | 'refused' | 'failed'> {
   const product = digitalProduct(productId);
-  if (!product) return false;
-  const r = await callStoryClubRpc<{ bound?: unknown }>('register_digital_order', { p_code: code, p_product: product.id, p_amount: product.amount, p_key_hash: sha256(submissionId) });
-  return r.ok && r.data?.bound === true;
+  if (!product) return 'failed';
+  const r = await callStoryClubRpc<{ bound?: unknown }>('register_digital_order', { p_code: code, p_product: product.id, p_amount: product.amount, p_key_hash: sha256(submissionId), p_email: email });
+  return !r.ok ? 'failed' : r.data?.bound === true ? 'bound' : 'refused';
 }
 
-export async function setDigitalOrderContact(code: string, productId: string, submissionId: string, email: string, name: string): Promise<boolean> {
-  if (!await registerDigitalOrder(code, productId, submissionId)) return false;
+/** Changes the contact on an order this browser made. It never creates or binds an order. */
+export async function setDigitalOrderContact(code: string, submissionId: string, email: string, name: string): Promise<boolean> {
   const r = await callStoryClubRpc<{ saved?: unknown }>('set_digital_order_contact', { p_code: code, p_key_hash: sha256(submissionId), p_email: email, p_name: name });
   return r.ok && r.data?.saved === true;
 }
@@ -106,12 +109,16 @@ async function sendMail(mail: { to: string; subject: string; html: string; text:
   } catch { return false; }
 }
 
-/** `none`: nothing to send now (not paid, no email yet, already sent, or another request is sending it). */
-export async function deliverReceipt(code: string): Promise<'sent' | 'none' | 'failed'> {
+export type ReceiptResult = 'sent' | 'already_sent' | 'sending' | 'no_email' | 'unpaid' | 'failed';
+/** Only `sent` and `already_sent` mean the buyer's email went out. `sending`: another request holds the claim and may still fail. */
+export async function deliverReceipt(code: string): Promise<ReceiptResult> {
   const token = newSecret();
-  const claim = await callStoryClubRpc<{ email?: unknown; product?: unknown; amount?: unknown; paid_at?: unknown; access_until?: unknown } | null>('claim_digital_receipt', { p_code: code, p_token_hash: sha256(token) });
+  const claim = await callStoryClubRpc<{ state?: unknown; email?: unknown; product?: unknown; amount?: unknown; paid_at?: unknown; access_until?: unknown }>('claim_digital_receipt', { p_code: code, p_token_hash: sha256(token) });
   if (!claim.ok) return 'failed';
-  if (!claim.data) return 'none';
+  const state = claim.data?.state;
+  if (state === 'sent') return 'already_sent';
+  if (state === 'sending' || state === 'no_email' || state === 'unpaid') return state;
+  if (state !== 'claimed') return 'failed';
   const { email, amount, paid_at: paidAt, access_until: until, product: productId } = claim.data;
   const product = typeof productId === 'string' ? digitalProduct(productId) : undefined;
   let sent = false;
@@ -194,24 +201,31 @@ export async function openTicket(ticket: string): Promise<{ name: string; bytes:
  * Finds paid orders that were not delivered. First repairs what it can (a payment notice that never came, a receipt that was
  * not sent), then emails the owner once about the rest. Called by the daily cron and by the watchdog.
  */
-export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: number; noReceipt: string[]; notDownloaded: string[]; alert: 'none' | 'sent' | 'failed' }> {
-  const failed = { ok: false, repaired: 0, noReceipt: [], notDownloaded: [], alert: 'none' as const };
-  const due = () => callStoryClubRpc<{ unpaid: Array<{ code: string; product: string }>; no_receipt: Array<{ code: string; has_email: boolean }>; not_downloaded: Array<{ code: string }> }>('digital_orders_due', {});
+export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: number; unchecked: boolean; noReceipt: string[]; notDownloaded: string[]; alert: 'none' | 'sent' | 'failed' }> {
+  const failed = { ok: false, repaired: 0, unchecked: true, noReceipt: [], notDownloaded: [], alert: 'none' as const };
+  const due = () => callStoryClubRpc<{ no_receipt: Array<{ code: string; has_email: boolean }>; not_downloaded: Array<{ code: string }> }>('digital_orders_due', {});
   const first = await due();
   if (!first.ok) return failed;
-  const repaired = await Promise.all([
-    ...first.data.unpaid.map(async (o) => {
+  const repaired = await Promise.all(first.data.no_receipt.filter((o) => o.has_email).map(async (o) => await deliverReceipt(o.code) === 'sent'));
+  // Every unpaid order of the last 48 hours, in batches, until none is left or the time is up.
+  const stopAt = Date.now() + UNPAID_CHECK_MS;
+  let unchecked = true;
+  while (Date.now() < stopAt) {
+    const batch = await callStoryClubRpc<Array<{ code: string; product: string }>>('take_unpaid_digital_orders', { p_limit: UNPAID_BATCH });
+    if (!batch.ok || !Array.isArray(batch.data)) break;
+    if (!batch.data.length) { unchecked = false; break; }
+    repaired.push(...await Promise.all(batch.data.map(async (o) => {
       if (!await confirmedByPaymentApp(o.code)) return false;
       const recorded = await recordDigitalPayment(o.code, o.product, new Date());
       return (recorded === 'paid' || recorded === 'already_paid') && await deliverReceipt(o.code) === 'sent';
-    }),
-    ...first.data.no_receipt.filter((o) => o.has_email).map(async (o) => await deliverReceipt(o.code) === 'sent'),
-  ]);
+    })));
+  }
+  if (unchecked) console.error('[digital-order] unpaid_check_incomplete');
   const left = await due();
   if (!left.ok) return failed;
   const noReceipt = left.data.no_receipt.map((o) => `${o.code}${o.has_email ? '' : ' (the buyer left no email)'}`);
   const notDownloaded = left.data.not_downloaded.map((o) => o.code);
-  const result = { ok: true, repaired: repaired.filter(Boolean).length, noReceipt, notDownloaded };
+  const result = { ok: true, repaired: repaired.filter(Boolean).length, unchecked, noReceipt, notDownloaded };
   if (!noReceipt.length && !notDownloaded.length) return { ...result, alert: 'none' };
   const to = process.env.ORDER_NOTIFY_EMAIL?.trim() || process.env.GET_STARTED_NOTIFY_EMAIL?.trim();
   const text = [

@@ -47,7 +47,7 @@ export function sepayAlertEvent(httpStatus: number, outcome: string, memo: strin
 }
 
 const providerName = (e: PaymentAlertEvent) => (e.provider === 'lemonsqueezy' ? 'Lemon Squeezy (card / Alipay / WeChat)' : 'SePay (bank transfer, main site)');
-const subjectOf = (e: PaymentAlertEvent) => `[Payments] ${e.provider === 'lemonsqueezy' ? 'Lemon Squeezy' : 'SePay'} ${e.outcome === 'paid' ? 'paid' : 'needs review'}: ${e.memo}${e.amount ? ` (${e.amount})` : ''}`;
+const subjectOf = (e: PaymentAlertEvent) => `[Payments] ${e.provider === 'lemonsqueezy' ? 'Lemon Squeezy' : 'SePay'} ${e.outcome === 'paid' ? 'paid' : e.outcome === 'paid_no_receipt' ? 'PAID, NOTHING SENT' : 'needs review'}: ${e.memo}${e.amount ? ` (${e.amount})` : ''}`;
 
 /** Email the owner once per transaction + outcome. Never throws. */
 export async function alertPaymentEvent(e: PaymentAlertEvent | null, deps: AlertDeps = {}): Promise<PaymentAlertResult | null> {
@@ -76,6 +76,8 @@ export async function alertPaymentEvent(e: PaymentAlertEvent | null, deps: Alert
       '',
       e.outcome === 'paid'
         ? (e.provider === 'lemonsqueezy' ? 'Lemon Squeezy took the payment and delivers the files itself. Nothing to do unless the LS dashboard disagrees.' : 'A Story Club seat was confirmed automatically. Nothing to do unless the bank app disagrees.')
+        : e.outcome === 'paid_no_receipt'
+        ? 'ACT NOW: the exact price arrived, but this order has no buyer email, so no receipt and no files were sent. Find the buyer in the bank app and the reservations list, then deliver by hand.'
         : 'This transfer was not confirmed automatically. Match it by hand in the bank app and the reservations list.',
     ];
     // Capped two ways: the request is aborted, and the race resolves "timeout" even if a transport ignores the signal.
