@@ -101,7 +101,7 @@ function injectRouteFallback(html, pathname, metadata, locale) {
     `<div id="root" data-prerendered-route-path="${escapeAttribute(pathname)}">\n${fallback}\n    </div>`,
   );
   // The private operator screen uses the system stack and has no brand header.
-  return pathname === '/internal/pilot-requests'
+  return pathname === '/internal/pilot-requests' || pathname === '/internal/digital-orders'
     ? output.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="\/fonts\/neuland-inline\.woff2")[^>]*>\s*/g, '')
     : output;
 }

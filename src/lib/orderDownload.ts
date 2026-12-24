@@ -1,31 +1,65 @@
-/** Buyer-side of automatic delivery (api/order-download.ts). Proofs travel in a POST body only, never in a URL. */
-export type OrderProof = { code: string; key: string } | { token: string };
-export type ReadyOrder = {
-  status: 'ready'; order: { code: string; title: string }; files: Array<{ label: string; url: string }>; receipt: string; email: 'needed' | 'sent' | 'pending';
-};
+/** Buyer-side of automatic delivery (api/order-download.ts). Proofs and codes travel in a POST body only, never in a URL. */
+export type OrderProof = { code: string; key: string } | { token: string } | { code: string; email: string };
+export type ReadyOrder = { status: 'ready'; order: { code: string; title: string }; receipt: string; email: 'needed' | 'sent' | 'pending'; accessEnded: boolean };
 export type OrderResult = ReadyOrder | { status: 'waiting' | 'not_found' | 'unavailable' };
+export type OpenFiles = { order: { code: string; title: string }; files: string[]; until: string };
 
 /** Products the site delivers by itself. Must match DIGITAL_PRODUCTS on the server (tests/digital-delivery.test.ts). */
 export const AUTO_DELIVERED_PRODUCTS: ReadonlySet<string> = new Set(['rr-l1-wind-sun-yellow-coat']);
 export const MY_ORDER_PATH = '/my-order';
-/** The server signs links for ten minutes; ask for new ones before that. */
-export const LINKS_FRESH_MS = 8 * 60_000;
 
 const TOKEN_KEY = 'je-order-link';
+const GRANT_KEY = 'je-order-grant';
 const orderKey = (productId: string) => `je-order-${productId}`;
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
-export async function fetchOrder(proof: OrderProof): Promise<OrderResult> {
+type Answer = { http: number; data: Record<string, unknown> };
+async function ask(body: Record<string, unknown>): Promise<Answer> {
   try {
     const response = await fetch('/api/order-download', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(proof), signal: AbortSignal.timeout(30_000),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify(body), signal: AbortSignal.timeout(30_000),
     });
-    if (response.status === 404) return { status: 'not_found' };
-    if (!response.ok) return { status: 'unavailable' };
-    const data = await response.json() as Partial<ReadyOrder> | { status: 'waiting' };
-    if (data.status === 'waiting') return { status: 'waiting' };
-    return data.status === 'ready' && Array.isArray(data.files) && data.files.length > 0 ? data as ReadyOrder : { status: 'unavailable' };
-  } catch { return { status: 'unavailable' }; }
+    return { http: response.status, data: await response.json().catch(() => ({})) as Record<string, unknown> };
+  } catch { return { http: 0, data: {} }; }
+}
+
+export async function fetchOrder(proof: OrderProof): Promise<OrderResult> {
+  const { http, data } = await ask(proof);
+  if (http === 404) return { status: 'not_found' };
+  if (http !== 200) return { status: 'unavailable' };
+  if (data.status === 'waiting') return { status: 'waiting' };
+  return data.status === 'ready' && typeof data.receipt === 'string' ? data as unknown as ReadyOrder : { status: 'unavailable' };
+}
+export async function sendCode(proof: OrderProof): Promise<'sent' | 'limited' | 'failed'> {
+  const { http } = await ask({ ...proof, action: 'send_code' });
+  return http === 200 ? 'sent' : http === 429 ? 'limited' : 'failed';
+}
+export async function checkCode(proof: OrderProof, otp: string): Promise<{ grant: string } | 'wrong' | 'expired' | 'locked' | 'limited' | 'failed'> {
+  const { http, data } = await ask({ ...proof, action: 'check_code', otp });
+  if (http === 200 && typeof data.grant === 'string') return { grant: data.grant };
+  if (http === 429) return 'limited';
+  return data.error === 'code_wrong' ? 'wrong' : data.error === 'code_expired' ? 'expired' : data.error === 'code_locked' ? 'locked' : 'failed';
+}
+/** `ended`: the 24 hours are over, or the pass is not valid; the buyer asks for a new code. */
+export async function openFiles(grant: string): Promise<OpenFiles | 'ended' | 'failed'> {
+  const { http, data } = await ask({ action: 'files', grant });
+  return http === 404 ? 'ended' : http === 200 && Array.isArray(data.files) ? data as unknown as OpenFiles : 'failed';
+}
+/** A fresh address for one file. It is random, opens this file only and ends after five minutes. */
+export async function fileAddress(grant: string, file: number): Promise<{ url: string } | 'ended' | 'limited' | 'failed'> {
+  const { http, data } = await ask({ action: 'ticket', grant, file });
+  return http === 200 && typeof data.url === 'string' && data.url.startsWith('/api/order-file?') ? { url: data.url } : http === 404 ? 'ended' : http === 429 ? 'limited' : 'failed';
+}
+
+/** The pass from a checked code, kept for this tab so a reload does not ask again. `owner` is the order it belongs to. */
+export function saveGrant(store: Store, owner: string, grant: string): void {
+  try { store.setItem(GRANT_KEY, JSON.stringify({ owner, grant })); } catch { /* storage blocked: the open page still works */ }
+}
+export function readGrant(store: Store, owner: string): string | null {
+  try {
+    const saved = JSON.parse(store.getItem(GRANT_KEY) ?? 'null') as { owner?: unknown; grant?: unknown } | null;
+    return saved?.owner === owner && typeof saved.grant === 'string' ? saved.grant : null;
+  } catch { return null; }
 }
 
 /**

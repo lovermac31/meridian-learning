@@ -12,6 +12,7 @@ const STATIC_ROUTE_PATTERNS = new Set([
   '/get-started',
   '/external/pilot',
   '/internal/pilot-requests',
+  '/internal/digital-orders',
   '/series/compare',
   '/thinking-cycle/compare',
 ]);
@@ -49,6 +50,7 @@ function splitLocalePrefix(pathname: string) {
     localePrefix: hasVietnamesePrefix &&
       basePathname !== '/plans-pricing-access' &&
       basePathname !== '/external/pilot' &&
+      basePathname !== '/internal/digital-orders' &&
       basePathname !== '/internal/pilot-requests' ? '/vi' : '',
     basePathname,
   };
@@ -59,6 +61,7 @@ function withLocalePrefix(localePrefix: string, pattern: string) {
     !localePrefix ||
     pattern === '/plans-pricing-access' ||
     pattern === '/external/pilot' ||
+    pattern === '/internal/digital-orders' ||
     pattern === '/internal/pilot-requests'
   ) return pattern;
   return pattern === '/' ? localePrefix : `${localePrefix}${pattern}`;
@@ -80,6 +83,7 @@ export function normalizeSpeedInsightsRoute(route: string) {
   if (
     basePathname === '/plans-pricing-access' ||
     basePathname === '/external/pilot' ||
+    basePathname === '/internal/digital-orders' ||
     basePathname === '/internal/pilot-requests'
   ) {
     return basePathname;

@@ -105,6 +105,7 @@ const LiveSpeakingCheckPage = lazy(() =>
 const ExternalPilotPortalPage = lazy(() =>
   import('./components/ExternalPilotPortalPage').then(m => ({ default: m.ExternalPilotPortalPage }))
 );
+const InternalDigitalOrdersPage = lazy(() => import('./components/InternalDigitalOrdersPage').then(m => ({ default: m.InternalDigitalOrdersPage })));
 const InternalPilotRequestsPage = lazy(() =>
   import('./components/InternalPilotRequestsPage').then(m => ({ default: m.InternalPilotRequestsPage }))
 );
@@ -241,6 +242,7 @@ function App() {
   const isMyOrderView = routePathname === '/my-order';
   const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
+  const isInternalDigitalOrdersView = routePathname === '/internal/digital-orders';
   const isInternalPilotRequestsView = routePathname === '/internal/pilot-requests';
   // `/pilot/<id>` — a single non-empty segment after /pilot/. Matches the
   // automation-email holding URLs (e.g. /pilot/pilot-2026-05-30-b9b4492c)
@@ -301,6 +303,7 @@ function App() {
     isMyOrderView ||
     isExternalPilotPortalView ||
     isInternalPilotRequestsView ||
+    isInternalDigitalOrdersView ||
     isPilotHoldingView ||
     isFrameworkView ||
     isKnowledgeView ||
@@ -324,7 +327,7 @@ function App() {
     isLegalView;
   // The unlisted centre-licence page (shared in Zalo) has one call to action, so it renders without the site
   // header, footer and contact launcher, like the internal operator page.
-  const hideSiteChrome = isInternalPilotRequestsView || isCentreLicenceView || isSchoolDemoRequestView || isMyOrderView || isZhPreviewView;
+  const hideSiteChrome = isInternalPilotRequestsView || isInternalDigitalOrdersView || isCentreLicenceView || isSchoolDemoRequestView || isMyOrderView || isZhPreviewView;
   const isUnknownRouteView = !isSubpageView && routePathname !== '/';
   const isHomeView = !isSubpageView && !isUnknownRouteView;
 
@@ -639,6 +642,8 @@ function App() {
           onBack={() => navigateTo('/')}
           onRequestAccess={() => navigateTo('/get-started?interest=curriculum_review&source=pilot-programme&access=pilot_pack')}
         />
+      ) : isInternalDigitalOrdersView ? (
+        <InternalDigitalOrdersPage />
       ) : isInternalPilotRequestsView ? (
         <InternalPilotRequestsPage />
       ) : isPilotHoldingView ? (

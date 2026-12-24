@@ -1,20 +1,22 @@
 /**
- * Automatic delivery of paid digital products: order record, receipt email and signed download links.
+ * Automatic delivery of paid digital products: order record, receipt email, one-time code and stamped files.
+ * A file opens only with a code sent to the purchase email; access lasts 24 hours from that email and can be asked for again.
  *
  * Off unless JE_DIGITAL_DELIVERY is '1'; while off, every caller behaves as it did before this file existed.
  * Env (names only): JE_DIGITAL_DELIVERY, SUPABASE_URL + write key, RESEND_API_KEY, GET_STARTED_FROM_EMAIL.
- * Never logs an email address, a name, a key, a token or a link: the order code and the outcome only.
+ * Never logs an email address, a name, a key, a code, a token or a link: the order code and the outcome only.
  */
-import { createHash, randomBytes } from 'node:crypto';
-import { callStoryClubRpc, signPrivateFiles } from './supabaseWriter.js';
-import { receiptHtml, receiptSubject, receiptText, SUPPORT_EMAIL } from './digitalReceipt.js';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { callStoryClubRpc, readPrivateFile } from './supabaseWriter.js';
+import { codeEmail, receiptHtml, receiptSubject, receiptText, SUPPORT_EMAIL } from './digitalReceipt.js';
+import { stampPdf } from './stampPdf.js';
 
 export type DigitalFile = { label: string; path: string; downloadName: string };
 export type DigitalProduct = { id: string; prefix: string; amount: number; title: string; licence: string; files: readonly DigitalFile[] };
 
 export const DIGITAL_BUCKET = 'je-digital-orders';
-export const LINK_SECONDS = 600;
-const TOKEN_DAYS = 180;
+/** Vercel refuses a response above 4.5 MB. */
+const MAX_FILE_BYTES = 4_400_000;
 const EMAIL_TIMEOUT_MS = 8_000;
 const STATUS_TIMEOUT_MS = 5_000;
 const SITE = 'https://jurassicenglish.com';
@@ -56,20 +58,26 @@ export async function recordDigitalPayment(code: string, productId: string, paid
   return status === 'paid' || status === 'already_paid' || status === 'mismatch' ? status : 'failed';
 }
 
-export type DigitalOrder = { code: string; product: DigitalProduct; amount: number; paidAt: Date | null; hasEmail: boolean; receiptState: 'none' | 'sending' | 'sent' };
+export type DigitalOrder = { code: string; product: DigitalProduct; amount: number; paidAt: Date | null; hasEmail: boolean; receiptState: 'none' | 'sending' | 'sent'; accessOpen: boolean };
+/** How a buyer names their order: this browser made it, a link from an email, or order code plus purchase email. */
+export type OrderProof = { code: string; submissionId: string } | { token: string } | { code: string; email: string };
+const proofArgs = (proof: OrderProof) => ({
+  p_code: 'code' in proof ? proof.code : null, p_key_hash: 'submissionId' in proof ? sha256(proof.submissionId) : null,
+  p_token_hash: 'token' in proof ? sha256(proof.token) : null, p_email: 'email' in proof ? proof.email : null,
+});
+const newSecret = () => randomBytes(32).toString('base64url');
 
 /** `undefined`: the store could not be read. `null`: no such order for this proof. */
 export async function findDigitalOrder(proof: { code: string; submissionId: string } | { token: string }): Promise<DigitalOrder | null | undefined> {
-  const r = await callStoryClubRpc<Record<string, unknown> | null>('get_digital_order', 'token' in proof
-    ? { p_code: null, p_key_hash: null, p_token_hash: sha256(proof.token) }
-    : { p_code: proof.code, p_key_hash: sha256(proof.submissionId), p_token_hash: null });
+  const { p_email: _none, ...args } = proofArgs(proof);
+  const r = await callStoryClubRpc<Record<string, unknown> | null>('get_digital_order', args);
   if (!r.ok) return undefined;
   if (!r.data) return null;
   const product = typeof r.data.product === 'string' ? digitalProduct(r.data.product) : undefined;
   if (!product || typeof r.data.code !== 'string' || typeof r.data.amount !== 'number') return undefined;
   const paidAt = typeof r.data.paid_at === 'string' ? new Date(r.data.paid_at) : null;
   const state = r.data.receipt_state;
-  return { code: r.data.code, product, amount: r.data.amount, paidAt, hasEmail: r.data.has_email === true, receiptState: state === 'sent' || state === 'sending' ? state : 'none' };
+  return { code: r.data.code, product, amount: r.data.amount, paidAt, hasEmail: r.data.has_email === true, receiptState: state === 'sent' || state === 'sending' ? state : 'none', accessOpen: r.data.access_open === true };
 }
 
 /**
@@ -83,39 +91,144 @@ export async function confirmedByPaymentApp(code: string): Promise<boolean> {
   } catch { return false; }
 }
 
-/** `none`: nothing to send now (not paid, no email yet, already sent, or another request is sending it). */
-export async function deliverReceipt(code: string, now = new Date()): Promise<'sent' | 'none' | 'failed'> {
+async function sendMail(mail: { to: string; subject: string; html: string; text: string }, idempotencyKey?: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.GET_STARTED_FROM_EMAIL?.trim();
-  if (!apiKey || !from) { console.error('[digital-order] receipt', { code, outcome: 'email_not_configured' }); return 'failed'; }
-  const token = randomBytes(32).toString('base64url');
-  const linkUntil = new Date(now.getTime() + TOKEN_DAYS * 86_400_000);
-  const claim = await callStoryClubRpc<{ email?: unknown; name?: unknown; product?: unknown; amount?: unknown; paid_at?: unknown } | null>('claim_digital_receipt', { p_code: code, p_token_hash: sha256(token), p_token_expires: linkUntil.toISOString() });
+  if (!apiKey || !from) { console.error('[digital-order] email_not_configured'); return false; }
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
+      body: JSON.stringify({ from, to: [mail.to], reply_to: SUPPORT_EMAIL, subject: mail.subject, html: mail.html, text: mail.text }),
+    });
+    // Each try carries a new link, so after an answer was lost the provider refuses the second try as "same key, other content".
+    // That refusal means the first email went out, and its link still works: every link of the order is kept.
+    return r.ok || (idempotencyKey !== undefined && r.status === 409 && (await r.json().catch(() => null) as { name?: unknown } | null)?.name === 'invalid_idempotent_request');
+  } catch { return false; }
+}
+
+/** `none`: nothing to send now (not paid, no email yet, already sent, or another request is sending it). */
+export async function deliverReceipt(code: string): Promise<'sent' | 'none' | 'failed'> {
+  const token = newSecret();
+  const claim = await callStoryClubRpc<{ email?: unknown; product?: unknown; amount?: unknown; paid_at?: unknown; access_until?: unknown } | null>('claim_digital_receipt', { p_code: code, p_token_hash: sha256(token) });
   if (!claim.ok) return 'failed';
   if (!claim.data) return 'none';
-  const { email, name, amount, paid_at: paidAt, product: productId } = claim.data;
+  const { email, amount, paid_at: paidAt, access_until: until, product: productId } = claim.data;
   const product = typeof productId === 'string' ? digitalProduct(productId) : undefined;
   let sent = false;
-  if (typeof email === 'string' && product && typeof amount === 'number' && typeof paidAt === 'string') {
-    const data = { code, product, amount, paidAt: new Date(paidAt), name: typeof name === 'string' ? name : null, orderUrl: `${SITE}/my-order#t=${token}`, linkUntil };
-    try {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST', signal: AbortSignal.timeout(EMAIL_TIMEOUT_MS),
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': `je-receipt/${code}` },
-        body: JSON.stringify({ from, to: [email], reply_to: SUPPORT_EMAIL, subject: receiptSubject(code), html: receiptHtml(data), text: receiptText(data) }),
-      });
-      // Each try carries a new link, so after an answer was lost the provider refuses the second try as "same key, other content".
-      // That refusal means the first email went out, and its link still works: every link of the order is kept.
-      sent = r.ok || (r.status === 409 && (await r.json().catch(() => null) as { name?: unknown } | null)?.name === 'invalid_idempotent_request');
-    } catch { sent = false; }
+  if (typeof email === 'string' && product && typeof amount === 'number' && typeof paidAt === 'string' && typeof until === 'string') {
+    const data = { code, product, amount, paidAt: new Date(paidAt), orderUrl: `${SITE}/my-order#t=${token}`, openUntil: new Date(until) };
+    sent = await sendMail({ to: email, subject: receiptSubject(code), html: receiptHtml(data), text: receiptText(data) }, `je-receipt/${code}`);
   }
   const finished = await callStoryClubRpc('finish_digital_receipt', { p_code: code, p_sent: sent });
   console.info('[digital-order] receipt', { code, outcome: sent ? 'sent' : 'failed', recorded: finished.ok });
   return sent ? 'sent' : 'failed';
 }
 
-/** Links that work for ten minutes; the page asks for new ones each time it opens. */
-export async function downloadLinks(product: DigitalProduct): Promise<Array<{ label: string; url: string }> | null> {
-  const urls = await signPrivateFiles(DIGITAL_BUCKET, product.files, LINK_SECONDS);
-  return urls && product.files.map((file, i) => ({ label: file.label, url: urls[i]! }));
+const logEvent = (code: string, kind: 'code_email' | 'file', file: number | null, outcome: string) =>
+  callStoryClubRpc('log_digital_event', { p_code: code, p_kind: kind, p_file: file, p_outcome: outcome });
+
+/** Emails a six-digit code to the purchase email, never to an address the visitor typed. */
+export async function sendAccessCode(proof: OrderProof): Promise<'sent' | 'limited' | 'not_found' | 'failed'> {
+  const otp = String(randomInt(1_000_000)).padStart(6, '0');
+  const r = await callStoryClubRpc<{ limited?: unknown; email?: unknown; code?: unknown; access_until?: unknown } | null>('request_digital_code', { ...proofArgs(proof), p_otp_hash: sha256(otp) });
+  if (!r.ok) return 'failed';
+  if (!r.data) return 'not_found';
+  if (r.data.limited === true) return 'limited';
+  const { email, code, access_until: until } = r.data;
+  if (typeof email !== 'string' || typeof code !== 'string' || typeof until !== 'string') return 'failed';
+  const sent = await sendMail({ to: email, ...codeEmail(code, otp, new Date(until)) });
+  await logEvent(code, 'code_email', null, sent ? 'sent' : 'failed');
+  console.info('[digital-order] access code', { code, outcome: sent ? 'sent' : 'failed' });
+  return sent ? 'sent' : 'failed';
+}
+
+export async function checkAccessCode(proof: OrderProof, otp: string): Promise<{ grant: string } | 'wrong' | 'expired' | 'locked' | 'not_found' | 'failed'> {
+  const grant = newSecret();
+  const r = await callStoryClubRpc<{ result?: unknown } | null>('check_digital_code', { ...proofArgs(proof), p_otp_hash: sha256(otp), p_grant_hash: sha256(grant) });
+  if (!r.ok) return 'failed';
+  if (!r.data) return 'not_found';
+  const result = r.data.result;
+  return result === 'ok' ? { grant } : result === 'wrong' || result === 'expired' || result === 'locked' ? result : 'failed';
+}
+
+export async function openGrant(grant: string): Promise<{ code: string; product: DigitalProduct; amount: number; paidAt: Date; until: Date } | null | undefined> {
+  const r = await callStoryClubRpc<Record<string, unknown> | null>('open_digital_grant', { p_grant_hash: sha256(grant) });
+  if (!r.ok) return undefined;
+  if (!r.data) return null;
+  const product = typeof r.data.product === 'string' ? digitalProduct(r.data.product) : undefined;
+  if (!product || typeof r.data.code !== 'string' || typeof r.data.amount !== 'number' || typeof r.data.paid_at !== 'string' || typeof r.data.until !== 'string') return undefined;
+  return { code: r.data.code, product, amount: r.data.amount, paidAt: new Date(r.data.paid_at), until: new Date(r.data.until) };
+}
+
+/** A pass for one file: five minutes, no personal data in it. */
+export async function fileTicket(grant: string, file: number): Promise<{ ticket: string } | 'limited' | 'not_found' | 'failed'> {
+  const ticket = newSecret();
+  const r = await callStoryClubRpc<{ created?: unknown; limited?: unknown } | null>('create_digital_ticket', { p_grant_hash: sha256(grant), p_file: file, p_ticket_hash: sha256(ticket) });
+  if (!r.ok) return 'failed';
+  if (!r.data) return 'not_found';
+  return r.data.created === true ? { ticket } : r.data.limited === true ? 'limited' : 'failed';
+}
+
+/** The buyer's own copy of one file. `done` records whether every byte left this server. */
+export async function openTicket(ticket: string): Promise<{ name: string; bytes: Uint8Array; done: (completed: boolean) => Promise<unknown> } | null | undefined> {
+  const r = await callStoryClubRpc<{ code?: unknown; product?: unknown; file?: unknown; email?: unknown } | null>('use_digital_ticket', { p_ticket_hash: sha256(ticket) });
+  if (!r.ok) return undefined;
+  if (!r.data) return null;
+  const { code, product: productId, file: index, email } = r.data;
+  if (typeof code !== 'string' || typeof index !== 'number' || typeof email !== 'string') return undefined;
+  const file = typeof productId === 'string' ? digitalProduct(productId)?.files[index] : undefined;
+  const done = async (completed: boolean) => {
+    console.info('[digital-order] file', { code, file: index, outcome: completed ? 'completed' : 'failed' });
+    return logEvent(code, 'file', index, completed ? 'completed' : 'failed');
+  };
+  try {
+    const master = file && await readPrivateFile(DIGITAL_BUCKET, file.path);
+    const bytes = master && await stampPdf(master, email, code);
+    if (file && bytes && bytes.length <= MAX_FILE_BYTES) return { name: file.downloadName, bytes, done };
+  } catch { /* an unreadable PDF: recorded as failed below */ }
+  await done(false);
+  return undefined;
+}
+
+/**
+ * Finds paid orders that were not delivered. First repairs what it can (a payment notice that never came, a receipt that was
+ * not sent), then emails the owner once about the rest. Called by the daily cron and by the watchdog.
+ */
+export async function checkDigitalOrders(): Promise<{ ok: boolean; repaired: number; noReceipt: string[]; notDownloaded: string[]; alert: 'none' | 'sent' | 'failed' }> {
+  const failed = { ok: false, repaired: 0, noReceipt: [], notDownloaded: [], alert: 'none' as const };
+  const due = () => callStoryClubRpc<{ unpaid: Array<{ code: string; product: string }>; no_receipt: Array<{ code: string; has_email: boolean }>; not_downloaded: Array<{ code: string }> }>('digital_orders_due', {});
+  const first = await due();
+  if (!first.ok) return failed;
+  const repaired = await Promise.all([
+    ...first.data.unpaid.map(async (o) => {
+      if (!await confirmedByPaymentApp(o.code)) return false;
+      const recorded = await recordDigitalPayment(o.code, o.product, new Date());
+      return (recorded === 'paid' || recorded === 'already_paid') && await deliverReceipt(o.code) === 'sent';
+    }),
+    ...first.data.no_receipt.filter((o) => o.has_email).map(async (o) => await deliverReceipt(o.code) === 'sent'),
+  ]);
+  const left = await due();
+  if (!left.ok) return failed;
+  const noReceipt = left.data.no_receipt.map((o) => `${o.code}${o.has_email ? '' : ' (the buyer left no email)'}`);
+  const notDownloaded = left.data.not_downloaded.map((o) => o.code);
+  const result = { ok: true, repaired: repaired.filter(Boolean).length, noReceipt, notDownloaded };
+  if (!noReceipt.length && !notDownloaded.length) return { ...result, alert: 'none' };
+  const to = process.env.ORDER_NOTIFY_EMAIL?.trim() || process.env.GET_STARTED_NOTIFY_EMAIL?.trim();
+  const text = [
+    ...(noReceipt.length ? ['PAID, RECEIPT NOT SENT', ...noReceipt.map((c) => `- ${c}`), 'Find the order in the reservations list and contact the buyer.', ''] : []),
+    ...(notDownloaded.length ? ['PAID, NOT DOWNLOADED 24 HOURS AFTER THE RECEIPT', ...notDownloaded.map((c) => `- ${c}`), 'Ask the buyer if they need help. They can ask for new access themselves on the order page.', ''] : []),
+    `Full record: ${SITE}/internal/digital-orders`, 'Each order is reported once for each reason.',
+  ].join('\n');
+  const sent = Boolean(to) && await sendMail({ to: to!, subject: `Action needed: ${noReceipt.length + notDownloaded.length} paid order(s) not delivered or not downloaded`, text, html: `<pre style="font:15px/1.5 Arial,sans-serif;white-space:pre-wrap">${text}</pre>` });
+  if (sent) await Promise.all(([['no_receipt', left.data.no_receipt], ['not_downloaded', left.data.not_downloaded]] as const)
+    .filter(([, rows]) => rows.length).map(([reason, rows]) => callStoryClubRpc('mark_digital_alert', { p_reason: reason, p_codes: rows.map((o) => o.code) })));
+  console.info('[digital-order] check', { repaired: result.repaired, noReceipt: noReceipt.length, notDownloaded: notDownloaded.length, alert: sent ? 'sent' : 'failed' });
+  return { ...result, alert: sent ? 'sent' : 'failed' };
+}
+
+/** Every paid order with what happened to it. Order codes only, no buyer details. */
+export async function digitalOrderLog(): Promise<unknown[] | null> {
+  const r = await callStoryClubRpc<unknown[]>('digital_order_log', { p_limit: 200 });
+  return r.ok && Array.isArray(r.data) ? r.data : null;
 }

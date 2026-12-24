@@ -55,6 +55,7 @@ const NON_LOCALIZED_PATHS = new Set([
   '/mock-report-pass',
   '/external/pilot',
   '/internal/pilot-requests',
+  '/internal/digital-orders',
 ]);
 
 const LOCALIZABLE_PUBLIC_PATHS = new Set([

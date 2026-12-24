@@ -653,6 +653,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     canonicalPath: '/external/pilot',
     shouldIndex: false,
   },
+  '/internal/digital-orders': {
+    title: 'Digital Orders | Jurassic English™',
+    description: 'Internal operator record of paid digital orders. This page is not intended for search indexing.',
+    canonicalPath: '/internal/digital-orders',
+    shouldIndex: false,
+  },
   '/internal/pilot-requests': {
     title: 'Internal Pilot Requests | Jurassic English™',
     description:
@@ -1336,6 +1342,7 @@ const CLIENT_ONLY_ROUTES = [
   '/plans-pricing-access',
   '/external/pilot',
   '/internal/pilot-requests',
+  '/internal/digital-orders',
 ] as const;
 
 export function getClientOnlyRoutes(): string[] {

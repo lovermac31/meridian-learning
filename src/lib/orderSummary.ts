@@ -2,6 +2,10 @@ import type { Locale } from '../i18n/locales';
 import { PRODUCTS } from '../i18n/content/products';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import { paidOffer, paymentAmount } from '../config/payment';
+import { AUTO_DELIVERED_PRODUCTS } from './orderDownload';
+
+// The Vietnamese line keeps the general wording until a native reader has approved a new one.
+const AUTO_FILES_EN = 'Download from this site after payment, with a code sent to your email.';
 
 // The written order summary the product pages promise "before payment" (site dry run, 22 Dec 2026, F2 and F4).
 // Every line restates copy that is already published: the product card, the delivery line and terms section 6.3.
@@ -44,7 +48,7 @@ export function orderSummary(productId: string, locale: Locale) {
       { key: 'item', label: t.item, value: card.title },
       { key: 'inside', label: t.inside, value: card.inside },
       { key: 'price', label: t.price, value: `${paymentAmount(offer.amount, locale)} · ${lessons ? t.lessons : t.once}` },
-      { key: 'delivery', label: t.delivery, value: product.deliveryLine?.[locale] ?? (product.delivery ? t.files : card.label) },
+      { key: 'delivery', label: t.delivery, value: product.deliveryLine?.[locale] ?? (AUTO_DELIVERED_PRODUCTS.has(product.id) && locale === 'en' ? AUTO_FILES_EN : product.delivery ? t.files : card.label) },
       { key: 'refund', label: t.refund, value: product.delivery ? t.refundDigital : t.refundLive },
     ],
   };

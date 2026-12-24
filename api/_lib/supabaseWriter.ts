@@ -653,25 +653,16 @@ export async function writeSupabaseSchoolDemoRequest(
   return { ok: true, id, reason: 'created' };
 }
 
-/**
- * Short-lived signed links for files in a private bucket. `null` when any file cannot be signed, so a buyer never gets half
- * an order. The path and link are never logged.
- */
-export async function signPrivateFiles(bucket: string, files: ReadonlyArray<{ path: string; downloadName: string }>, expiresIn: number): Promise<string[] | null> {
+/** One file from a private bucket, for the server to send on. The path is never logged. */
+export async function readPrivateFile(bucket: string, path: string): Promise<Uint8Array | null> {
   const config = resolveConfig();
   if (!config) return null;
   try {
-    return await Promise.all(files.map(async (file) => {
-      const response = await fetch(`${config.url}/storage/v1/object/sign/${bucket}/${file.path}`, {
-        method: 'POST', headers: supabaseHeaders(config.writeKey), body: JSON.stringify({ expiresIn }), signal: AbortSignal.timeout(5_000),
-      });
-      if (!response.ok) throw new Error(`sign_${response.status}`);
-      const signed = (await response.json() as { signedURL?: unknown }).signedURL;
-      if (typeof signed !== 'string' || !signed.startsWith('/object/sign/')) throw new Error('sign_invalid');
-      return `${config.url}/storage/v1${signed}&download=${encodeURIComponent(file.downloadName)}`;
-    }));
+    const response = await fetch(`${config.url}/storage/v1/object/authenticated/${bucket}/${path}`, { headers: supabaseHeaders(config.writeKey), signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) throw new Error(`read_${response.status}`);
+    return new Uint8Array(await response.arrayBuffer());
   } catch (error) {
-    console.error('[supabase] private file signing failed', { bucket, reason: error instanceof Error && error.message.startsWith('sign_') ? error.message : 'network_error' });
+    console.error('[supabase] private file read failed', { bucket, reason: error instanceof Error && error.message.startsWith('read_') ? error.message : 'network_error' });
     return null;
   }
 }
