@@ -26,6 +26,7 @@ import { isZaloFloatHidden } from '../src/lib/zaloFloat';
 
 const PRODUCT = 'rr-l1-wind-sun-yellow-coat';
 const EMAIL = 'buyer@example.invalid';
+const OTHER = 'second@example.invalid';
 const NAME = 'Synthetic <b>Buyer</b>';
 const sha = (v: string) => createHash('sha256').update(v).digest('hex');
 
@@ -34,6 +35,7 @@ test.before(async () => {
   await db.exec(`create role anon; create role authenticated; create role service_role; create schema storage;
     create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);`);
   await db.exec(readFileSync('supabase/migrations/20261224000001_digital_orders.sql', 'utf8'));
+  await db.exec(readFileSync('supabase/migrations/20261224000002_digital_contact_notice.sql', 'utf8'));
 });
 test.after(() => db.close());
 const quote = (v: unknown): string => v === null || v === undefined ? 'null' : Array.isArray(v) ? `array[${v.map(quote).join(',')}]::text[]` : typeof v === 'number' || typeof v === 'boolean' ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
@@ -57,6 +59,8 @@ async function pageTexts(bytes: Uint8Array): Promise<string[]> {
   });
 }
 
+const receiptKey = (code: string, email: string) => `je-receipt/${code}/${sha(`${code}:${email}`).slice(0, 16)}`;
+
 let ip = 0;
 function world(options: { on?: boolean } = {}) {
   const mails: Array<{ to: string[]; subject: string; html: string; text: string; key: string | null }> = [];
@@ -70,7 +74,7 @@ function world(options: { on?: boolean } = {}) {
     calls.push(url);
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
     if (url === 'https://api.resend.com/emails') {
-      if (body.to[0] === EMAIL || body.subject.startsWith('Action needed')) {
+      if (body.to[0] === EMAIL || body.to[0] === OTHER || body.subject.startsWith('Action needed')) {
         if (state.mail === 'fail') return json({}, 500);
         if (state.mail === 'busy') return json({ name: 'concurrent_idempotent_requests' }, 409);
         if (state.mail === 'used') return json({ name: 'invalid_idempotent_request' }, 409);
@@ -115,7 +119,7 @@ function world(options: { on?: boolean } = {}) {
   return {
     state, mails, ownerMails, logs, calls, key, code,
     prepare: (extra: Record<string, unknown> = {}) => call(samplePack, { intent: 'prepare_payment', product: PRODUCT, submissionKey: key, startedAt: startedAt(), website: '', email: EMAIL, consent: true, ...extra }),
-    contact: () => call(samplePack, { name: NAME, phone: '+84912345678', email: EMAIL, location: 'VN', childAge: '', group: '', teacher: false, consent: true, locale: 'en', placement: 'home', source: 'reserve', submissionKey: key, product: PRODUCT, website: '', startedAt: startedAt() }),
+    contact: (email = EMAIL) => call(samplePack, { name: NAME, phone: '+84912345678', email, location: 'VN', childAge: '', group: '', teacher: false, consent: true, locale: 'en', placement: 'home', source: 'reserve', submissionKey: key, product: PRODUCT, website: '', startedAt: startedAt() }),
     bank: (amount = 49_000, id: number = 5_000 + ++ip) => call(sepayWebhook, { id, transferType: 'in', content: `Payment ${code}`, transferAmount: amount, transactionDate: '2026-12-24 07:37:00' }, { authorization: 'Apikey synthetic-sepay-webhook-key-32chars' }),
     open: (body: unknown = { code, key }, method = 'POST') => call(orderDownload, body, {}, method),
     ask: (action: string, extra: Record<string, unknown> = {}, proof: Record<string, unknown> = { code, key }) => call(orderDownload, { ...proof, action, ...extra }),
@@ -153,7 +157,7 @@ test('details first, then payment: one receipt with a working link, and no file 
   assert.equal(w.mails.length, 0, 'no receipt before the payment');
   assert.equal((await w.bank()).status, 200);
   assert.equal(w.mails.length, 1);
-  assert.deepEqual([w.mails[0]!.to, w.mails[0]!.key], [[EMAIL], `je-receipt/${w.code}`]);
+  assert.deepEqual([w.mails[0]!.to, w.mails[0]!.key], [[EMAIL], receiptKey(w.code, EMAIL)]);
   const page = await w.open();
   assert.equal(page.body.status, 'ready');
   assert.deepEqual(Object.keys(page.body).sort(), ['accessEnded', 'email', 'order', 'receipt', 'status'], 'no file address before the code');
@@ -256,6 +260,89 @@ test('repeated notices, page opens and form sends never send a second receipt', 
   await w.prepare(); await w.contact();
   await w.bank(); await w.bank(); await w.open(); await w.contact(); await w.open();
   assert.equal(w.mails.length, 1);
+});
+
+test('another email after the receipt has gone: the buyer is told it did not change, and the owner is told once', async () => {
+  const w = await paidOrder();
+  const told = await w.contact(OTHER);
+  assert.deepEqual([told.status, told.body.emailUnchanged], [200, true]);
+  assert.equal((await saved(w.code))!.buyer_email, EMAIL);
+  const alerts = w.mails.slice(1);
+  assert.deepEqual(alerts.map((m) => m.to), [['owner@example.invalid']], 'nothing goes to the new address');
+  assert.match(alerts[0]!.subject, /^Action needed: .*another email/);
+  assert.ok(alerts[0]!.text.includes(w.code) && alerts[0]!.text.includes(OTHER));
+  await w.contact(OTHER);
+  assert.equal(new Set(w.mails.slice(1).map((m) => m.key)).size, 1, 'a repeat has the same key and text, so the provider sends it once');
+  assert.equal(new Set(w.mails.slice(1).map((m) => m.text)).size, 1);
+  assert.ok(!w.logs.join(' ').includes(OTHER));
+});
+
+test('the same email after the receipt, in any letter case, is no change: no notice and no alert', async () => {
+  const w = await paidOrder();
+  for (const email of [EMAIL, EMAIL.toUpperCase()]) {
+    const r = await w.contact(email);
+    assert.deepEqual([r.status, r.body.emailUnchanged], [200, undefined]);
+  }
+  assert.equal(w.mails.length, 1);
+});
+
+test('another email while the receipt is being sent is refused and said so; before the receipt it is simply saved', async () => {
+  const w = world();
+  await w.prepare();
+  assert.equal((await w.contact(OTHER)).body.emailUnchanged, undefined);
+  assert.equal((await saved(w.code))!.buyer_email, OTHER);
+  await store('record_digital_payment', { p_code: w.code, p_product: PRODUCT, p_amount: 49_000, p_paid_at: new Date().toISOString() });
+  await store('claim_digital_receipt', { p_code: w.code, p_token_hash: sha('other request') });
+  assert.equal((await w.contact()).body.emailUnchanged, true);
+  assert.equal((await saved(w.code))!.buyer_email, OTHER);
+});
+
+test('another email: the buyer is told even when the owner email fails; without Notion or the owner email nothing is called stored', async () => {
+  const w = await paidOrder();
+  w.state.mail = 'fail';
+  assert.deepEqual([(await w.contact(OTHER)).body.emailUnchanged], [true]);
+  assert.ok(w.logs.some((l) => l.includes('email_change_alert') && l.includes('failed')));
+  w.state.notion = false;
+  assert.equal((await w.contact(OTHER)).status, 502);
+  w.state.mail = 'ok';
+  assert.deepEqual((({ status, body }) => [status, body.emailUnchanged])(await w.contact(OTHER)), [200, true], 'the owner has the address');
+});
+
+test('the order store is down while details are sent: the buyer is asked to try again, not thanked', async () => {
+  const w = await paidOrder();
+  w.state.db = false;
+  assert.deepEqual((({ status, body }) => [status, body.error])(await w.contact(OTHER)), [502, 'not_stored']);
+  w.state.db = true;
+  assert.equal((await w.contact(OTHER)).body.emailUnchanged, true);
+});
+
+test('only the browser that made the order learns that the email differs', async () => {
+  const w = await paidOrder();
+  const ask = (key: string) => store('set_digital_order_contact', { p_code: w.code, p_key_hash: sha(key), p_email: OTHER, p_name: '' });
+  assert.deepEqual(await ask(crypto.randomUUID()), { saved: false, other_email: false });
+  assert.deepEqual(await ask(`JE-PR1B-${w.key}`), { saved: false, other_email: true });
+});
+
+test('until the database change is applied, the new code answers as before', async () => {
+  const down = readFileSync('supabase/migrations/20261224000002_digital_contact_notice_down.sql', 'utf8');
+  const up = readFileSync('supabase/migrations/20261224000002_digital_contact_notice.sql', 'utf8');
+  await db.exec(down);
+  try {
+    const w = await paidOrder();
+    const r = await w.contact(OTHER);
+    assert.deepEqual([r.status, r.body.emailUnchanged, w.mails.length], [200, undefined, 1]);
+  } finally { await db.exec(up); }
+});
+
+test('a receipt whose answer was lost, then a corrected email: the new address gets its own receipt', async () => {
+  const w = world();
+  await w.prepare({ email: OTHER });
+  w.state.mail = 'lost';
+  assert.equal((await w.bank()).status, 503);
+  w.state.mail = 'ok';
+  assert.equal((await w.contact()).status, 200);
+  assert.deepEqual(w.mails.map((m) => [m.to[0], m.key]), [[OTHER, receiptKey(w.code, OTHER)], [EMAIL, receiptKey(w.code, EMAIL)]]);
+  assert.equal((await w.open()).body.email, 'sent');
 });
 
 test('a wrong amount never delivers', async () => {
@@ -490,6 +577,11 @@ test('watchdog: repairs what it can, reports the rest once, and closes to strang
   assert.equal((await done.check()).status, 503, 'a broken store is not "all well"');
 });
 
+test('watchdog: the schedule runs it every five minutes', () => {
+  const { crons } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { crons: Array<{ path: string; schedule: string }> };
+  assert.deepEqual(crons.filter((c) => c.path === '/api/order-check').map((c) => c.schedule), ['*/5 * * * *']);
+});
+
 test('watchdog: every unpaid order is checked, not only the newest', async () => {
   const w = world();
   await w.prepare();
@@ -502,6 +594,28 @@ test('watchdog: every unpaid order is checked, not only the newest', async () =>
   await w.shift("checked_at = now() - interval '11 minutes'");
   assert.equal((await w.check()).body.repaired, 1);
   assert.deepEqual(w.mails.map((m) => m.to), [[EMAIL]]);
+});
+
+test('watchdog: an alert whose answer was lost, or two checks at once, use one mail key, so the owner gets it once', async () => {
+  const w = world();
+  await w.bank();
+  await w.shift("paid_at = now() - interval '6 minutes'");
+  w.state.mail = 'lost';
+  assert.equal((await w.check()).body.alert, 'failed');
+  await w.check();
+  w.state.mail = 'ok';
+  assert.equal((await w.check()).body.alert, 'sent');
+  assert.equal(w.mails.length, 3);
+  assert.ok(w.mails[0]!.key?.startsWith('je-order-alert/'));
+  assert.deepEqual([new Set(w.mails.map((m) => m.key)).size, new Set(w.mails.map((m) => m.text)).size], [1, 1]);
+  assert.equal((await w.check()).body.alert, 'none');
+});
+
+test('another email: a first alert that fails is tried once more with the same key', async () => {
+  const w = await paidOrder();
+  w.state.mail = 'lost';
+  assert.equal((await w.contact(OTHER)).body.emailUnchanged, true);
+  assert.deepEqual([w.mails.length, new Set(w.mails.slice(1).map((m) => m.key)).size], [3, 1]);
 });
 
 test('watchdog: a failed receipt is sent again, and an alert that could not be emailed is not marked as told', async () => {

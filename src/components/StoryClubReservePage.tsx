@@ -143,6 +143,8 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
   // The server refused a holiday-set code or order because the window is closed (api/sample-pack.ts): say so, never "try again".
   const [offerClosed, setOfferClosed] = useState(false);
   const [contactSent, setContactSent] = useState(false);
+  // The receipt had already gone to the email given before the payment, and a different one was sent now.
+  const [emailUnchanged, setEmailUnchanged] = useState(false);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [startedAt] = useState(() => new Date().toISOString());
@@ -265,9 +267,10 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
         if (refusal?.error === 'offer_closed') { setError(t.closed); return; }
         throw new Error('Request failed');
       }
-      const result = await response.json() as { memo?: unknown; submissionId?: string };
+      const result = await response.json() as { memo?: unknown; submissionId?: string; emailUnchanged?: unknown };
       if (!offer || typeof result.memo !== 'string' || !new RegExp(`^${offer.prefix}-[A-Z0-9]{6}$`).test(result.memo)) throw new Error('Missing canonical reserve memo');
       if (typeof result.memo !== 'string' || result.memo !== confirmation?.memo) throw new Error('Order reference mismatch');
+      setEmailUnchanged(result.emailUnchanged === true);
       setContactSent(true);
       recordClientEvent({ event: 'reserve_submit', product_id: productId, locale });
     } catch {
@@ -393,6 +396,11 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
               <button className="insights-button-primary" type="submit" disabled={sending} aria-busy={sending}>{t.submit}</button>
             </form>
           </section>
+        ) : contactSent && emailUnchanged && confirmation ? (
+          <div role="status" lang="en" className="ielts-tool-card rounded-2xl bg-white p-6" data-email-unchanged>
+            <p className="font-semibold">The email on your order has not changed.</p>
+            <p className="mt-2">Your receipt and download link go to the email you gave before you paid, not to the one you just entered. If you cannot open that inbox, write to <a className="underline" href="mailto:info@jurassicenglish.com">info@jurassicenglish.com</a> with your order code {confirmation.memo}.</p>
+          </div>
         ) : contactSent ? <p role="status" className="ielts-tool-card rounded-2xl bg-white p-6 font-semibold">{t.thanks}</p> : null}
         {isStory && <p className="text-sm">{locale === 'vi' ? 'Sau khi bạn thanh toán và gửi thông tin liên hệ, thầy Jay sẽ liên hệ qua Zalo để xác nhận chỗ học của bé.' : 'After you pay and send your contact details, Mr. Jay will contact you on Zalo to confirm your child’s place in the group.'}</p>}
         {isStory && <a className="block text-sm underline underline-offset-4" href={STORY_CLUB_SAMPLE_URL} data-reserve-sample>{t.sample}</a>}
