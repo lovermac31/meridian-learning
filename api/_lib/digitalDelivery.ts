@@ -9,7 +9,6 @@
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { callStoryClubRpc, readPrivateFile } from './supabaseWriter.js';
 import { codeEmail, receiptHtml, receiptSubject, receiptText, SUPPORT_EMAIL } from './digitalReceipt.js';
-import { stampPdf } from './stampPdf.js';
 
 export type DigitalFile = { label: string; path: string; downloadName: string };
 export type DigitalProduct = { id: string; prefix: string; amount: number; title: string; licence: string; files: readonly DigitalFile[] };
@@ -184,7 +183,7 @@ export async function openTicket(ticket: string): Promise<{ name: string; bytes:
   };
   try {
     const master = file && await readPrivateFile(DIGITAL_BUCKET, file.path);
-    const bytes = master && await stampPdf(master, email, code);
+    const bytes = master && await (await import('./stampPdf.js')).stampPdf(master, email, code);
     if (file && bytes && bytes.length <= MAX_FILE_BYTES) return { name: file.downloadName, bytes, done };
   } catch { /* an unreadable PDF: recorded as failed below */ }
   await done(false);
