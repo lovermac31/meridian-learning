@@ -690,7 +690,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
         </div>
       ) : <>
       {/* One payment line under the price (the delivery line's own wording); the PayPal link stays in the footer row. */}
-      {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{delivery}</p> : null}
+      {card.delivery ? <p className="product-row-pay" data-delivery={card.id}>{card.deliveryLine ?? delivery}</p> : null}
       <div className="product-row-actions story-cta">
         {!lessonFirst && !card.orderOnly && paidOffer(card.id) ? <a className="insights-button-primary" href={card.id === 'baseline' ? productHref(BASELINE_PATH, locale) : paymentHref(card.id, locale)} data-buy-now={card.id}>{buyCta(card.id, locale)}</a> : null}
         {/* 1-to-1: one lesson at 800.000₫ is the only button. The 8-lesson package stays reachable as a plain link (Jay, 23 Dec 2026). */}

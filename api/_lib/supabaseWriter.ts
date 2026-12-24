@@ -658,7 +658,7 @@ export async function readPrivateFile(bucket: string, path: string): Promise<Uin
   const config = resolveConfig();
   if (!config) return null;
   try {
-    const response = await fetch(`${config.url}/storage/v1/object/authenticated/${bucket}/${path}`, { headers: supabaseHeaders(config.writeKey), signal: AbortSignal.timeout(15_000) });
+    const response = await fetch(`${config.url}/storage/v1/object/authenticated/${bucket}/${path}`, { headers: supabaseHeaders(config.writeKey), signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`read_${response.status}`);
     return new Uint8Array(await response.arrayBuffer());
   } catch (error) {

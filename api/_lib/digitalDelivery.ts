@@ -9,13 +9,14 @@
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { callStoryClubRpc, readPrivateFile } from './supabaseWriter.js';
 import { codeEmail, receiptHtml, receiptSubject, receiptText, SUPPORT_EMAIL } from './digitalReceipt.js';
+import { FILE_PRODUCTS } from './digitalProducts.js';
 
 export type DigitalFile = { label: string; path: string; downloadName: string };
-export type DigitalProduct = { id: string; prefix: string; amount: number; title: string; licence: string; files: readonly DigitalFile[] };
+export type DigitalProduct = { id: string; prefix: string; amount: number; title: string; files: readonly DigitalFile[] };
 
 export const DIGITAL_BUCKET = 'je-digital-orders';
-/** Vercel refuses a response above 4.5 MB. */
-const MAX_FILE_BYTES = 4_400_000;
+/** Well above the largest pack (16 MB). api/order-file.ts sends the file in parts, because Vercel refuses one body above 4.5 MB. */
+const MAX_FILE_BYTES = 30_000_000;
 const EMAIL_TIMEOUT_MS = 8_000;
 const ALERT_TIMEOUT_MS = 4_000;
 const STATUS_TIMEOUT_MS = 5_000;
@@ -26,13 +27,12 @@ const SITE = 'https://jurassicenglish.com';
 // Prices repeat PRODUCT_MAP in api/sample-pack.ts; tests/digital-delivery.test.ts fails if the two differ.
 export const DIGITAL_PRODUCTS: readonly DigitalProduct[] = [{
   id: 'rr-l1-wind-sun-yellow-coat', prefix: 'PR1B', amount: 49_000, title: 'The Wind, the Sun and the Yellow Coat',
-  licence: 'One-learner licence: print for your own child.',
   files: [
     { label: 'Story reader', path: 'pr1b/2026-11-16b/reader.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Reader.pdf' },
     { label: 'Workbook', path: 'pr1b/2026-11-16b/workbook.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Workbook.pdf' },
     { label: 'Teacher and parent guide', path: 'pr1b/2026-11-16b/guide.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Guide.pdf' },
   ],
-}];
+}, ...FILE_PRODUCTS];
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 export const digitalProduct = (id: string) => DIGITAL_PRODUCTS.find((p) => p.id === id);

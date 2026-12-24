@@ -5,7 +5,16 @@ export type OrderResult = ReadyOrder | { status: 'waiting' | 'not_found' | 'unav
 export type OpenFiles = { order: { code: string; title: string }; files: string[]; until: string };
 
 /** Products the site delivers by itself. Must match DIGITAL_PRODUCTS on the server (tests/digital-delivery.test.ts). */
-export const AUTO_DELIVERED_PRODUCTS: ReadonlySet<string> = new Set(['rr-l1-wind-sun-yellow-coat']);
+export const AUTO_DELIVERED_PRODUCTS: ReadonlySet<string> = new Set([
+  'rr-l1-wind-sun-yellow-coat', 'printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge',
+  'teacher-pack-l1', 'teacher-pack-l2', 'teacher-pack-l3', 'teacher-pack-l4', 'teacher-pack-l5', 'teacher-bundle', 'student-workbook-l1',
+  'student-workbook-l2', 'student-workbook-l3', 'student-workbook-l4', 'student-workbook-l5', 'word-fossil-flashcards-l1', 'thinking-cycle-set',
+  'thinking-cycle-posters', 'reasoning-assessment-kit', 'teacher-training-course', 'pilot-class-kit', 'curriculum-overview', 'story-workbooks-l1',
+  'story-workbooks-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'ielts-speaking-ladder', 'ielts-one-to-one-starter',
+  'ielts-cue-card-bank', 'ielts-writing-ladder-task2', 'ielts-writing-task1-method', 'ielts-essay-bank-task2', 'ielts-writing-teacher-pack',
+  'ielts-reading-ladder', 'ielts-listening-profiler', 'ielts-diagnostic-mock', 'ielts-writing-band-up', 'ielts-speaking-band-up',
+  'ielts-four-skill-kit', 'mango-l2', 'thinking-expeditions-l1', 'thinking-expeditions-l2',
+]);
 export const MY_ORDER_PATH = '/my-order';
 
 const TOKEN_KEY = 'je-order-link';

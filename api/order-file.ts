@@ -1,7 +1,13 @@
+import { Readable } from 'node:stream';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { waitUntil } from '@vercel/functions';
 import { checkRateLimit, logRateLimited } from './_lib/requestSecurity.js';
 import { openTicket } from './_lib/digitalDelivery.js';
+
+const PART_BYTES = 256 * 1024;
+function* parts(bytes: Uint8Array) {
+  for (let at = 0; at < bytes.length; at += PART_BYTES) yield Buffer.from(bytes.subarray(at, at + PART_BYTES));
+}
 
 // One file of a paid order, with the purchase email and order code on every page. The ticket is random, opens this file only,
 // ends after five minutes and holds no personal data. GET, because phones and browsers save files from a plain address.
@@ -30,6 +36,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="${file.name}"`);
   res.setHeader('Content-Length', String(file.bytes.length));
-  res.status(200).end(Buffer.from(file.bytes));
+  res.status(200);
+  // In parts, not one body: Vercel refuses a single response above 4.5 MB, and some packs are larger.
+  Readable.from(parts(file.bytes)).pipe(res);
   await logged;
 }

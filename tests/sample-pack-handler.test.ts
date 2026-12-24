@@ -327,7 +327,7 @@ for (const [i, product] of RESTORED.entries()) {
   test(`${product}: on sale again, so a payment code is created (no longer paused)`, async () => {
     const { PAUSED_PRODUCTS } = await import('../api/sample-pack');
     assert.equal(PAUSED_PRODUCTS.has(product), false);
-    const prepare = await submit({ intent: 'prepare_payment', product, submissionKey: `66666666-6666-4666-8666-66666666666${i}`, website: '' }, `198.51.100.${200 + i}`);
+    const prepare = await submit({ intent: 'prepare_payment', product, email: 'parent@example.test', submissionKey: `66666666-6666-4666-8666-66666666666${i}`, website: '' }, `198.51.100.${200 + i}`);
     assert.equal(prepare.statusCode, 200);
     assert.match(String(prepare.responseBody?.memo), /^PR[A-Z0-9]{2}-[A-Z0-9]{6}$/);
   });
@@ -344,7 +344,7 @@ test('audit fix 6: prepare_payment has its own rate-limit key with a higher ceil
   // free-sample form's allowance.
   const ip = '198.51.100.230';
   for (let n = 0; n < 6; n++) {
-    const result = await submit({ intent: 'prepare_payment', product: 'mango-l2', submissionKey: `55555555-5555-4555-8555-55555555555${n}`, website: '' }, ip);
+    const result = await submit({ intent: 'prepare_payment', product: 'mango-l2', email: 'parent@example.test', submissionKey: `55555555-5555-4555-8555-55555555555${n}`, website: '' }, ip);
     assert.equal(result.statusCode, 200, `payment code ${n + 1}`);
     assert.match(String(result.responseBody?.memo), /^PR1A-[A-Z0-9]{6}$/);
   }

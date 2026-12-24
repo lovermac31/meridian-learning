@@ -16,13 +16,13 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '
 const vnd = (amount: number) => `${new Intl.NumberFormat('en-US').format(amount)}₫`;
 const vnDate = (date: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 const vnDateTime = (date: Date) => `${vnDate(date)}, ${new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(date)} (Vietnam time)`;
-const LICENCE = "For your family's use. Each copy carries your email address and order code; please do not share or resell it.";
+const LICENCE = "The licence is inside each file. Each copy carries your email address and order code; please do not share or resell it.";
 
-export const receiptSubject = (code: string) => `Your books are ready: order ${code}`;
+export const receiptSubject = (code: string) => `Your files are ready: order ${code}`;
 
 export function receiptText(d: ReceiptData): string {
   return [
-    'PAYMENT RECEIVED', 'Your books are ready.', '',
+    'PAYMENT RECEIVED', 'Your files are ready.', '',
     ...(d.orderUrl ? ['Open this page, then enter the code we send to this email address:', d.orderUrl, ...(d.openUntil ? [`Open until ${vnDateTime(d.openUntil)}: 24 hours. After that, request new access on the same page.`] : []), ''] : []),
     'RECEIPT', `Product: ${d.product.title} (${d.product.prefix})`, `Order: ${d.code}`, `Paid: ${vnDateTime(d.paidAt)}, by bank transfer`, `Total: ${vnd(d.amount)}`, '',
     'This is a payment receipt, not a VAT invoice.', '',
@@ -51,10 +51,10 @@ const heading = (small: string, big: string, text: string) => `<tr><td style="pa
 export function receiptHtml(d: ReceiptData): string {
   const url = d.orderUrl ? escapeHtml(d.orderUrl) : '';
   const row = (label: string, value: string) => `<tr><td style="padding:5px 18px;color:#6b6152;vertical-align:top;">${label}</td><td align="right" style="padding:5px 18px;">${value}</td></tr>`;
-  return layout(receiptSubject(d.code), url ? `Payment received. Your download is open for 24 hours.${vi(' / Đã nhận thanh toán. Link tải mở trong 24 giờ.')}` : `Payment received: ${vnd(d.amount)}.`, `${heading(`Payment received${vi(' · Đã nhận thanh toán')}`, url ? 'Your books are ready.' : 'Thank you.',
+  return layout(receiptSubject(d.code), url ? `Payment received. Your download is open for 24 hours.${vi(' / Đã nhận thanh toán. Link tải mở trong 24 giờ.')}` : `Payment received: ${vnd(d.amount)}.`, `${heading(`Payment received${vi(' · Đã nhận thanh toán')}`, url ? 'Your files are ready.' : 'Thank you.',
     url ? 'Thank you. Press the button, then enter the code we send to this email address. Only this email address can open your download.' : 'We have received your payment.')}
 ${url ? vi('<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#6b6152;">Cảm ơn quý phụ huynh. Bấm nút bên dưới, rồi nhập mã được gửi đến email này. Chỉ email này mới tải được sách.</p>') : ''}</td></tr>
-${url ? `<tr><td align="center" style="padding:22px 32px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#8a611b" style="border-radius:8px;"><a href="${url}" style="display:inline-block;padding:16px 34px;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;">Get my books${vi(' · Tải sách')}</a></td></tr></table>
+${url ? `<tr><td align="center" style="padding:22px 32px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#8a611b" style="border-radius:8px;"><a href="${url}" style="display:inline-block;padding:16px 34px;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;">Get my files${vi(' · Tải sách')}</a></td></tr></table>
 ${d.openUntil ? `<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#6b6152;">Open until <strong>${vnDateTime(d.openUntil)}</strong>: 24 hours. After that, request new access on the same page.${vi('<br>Mở trong 24 giờ. Hết hạn, quý phụ huynh có thể yêu cầu cấp lại.')}</p>` : ''}</td></tr>` : ''}
 <tr><td style="padding:${url ? 0 : 18}px 32px 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf6ee;border:1px solid #e4d9c5;border-radius:10px;font-size:14px;line-height:1.45;">
 <tr><td colspan="2" style="padding:14px 18px 6px;font-weight:bold;font-size:15px;">Receipt${vi(' · Biên nhận')}</td></tr>
@@ -71,9 +71,9 @@ export function codeEmail(code: string, otp: string, openUntil: Date): { subject
   const spaced = `${otp.slice(0, 3)} ${otp.slice(3)}`;
   return {
     subject,
-    text: [`Your download code is ${spaced}`, '', 'Enter it on your order page. It works once, for 10 minutes.', `Your books stay open until ${vnDateTime(openUntil)}.`, '', 'If you did not ask for this code, ignore this email. We never ask for it by phone or chat.', '', `Order ${code}. Need help? Reply to this email.`].join('\n'),
+    text: [`Your download code is ${spaced}`, '', 'Enter it on your order page. It works once, for 10 minutes.', `Your files stay open until ${vnDateTime(openUntil)}.`, '', 'If you did not ask for this code, ignore this email. We never ask for it by phone or chat.', '', `Order ${code}. Need help? Reply to this email.`].join('\n'),
     html: layout(subject, 'Enter this code on your order page.', `${heading(`Order ${escapeHtml(code)}`, 'Your download code', 'Enter this code on your order page. It works once, for 10 minutes.')}</td></tr>
 <tr><td align="center" style="padding:18px 32px;"><div style="display:inline-block;background:#faf6ee;border:1px solid #e4d9c5;border-radius:10px;padding:16px 28px;font-size:34px;font-weight:bold;letter-spacing:4px;color:#1f1a12;">${spaced}</div></td></tr>
-<tr><td style="padding:0 32px 26px;font-size:14px;line-height:1.6;"><p style="margin:0;">Your books stay open until <strong>${vnDateTime(openUntil)}</strong>.</p><p style="margin:14px 0 0;color:#6b6152;">If you did not ask for this code, ignore this email. We never ask for it by phone or chat.</p><p style="margin:14px 0 0;">Need help? Reply to this email.</p></td></tr>`),
+<tr><td style="padding:0 32px 26px;font-size:14px;line-height:1.6;"><p style="margin:0;">Your files stay open until <strong>${vnDateTime(openUntil)}</strong>.</p><p style="margin:14px 0 0;color:#6b6152;">If you did not ask for this code, ignore this email. We never ask for it by phone or chat.</p><p style="margin:14px 0 0;">Need help? Reply to this email.</p></td></tr>`),
   };
 }

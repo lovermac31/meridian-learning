@@ -1508,7 +1508,7 @@
       "maxDuration": 30
     },
     "api/order-file.ts": {
-      "maxDuration": 60
+      "maxDuration": 300
     },
     "api/order-check.ts": {
       "maxDuration": 60
