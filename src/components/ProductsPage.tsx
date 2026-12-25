@@ -38,7 +38,7 @@ import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT as PHONICS_NEW } from '../i1
 import { ieltsAppHref } from '../lib/ieltsApp';
 import { PRODUCT_VIDEO_ANCHOR, VIDEO_COPY } from '../i18n/content/productVideos';
 import { isMovedToJurassicielts } from '../config/movedToJurassicielts';
-import { ORDER_CODE_COPY, PAYPAL_CARD_COPY, REGIONAL_COPY, orderCode, productPaypalHref, productUsd, readVisitorSource, zaloHref } from '../lib/productsSource';
+import { ORDER_CODE_COPY, PAYPAL_CARD_COPY, REGIONAL_COPY, isPhonicsPaused, orderCode, productPaypalHref, productUsd, readVisitorSource, zaloHref } from '../lib/productsSource';
 import { MARKET_IDS, MARKET_LABELS, OTHER_MARKET, hasRegionalPrice, regionalUsdRange } from '../lib/regionalPrice';
 import { recordClientEvent } from '../lib/tracker';
 import { trackCtaClick } from '../lib/analytics';
@@ -430,7 +430,7 @@ export function PayPalOption({ card, locale, source, compact = false }: { card: 
           rel="noopener noreferrer"
           className="font-bold underline underline-offset-4 hover:text-sb-amber-deep"
           data-paypal-link={card.id}
-          onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+          onClick={() => { if (!isPhonicsPaused(card.id)) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }}
         >
           {copy.pay(productUsd(card.price, card.id))}
         </a>
@@ -457,7 +457,7 @@ export function PayPalOption({ card, locale, source, compact = false }: { card: 
         rel="noopener noreferrer"
         className="mt-1 inline-block text-sm font-bold underline underline-offset-4 hover:text-sb-amber-deep"
         data-paypal-link={card.id}
-        onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+        onClick={() => { if (!isPhonicsPaused(card.id)) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }}
       >
         {copy.pay(productUsd(card.price, card.id, chosen))}
       </a>
@@ -484,7 +484,7 @@ export function LemonSqueezyOption({ card, locale, source, touch, compact = fals
       rel="noopener noreferrer"
       className="font-bold underline underline-offset-4 hover:text-sb-amber-deep"
       data-lemonsqueezy-link={card.id}
-      onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+      onClick={() => { if (!isPhonicsPaused(card.id)) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }}
     >
       {copy.button(productUsd(card.price))}
     </a>
@@ -703,7 +703,7 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
             href={getPortalBuyUrl(card.id, locale)}
             data-portal-buy={card.id}
             data-cta={`portal-buy-${card.id}`}
-            onClick={() => recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined })}
+            onClick={() => { if (!isPhonicsPaused(card.id)) recordClientEvent({ event: 'checkout_start', product_id: card.id, utm_source: source ?? undefined }); }}
           >
             {locale === 'vi' ? 'Mua ngay' : 'Buy'}
           </a>

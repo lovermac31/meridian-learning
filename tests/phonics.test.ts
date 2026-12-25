@@ -33,7 +33,7 @@ test('AC2: /products#phonics and /vi/products#phonics show exactly the two book 
   }
 });
 
-test('AC4 + no Buy now: sample block (thumbnails, clip, reader) before the price; the clip never autoplays', async () => {
+test('AC4 + no Buy now: sample block (thumbnails, clip, reader) before the price; the clip never autoplays', { skip: 'Phonics sales paused 25 Dec 2026: restore with PHONICS_UNAVAILABLE' }, async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const p of phonics) {
     for (const route of [`/products/${p.id}`, `/vi/products/${p.id}`, '/products', '/vi/products']) {
@@ -55,7 +55,7 @@ test('AC4 + no Buy now: sample block (thumbnails, clip, reader) before the price
   }
 });
 
-test('AC5: page amount = PayPal amount = JSON-LD offers (79.000₫ / 129.000₫, US$7.99); no automatic VietQR offer', () => {
+test('AC5: page amount = PayPal amount = JSON-LD offers (79.000₫ / 129.000₫, US$7.99); no automatic VietQR offer', { skip: 'Phonics sales paused 25 Dec 2026: restore with PHONICS_UNAVAILABLE' }, () => {
   for (const p of phonics) {
     const want = APPROVED[p.id];
     assert.equal(Number(p.price.replace(/\D/g, '')), want.vnd, `${p.id}: page VND`);
@@ -114,4 +114,14 @@ test('header: Products carries the New badge and the header-new link; the menu b
     assert.doesNotMatch(header, /IELTS/, `${path}: no IELTS link`);
     assert.match(header, new RegExp(`href="${href.replace(/[?]/g, '\\?')}"[^>]*aria-label="[^"]+ ${badge}"`), `${path}: Products [New] in the row`);
   }
+});
+
+
+test('phonics paused: every phonics order and PayPal link goes to the apology page', async () => {
+  const { zaloHref, productPaypalHref, PHONICS_UNAVAILABLE } = await import('../src/lib/productsSource');
+  for (const id of ['phonics-b1', 'phonics-b2']) {
+    assert.equal(zaloHref('products', id), PHONICS_UNAVAILABLE);
+    assert.equal(productPaypalHref(id, null), PHONICS_UNAVAILABLE);
+  }
+  assert.notEqual(zaloHref('products', 'printable-pack'), PHONICS_UNAVAILABLE);
 });

@@ -20,6 +20,11 @@
   ],
   "redirects": [
     {
+      "source": "/go/zalo/:product(phonics-b[0-9]+)",
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
       "source": "/vi/story-club/reserve",
       "destination": "/story-club/reserve",
       "permanent": true

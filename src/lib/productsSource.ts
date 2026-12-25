@@ -92,7 +92,12 @@ export function orderCode(source: string | null, cardId: string): string {
 }
 
 /** The Zalo chat link, tagged with the visit's real source and optional product id. */
+/** Phonics sales paused (Jay, 25 Dec 2026): every phonics buy link shows an apology page. Remove to resume. */
+export const PHONICS_UNAVAILABLE = '/phonics-unavailable.html';
+export const isPhonicsPaused = (id?: string) => Boolean(id?.startsWith('phonics-'));
+
 export function zaloHref(source: string | null, productId?: string): string {
+  if (isPhonicsPaused(productId)) return PHONICS_UNAVAILABLE;
   const base = productId ? `/go/zalo/${productId}` : ZALO_CHAT;
   return `${base}?utm_source=${source ?? DEFAULT_SOURCE}`;
 }
@@ -116,6 +121,7 @@ export const productUsd = (price: string, id?: string, market?: string | null) =
 export function productPaypalHref(id: string, source: string | null, locale: Locale = 'en', market?: string | null): string {
   const product = PRODUCTS.find((entry) => entry.id === id);
   if (!product?.paypal) throw new Error(`No PayPal option for ${id}`);
+  if (isPhonicsPaused(id)) return PHONICS_UNAVAILABLE;
   const code = orderCode(source, id);
   // A regional price also names the market the buyer chose, so Jay can match the amount to the country.
   const region = hasRegionalPrice(id) && market ? market : null;
