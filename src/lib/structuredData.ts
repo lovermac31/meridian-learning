@@ -7,6 +7,7 @@ import { holidaySetComponents, holidaySetText } from '../i18n/content/holidaySet
 import { WORLDWISE_SITE_URL } from './contactConfig';
 import { usdFromVnd } from './paypal';
 import { hasRegionalPrice, regionalUsd } from './regionalPrice';
+import { isPhonicsPaused } from './productsSource';
 import type { Product } from '../i18n/content/products';
 import sameAsSource from '../../docs/SAMEAS.json';
 
@@ -327,7 +328,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
           '@type': 'Offer',
           price: vndPriceValue(product.price),
           priceCurrency: 'VND',
-          availability: product.paused || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+          availability: product.paused || isPhonicsPaused(product.id) || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
           url: `${pageUrl}#${product.id}`,
           seller: { '@id': organizationId },
         },
@@ -381,7 +382,7 @@ export function createProductJsonLd(product: Product, locale: Locale, videoId?: 
     price,
     priceCurrency,
     // Paused products (audit fix 4, 11 Nov 2026) keep their page but cannot be bought.
-    availability: product.paused || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+    availability: product.paused || isPhonicsPaused(product.id) || enrolmentClosed(product.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     url: pageUrl,
     seller: { '@id': organizationId },
   });

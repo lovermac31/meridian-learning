@@ -125,3 +125,17 @@ test('phonics paused: every phonics order and PayPal link goes to the apology pa
   }
   assert.notEqual(zaloHref('products', 'printable-pack'), PHONICS_UNAVAILABLE);
 });
+
+
+test('phonics paused: search markup says OutOfStock for phonics only', async () => {
+  const { createProductJsonLd } = await import('../src/lib/structuredData');
+  const { PRODUCTS } = await import('../src/i18n/content/products');
+  const markup = (id: string, locale: 'en' | 'vi') => JSON.stringify(createProductJsonLd(PRODUCTS.find((p) => p.id === id)!, locale));
+  for (const locale of ['en', 'vi'] as const) {
+    for (const id of ['phonics-b1', 'phonics-b2']) {
+      assert.match(markup(id, locale), /OutOfStock/);
+      assert.doesNotMatch(markup(id, locale), /InStock/);
+    }
+    assert.match(markup('printable-pack', locale), /InStock/);
+  }
+});
