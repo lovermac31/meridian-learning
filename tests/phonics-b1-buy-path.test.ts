@@ -14,7 +14,7 @@ const COPY = {
   en: ['Ages 4–7 · Printable PDF · 46 MP3 tracks · ₫79,000, one-time', 'Order on Zalo', 'View the free 14-page sample', 'Confirm your order on Zalo, then pay via VietQR. Get the files via Google Drive within 24 hours of payment.'],
 } as const;
 
-test('hero: summary, order, sample, fulfilment line in that order, before the cover', () => {
+test('hero: summary, order, sample, fulfilment line in that order, before the cover', { skip: 'Phonics sales paused 25 Dec 2026: restore with PHONICS_UNAVAILABLE' }, () => {
   for (const locale of ['vi', 'en'] as const) {
     const html = amp(renderToStaticMarkup(createElement(ProductPage, { product, locale })));
     const at = COPY[locale].map((text) => html.indexOf(text));
@@ -26,7 +26,7 @@ test('hero: summary, order, sample, fulfilment line in that order, before the co
   }
 });
 
-test('one order button and one reader link; order code, audio, thumbnails and PayPal stay; no Buy now', () => {
+test('one order button and one reader link; order code, audio, thumbnails and PayPal stay; no Buy now', { skip: 'Phonics sales paused 25 Dec 2026: restore with PHONICS_UNAVAILABLE' }, () => {
   for (const locale of ['vi', 'en'] as const) {
     const html = amp(renderToStaticMarkup(createElement(ProductPage, { product, locale })));
     const count = (s: string) => html.split(s).length - 1;

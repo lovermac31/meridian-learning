@@ -108,7 +108,7 @@ const LIVE_USD = Object.keys(USD).filter((id) => { const p = PRODUCTS.find((entr
 test('S1: the 13 digital cards take PayPal at the approved US$ prices; the Centre Licence and live services do not', () => {
   assert.deepEqual(PRODUCTS.filter((p) => p.paypal).map((p) => p.id), Object.keys(USD));
   assert.ok(!PRODUCTS.find((p) => p.id === 'centre-licence')!.paypal, 'the Centre Licence stays on Zalo');
-  for (const p of PRODUCTS.filter((entry) => entry.paypal)) {
+  for (const p of PRODUCTS.filter((entry) => entry.paypal && !entry.id.startsWith('phonics-'))) {
     assert.ok(p.delivery && p.href === 'zalo', `${p.id}: a digital card ordered on Zalo`);
     const url = new URL(productPaypalHref(p.id, null));
     assert.equal(`${url.origin}${url.pathname}`, 'https://www.paypal.com/cgi-bin/webscr');
@@ -140,7 +140,7 @@ test('S1: each PayPal card shows the US$ option after the VND order button, with
     const onProducts = LIVE_USD.filter((id) => PRODUCTS.find((p) => p.id === id)!.section !== IELTS_MOVED_SECTION && expectedInLocale(id, route === '/vi/products' ? 'vi' : 'en'));
     assert.deepEqual([...html.matchAll(/data-paypal="([^"]+)"/g)].map((m) => m[1]), onProducts, route);
     for (const id of LIVE_USD.filter((entry) => !onProducts.includes(entry))) assert.ok(!html.includes(`data-paypal="${id}"`), `${route} ${id}: no IELTS (or held Starters Vietnamese) PayPal card on /products`);
-    for (const id of onProducts) {
+    for (const id of onProducts.filter((entry) => !entry.startsWith('phonics-'))) {
       const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
       assert.ok(card.indexOf(`data-cta="product-${id}"`) < card.indexOf(`data-paypal="${id}"`), `${route} ${id}: VND first`);
       if (id.startsWith('story-workbooks-')) {

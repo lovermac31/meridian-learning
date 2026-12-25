@@ -130,7 +130,7 @@ test('every link carries utm_source=products before any #anchor, in the page lan
       if (href === `https://jurassicielts.com${route === VI ? '/vi' : ''}/solutions/?utm_source=jurassicenglish&utm_medium=moved`) continue;
       // Lemon Squeezy hosted checkouts carry the order reference and first-touch utm in checkout[custom][...], not utm_source=products.
       if (/^https:\/\/[a-z0-9.-]+\.lemonsqueezy\.com\//.test(href)) continue;
-      if (href === counterpart || href.startsWith('#') || /^\/samples\/[^/?#]+-sample\.pdf$/.test(href) || href.startsWith('https://www.paypal.com/cgi-bin/webscr?')) continue;
+      if (href === counterpart || href.startsWith('#') || /^\/samples\/[^/?#]+-sample\.pdf$/.test(href) || href.startsWith('https://www.paypal.com/cgi-bin/webscr?') || href === '/phonics-unavailable.html') continue;
       assert.match(href, /[?&]utm_source=products(#|$)/, `${route}: ${href}`);
       assert.ok(!/#[^?]*\?/.test(href), `${route}: query before the anchor in ${href}`);
     }
