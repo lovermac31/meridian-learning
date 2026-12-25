@@ -14,6 +14,15 @@ const VIETNAMESE_APPROVED = false;
 const vi = (text: string) => VIETNAMESE_APPROVED ? text : '';
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const vnd = (amount: number) => `${new Intl.NumberFormat('en-US').format(amount)}₫`;
+// Every price shows VND and US$ (owner rule). These are the same US$ figures as the product pages (src/money/currency.ts);
+// a serverless function cannot import that module, so tests/digital-delivery.test.ts holds the two together.
+const NO_APPROVED_USD = new Set(['rr-l1-wind-sun-yellow-coat', 'mango-l2', 'thinking-expeditions-l1', 'thinking-expeditions-l2']);
+const FIXED_USD: Record<string, number> = { 'story-workbooks-l1': 15, 'story-workbooks-l2': 10, 'story-workbooks-l3': 10, 'story-workbooks-l4': 10, 'story-workbooks-l5': 10 };
+/** The dong paid, with US$ beside it: the approved figure at the list price, otherwise a conversion marked ≈. */
+function price({ amount, product }: ReceiptData): string {
+  const approved = amount === product.amount && !NO_APPROVED_USD.has(product.id);
+  return `${vnd(amount)} (${approved ? `US$${FIXED_USD[product.id] ?? Math.ceil(amount / 25_897)}` : `≈ US$${Math.round(amount / 26_250)}`})`;
+}
 const vnDate = (date: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 const vnDateTime = (date: Date) => `${vnDate(date)}, ${new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(date)} (Vietnam time)`;
 const LICENCE = "The licence is inside each file. Each copy carries your email address and order code; please do not share or resell it.";
@@ -24,7 +33,7 @@ export function receiptText(d: ReceiptData): string {
   return [
     'PAYMENT RECEIVED', 'Your files are ready.', '',
     ...(d.orderUrl ? ['Open this page, then enter the code we send to this email address:', d.orderUrl, ...(d.openUntil ? [`Open until ${vnDateTime(d.openUntil)}: 24 hours. After that, request new access on the same page.`] : []), ''] : []),
-    'RECEIPT', `Product: ${d.product.title} (${d.product.prefix})`, `Order: ${d.code}`, `Paid: ${vnDateTime(d.paidAt)}, by bank transfer`, `Total: ${vnd(d.amount)}`, '',
+    'RECEIPT', `Product: ${d.product.title} (${d.product.prefix})`, `Order: ${d.code}`, `Paid: ${vnDateTime(d.paidAt)}, by bank transfer`, `Total: ${price(d)}`, '',
     'This is a payment receipt, not a VAT invoice.', '',
     `In your download: ${d.product.files.map((f) => f.label).join(', ')} (PDF)`, LICENCE, '',
     `Need help? Reply to this email or write to ${SUPPORT_EMAIL}.`,
@@ -51,7 +60,7 @@ const heading = (small: string, big: string, text: string) => `<tr><td style="pa
 export function receiptHtml(d: ReceiptData): string {
   const url = d.orderUrl ? escapeHtml(d.orderUrl) : '';
   const row = (label: string, value: string) => `<tr><td style="padding:5px 18px;color:#6b6152;vertical-align:top;">${label}</td><td align="right" style="padding:5px 18px;">${value}</td></tr>`;
-  return layout(receiptSubject(d.code), url ? `Payment received. Your download is open for 24 hours.${vi(' / Đã nhận thanh toán. Link tải mở trong 24 giờ.')}` : `Payment received: ${vnd(d.amount)}.`, `${heading(`Payment received${vi(' · Đã nhận thanh toán')}`, url ? 'Your files are ready.' : 'Thank you.',
+  return layout(receiptSubject(d.code), url ? `Payment received. Your download is open for 24 hours.${vi(' / Đã nhận thanh toán. Link tải mở trong 24 giờ.')}` : `Payment received: ${price(d)}.`, `${heading(`Payment received${vi(' · Đã nhận thanh toán')}`, url ? 'Your files are ready.' : 'Thank you.',
     url ? 'Thank you. Press the button, then enter the code we send to this email address. Only this email address can open your download.' : 'We have received your payment.')}
 ${url ? vi('<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#6b6152;">Cảm ơn quý phụ huynh. Bấm nút bên dưới, rồi nhập mã được gửi đến email này. Chỉ email này mới tải được sách.</p>') : ''}</td></tr>
 ${url ? `<tr><td align="center" style="padding:22px 32px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#8a611b" style="border-radius:8px;"><a href="${url}" style="display:inline-block;padding:16px 34px;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;">Get my files${vi(' · Tải sách')}</a></td></tr></table>
@@ -59,7 +68,7 @@ ${d.openUntil ? `<p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:
 <tr><td style="padding:${url ? 0 : 18}px 32px 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf6ee;border:1px solid #e4d9c5;border-radius:10px;font-size:14px;line-height:1.45;">
 <tr><td colspan="2" style="padding:14px 18px 6px;font-weight:bold;font-size:15px;">Receipt${vi(' · Biên nhận')}</td></tr>
 ${row('Product', `${escapeHtml(d.product.title)} (${escapeHtml(d.product.prefix)})`)}${row('Order', escapeHtml(d.code))}${row('Paid', vnDateTime(d.paidAt))}${row('Method', 'Bank transfer')}
-<tr><td style="padding:10px 18px 14px;border-top:1px solid #e4d9c5;font-weight:bold;">Total</td><td align="right" style="padding:10px 18px 14px;border-top:1px solid #e4d9c5;font-weight:bold;font-size:18px;">${vnd(d.amount)}</td></tr></table>
+<tr><td style="padding:10px 18px 14px;border-top:1px solid #e4d9c5;font-weight:bold;">Total</td><td align="right" style="padding:10px 18px 14px;border-top:1px solid #e4d9c5;font-weight:bold;font-size:18px;">${price(d)}</td></tr></table>
 <p style="margin:10px 0 0;font-size:12px;color:#6b6152;">This is a payment receipt, not a VAT invoice.${vi(' · Đây là biên nhận thanh toán, không phải hóa đơn GTGT.')}</p></td></tr>
 <tr><td style="padding:0 32px 26px;font-size:14px;line-height:1.6;"><p style="margin:0 0 6px;font-weight:bold;">In your download</p><p style="margin:0;">${d.product.files.map((f) => escapeHtml(f.label)).join(' · ')} (PDF)</p>
 <p style="margin:14px 0 0;color:#6b6152;">${LICENCE}</p><p style="margin:14px 0 0;">Need help? ${url ? 'Reply to this email.' : `Email <a href="mailto:${SUPPORT_EMAIL}" style="color:#8a611b;">${SUPPORT_EMAIL}</a>.`}</p></td></tr>`);

@@ -15,6 +15,7 @@ import digitalOrders from '../api/internal/digital-orders.js';
 import { _resetPaymentAlerts } from '../api/_lib/paymentAlert.js';
 import { DIGITAL_PRODUCTS } from '../api/_lib/digitalDelivery.js';
 import { codeEmail, receiptHtml, receiptText } from '../api/_lib/digitalReceipt.js';
+import { addSecondCurrency } from '../src/money/currency';
 import { paidOffer } from '../src/config/payment';
 import { AUTO_DELIVERED_PRODUCTS, readGrant, readOrder, readOrderToken, saveGrant, saveOrder, takeOrderToken } from '../src/lib/orderDownload';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
@@ -679,6 +680,17 @@ test('logs and request addresses carry no email, name, key, code, pass or ticket
   }
   const held = JSON.stringify((await db.query('select * from je_digital_orders, je_digital_grants, je_digital_tickets')).rows);
   for (const secret of [token, grant, ticket, `"${otp}"`]) assert.ok(!held.includes(secret), 'the database holds hashes only');
+});
+
+test('receipt: every product shows VND and the same US$ figure as its page', () => {
+  for (const product of DIGITAL_PRODUCTS) {
+    const data = { code: `${product.prefix}-SAMPLE`, product, amount: product.amount, paidAt: new Date('2026-12-23T18:30:00Z') };
+    const want = addSecondCurrency(`${product.amount.toLocaleString('en-US')}₫`, { vi: false, productId: product.id }).replace(/\u00a0/g, ' ');
+    assert.match(want, /₫ \((≈ )?US\$\d+\)$/, product.id);
+    for (const out of [receiptText(data), receiptHtml(data)]) assert.ok(out.includes(want), `${product.id}: ${want}`);
+  }
+  const other = { code: 'PR1B-SAMPLE', product: DIGITAL_PRODUCTS[0]!, amount: 105_000, paidAt: new Date('2026-12-23T18:30:00Z') };
+  assert.ok(receiptText(other).includes('105,000₫ (≈ US$4)'), 'an amount off the list price is only a marked conversion');
 });
 
 test('receipt and code email: what was bought, amount, Vietnam time, code, button and support; no name, no VAT claim', () => {

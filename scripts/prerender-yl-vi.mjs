@@ -75,7 +75,7 @@ function localiseAttrs(html) {
     const re = new RegExp(`(\\s${attr}=")[^"]*(")`);
     if (!re.test(tag)) throw new Error(`<… data-i18n-attr="${attr}:${key}"> has no ${attr}`);
     replaced++;
-    return tag.replace(re, `$1${escapeAttr(VI[key])}$2`);
+    return tag.replace(re, (_, open, close) => `${open}${escapeAttr(VI[key])}${close}`);
   });
   return { html: out, replaced };
 }
@@ -83,7 +83,7 @@ function localiseAttrs(html) {
 function setMeta(html, attr, name, value) {
   const re = new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`);
   if (!re.test(html)) throw new Error(`meta ${attr}="${name}" not found`);
-  return html.replace(re, `$1${escapeAttr(value)}$2`);
+  return html.replace(re, (_, open, close) => `${open}${escapeAttr(value)}${close}`);
 }
 
 function localiseHead(html) {

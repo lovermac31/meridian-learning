@@ -183,7 +183,7 @@ test('/mock-report-pass: payment-only page for the jurassicielts.com Full Report
   const seen = await setup(page, { memo: 'PR1L-AB12CD', product: 'ielts-mock-report', ais: () => paid ? 'received' : 'waiting' });
   await open(page, '/mock-report-pass');
   await expect(page.locator('[data-mock-report-terms]')).toContainText('237,000₫');
-  await expect(page.locator('[data-payment-amount]')).toHaveText('237,000₫');
+  await expect(page.locator('[data-payment-amount]')).toHaveText(/^237,000₫(\s*\(≈?\s*US\$\d[\d.,]*\))?$/);
   await expect(page.locator('[data-mock-tests-link]')).toHaveAttribute('href', 'https://jurassicielts.com/practice/studio/mock/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('[data-pay-status]')).toHaveText(COPY.en.waiting);

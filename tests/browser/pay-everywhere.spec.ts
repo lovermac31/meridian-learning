@@ -108,7 +108,8 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) for
     await form.locator('[name="consent"]').check();
     await form.locator('[type="submit"]').click();
     await expect(page.locator('[data-payment-instructions]')).toBeVisible();
-    await expect(page.locator('[data-payment-amount]')).toHaveText(paymentAmount(expectedAmount(), locale));
+    // The transfer amount stays first and exact; the US$ figure follows it.
+    await expect(page.locator('[data-payment-amount]')).toHaveText(new RegExp(`^${paymentAmount(expectedAmount(), locale).replace(/\./g, '\\.')}\\s\\((≈\\s)?US\\$[\\d,.]+\\)$`));
     await expect(page.locator('[data-transfer-memo]')).toHaveText(memo);
     const qr = page.locator('[data-payment-qr]');
     await expect(qr).toHaveAttribute('src', /https:\/\/qr.sepay.vn\/img\?/);
