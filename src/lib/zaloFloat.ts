@@ -13,7 +13,7 @@ export const ZALO_FLOAT_UTM = { source: 'float', content: 'zalo-float' } as cons
  * logged as a zalo_click with utm_content=zalo-float-qr before api/go/zalo.ts forwards it to Zalo. Absolute URL,
  * because a camera app has no origin to resolve against. Regenerate the SVG with `npm run qr:zalo` after changing it.
  */
-export const ZALO_QR_TARGET = 'https://jurassicenglish.com/go/zalo?utm_source=float&utm_content=zalo-float-qr';
+export const ZALO_QR_TARGET = 'https://jurassiclearning.com/go/zalo?utm_source=float&utm_content=zalo-float-qr';
 export const ZALO_QR_IMAGE = '/images/zalo-qr.svg';
 export const ZALO_DISPLAY_NUMBER = '0396 085 076';
 

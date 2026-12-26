@@ -681,7 +681,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(503).json({
       ok: false,
       error:
-        'Get Started submissions are temporarily unavailable. Please email info@jurassicenglish.com directly.',
+        'Get Started submissions are temporarily unavailable. Please email info@jurassiclearning.com directly.',
     });
   }
 
@@ -694,7 +694,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(502).json({
       ok: false,
       error:
-        'We could not deliver your Get Started submission just now. Please try again shortly or email info@jurassicenglish.com directly.',
+        'We could not deliver your Get Started submission just now. Please try again shortly or email info@jurassiclearning.com directly.',
     });
   }
 

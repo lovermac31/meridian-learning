@@ -157,8 +157,8 @@
       },
       "audience": "parent-managed",
       "destination": {
-        "en": "https://jurassicenglish.com/en/story-club/reserve",
-        "vi": "https://jurassicenglish.com/story-club/reserve"
+        "en": "https://jurassiclearning.com/en/story-club/reserve",
+        "vi": "https://jurassiclearning.com/story-club/reserve"
       },
       "status": "on_hold",
       "hold_reason": "Next date and seats unconfirmed (Raquel)."
@@ -172,8 +172,8 @@
       "price_vnd": 237000,
       "audience": "adult",
       "destination": {
-        "en": "https://jurassicenglish.com/mock-report-pass",
-        "vi": "https://jurassicenglish.com/mock-report-pass?lang=vi"
+        "en": "https://jurassiclearning.com/mock-report-pass",
+        "vi": "https://jurassiclearning.com/mock-report-pass?lang=vi"
       },
       "status": "on_hold",
       "hold_reason": "AI Speaking report on hold (REVENUE-P1 amendment)."
@@ -187,8 +187,8 @@
       "price_vnd": 250000,
       "audience": "adult",
       "destination": {
-        "en": "https://jurassicenglish.com/live-speaking-check",
-        "vi": "https://jurassicenglish.com/live-speaking-check?lang=vi"
+        "en": "https://jurassiclearning.com/live-speaking-check",
+        "vi": "https://jurassiclearning.com/live-speaking-check?lang=vi"
       },
       "status": "on_hold",
       "hold_reason": "src/config/payment.ts: price stays unpublished until Jay approves it."

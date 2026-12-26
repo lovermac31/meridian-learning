@@ -26,7 +26,7 @@ function parsePathname(route: string) {
         : route;
 
   try {
-    return new URL(target, 'https://jurassicenglish.com').pathname;
+    return new URL(target, 'https://jurassiclearning.com').pathname;
   } catch {
     return '/unknown';
   }

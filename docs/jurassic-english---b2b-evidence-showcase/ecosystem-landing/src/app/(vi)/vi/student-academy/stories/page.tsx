@@ -3,7 +3,7 @@ import { LevelStories } from "@/components/student-academy/LevelStories";
 import { STORIES_PATH, STORIES_VI_PATH } from "@/lib/academy/levelBooks";
 
 // Vietnamese story collections (W-1, Jay 27 Oct 2026): the same structure as /student-academy/stories. Served on
-// jurassicenglish.com through the /vi/student-academy/stories rewrite in the main site's vercel.json.
+// jurassiclearning.com through the /vi/student-academy/stories rewrite in the main site's vercel.json.
 // Copy is machine-drafted: native read needed.
 
 export const metadata: Metadata = {

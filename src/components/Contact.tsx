@@ -74,7 +74,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">{homeContent.contact.emailLabel}</div>
-                  <a href="mailto:info@jurassicenglish.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">info@jurassicenglish.com</a>
+                  <a href="mailto:info@jurassiclearning.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">info@jurassiclearning.com</a>
                 </div>
               </div>
               <div className="flex items-center gap-4 bg-jurassic-soft/20 p-4 rounded-xl border border-transparent hover:border-jurassic-soft transition-all">
@@ -83,7 +83,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">{homeContent.contact.websiteLabel}</div>
-                  <a href="https://www.jurassicenglish.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">www.jurassicenglish.com</a>
+                  <a href="https://www.jurassiclearning.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">www.jurassiclearning.com</a>
                 </div>
               </div>
             </div>

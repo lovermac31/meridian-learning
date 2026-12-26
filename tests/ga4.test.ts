@@ -6,9 +6,10 @@ import { GA4_MEASUREMENT_ID, optedOut, shouldLoadGa4 } from '../src/lib/ga4.ts';
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
 test('GA4 loads on the production hosts only', () => {
-  assert.equal(shouldLoadGa4('jurassicenglish.com', {}, true), true);
-  assert.equal(shouldLoadGa4('www.jurassicenglish.com', {}, true), true);
-  for (const host of ['localhost', 'jurassic-english-git-x-jay71adams-1388s-projects.vercel.app', 'jurassicenglish.com.evil.test', '']) {
+  for (const host of ['jurassiclearning.com', 'www.jurassiclearning.com', 'jurassicenglish.com', 'www.jurassicenglish.com']) {
+    assert.equal(shouldLoadGa4(host, {}, true), true, host);
+  }
+  for (const host of ['localhost', 'jurassic-english-git-x-jay71adams-1388s-projects.vercel.app', 'jurassicenglish.com.evil.test', 'jurassiclearning.com.evil.test', '']) {
     assert.equal(shouldLoadGa4(host, {}, true), false, host);
   }
 });

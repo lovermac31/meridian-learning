@@ -24,7 +24,7 @@ export function vietnameseBannerTarget(
   dismissed: boolean,
 ): string | null {
   if (dismissed || !prefersVietnamese(languages, language)) return null;
-  const localized = resolveLocalizedRoute(new URL(route, 'https://jurassicenglish.com').pathname);
+  const localized = resolveLocalizedRoute(new URL(route, 'https://jurassiclearning.com').pathname);
   if (localized.locale !== 'en' || !localized.isLocalizable || localized.isPrivateOrNonLocalized) return null;
   if (!isPublicContentReleased(localized.pathname, 'vi')) return null;
   return switchLocaleRoute(route, 'vi');

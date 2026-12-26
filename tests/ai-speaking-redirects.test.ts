@@ -37,7 +37,7 @@ function firstMatch(rules: Rule[], pathname: string) {
   for (const rule of rules) {
     // Requests are modelled as arriving on the apex JE host with no cookies/headers: a rule with a `has` condition
     // (the www -> apex redirect) only applies when its host condition is the apex host.
-    if (rule.has && !rule.has.every((c) => c.type === 'host' && c.value === 'jurassicenglish.com')) continue;
+    if (rule.has && !rule.has.every((c) => c.type === 'host' && c.value === 'jurassiclearning.com')) continue;
     const hit = match(rule.source, OPTS)(pathname);
     if (hit) return { rule, params: hit.params };
   }
@@ -46,7 +46,7 @@ function firstMatch(rules: Rule[], pathname: string) {
 
 /** What a browser gets for a JE request: the first matching redirect (one hop), else the rewrite (proxy), else the app. */
 function resolve(url: string) {
-  const u = new URL(url, 'https://jurassicenglish.com');
+  const u = new URL(url, 'https://jurassiclearning.com');
   const redirect = firstMatch(config.redirects, u.pathname);
   if (redirect) {
     const dest = redirect.rule.destination;
@@ -94,7 +94,7 @@ for (const [from, to] of REDIRECTED) {
     if (r.kind !== 'redirect') return;
     assert.equal(r.status, 308);
     assert.equal(r.location, to);
-    assert.ok(!r.location.startsWith('https://jurassicenglish.com'), 'one hop: the target is on the JI host, not another JE address');
+    assert.ok(!r.location.startsWith('https://jurassiclearning.com'), 'one hop: the target is on the JI host, not another JE address');
     const target = new URL(r.location).pathname;
     assert.ok(AIS_PAGE.test(target) || AIS_EN_ONLY.test(target), `${target} is not a page route of the AI Speaking app`);
   });

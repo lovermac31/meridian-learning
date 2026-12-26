@@ -117,7 +117,7 @@ function AccessStatePanel({ state }: { state: AccessState }) {
               icon: Clock3,
               title: 'Access link expired',
               body:
-                'This secure Plans & Pricing link has expired. Please contact info@jurassicenglish.com to request a refreshed access link.',
+                'This secure Plans & Pricing link has expired. Please contact info@jurassiclearning.com to request a refreshed access link.',
               iconClass: 'text-jurassic-accent',
             }
         : state.status === 'invalid'
@@ -125,7 +125,7 @@ function AccessStatePanel({ state }: { state: AccessState }) {
               icon: MailWarning,
               title: 'Access not available',
               body:
-                'This access link is invalid or no longer available. Please contact info@jurassicenglish.com if you need a new approved link.',
+                'This access link is invalid or no longer available. Please contact info@jurassiclearning.com if you need a new approved link.',
               iconClass: 'text-jurassic-accent',
             }
           : {
@@ -134,7 +134,7 @@ function AccessStatePanel({ state }: { state: AccessState }) {
               body:
                 state.status === 'error'
                   ? state.message
-                  : 'Access verification is temporarily unavailable. Please contact info@jurassicenglish.com directly.',
+                  : 'Access verification is temporarily unavailable. Please contact info@jurassiclearning.com directly.',
               iconClass: 'text-jurassic-accent',
             };
 
@@ -160,10 +160,10 @@ function AccessStatePanel({ state }: { state: AccessState }) {
             <p className="mt-6 text-sm text-white/70 wrap-anywhere">
               For manual assistance, contact{' '}
               <a
-                href="mailto:info@jurassicenglish.com"
+                href="mailto:info@jurassiclearning.com"
                 className="text-jurassic-accent hover:text-jurassic-accent/80 transition"
               >
-                info@jurassicenglish.com
+                info@jurassiclearning.com
               </a>
               .
             </p>
@@ -399,10 +399,10 @@ function UnlockedPricingContent({
               can be matched to your implementation level and review context.
             </p>
             <a
-              href="mailto:info@jurassicenglish.com?subject=Jurassic%20English%20%E2%80%94%20Discovery%20Call%20Request"
+              href="mailto:info@jurassiclearning.com?subject=Jurassic%20English%20%E2%80%94%20Discovery%20Call%20Request"
               className="mt-6 inline-flex rounded-2xl bg-jurassic-accent px-5 py-3 text-sm font-bold text-jurassic-dark transition hover:brightness-110"
             >
-              Contact info@jurassicenglish.com
+              Contact info@jurassiclearning.com
             </a>
           </section>
 

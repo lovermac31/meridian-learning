@@ -10,7 +10,7 @@ test('/ai-speaking addresses go straight to JI with query and fragment kept', ()
   assert.equal(movedHref('/ai-speaking/vi/pricing'), `${JI}/ai-speaking/vi/pricing`);
   assert.equal(movedHref('/ai-speaking/lessons?pack=lesson_single&market=india'), `${JI}/ai-speaking/lessons?pack=lesson_single&market=india`);
   assert.equal(movedHref('/ai-speaking/baseline?lang=vi&utm_source=products#top'), `${JI}/ai-speaking/baseline?lang=vi&utm_source=products#top`);
-  assert.equal(movedHref('https://jurassicenglish.com/ai-speaking/pricing#x'), `${JI}/ai-speaking/pricing#x`);
+  assert.equal(movedHref('https://jurassiclearning.com/ai-speaking/pricing#x'), `${JI}/ai-speaking/pricing#x`);
   assert.equal(movedHref('/ai-speaking/one-to-one'), `${JI}/ai-speaking/solutions`);
   assert.equal(movedHref('/ai-speaking/samples/basic'), `${JI}/ai-speaking/samples`);
 });
@@ -55,7 +55,7 @@ import vercel from '../vercel.json';
 test('rewriteAiSpeakingLinks points built anchors at JI and leaves held ladder, API and other links alone', () => {
   const html = [
     '<a href="/ai-speaking?utm_source=home-ielts-app">a</a>',
-    '<a class="x" href="https://jurassicenglish.com/ai-speaking/baseline?market=uae&amp;x=1#h">b</a>',
+    '<a class="x" href="https://jurassiclearning.com/ai-speaking/baseline?market=uae&amp;x=1#h">b</a>',
     '<a href="/ai-speaking/ladder">held</a>',
     '<a href="/ai-speaking/api/health">api</a>',
     '<a href="/student-academy">other</a>',
@@ -124,7 +124,7 @@ test('the Organization node lists JurassicIELTS as a sister brand of World Wise 
 
 test('the build-time rewrite keeps the ?query and #fragment (founder-film utm tags) and leaves temporary 307 rows alone', () => {
   const html = [
-    '<a href="https://jurassicenglish.com/ielts-speaking-online/india?utm_source=film&amp;utm_medium=deck#top">a</a>',
+    '<a href="https://jurassiclearning.com/ielts-speaking-online/india?utm_source=film&amp;utm_medium=deck#top">a</a>',
     '<a href="/ielts-speaking-online?utm_source=film">b</a>',
     '<a href="/book-evaluation?utm_source=flyer">temporary</a>',
   ].join('');

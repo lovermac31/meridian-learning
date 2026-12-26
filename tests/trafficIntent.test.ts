@@ -30,7 +30,7 @@ test('detects supported social referrers including subdomains', () => {
   assert.equal(
     hasSocialTrafficIntent({
       search: '',
-      referrer: 'https://l.instagram.com/?u=https%3A%2F%2Fjurassicenglish.com',
+      referrer: 'https://l.instagram.com/?u=https%3A%2F%2Fjurassiclearning.com',
     }),
     true,
   );

@@ -29,7 +29,7 @@ test('llms.txt follows the llmstxt.org shape and stays under 60 lines', () => {
   assert.match(LLMS, /^## /m);
 });
 
-test('every link points at a live public jurassicenglish.com page', () => {
+test('every link points at a live public jurassiclearning.com page', () => {
   const allowed = new Set([...getExpectedPublicIndexableRoutes(), ...STATIC_PUBLIC_PATHS]);
   const urls = [...LLMS.matchAll(/https?:\/\/[^\s)]+/g)].map((match) => match[0]);
   assert.ok(urls.length >= 15);
@@ -42,7 +42,7 @@ test('every link points at a live public jurassicenglish.com page', () => {
       assert.match(parsed.pathname, /^\/(?:speaking\/articles\/[a-z0-9-]+\/|ai-speaking(?:\/vi)?|ai-speaking\/solutions|guides\/|practice\/one-change\/)?$/, url);
       continue;
     }
-    assert.equal(parsed.origin, 'https://jurassicenglish.com', url);
+    assert.equal(parsed.origin, 'https://jurassiclearning.com', url);
     assert.ok(allowed.has(parsed.pathname), `${url} is not a public sitemap page`);
   }
 });
@@ -57,10 +57,10 @@ test('surfaces the public IELTS Speaking discovery cluster', () => {
   for (const path of [
     '/about/nathaniel-jay-adams',
   ]) {
-    assert.match(LLMS, new RegExp(`https://jurassicenglish\\.com${path.replaceAll('/', '\\/')}(?:[)\\s])`));
+    assert.match(LLMS, new RegExp(`https://jurassiclearning\\.com${path.replaceAll('/', '\\/')}(?:[)\\s])`));
   }
   // IELTS migration P10: no moved or held IELTS address is listed as Jurassic English's; JurassicIELTS is named as the sister brand.
-  assert.doesNotMatch(LLMS, /jurassicenglish\.com\/(?:ai-speaking|insights|tools|challenges\/one-change|ielts-speaking-online)/);
+  assert.doesNotMatch(LLMS, /jurassiclearning\.com\/(?:ai-speaking|insights|tools|challenges\/one-change|ielts-speaking-online)/);
   assert.match(LLMS, /sister brand for IELTS/);
   assert.ok(LLMS.includes('https://jurassicielts.com/guides/)'));
   for (const slug of ['choose-one-speaking-priority', 'what-typed-speaking-practice-can-assess', 'from-speaking-diagnostic-to-one-to-one-lesson']) {

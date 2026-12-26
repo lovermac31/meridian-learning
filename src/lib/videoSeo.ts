@@ -11,7 +11,7 @@ import videoMeta from '../content/videoMeta.json';
  *   - a <video:video> entry on the page's URL in sitemap.xml (scripts/generate-sitemap.mjs).
  * Lengths come from the mp4 files (src/content/videoMeta.json, scripts/generate-video-meta.mjs).
  */
-const SITE_URL = 'https://jurassicenglish.com';
+const SITE_URL = 'https://jurassiclearning.com';
 // The day the films went live (PR #205).
 export const VIDEO_UPLOAD_DATE = '2026-10-27';
 

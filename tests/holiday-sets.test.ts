@@ -253,14 +253,14 @@ test('SEO: the sets never reach the llms catalogue, the generated sitemap inputs
 test('structured data: Product + Offer valid for both sets and both languages, dated, matching the page', () => {
   for (const set of HOLIDAY_SETS) for (const locale of ['en', 'vi'] as const) {
     const ld = createHolidaySetJsonLd(set, locale) as Record<string, any>;
-    const url = `https://jurassicenglish.com${locale === 'vi' ? '/vi' : ''}/products/${set.id}`;
+    const url = `https://jurassiclearning.com${locale === 'vi' ? '/vi' : ''}/products/${set.id}`;
     assert.equal(ld['@context'], 'https://schema.org');
     assert.equal(ld['@type'], 'Product');
     assert.equal(ld.url, url);
     assert.equal(ld['@id'], `${url}#product`);
     assert.equal(ld.name, holidaySetText(set.id, locale).title);
     assert.equal(ld.sku, set.id);
-    assert.match(ld.image, /^https:\/\/jurassicenglish\.com\/images\/products\/[a-z0-9-]+\.webp$/);
+    assert.match(ld.image, /^https:\/\/jurassiclearning\.com\/images\/products\/[a-z0-9-]+\.webp$/);
     assert.equal(ld.brand['@type'], 'Brand');
     assert.ok(ld.description.length > 40);
     assert.equal(ld.offers.length, 2);
@@ -289,7 +289,7 @@ test('links: the PayPal link carries the set id, the order code and the set US$ 
     assert.equal(href.searchParams.get('currency_code'), 'USD');
     assert.equal(href.searchParams.get('custom'), `${set.id}|FACEBOOK`);
     assert.match(href.searchParams.get('item_name')!, new RegExp(`${set.id} code FACEBOOK`));
-    assert.equal(href.searchParams.get('return'), `https://jurassicenglish.com/vi/products/${set.id}`);
+    assert.equal(href.searchParams.get('return'), `https://jurassiclearning.com/vi/products/${set.id}`);
     assert.equal(new URL(holidaySetPaypalHref(set, null)).searchParams.get('custom'), `${set.id}|${set.id.toUpperCase()}`);
   }
 });

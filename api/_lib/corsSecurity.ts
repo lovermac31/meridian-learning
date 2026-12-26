@@ -19,7 +19,7 @@
 // (`*-{slug}-{team}.vercel.app`) are opt-in via a separate flag.
 //
 // Same-origin requests have no Origin header and are passed through
-// unchanged — existing form submissions from jurassicenglish.com itself
+// unchanged — existing form submissions from jurassiclearning.com itself
 // continue to work byte-identically.
 
 import { logEvent } from './observability.js';
@@ -48,8 +48,8 @@ export type CorsConfig = {
 };
 
 export const DEFAULT_STATIC_ALLOWLIST = [
-  'https://jurassicenglish.com',
-  'https://www.jurassicenglish.com',
+  'https://jurassiclearning.com',
+  'https://www.jurassiclearning.com',
   // JurassicIELTS pay step (IELTS migration P5) prepares its payment memo through
   // POST /api/sample-pack. Apex only: www.jurassicielts.com redirects to the apex.
   'https://jurassicielts.com',

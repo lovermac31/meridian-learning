@@ -14,7 +14,7 @@ test('header button on Pakistan and Bangladesh pages is an email request, never 
     ['/ielts-speaking-online/bangladesh', 'Bangladesh'],
   ] as const) {
     const cta = headerCta(path, 'en', copy);
-    assert.match(cta.href, /^mailto:info@jurassicenglish\.com\?subject=/, path);
+    assert.match(cta.href, /^mailto:info@jurassiclearning\.com\?subject=/, path);
     assert.doesNotMatch(cta.href, /ai-speaking|market=/, `${path}: no checkout link`);
     assert.equal(decodeURIComponent(cta.href.split('subject=')[1]), `Speaking Baseline request - ${country} (US$29)`, path);
     assert.equal(cta.label, 'Request Baseline · US$29', path);

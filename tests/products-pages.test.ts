@@ -15,7 +15,7 @@ import { usdFromVnd } from '../src/lib/paypal';
 import { hasRegionalPrice, regionalUsd } from '../src/lib/regionalPrice';
 
 // One indexable page per product (Jay, 27 Oct 2026): /products/<id> and /vi/products/<id> for every live card.
-const SITE = 'https://jurassicenglish.com';
+const SITE = 'https://jurassiclearning.com';
 const LIVE = PRODUCTS.filter((p) => p.live);
 // A Starters product has only its English page until a native Vietnamese read (startersFlags.ts); starters-hidden-routes.test.ts pins the /vi side.
 const pages = LIVE.flatMap((p) => [[`/products/${p.id}`, 'en', p], [`/vi/products/${p.id}`, 'vi', p]] as const).filter(([, locale, p]) => expectedInLocale(p.id, locale));

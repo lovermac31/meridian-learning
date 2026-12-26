@@ -331,3 +331,8 @@ html {
 @media (max-width: 639.98px) {
   :is(p, li, dl, dd, ul, ol, blockquote).text-sm { font-size: 1rem; }
 }
+
+/* Phonics publication hold (src/config/phonicsHold.ts): those files are redirected on the held hosts, so hide the
+   pictures and sample players there instead of showing them broken. Other hosts are unaffected. */
+html[data-phonics-hold] img[src*="phonics-b"] { visibility: hidden; }
+html[data-phonics-hold] [data-phonics-sample] { display: none !important; }

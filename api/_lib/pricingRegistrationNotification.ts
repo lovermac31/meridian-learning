@@ -308,11 +308,11 @@ export async function sendPricingRegistrationNotification(
   const notifyEmail =
     process.env.PRICING_NOTIFY_EMAIL ||
     process.env.GET_STARTED_NOTIFY_EMAIL ||
-    'info@jurassicenglish.com';
+    'info@jurassiclearning.com';
   const fromEmail =
     process.env.PRICING_FROM_EMAIL ||
     process.env.GET_STARTED_FROM_EMAIL ||
-    'Jurassic English <onboarding@jurassicenglish.com>';
+    'Jurassic English <onboarding@jurassiclearning.com>';
 
   if (!resendApiKey) {
     return { status: 'skipped', reason: 'Notification transport is not configured.' };

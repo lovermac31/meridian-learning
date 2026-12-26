@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
       baseline ??= fetch('https://jurassic-ai-speaking.vercel.app/ai-speaking/baseline', { signal: AbortSignal.timeout(20000) }).then(async response => {
         assert.equal(response.status, 200, 'baseline upstream');
         const html = await response.text();
-        assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/jurassicenglish\.com\/ai-speaking\/baseline"/, 'baseline canonical, not a generic fallback');
+        assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/jurassiclearning\.com\/ai-speaking\/baseline"/, 'baseline canonical, not a generic fallback');
         log('upstream_verified', { pathname, status: response.status });
         return html;
       });
@@ -63,10 +63,10 @@ try {
   for (const route of ['/story-club/reserve', '/en/story-club/reserve']) {
     const body = await get(route);
     assert.doesNotMatch(body, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i);
-    const entry = sitemap.split('<url>').find(part => part.includes(`<loc>https://jurassicenglish.com${route}</loc>`));
+    const entry = sitemap.split('<url>').find(part => part.includes(`<loc>https://jurassiclearning.com${route}</loc>`));
     assert.ok(entry, `${route}: sitemap entry`);
     for (const [lang, href] of [['vi', '/story-club/reserve'], ['en', '/en/story-club/reserve']]) {
-      assert.ok(entry.includes(`hreflang="${lang}" href="https://jurassicenglish.com${href}"`), `${route}: reciprocal ${lang}`);
+      assert.ok(entry.includes(`hreflang="${lang}" href="https://jurassiclearning.com${href}"`), `${route}: reciprocal ${lang}`);
     }
   }
   log('asset_links_pass', { pages: cards.length, links: cards.reduce((n, card) => n + card.links.length, 0), internal, reserveSitemap: 'indexable with reciprocal hreflang' });

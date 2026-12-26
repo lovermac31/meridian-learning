@@ -15,7 +15,7 @@ export function classifyConversionLink(href: string | null, data: { buyNow?: str
   let path = href;
   let content = '';
   try {
-    const url = new URL(href, 'https://jurassicenglish.com');
+    const url = new URL(href, 'https://jurassiclearning.com');
     path = url.pathname;
     content = url.searchParams.get('utm_content') ?? '';
   } catch { /* A malformed href is simply not a conversion link. */ }

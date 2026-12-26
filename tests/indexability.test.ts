@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectHtml } from '../scripts/seo/indexability-check.mjs';
-const url = 'https://jurassicenglish.com/example';
+const url = 'https://jurassiclearning.com/example';
 const fixture = `<html lang="en"><head><title>Example</title><meta name="description" content="A specific description"><link rel="canonical" href="${url}"></head><body><main><h1>Example</h1><p>${'Useful content '.repeat(100)}</p></main></body></html>`;
 test('indexability accepts substantive canonical server HTML', () => {
   assert.deepEqual(inspectHtml(fixture, url).errors, []);
@@ -15,9 +15,9 @@ test('indexability rejects wrong canonical, noindex header, hidden shell and mis
   assert.ok(inspectHtml(fixture.replace('name="description"', 'name="other"'), url).errors.includes('missing-description'));
 });
 test('indexability rejects empty and malformed canonicals, including the home URL', () => {
-  assert.ok(inspectHtml(fixture.replace(url, ''), 'https://jurassicenglish.com/').errors.includes('non-self-canonical'));
+  assert.ok(inspectHtml(fixture.replace(url, ''), 'https://jurassiclearning.com/').errors.includes('non-self-canonical'));
   assert.ok(inspectHtml(fixture.replace(url, 'https://['), url).errors.includes('non-self-canonical'));
 });
 test('indexability requires Vietnamese language for Vietnamese routes', () => {
-  assert.ok(inspectHtml(fixture, 'https://jurassicenglish.com/vi/example').errors.includes('wrong-html-lang'));
+  assert.ok(inspectHtml(fixture, 'https://jurassiclearning.com/vi/example').errors.includes('wrong-html-lang'));
 });

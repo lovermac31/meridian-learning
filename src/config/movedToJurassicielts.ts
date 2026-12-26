@@ -57,7 +57,7 @@ export const isMovedToJurassicielts = (path: string) => destinationFor(path) !==
  * Older exact rows drop the query; /ai-speaking addresses keep their query string and fragment.
  */
 export function movedHref(href: string): string {
-  const m = /^(?:https:\/\/(?:www\.)?jurassicenglish\.com)?(\/[^?#]*)/.exec(href);
+  const m = /^(?:https:\/\/(?:www\.)?(?:jurassiclearning|jurassicenglish)\.com)?(\/[^?#]*)/.exec(href);
   if (!m) return href;
   const dest = destinationFor(m[1]);
   if (!dest) return href;

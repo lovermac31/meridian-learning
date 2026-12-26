@@ -14,7 +14,7 @@ export function holidaySetPaypalHref(set: HolidaySet, source: string | null, loc
   const code = orderCode(source, set.id);
   const title = holidaySetText(set.id, 'en').title;
   const href = new URL(paypalHref(paypalItemName(title, `/products ${set.id} code ${code}`), set.usd, `${set.id}|${code}`));
-  const back = `https://jurassicenglish.com${locale === 'vi' ? '/vi' : ''}${holidaySetPath(set.id)}`;
+  const back = `https://jurassiclearning.com${locale === 'vi' ? '/vi' : ''}${holidaySetPath(set.id)}`;
   href.searchParams.set('return', back);
   href.searchParams.set('cancel_return', back);
   href.searchParams.set('rm', '1');

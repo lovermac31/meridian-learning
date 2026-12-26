@@ -14,7 +14,7 @@ test('P6 moved links: EN and VI destinations do not depend on redirect rule orde
   assert.equal(plain?.destination, 'https://jurassicielts.com/solutions/live-speaking-check/');
   assert.equal(vi?.destination, 'https://jurassicielts.com/vi/solutions/live-speaking-check/');
   assert.ok(redirects.indexOf(vi!) < redirects.indexOf(plain!), 'the ?lang=vi rule comes before the plain rule');
-  for (const href of ['/live-speaking-check', '/live-speaking-check/', 'https://jurassicenglish.com/live-speaking-check']) {
+  for (const href of ['/live-speaking-check', '/live-speaking-check/', 'https://jurassiclearning.com/live-speaking-check']) {
     assert.equal(movedHref(href), plain!.destination, href);
   }
   assert.equal(movedHref('/products/ielts-cue-card-bank'), 'https://jurassicielts.com/solutions/cue-card-bank/');

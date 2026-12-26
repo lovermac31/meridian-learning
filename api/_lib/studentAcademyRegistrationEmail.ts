@@ -9,7 +9,7 @@
  * Required env vars (already set on the jurassic-english Vercel project):
  *   RESEND_API_KEY            — backend-only Resend API key
  *   GET_STARTED_FROM_EMAIL    — verified Resend sender, e.g.
- *                                 "Jurassic English <info@jurassicenglish.com>"
+ *                                 "Jurassic English <info@jurassiclearning.com>"
  *
  * Claims-safety contract:
  *   The plain-text body and HTML body MUST contain only language that has
@@ -22,8 +22,8 @@ import type { NormalizedStudentAcademyRegistration } from '../../src/lib/student
 import { logEvent } from './observability.js';
 
 const RESEND_TIMEOUT_MS = 7_000;
-const CANONICAL_URL = 'https://jurassicenglish.com/student-academy';
-const SUPPORT_EMAIL = 'info@jurassicenglish.com';
+const CANONICAL_URL = 'https://jurassiclearning.com/student-academy';
+const SUPPORT_EMAIL = 'info@jurassiclearning.com';
 
 export type SendEmailResult =
   | { ok: true; reason: 'sent' }

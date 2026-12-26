@@ -40,8 +40,8 @@ test('the redirects are narrow: sibling products, the booking page and assets st
 });
 
 test('moved-link map: every internal link to the old pages (including the /products listing card) points straight at JurassicIELTS', () => {
-  for (const p of ['/products/baseline', '/products/baseline/', 'https://jurassicenglish.com/products/baseline']) assert.equal(movedHref(p), EN_JI, p);
-  for (const p of ['/vi/products/baseline', '/vi/products/baseline/', 'https://jurassicenglish.com/vi/products/baseline']) assert.equal(movedHref(p), VI_JI, p);
+  for (const p of ['/products/baseline', '/products/baseline/', 'https://jurassiclearning.com/products/baseline']) assert.equal(movedHref(p), EN_JI, p);
+  for (const p of ['/vi/products/baseline', '/vi/products/baseline/', 'https://jurassiclearning.com/vi/products/baseline']) assert.equal(movedHref(p), VI_JI, p);
   assert.equal(isMovedToJurassicielts('/products/baseline'), true);
   assert.equal(isMovedToJurassicielts('/vi/products/baseline/'), true);
   const html = '<a href="/products/baseline">a</a><a href="/vi/products/baseline/">b</a><a href="/products/one-to-one">c</a>';

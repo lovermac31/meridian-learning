@@ -18,9 +18,9 @@ import { familyRewardsMode } from "@/lib/familyRewards/flag";
 const ORGANIZATION_LD = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "@id": "https://jurassicenglish.com/#organization",
+  "@id": "https://jurassiclearning.com/#organization",
   name: "Jurassic English™",
-  url: "https://jurassicenglish.com",
+  url: "https://jurassiclearning.com",
   description:
     "Jurassic English™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.",
   parentOrganization: {
@@ -32,16 +32,16 @@ const ORGANIZATION_LD = {
     "@type": "Brand",
     name: "Jurassic English™",
   },
-  logo: "https://jurassicenglish.com/icon-512.png",
+  logo: "https://jurassiclearning.com/icon-512.png",
 };
 
 const WEBSITE_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://jurassicenglish.com/#website",
-  url: "https://jurassicenglish.com",
+  "@id": "https://jurassiclearning.com/#website",
+  url: "https://jurassiclearning.com",
   name: "Jurassic English™",
-  publisher: { "@id": "https://jurassicenglish.com/#organization" },
+  publisher: { "@id": "https://jurassiclearning.com/#organization" },
 };
 
 const geistSans = Geist({
@@ -56,10 +56,10 @@ const geistSans = Geist({
 // stack should fall back to the system mono via CSS.
 
 export const rootMetadata: Metadata = {
-  // Canonical apex domain. www.jurassicenglish.com 308-redirects here.
+  // Canonical apex domain. www.jurassiclearning.com 308-redirects here.
   // All page-level relative metadata URLs (canonical, OG, Twitter images)
   // resolve against this base.
-  metadataBase: new URL("https://jurassicenglish.com"),
+  metadataBase: new URL("https://jurassiclearning.com"),
   title: "Jurassic English™ Ecosystem",
   description: "From English fluency to academic thought.",
   openGraph: {
@@ -101,7 +101,7 @@ export function RootShell({
       <head>
         {/* The Neuland-Inline wordmark font is self-hosted: globals.css
             declares its @font-face from src/fonts, which Next emits under
-            /_next/static/media (already proxied by jurassicenglish.com).
+            /_next/static/media (already proxied by jurassiclearning.com).
             The former db.onlinewebfonts.com stylesheet was blocked by the
             production CSP (connect-src) and logged a console error. */}
       </head>
@@ -131,7 +131,7 @@ export function RootShell({
 
         {/*
           Production-style header — visually + behaviorally mirrors the
-          jurassicenglish.com homepage navbar so a user reading
+          jurassiclearning.com homepage navbar so a user reading
           /student-academy etc. (served via Vercel rewrite from
           ecosystem-landing) feels they are still on the same site.
           Replaces the previous parchment chrome + utility-strip pattern.
@@ -162,7 +162,7 @@ export function RootShell({
           captures real-user Core Web Vitals (LCP, CLS, INP, FCP, TTFB).
           Cookieless. No PII. No third-party script.
         */}
-        {/* Contact button (Zalo, WhatsApp, WeChat, Facebook, Email), same as jurassicenglish.com. */}
+        {/* Contact button (Zalo, WhatsApp, WeChat, Facebook, Email), same as jurassiclearning.com. */}
         <GlobalContactPanel />
         <Analytics />
         <SpeedInsights />

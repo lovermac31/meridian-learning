@@ -13,7 +13,7 @@ test('consent defaults off, validates persisted input, cancels delayed loads and
   const scripts: unknown[] = [];
   const browser = Object.assign(new EventTarget(), {
     localStorage: { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value) },
-    location: { hostname: 'jurassicenglish.com' },
+    location: { hostname: 'jurassiclearning.com' },
     requestIdleCallback: (callback: () => void) => idle.push(callback),
     gtag: undefined as ((...args: unknown[]) => void) | undefined,
     dataLayer: [] as unknown[],
@@ -28,7 +28,7 @@ test('consent defaults off, validates persisted input, cancels delayed loads and
   try {
     assert.equal(readAnalyticsConsent(), null);
     assert.equal(analyticsAllowed(), false);
-    assert.equal(shouldLoadGa4('jurassicenglish.com', {}), false);
+    assert.equal(shouldLoadGa4('jurassiclearning.com', {}), false);
     loadGa4(); assert.equal(idle.length, 0); assert.equal(scripts.length, 0);
     for (const value of ['invalid', '{}', JSON.stringify({ version: 1, choice: 'accepted', at: Date.now() - 181 * 86400000 }), JSON.stringify({ version: 1, choice: 'accepted', at: Date.now() + 86400000 })]) {
       store.set(CONSENT_KEY, value); assert.equal(analyticsAllowed(), false);
@@ -75,7 +75,7 @@ test('all React entrypoints share consent controls; optional SDKs have send-time
   assert.match(read('src/components/PrivacyControls.tsx'), /Analytics beforeSend={consentBeforeSend}/);
   assert.match(read('src/components/PrivacyControls.tsx'), /SpeedInsights route={route} beforeSend={consentBeforeSend}/);
   assert.doesNotMatch(read('public/challenges/one-change/index.html'), /insights\/script\.js/);
-  assert.match(read('src/components/LegalPage.tsx'), /mailto:info@jurassicenglish.com\?subject=/);
+  assert.match(read('src/components/LegalPage.tsx'), /mailto:info@jurassiclearning.com\?subject=/);
 });
 
 // Cookie-free counting (Vercel Analytics, Speed Insights, click events) runs without a banner; cookie-based GA4 still needs an opt-in.

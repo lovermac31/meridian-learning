@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * indexnow-submit.mjs — notify IndexNow search engines (Bing, Yandex, Naver,
- * Seznam.cz, Yep, Amazon; NOT Google) that jurassicenglish.com URLs changed.
+ * Seznam.cz, Yep, Amazon; NOT Google) that jurassiclearning.com URLs changed.
  *
  * DRY RUN BY DEFAULT: prints the payload and sends nothing. Add --submit to
  * POST. Run it only AFTER the deploy is live — engines fetch the URLs (and the
@@ -11,10 +11,10 @@
  *   node scripts/indexnow-submit.mjs --source live        # all URLs in the live sitemap (dry run)
  *   node scripts/indexnow-submit.mjs /methodology /vi/framework            # a changed subset
  *   node scripts/indexnow-submit.mjs --source live --submit                # submit everything
- *   node scripts/indexnow-submit.mjs --submit /methodology https://jurassicenglish.com/companies
+ *   node scripts/indexnow-submit.mjs --submit /methodology https://jurassiclearning.com/companies
  *
  * Before submitting it checks that the live key file
- * (https://jurassicenglish.com/<key>.txt) returns exactly the key; otherwise
+ * (https://jurassiclearning.com/<key>.txt) returns exactly the key; otherwise
  * engines answer 403 and the submission is wasted.
  */
 import fs from 'node:fs/promises';

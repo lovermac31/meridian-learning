@@ -17,7 +17,7 @@
  */
 
 /** Canonical publication identity (apex domain, per Preferred Sources eligibility). */
-export const PREFERRED_SOURCE_DOMAIN = 'jurassicenglish.com';
+export const PREFERRED_SOURCE_DOMAIN = 'jurassiclearning.com';
 
 /** Google's documented no-JS deeplink — always-available fallback / target. */
 export const PREFERRED_SOURCE_DEEPLINK =

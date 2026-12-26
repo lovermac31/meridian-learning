@@ -19,6 +19,7 @@ import { createLastmodResolver } from './lib/sitemap-lastmod.mjs';
 import { getSeoPage, isInternationalMarketPath, getInternationalAlternates } from '../src/lib/seoPages.ts';
 import { videosForPath } from '../src/lib/videoSeo.ts';
 import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts.ts';
+import { isHeldPhonicsPage } from '../src/config/phonicsHold.ts';
 
 const xml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -40,7 +41,7 @@ function videoLines(pathname) {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir   = path.resolve(__dirname, '..', 'dist');
-const SITE_URL  = 'https://jurassicenglish.com';
+const SITE_URL  = 'https://jurassiclearning.com';
 
 // Per-URL lastmod = most recent commit touching that page's own source files
 // (scripts/lib/sitemap-lastmod.mjs). Omitted — never guessed — when history is
@@ -208,8 +209,8 @@ function buildStaticUrl({ loc, changefreq, priority }) {
 const isHeldAiSpeaking = (pathname) => /^\/ai-speaking\/(?:vi\/)?(?:exam|solutions|ladder)(?:\/|$)/.test(pathname);
 
 async function main() {
-  // Pages moved to jurassicielts.com (redirected in vercel.json) leave the sitemap.
-  const routes  = getExpectedPublicIndexableRoutes().filter((route) => { const p = typeof route === 'string' ? route : route.path ?? route; return !isMovedToJurassicielts(p) && !isHeldAiSpeaking(p); });
+  // Pages moved to jurassicielts.com (redirected in vercel.json) leave the sitemap, as do the held phonics pages.
+  const routes  = getExpectedPublicIndexableRoutes().filter((route) => { const p = typeof route === 'string' ? route : route.path ?? route; return !isMovedToJurassicielts(p) && !isHeldAiSpeaking(p) && !isHeldPhonicsPage(p); });
   const urlTags = routes.map(buildUrl).join('\n');
   const extraTags = STATIC_EXTRA_URLS.filter((entry) => !isMovedToJurassicielts(new URL(entry.loc).pathname) && !isHeldAiSpeaking(new URL(entry.loc).pathname)).map(buildStaticUrl).join('\n');
 

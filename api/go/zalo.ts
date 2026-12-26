@@ -18,7 +18,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
   }
 
-  const url = new URL(req.url ?? '/', 'https://jurassicenglish.com');
+  const url = new URL(req.url ?? '/', 'https://jurassiclearning.com');
   const product = cleanStr(req.query?.product) ?? cleanStr(url.searchParams.get('product'));
   const utmSource = cleanStr(req.query?.utm_source) ?? cleanStr(url.searchParams.get('utm_source'));
   const utmContent = cleanStr(req.query?.utm_content) ?? cleanStr(url.searchParams.get('utm_content'));

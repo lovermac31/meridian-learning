@@ -30,8 +30,8 @@ test('every film page is noindex, canonical to its own unlisted URL, with share 
   for (const file of pages(join(FILM, tokens[0]))) {
     const html = readFileSync(file, 'utf8');
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${file} must be noindex`);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://jurassicenglish\\.com/film/${tokens[0]}/`), file);
-    assert.match(html, /<meta property="og:image" content="https:\/\/jurassicenglish\.com\/film\//, file);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://jurassiclearning\\.com/film/${tokens[0]}/`), file);
+    assert.match(html, /<meta property="og:image" content="https:\/\/jurassiclearning\.com\/film\//, file);
     assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, file);
     const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]);
     for (const attrs of scripts) {

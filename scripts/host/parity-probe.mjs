@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fetches every path in a parity list once and records what the origin answered.
-//   node scripts/host/parity-probe.mjs --paths parity-paths.json --base https://jurassicenglish.com --mode url --delay 1500 --out prod.json
-//   node scripts/host/parity-probe.mjs --paths parity-paths.json --base http://127.0.0.1:3002 --host jurassicenglish.com --mode header --delay 50 --out staging.json
+//   node scripts/host/parity-probe.mjs --paths parity-paths.json --base https://jurassiclearning.com --mode url --delay 1500 --out prod.json
+//   node scripts/host/parity-probe.mjs --paths parity-paths.json --base http://127.0.0.1:3002 --host jurassiclearning.com --mode header --delay 50 --out staging.json
 // mode url:    an entry with its own host is fetched at https://<host><path> (used for production).
 // mode header: everything goes to --base, with the entry's host (or --host) in the Host header (used for an unexposed origin).
 // Redirects are never followed. Bodies are requested uncompressed and hashed. One request at a time, --delay ms apart.

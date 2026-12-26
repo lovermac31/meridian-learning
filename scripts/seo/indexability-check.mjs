@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countMainContentWords, countWords, extractVisibleText, decodeEntities } from '../lib/visible-text.mjs';
 
-export const ORIGIN = 'https://jurassicenglish.com';
+export const ORIGIN = 'https://jurassiclearning.com';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const dist = path.join(root, 'dist');
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map((m) => [m[1].toLowerCase(), decodeEntities(m[3])]));

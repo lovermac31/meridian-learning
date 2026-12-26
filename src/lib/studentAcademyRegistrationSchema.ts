@@ -2,7 +2,7 @@
  * Student Academy registration schema
  * ─────────────────────────────────────────────────────────────────────────────
  * Shared types + validation for the B2C registration form at
- * https://jurassicenglish.com/book-diagnostic and the matching API endpoint
+ * https://jurassiclearning.com/book-diagnostic and the matching API endpoint
  * /api/student-academy-register.
  *
  * Mirrors the patterns used in `getStartedSchema.ts` and

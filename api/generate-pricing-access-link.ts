@@ -51,7 +51,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   const baseUrl =
     typeof body.baseUrl === 'string' && body.baseUrl.trim()
       ? body.baseUrl.trim().replace(/\/+$/g, '')
-      : 'https://jurassicenglish.com';
+      : 'https://jurassiclearning.com';
 
   if (!approvedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(approvedEmail)) {
     return res.status(400).json({ ok: false, error: 'A valid approved email is required.' });

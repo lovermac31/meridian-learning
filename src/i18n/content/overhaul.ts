@@ -17,9 +17,9 @@
 import type { Locale } from '../locales';
 
 // Served from Jay's own server (Oct 2026), never a vercel.app address: tests/no-vercel-app-links.test.ts.
-export const STORY_QUEST_URL = 'https://story-quest.jurassicenglish.com/#home';
+export const STORY_QUEST_URL = 'https://story-quest.jurassiclearning.com/#home';
 export const WORLDWISE_URL = 'https://www.worldwiselearning.app/';
-export const CONTACT_EMAIL = 'info@jurassicenglish.com';
+export const CONTACT_EMAIL = 'info@jurassiclearning.com';
 export const ZALO_URL = '/go/zalo';
 export const IMG = '/images/overhaul';
 /**
@@ -36,7 +36,7 @@ export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
  * 'A' is the earlier live choice (Try Mango), 'B' the other option (Level 1 workbooks).
  */
 export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' | 'D' = 'D';
-/** IELTS migration P10: the one door from jurassicenglish.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
+/** IELTS migration P10: the one door from jurassiclearning.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
 const jiDoor = (locale: 'en' | 'vi', medium: string) =>
   `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassicenglish&utm_medium=${medium}&utm_campaign=ielts-move`;
 export const JI_FOOTER_HREF = { en: jiDoor('en', 'footer'), vi: jiDoor('vi', 'footer') } as const;
@@ -95,7 +95,7 @@ const en = {
     institutionalLead: 'Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic English™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassicenglish.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
+      'Jurassic English™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
   },
   home: {
     hero: {
@@ -303,7 +303,7 @@ const vi: OverhaulContent = {
     institutionalLead: 'Bạn đang tìm giải pháp quản trị AI cho trường đại học, chuẩn bị theo Thông tư 54 hay cấp phép chương trình cho trường học? Mời bạn ghé',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic English™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam (info@jurassicenglish.com, Zalo/Điện thoại +84 396 085 076), không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
+      'Jurassic English™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam (info@jurassiclearning.com, Zalo/Điện thoại +84 396 085 076), không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
   },
   home: {
     hero: {

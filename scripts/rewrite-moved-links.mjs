@@ -12,7 +12,7 @@ import { walkFiles } from './lib/built-site.mjs';
 import { isMovedToJurassicielts, movedHref } from '../src/config/movedToJurassicielts.ts';
 import vercel from '../vercel.json' with { type: 'json' };
 
-export const isAiSpeakingHref = (href) => /^(?:https:\/\/(?:www\.)?jurassicenglish\.com)?\/ai-speaking(?:[/?#]|$)/.test(href);
+export const isAiSpeakingHref = (href) => /^(?:https:\/\/(?:www\.)?(?:jurassiclearning|jurassicenglish)\.com)?\/ai-speaking(?:[/?#]|$)/.test(href);
 
 /**
  * IELTS migration P10: every other moved address (country pages, guides, tools, the founder film's market links) also goes
@@ -23,7 +23,7 @@ const temporarySources = new Set(
   (vercel.redirects ?? []).filter((r) => r.permanent !== true && !r.statusCode).map((r) => r.source.replace('{/}?', '').replace(/(.)\/$/, '$1')),
 );
 export const isMovedHrefOnJe = (href) => {
-  const m = /^(?:https:\/\/(?:www\.)?jurassicenglish\.com)?(\/[^?#]*)/.exec(href);
+  const m = /^(?:https:\/\/(?:www\.)?(?:jurassiclearning|jurassicenglish)\.com)?(\/[^?#]*)/.exec(href);
   return Boolean(m) && isMovedToJurassicielts(m[1]) && !temporarySources.has(m[1].replace(/(.)\/$/, '$1'));
 };
 

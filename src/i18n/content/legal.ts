@@ -81,7 +81,7 @@ const termsVi: LegalDocument = {
       ]),
       sub('3.2 Đăng ký tài khoản', [
         p('Một số Dịch vụ có thể yêu cầu đăng ký tài khoản. Bạn đồng ý cung cấp thông tin chính xác, hiện hành và đầy đủ khi đăng ký, đồng thời duy trì cập nhật thông tin đó. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập tài khoản của mình và đối với toàn bộ hoạt động diễn ra dưới tài khoản đó.'),
-        p('Bạn phải thông báo ngay cho Chúng tôi qua info@jurassicenglish.com nếu nghi ngờ có bất kỳ việc sử dụng trái phép nào đối với tài khoản của mình. Chúng tôi có quyền đình chỉ hoặc chấm dứt các tài khoản chứa thông tin sai lệch hoặc vi phạm các Điều khoản này.'),
+        p('Bạn phải thông báo ngay cho Chúng tôi qua info@jurassiclearning.com nếu nghi ngờ có bất kỳ việc sử dụng trái phép nào đối với tài khoản của mình. Chúng tôi có quyền đình chỉ hoặc chấm dứt các tài khoản chứa thông tin sai lệch hoặc vi phạm các Điều khoản này.'),
       ]),
       sub('3.3 Quản trị tài khoản tổ chức', [
         p('Khách hàng tổ chức có thể chỉ định một hoặc nhiều quản trị viên chịu trách nhiệm quản lý quyền truy cập của người dùng trong tổ chức. Khách hàng tổ chức hoàn toàn chịu trách nhiệm đối với mọi hoạt động được thực hiện dưới tài khoản tổ chức của mình, bao gồm hành vi của từng người dùng mà họ cấp quyền truy cập.'),
@@ -118,18 +118,18 @@ const termsVi: LegalDocument = {
     section('5', 'Quyền sở hữu trí tuệ', [
       p('Toàn bộ Nội dung, khung phương pháp, nhãn hiệu, logo và phương pháp luận — bao gồm Jurassic Thinking Cycle™, CEIW Structure, Four-Level Reasoning Rubric và mọi công cụ sư phạm liên quan — là tài sản sở hữu trí tuệ độc quyền của World Wise Learning và được bảo hộ theo pháp luật hiện hành về bản quyền, nhãn hiệu và các quyền sở hữu trí tuệ khác.'),
       p('Không có nội dung nào trong các Điều khoản này chuyển giao bất kỳ quyền sở hữu trí tuệ nào cho bạn. Giấy phép sử dụng Dịch vụ của Chúng tôi không cấu thành việc chuyển nhượng hay từ bỏ bất kỳ quyền sở hữu trí tuệ nào. Mọi thiện chí phát sinh từ việc sử dụng nhãn hiệu của Chúng tôi chỉ thuộc về World Wise Learning.'),
-      p('Nếu bạn cho rằng bất kỳ Nội dung nào trên nền tảng của Chúng tôi xâm phạm quyền sở hữu trí tuệ của bạn, vui lòng liên hệ info@jurassicenglish.com với đầy đủ thông tin chi tiết về hành vi bị cho là xâm phạm.'),
+      p('Nếu bạn cho rằng bất kỳ Nội dung nào trên nền tảng của Chúng tôi xâm phạm quyền sở hữu trí tuệ của bạn, vui lòng liên hệ info@jurassiclearning.com với đầy đủ thông tin chi tiết về hành vi bị cho là xâm phạm.'),
     ]),
     section('6', 'Phí và thanh toán', [
       sub('6.1 Giá', [
-        p('Việc truy cập một số Dịch vụ nhất định phải chịu phí theo thỏa thuận cá nhân, hợp đồng cấp phép hoặc như được hiển thị trên trang web của Chúng tôi tại www.jurassicenglish.com. Phí được báo giá chưa bao gồm các loại thuế áp dụng trừ khi có nêu khác.'),
+        p('Việc truy cập một số Dịch vụ nhất định phải chịu phí theo thỏa thuận cá nhân, hợp đồng cấp phép hoặc như được hiển thị trên trang web của Chúng tôi tại www.jurassiclearning.com. Phí được báo giá chưa bao gồm các loại thuế áp dụng trừ khi có nêu khác.'),
       ]),
       sub('6.2 Điều khoản thanh toán', [
         p('Điều khoản thanh toán được quy định trong từng thỏa thuận dịch vụ cụ thể. Khách hàng tổ chức chịu sự điều chỉnh của lịch thanh toán đã được thống nhất tại thời điểm ký kết. Việc không thanh toán đúng hạn có thể dẫn đến đình chỉ quyền truy cập vào Dịch vụ đã được cấp phép mà không ảnh hưởng đến bất kỳ nghĩa vụ còn tồn đọng nào.'),
       ]),
       sub('6.3 Chính sách hoàn tiền', [
         p('Các khoản hoàn tiền được xem xét theo từng trường hợp cụ thể phù hợp với điều khoản của thỏa thuận dịch vụ cá nhân của bạn. Tài liệu chương trình số và các tài nguyên đã tải xuống sẽ không được hoàn tiền sau khi đã được truy cập.'),
-        p('Các buổi học và buổi 1 kèm 1 mua qua jurassicenglish.com/ai-speaking áp dụng điều khoản buổi học hiển thị khi thanh toán và tại jurassicenglish.com/ai-speaking/terms#lessons, gồm hoàn toàn bộ trong vòng 14 ngày kể từ khi thanh toán nếu chưa dùng buổi nào. Mỗi đơn hàng giữ phiên bản điều khoản mà người mua đã chấp nhận. Điều khoản này không hạn chế bất kỳ quyền nào của bạn theo pháp luật hiện hành.'),
+        p('Các buổi học và buổi 1 kèm 1 mua qua jurassiclearning.com/ai-speaking áp dụng điều khoản buổi học hiển thị khi thanh toán và tại jurassiclearning.com/ai-speaking/terms#lessons, gồm hoàn toàn bộ trong vòng 14 ngày kể từ khi thanh toán nếu chưa dùng buổi nào. Mỗi đơn hàng giữ phiên bản điều khoản mà người mua đã chấp nhận. Điều khoản này không hạn chế bất kỳ quyền nào của bạn theo pháp luật hiện hành.'),
       ]),
     ]),
     section('7', 'Bảo mật thông tin', [
@@ -176,8 +176,8 @@ const termsVi: LegalDocument = {
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
     { label: 'Thương hiệu', value: 'Jurassic English™' },
-    { label: 'Trang web', value: 'www.jurassicenglish.com' },
-    { label: 'Liên hệ pháp lý', value: 'info@jurassicenglish.com' },
+    { label: 'Trang web', value: 'www.jurassiclearning.com' },
+    { label: 'Liên hệ pháp lý', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
     { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
   ],
@@ -199,8 +199,8 @@ const privacyVi: LegalDocument = {
         [
           ['Bên kiểm soát dữ liệu', 'World Wise Learning'],
           ['Thương hiệu', 'Jurassic English™'],
-          ['Trang web', 'www.jurassicenglish.com'],
-          ['Liên hệ', 'info@jurassicenglish.com'],
+          ['Trang web', 'www.jurassiclearning.com'],
+          ['Liên hệ', 'info@jurassiclearning.com'],
         ],
       ),
     ]),
@@ -286,7 +286,7 @@ const privacyVi: LegalDocument = {
           ['Dữ liệu phân tích đã ẩn danh', 'Vô thời hạn (không còn là dữ liệu cá nhân)'],
         ],
       ),
-      p('Bộ mẫu miễn phí: chúng tôi lưu email hoặc số Zalo và yêu cầu của bạn trong 12 tháng, hoặc xóa sớm hơn nếu bạn yêu cầu: info@jurassicenglish.com.'),
+      p('Bộ mẫu miễn phí: chúng tôi lưu email hoặc số Zalo và yêu cầu của bạn trong 12 tháng, hoặc xóa sớm hơn nếu bạn yêu cầu: info@jurassiclearning.com.'),
     ]),
     section('8', 'Quyền bảo vệ dữ liệu của bạn', [
       p('Tùy theo pháp luật bảo vệ dữ liệu hiện hành, bạn có các quyền sau đối với dữ liệu cá nhân của mình:'),
@@ -299,18 +299,18 @@ const privacyVi: LegalDocument = {
         'Quyền phản đối: phản đối việc xử lý dựa trên lợi ích hợp pháp hoặc cho mục đích tiếp thị trực tiếp;',
         'Quyền rút lại sự đồng ý: khi việc xử lý dựa trên sự đồng ý, rút lại sự đồng ý đó vào bất kỳ thời điểm nào.',
       ]),
-      p('Để thực hiện bất kỳ quyền nào trong số này, vui lòng liên hệ info@jurassicenglish.com. Chúng tôi sẽ phản hồi trong thời hạn pháp luật hiện hành yêu cầu (thông thường là 30 ngày). Chúng tôi có thể yêu cầu bằng chứng xác minh danh tính trước khi xử lý yêu cầu của bạn.'),
+      p('Để thực hiện bất kỳ quyền nào trong số này, vui lòng liên hệ info@jurassiclearning.com. Chúng tôi sẽ phản hồi trong thời hạn pháp luật hiện hành yêu cầu (thông thường là 30 ngày). Chúng tôi có thể yêu cầu bằng chứng xác minh danh tính trước khi xử lý yêu cầu của bạn.'),
     ]),
     section('9', 'Quyền riêng tư của trẻ em', [
       p('Dịch vụ của Chúng tôi hướng tới các tổ chức giáo dục và nhà giáo dục chuyên môn. Khi chương trình của Chúng tôi được cung cấp cho học sinh dưới 18 tuổi, điều này diễn ra thông qua mối quan hệ với tổ chức, và Khách hàng tổ chức chịu trách nhiệm thu thập mọi sự đồng ý cần thiết từ phụ huynh hoặc người giám hộ.'),
-      p('Chúng tôi không cố ý thu thập dữ liệu cá nhân trực tiếp từ trẻ em dưới 13 tuổi nếu không có sự đồng ý có thể xác minh được của phụ huynh. Nếu bạn cho rằng Chúng tôi đã vô tình thu thập dữ liệu như vậy, hãy liên hệ ngay với Chúng tôi qua info@jurassicenglish.com.'),
+      p('Chúng tôi không cố ý thu thập dữ liệu cá nhân trực tiếp từ trẻ em dưới 13 tuổi nếu không có sự đồng ý có thể xác minh được của phụ huynh. Nếu bạn cho rằng Chúng tôi đã vô tình thu thập dữ liệu như vậy, hãy liên hệ ngay với Chúng tôi qua info@jurassiclearning.com.'),
     ]),
     section('10', 'Bảo mật', [
       p('Chúng tôi triển khai các biện pháp kỹ thuật và tổ chức phù hợp để bảo vệ dữ liệu cá nhân của bạn trước việc truy cập trái phép, mất mát ngẫu nhiên, phá hủy hoặc hư hỏng. Các biện pháp bao gồm: mã hóa dữ liệu trong quá trình truyền (TLS/SSL), kiểm soát truy cập, đánh giá an ninh định kỳ, và đào tạo nhân sự về nghĩa vụ bảo vệ dữ liệu.'),
       p('Không có phương thức truyền dữ liệu qua internet hoặc lưu trữ điện tử nào an toàn tuyệt đối. Dù Chúng tôi nỗ lực bảo vệ dữ liệu của bạn, Chúng tôi không thể bảo đảm an toàn tuyệt đối.'),
     ]),
     section('11', 'Cookie', [
-      p('Chúng tôi sử dụng cookie và các công nghệ theo dõi tương tự trên các nền tảng của mình. Để biết thông tin chi tiết về các loại cookie mà Chúng tôi sử dụng và cách quản lý tùy chọn của bạn, vui lòng tham khảo Chính sách cookie của Chúng tôi tại www.jurassicenglish.com.'),
+      p('Chúng tôi sử dụng cookie và các công nghệ theo dõi tương tự trên các nền tảng của mình. Để biết thông tin chi tiết về các loại cookie mà Chúng tôi sử dụng và cách quản lý tùy chọn của bạn, vui lòng tham khảo Chính sách cookie của Chúng tôi tại www.jurassiclearning.com.'),
     ]),
     section('12', 'Liên kết bên thứ ba', [
       p('Các nền tảng của Chúng tôi có thể chứa liên kết đến các trang web bên thứ ba. Chính sách quyền riêng tư này chỉ áp dụng cho Dịch vụ của Chúng tôi. Chúng tôi khuyến khích bạn xem lại chính sách quyền riêng tư của bất kỳ trang web bên thứ ba nào mà bạn truy cập.'),
@@ -319,15 +319,15 @@ const privacyVi: LegalDocument = {
       p('Chúng tôi có thể cập nhật Chính sách quyền riêng tư này theo định kỳ. Chúng tôi sẽ thông báo về những thay đổi trọng yếu qua email hoặc bằng thông báo nổi bật trên nền tảng của Chúng tôi. Ngày "Cập nhật lần cuối" ở đầu chính sách phản ánh lần sửa đổi gần nhất.'),
     ]),
     section('14', 'Khiếu nại', [
-      p('Nếu bạn có lo ngại về cách Chúng tôi xử lý dữ liệu cá nhân của bạn, vui lòng liên hệ info@jurassicenglish.com. Bạn cũng có quyền gửi khiếu nại tới cơ quan giám sát liên quan tại khu vực tài phán của mình (ví dụ: UK Information Commissioner’s Office hoặc cơ quan bảo vệ dữ liệu quốc gia tương ứng).'),
+      p('Nếu bạn có lo ngại về cách Chúng tôi xử lý dữ liệu cá nhân của bạn, vui lòng liên hệ info@jurassiclearning.com. Bạn cũng có quyền gửi khiếu nại tới cơ quan giám sát liên quan tại khu vực tài phán của mình (ví dụ: UK Information Commissioner’s Office hoặc cơ quan bảo vệ dữ liệu quốc gia tương ứng).'),
     ]),
     section('15', 'Liên hệ với chúng tôi', []),
   ],
   contact: [
     { label: 'Bên kiểm soát dữ liệu', value: 'World Wise Learning' },
     { label: 'Thương hiệu', value: 'Jurassic English™' },
-    { label: 'Trang web', value: 'www.jurassicenglish.com' },
-    { label: 'Liên hệ về quyền riêng tư', value: 'info@jurassicenglish.com' },
+    { label: 'Trang web', value: 'www.jurassiclearning.com' },
+    { label: 'Liên hệ về quyền riêng tư', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
     { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
   ],
@@ -392,7 +392,7 @@ const cookiesVi: LegalDocument = {
         p('Xin lưu ý rằng việc chặn hoặc xóa cookie có thể làm suy giảm chức năng của các nền tảng của Chúng tôi. Các tính năng như duy trì đăng nhập và cài đặt cá nhân hóa có thể không hoạt động chính xác nếu không có cookie.'),
       ]),
       sub('5.3 Công cụ từ chối', [
-        p('Đối với cookie phân tích, bạn có thể sử dụng tiện ích trình duyệt hoặc cơ chế từ chối do từng nhà cung cấp dịch vụ phân tích cung cấp. Liên kết đến các công cụ từ chối này có trong tuyên bố cookie đầy đủ được công bố trên website của Chúng tôi tại www.jurassicenglish.com.'),
+        p('Đối với cookie phân tích, bạn có thể sử dụng tiện ích trình duyệt hoặc cơ chế từ chối do từng nhà cung cấp dịch vụ phân tích cung cấp. Liên kết đến các công cụ từ chối này có trong tuyên bố cookie đầy đủ được công bố trên website của Chúng tôi tại www.jurassiclearning.com.'),
       ]),
     ]),
     section('6', 'Cookie và trẻ em', [
@@ -411,8 +411,8 @@ const cookiesVi: LegalDocument = {
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
     { label: 'Thương hiệu', value: 'Jurassic English™' },
-    { label: 'Trang web', value: 'www.jurassicenglish.com' },
-    { label: 'Liên hệ về cookie', value: 'info@jurassicenglish.com' },
+    { label: 'Trang web', value: 'www.jurassiclearning.com' },
+    { label: 'Liên hệ về cookie', value: 'info@jurassiclearning.com' },
     { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
   ],
 };
@@ -492,7 +492,7 @@ const accessibilityVi: LegalDocument = {
           'Bản in độ tương phản cao;',
           'Phiên bản số có thể chỉnh sửa, tương thích với công nghệ hỗ trợ.',
         ]),
-        p('Để yêu cầu tài liệu ở định dạng dễ tiếp cận, vui lòng liên hệ info@jurassicenglish.com.'),
+        p('Để yêu cầu tài liệu ở định dạng dễ tiếp cận, vui lòng liên hệ info@jurassiclearning.com.'),
       ]),
     ]),
     section('6', 'Thông số kỹ thuật', [
@@ -514,9 +514,9 @@ const accessibilityVi: LegalDocument = {
       table(
         ['Thông tin liên hệ', 'Chi tiết'],
         [
-          ['Liên hệ về trợ năng', 'info@jurassicenglish.com'],
+          ['Liên hệ về trợ năng', 'info@jurassiclearning.com'],
           ['Tổ chức', 'World Wise Learning'],
-          ['Trang web', 'www.jurassicenglish.com'],
+          ['Trang web', 'www.jurassiclearning.com'],
           ['Thời gian phản hồi', 'Chúng tôi đặt mục tiêu phản hồi trong vòng 5 ngày làm việc kể từ khi tiếp nhận.'],
         ],
       ),
@@ -540,9 +540,9 @@ const accessibilityVi: LegalDocument = {
     ]),
   ],
   contact: [
-    { label: 'Liên hệ về trợ năng', value: 'info@jurassicenglish.com' },
+    { label: 'Liên hệ về trợ năng', value: 'info@jurassiclearning.com' },
     { label: 'Tổ chức', value: 'World Wise Learning' },
-    { label: 'Trang web', value: 'www.jurassicenglish.com' },
+    { label: 'Trang web', value: 'www.jurassiclearning.com' },
   ],
 };
 
@@ -596,7 +596,7 @@ const disclaimerVi: LegalDocument = {
     ]),
     section('7', 'Sai sót và thiếu sót', [
       p('Dù Chúng tôi cẩn trọng trong việc xây dựng và rà soát Nội dung, tài liệu chương trình đôi khi vẫn có thể chứa lỗi đánh máy, thiếu chính xác hoặc thiếu sót. World Wise Learning có quyền sửa mọi lỗi vào bất kỳ thời điểm nào mà không cần thông báo trước.'),
-      p('Chúng tôi không chấp nhận trách nhiệm đối với bất kỳ sai sót hoặc thiếu sót nào trong Nội dung của mình. Nếu bạn phát hiện lỗi trong bất kỳ tài liệu nào của Chúng tôi, vui lòng liên hệ info@jurassicenglish.com để Chúng tôi có thể xử lý kịp thời.'),
+      p('Chúng tôi không chấp nhận trách nhiệm đối với bất kỳ sai sót hoặc thiếu sót nào trong Nội dung của mình. Nếu bạn phát hiện lỗi trong bất kỳ tài liệu nào của Chúng tôi, vui lòng liên hệ info@jurassiclearning.com để Chúng tôi có thể xử lý kịp thời.'),
     ]),
     section('8', 'Miễn trừ về quy định và khu vực tài phán', [
       p('Các khung chương trình Jurassic English™ được phát triển có tham chiếu đến các chuẩn giáo dục quốc tế bao gồm CEFR, CCSS và iPGCE/PGCE. Tuy nhiên, việc tuân thủ các yêu cầu chương trình quốc gia cụ thể, chuẩn quy định hoặc chính sách tổ chức trong khu vực tài phán của bạn là trách nhiệm của Khách hàng tổ chức và các nhà giáo dục đủ năng lực trực tiếp triển khai chương trình.'),
@@ -616,8 +616,8 @@ const disclaimerVi: LegalDocument = {
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
     { label: 'Thương hiệu', value: 'Jurassic English™' },
-    { label: 'Trang web', value: 'www.jurassicenglish.com' },
-    { label: 'Liên hệ pháp lý', value: 'info@jurassicenglish.com' },
+    { label: 'Trang web', value: 'www.jurassiclearning.com' },
+    { label: 'Liên hệ pháp lý', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
     { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
   ],

@@ -11,7 +11,7 @@
  *   - no obsolete or unverified claims, and VND numbers use the 79.000₫ format.
  *
  *   node scripts/audit-jsonld.mjs                      # built dist/ (main site pages only)
- *   node scripts/audit-jsonld.mjs --live https://jurassicenglish.com
+ *   node scripts/audit-jsonld.mjs --live https://jurassiclearning.com
  */
 import fs from 'node:fs';
 import path from 'node:path';

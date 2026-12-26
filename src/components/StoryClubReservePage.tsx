@@ -399,7 +399,7 @@ export function CheckoutPage({ locale, productId = 'story-club', intro, initialM
         ) : contactSent && emailUnchanged && confirmation ? (
           <div role="status" lang="en" className="ielts-tool-card rounded-2xl bg-white p-6" data-email-unchanged>
             <p className="font-semibold">The email on your order has not changed.</p>
-            <p className="mt-2">Your receipt and download link go to the email you gave before you paid, not to the one you just entered. If you cannot open that inbox, write to <a className="underline" href="mailto:info@jurassicenglish.com">info@jurassicenglish.com</a> with your order code {confirmation.memo}.</p>
+            <p className="mt-2">Your receipt and download link go to the email you gave before you paid, not to the one you just entered. If you cannot open that inbox, write to <a className="underline" href="mailto:info@jurassiclearning.com">info@jurassiclearning.com</a> with your order code {confirmation.memo}.</p>
           </div>
         ) : contactSent ? <p role="status" className="ielts-tool-card rounded-2xl bg-white p-6 font-semibold">{t.thanks}</p> : null}
         {isStory && <p className="text-sm">{locale === 'vi' ? 'Sau khi bạn thanh toán và gửi thông tin liên hệ, thầy Jay sẽ liên hệ qua Zalo để xác nhận chỗ học của bé.' : 'After you pay and send your contact details, Mr. Jay will contact you on Zalo to confirm your child’s place in the group.'}</p>}

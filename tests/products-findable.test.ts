@@ -33,9 +33,9 @@ test('metadata: the description covers the whole range in EN and VI, OG matches 
     assert.equal(meta.og.description, meta.description, `${path}: OG text`);
     assert.equal(meta.twitter.description, meta.description, `${path}: Twitter text`);
     assert.deepEqual(meta.alternates, [
-      { hrefLang: 'en', href: 'https://jurassicenglish.com/products' },
-      { hrefLang: 'vi', href: 'https://jurassicenglish.com/vi/products' },
-      { hrefLang: 'x-default', href: 'https://jurassicenglish.com/products' },
+      { hrefLang: 'en', href: 'https://jurassiclearning.com/products' },
+      { hrefLang: 'vi', href: 'https://jurassiclearning.com/vi/products' },
+      { hrefLang: 'x-default', href: 'https://jurassiclearning.com/products' },
     ], path);
   }
 });
@@ -52,7 +52,7 @@ test('JSON-LD: one Product with a VND Offer for every live card, in the page lan
     assert.equal(onPage.length, PRODUCTS.filter((p) => p.live && p.section !== 'ielts' && expectedInLocale(p.id, locale)).length, path); // read from the data (38 on 17 Nov 2026 with Thinking Expeditions Level 2); 36 with the Reading & Reasoning single story (16 Nov 2026); 37 with Thinking Expeditions Level 1 (17 Nov 2026)
     assert.equal(list.numberOfItems, onPage.length, path);
     assert.ok(list.itemListElement.every((entry: Record<string, any>) => !LIVE.some((p) => p.section === IELTS_MOVED_SECTION && entry.item.url.endsWith(`#${p.id}`))), `${path}: no IELTS product in the JSON-LD`);
-    const page = `https://jurassicenglish.com${locale === 'vi' ? '/vi' : ''}/products`;
+    const page = `https://jurassiclearning.com${locale === 'vi' ? '/vi' : ''}/products`;
     assert.equal(list.url, page, path);
     list.itemListElement.forEach((entry: Record<string, any>, i: number) => {
       const p = onPage[i];
@@ -61,7 +61,7 @@ test('JSON-LD: one Product with a VND Offer for every live card, in the page lan
       assert.equal(product['@type'], 'Product');
       assert.equal(product.name, p[locale].title, `${path} ${p.id}: name in the page language`);
       assert.equal(product.url, `${page}#${p.id}`);
-      assert.equal(product.image, `https://jurassicenglish.com/images/products/${p.image}.webp`);
+      assert.equal(product.image, `https://jurassiclearning.com/images/products/${p.image}.webp`);
       assert.equal(product.offers['@type'], 'Offer');
       assert.equal(product.offers.priceCurrency, 'VND');
       assert.equal(product.offers.price, p.price.replace(/\D/g, ''), `${path} ${p.id}: ${p.price}`);
@@ -152,7 +152,7 @@ test('story hub: each level (EN + VI) has "For teachers: Level N Teacher Pack" t
   assert.match(src, /href=\{teacherPackHref\(level\.level, locale\)\}[^>]*data-link=\{`story-hub-teacher-pack-l\$\{level\.level\}`\}/);
   assert.equal(PRODUCTS.find((p) => p.id === 'teacher-pack-l2')!.vi.title, 'Bộ tài liệu Giáo viên Level 2', 'VI link text matches the card title');
   const { orderCode } = await import('../src/lib/productsSource');
-  assert.equal(orderCode(new URL(lb.teacherPackHref(1), 'https://jurassicenglish.com').searchParams.get('utm_source'), 'teacher-pack-l1'), 'AC', 'story hub orders show code AC');
+  assert.equal(orderCode(new URL(lb.teacherPackHref(1), 'https://jurassiclearning.com').searchParams.get('utm_source'), 'teacher-pack-l1'), 'AC', 'story hub orders show code AC');
 });
 
 // Order codes (master, 27 Oct 2026): the Zalo buttons keep the buyer's channel. Codes from the Sale Team's

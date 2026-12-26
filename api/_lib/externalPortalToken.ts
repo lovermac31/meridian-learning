@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import type { PilotApprovedScope } from '../../src/lib/internalPilotPortal.js';
 
-const DEFAULT_EXTERNAL_PORTAL_BASE_URL = 'https://jurassicenglish.com';
+const DEFAULT_EXTERNAL_PORTAL_BASE_URL = 'https://jurassiclearning.com';
 export const EXTERNAL_PORTAL_DEFAULT_MAX_DAYS = 30;
 export const EXTERNAL_PORTAL_OVERRIDE_MAX_DAYS = 90;
 

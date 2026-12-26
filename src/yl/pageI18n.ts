@@ -29,7 +29,7 @@ import { baselineHref } from '../lib/baselineLink';
 
 export { baselineHref };
 
-const ORIGIN = 'https://jurassicenglish.com';
+const ORIGIN = 'https://jurassiclearning.com';
 const EN_PATH = '/young-learners-speaking/';
 const SITE = `${ORIGIN}${EN_PATH}`;
 

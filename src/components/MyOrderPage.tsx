@@ -45,7 +45,7 @@ export function MyOrderPage() {
           <OrderDownload proof={{ token }} />
           <details className="mt-6"><summary className="cursor-pointer font-semibold underline">Use my order code and email address instead</summary><FindOrder /></details>
         </> : <><p className="mt-4" data-order-status="no_link">Enter your order code and email address. The order code is in your receipt email.</p><FindOrder /></>}
-        <p className="mt-8 border-t border-sb-border pt-5 text-sm">Need help? Email <a className="underline" href="mailto:info@jurassicenglish.com">info@jurassicenglish.com</a> and quote your order code.</p>
+        <p className="mt-8 border-t border-sb-border pt-5 text-sm">Need help? Email <a className="underline" href="mailto:info@jurassiclearning.com">info@jurassiclearning.com</a> and quote your order code.</p>
       </div>
     </main>
   );

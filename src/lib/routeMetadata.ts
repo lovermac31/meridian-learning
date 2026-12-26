@@ -36,7 +36,7 @@ import {
   type JsonLd,
 } from './structuredData';
 
-const SITE_URL = 'https://jurassicenglish.com';
+const SITE_URL = 'https://jurassiclearning.com';
 
 // Google documents ProfilePage.dateModified as a DateTime. Our content
 // manifest intentionally stores editorial dates as YYYY-MM-DD for sitemap
@@ -111,14 +111,14 @@ type StaticRouteDefinition = {
 const privateLessonService = (locale: Locale) => locale === 'vi' ? {
   name: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
   description: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet, từ 6 tuổi. 800.000₫ một buổi học.',
-  url: 'https://jurassicenglish.com/vi/private-lessons',
+  url: 'https://jurassiclearning.com/vi/private-lessons',
   serviceType: 'Học tiếng Anh 1 kèm 1 cho trẻ em',
   areaServed: 'Vietnam, Asia, Online',
   audienceRole: 'student',
 } : {
   name: 'Private English lessons for children',
   description: 'One teacher, one child, 60 minutes live on Google Meet, from age 6. 800,000₫ for one lesson.',
-  url: 'https://jurassicenglish.com/private-lessons',
+  url: 'https://jurassiclearning.com/private-lessons',
   serviceType: 'One-to-one English lessons for children',
   areaServed: 'Vietnam, Asia, Online',
   audienceRole: 'student',
@@ -165,7 +165,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       url: `${SITE_URL}/about/nathaniel-jay-adams`,
       description: 'Nathaniel Jay Adams leads the education work presented by Jurassic English and WorldWise Learning.',
       worksFor: [
-        { '@id': 'https://jurassicenglish.com/#organization' },
+        { '@id': 'https://jurassiclearning.com/#organization' },
         { '@type': 'Organization', name: 'WorldWise Learning', url: 'https://www.worldwiselearning.app/' },
       ],
     }],

@@ -8,7 +8,7 @@ import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts.ts';
 import { isStartersVietnameseHeld } from '../src/i18n/content/startersFlags.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const site = 'https://jurassicenglish.com';
+const site = 'https://jurassiclearning.com';
 // IELTS migration P6: IELTS products moved to jurassicielts.com; their JE pages redirect there.
 // P10c: a product whose page address now redirects to jurassicielts.com (the Live Speaking Baseline) is not listed as a live page here.
 const products = PRODUCTS.filter((product) => product.live && PRODUCT_SEO[product.id] && product.section !== IELTS_MOVED_SECTION && !isMovedToJurassicielts(`/products/${product.id}`));

@@ -137,7 +137,7 @@ test('resolver returns route-specific public metadata', () => {
   const legal = resolveRouteMetadata('/legal/privacy');
 
   assert.equal(home.title, 'English Tutors, Storybooks & Workbooks | Jurassic English™');
-  assert.equal(home.canonical, 'https://jurassicenglish.com');
+  assert.equal(home.canonical, 'https://jurassiclearning.com');
   assert.equal(home.robots, 'index, follow');
   // P1 — homepage JSON-LD = EducationalOrganization + WebSite + Service
   // (IELTS Speaking) + FAQPage (parent questions). Was 2 before the P1
@@ -146,31 +146,31 @@ test('resolver returns route-specific public metadata', () => {
   assert.equal(home.og.imageWidth, 1200);
   assert.equal(home.og.imageHeight, 630);
 
-  assert.equal(framework.canonical, 'https://jurassicenglish.com/framework');
+  assert.equal(framework.canonical, 'https://jurassiclearning.com/framework');
   assert.match(framework.description, /jurassic english™ framework integrates/i);
   assert.equal(framework.twitter.title, framework.title);
-  assert.equal(framework.alternates?.[0]?.href, 'https://jurassicenglish.com/framework');
+  assert.equal(framework.alternates?.[0]?.href, 'https://jurassiclearning.com/framework');
 
-  assert.equal(pilot.canonical, 'https://jurassicenglish.com/pilot-programme');
+  assert.equal(pilot.canonical, 'https://jurassiclearning.com/pilot-programme');
   assert.equal(pilot.robots, 'index, follow');
   assert.match(pilot.description, /6-8 week/i);
   assert.equal(pilot.og.url, pilot.canonical);
 
-  assert.equal(series.canonical, 'https://jurassicenglish.com/series/level-3-expansion');
+  assert.equal(series.canonical, 'https://jurassiclearning.com/series/level-3-expansion');
   assert.match(series.description, /ages 10–12/i);
   assert.equal(series.og.url, series.canonical);
 
-  assert.equal(stage.canonical, 'https://jurassicenglish.com/thinking-cycle/justify');
+  assert.equal(stage.canonical, 'https://jurassiclearning.com/thinking-cycle/justify');
   assert.match(stage.description, /structured reasoning framework/i);
 
-  assert.equal(legal.canonical, 'https://jurassicenglish.com/legal/privacy');
+  assert.equal(legal.canonical, 'https://jurassiclearning.com/legal/privacy');
   assert.match(legal.description, /privacy information/i);
 });
 
 test('resolver makes /knowledge a public, indexable hub route (EN, P0)', () => {
   const knowledge = resolveRouteMetadata('/knowledge');
 
-  assert.equal(knowledge.canonical, 'https://jurassicenglish.com/knowledge');
+  assert.equal(knowledge.canonical, 'https://jurassiclearning.com/knowledge');
   assert.equal(knowledge.robots, 'index, follow');
   assert.match(knowledge.title, /Knowledge Hub/i);
   assert.equal(knowledge.og.url, knowledge.canonical);
@@ -181,20 +181,20 @@ test('resolver returns localized metadata for released Vietnamese home and frame
   const frameworkVi = resolveRouteMetadata('/vi/framework');
   const homeVi = resolveRouteMetadata('/vi');
 
-  assert.equal(frameworkVi.canonical, 'https://jurassicenglish.com/vi/framework');
+  assert.equal(frameworkVi.canonical, 'https://jurassiclearning.com/vi/framework');
   assert.equal(frameworkVi.robots, 'index, follow');
-  assert.equal(frameworkVi.og.url, 'https://jurassicenglish.com/vi/framework');
+  assert.equal(frameworkVi.og.url, 'https://jurassiclearning.com/vi/framework');
   assert.equal(frameworkVi.og.locale, 'vi_VN');
-  assert.equal(homeVi.canonical, 'https://jurassicenglish.com/vi');
+  assert.equal(homeVi.canonical, 'https://jurassiclearning.com/vi');
   assert.equal(homeVi.robots, 'index, follow');
-  assert.equal(homeVi.og.url, 'https://jurassicenglish.com/vi');
+  assert.equal(homeVi.og.url, 'https://jurassiclearning.com/vi');
   assert.equal(homeVi.og.locale, 'vi_VN');
 });
 
 test('resolver returns localized metadata for released Vietnamese series detail routes', () => {
   const seriesVi = resolveRouteMetadata('/vi/series/level-3-expansion');
 
-  assert.equal(seriesVi.canonical, 'https://jurassicenglish.com/vi/series/level-3-expansion');
+  assert.equal(seriesVi.canonical, 'https://jurassiclearning.com/vi/series/level-3-expansion');
   assert.equal(seriesVi.robots, 'index, follow');
   assert.equal(seriesVi.og.locale, 'vi_VN');
   assert.match(seriesVi.title, /Cấp độ 3|Level 3/i);
@@ -204,7 +204,7 @@ test('resolver returns localized metadata for released Vietnamese series detail 
 test('resolver returns localized metadata for released Vietnamese syllabus routes', () => {
   const syllabusVi = resolveRouteMetadata('/vi/series/level-3-expansion/syllabus');
 
-  assert.equal(syllabusVi.canonical, 'https://jurassicenglish.com/vi/series/level-3-expansion/syllabus');
+  assert.equal(syllabusVi.canonical, 'https://jurassiclearning.com/vi/series/level-3-expansion/syllabus');
   assert.equal(syllabusVi.robots, 'index, follow');
   assert.equal(syllabusVi.og.locale, 'vi_VN');
   assert.match(syllabusVi.title, /Đề cương Cấp độ 3: Mở rộng/);
@@ -215,12 +215,12 @@ test('resolver returns localized metadata for released Vietnamese Thinking Cycle
   const compareVi = resolveRouteMetadata('/vi/thinking-cycle/compare');
   const stageVi = resolveRouteMetadata('/vi/thinking-cycle/justify');
 
-  assert.equal(compareVi.canonical, 'https://jurassicenglish.com/vi/thinking-cycle/compare');
+  assert.equal(compareVi.canonical, 'https://jurassiclearning.com/vi/thinking-cycle/compare');
   assert.equal(compareVi.robots, 'index, follow');
   assert.equal(compareVi.og.locale, 'vi_VN');
   assert.match(compareVi.title, /Thinking Cycle|giai đoạn/i);
 
-  assert.equal(stageVi.canonical, 'https://jurassicenglish.com/vi/thinking-cycle/justify');
+  assert.equal(stageVi.canonical, 'https://jurassiclearning.com/vi/thinking-cycle/justify');
   assert.equal(stageVi.robots, 'index, follow');
   assert.equal(stageVi.og.locale, 'vi_VN');
   assert.match(stageVi.title, /LẬP LUẬN|JUSTIFY/i);
@@ -229,7 +229,7 @@ test('resolver returns localized metadata for released Vietnamese Thinking Cycle
 test('resolver returns localized metadata for released Vietnamese legal routes', () => {
   const legalVi = resolveRouteMetadata('/vi/legal/privacy');
 
-  assert.equal(legalVi.canonical, 'https://jurassicenglish.com/vi/legal/privacy');
+  assert.equal(legalVi.canonical, 'https://jurassiclearning.com/vi/legal/privacy');
   assert.equal(legalVi.robots, 'index, follow');
   assert.equal(legalVi.og.locale, 'vi_VN');
   assert.match(legalVi.title, /Chính sách quyền riêng tư/);
@@ -276,38 +276,38 @@ test('resolver keeps the private route non-indexable and non-canonical', () => {
   assert.equal(privateRoute.robots, 'noindex, nofollow');
   assert.equal(privateRoute.canonical, undefined);
   assert.equal(privateRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(privateRoute.og.url, 'https://jurassicenglish.com/plans-pricing-access');
+  assert.equal(privateRoute.og.url, 'https://jurassiclearning.com/plans-pricing-access');
 
   assert.equal(localizedPrivateRoute.htmlLang, 'en');
   assert.equal(localizedPrivateRoute.title, privateRoute.title);
   assert.equal(localizedPrivateRoute.robots, 'noindex, nofollow');
   assert.equal(localizedPrivateRoute.canonical, undefined);
   assert.equal(localizedPrivateRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(localizedPrivateRoute.og.url, 'https://jurassicenglish.com/plans-pricing-access');
+  assert.equal(localizedPrivateRoute.og.url, 'https://jurassiclearning.com/plans-pricing-access');
 
   assert.equal(externalPortalRoute.robots, 'noindex, nofollow');
   assert.equal(externalPortalRoute.canonical, undefined);
   assert.equal(externalPortalRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(externalPortalRoute.og.url, 'https://jurassicenglish.com/external/pilot');
+  assert.equal(externalPortalRoute.og.url, 'https://jurassiclearning.com/external/pilot');
 
   assert.equal(localizedExternalPortalRoute.htmlLang, 'en');
   assert.equal(localizedExternalPortalRoute.title, externalPortalRoute.title);
   assert.equal(localizedExternalPortalRoute.robots, 'noindex, nofollow');
   assert.equal(localizedExternalPortalRoute.canonical, undefined);
   assert.equal(localizedExternalPortalRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(localizedExternalPortalRoute.og.url, 'https://jurassicenglish.com/external/pilot');
+  assert.equal(localizedExternalPortalRoute.og.url, 'https://jurassiclearning.com/external/pilot');
 
   assert.equal(internalPortalRoute.robots, 'noindex, nofollow');
   assert.equal(internalPortalRoute.canonical, undefined);
   assert.equal(internalPortalRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(internalPortalRoute.og.url, 'https://jurassicenglish.com/internal/pilot-requests');
+  assert.equal(internalPortalRoute.og.url, 'https://jurassiclearning.com/internal/pilot-requests');
 
   assert.equal(localizedInternalPortalRoute.htmlLang, 'en');
   assert.equal(localizedInternalPortalRoute.title, internalPortalRoute.title);
   assert.equal(localizedInternalPortalRoute.robots, 'noindex, nofollow');
   assert.equal(localizedInternalPortalRoute.canonical, undefined);
   assert.equal(localizedInternalPortalRoute.jsonLd?.length ?? 0, 0);
-  assert.equal(localizedInternalPortalRoute.og.url, 'https://jurassicenglish.com/internal/pilot-requests');
+  assert.equal(localizedInternalPortalRoute.og.url, 'https://jurassiclearning.com/internal/pilot-requests');
 });
 
 test('resolver returns a noindex holding page for /pilot/:id and never the not-found title', () => {
@@ -319,7 +319,7 @@ test('resolver returns a noindex holding page for /pilot/:id and never the not-f
   assert.equal(holding.robots, 'noindex, nofollow');
   assert.equal(holding.canonical, undefined);
   assert.equal(holding.jsonLd?.length ?? 0, 0);
-  assert.equal(holding.og.url, 'https://jurassicenglish.com');
+  assert.equal(holding.og.url, 'https://jurassiclearning.com');
   // ...and crucially NOT the generic not-found state.
   assert.notEqual(holding.title, 'Page not found | Jurassic English™');
 
@@ -358,7 +358,7 @@ test('head manager replaces stale public metadata when navigating to a private r
   assert.equal(document.title, 'Critical Thinking Framework | Jurassic English™');
   assert.equal(
     document.head.querySelector<FakeElement>('link[rel="canonical"]')?.href,
-    'https://jurassicenglish.com/framework',
+    'https://jurassiclearning.com/framework',
   );
   assert.equal(
     document.head.querySelectorAll('script[type="application/ld+json"][data-seo-controlled="json-ld"]').length,

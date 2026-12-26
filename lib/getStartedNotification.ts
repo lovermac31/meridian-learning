@@ -42,7 +42,7 @@ export async function sendGetStartedNotification(
 ): Promise<NotificationResult> {
   const resendApiKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.GET_STARTED_NOTIFY_EMAIL;
-  const fromEmail = process.env.GET_STARTED_FROM_EMAIL || 'Jurassic English <onboarding@jurassicenglish.com>';
+  const fromEmail = process.env.GET_STARTED_FROM_EMAIL || 'Jurassic English <onboarding@jurassiclearning.com>';
 
   if (!resendApiKey || !notifyEmail) {
     return {

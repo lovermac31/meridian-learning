@@ -56,10 +56,10 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
             <p className="text-sm leading-relaxed text-white/60">
               Have a question about this review? Contact{' '}
               <a
-                href="mailto:info@jurassicenglish.com"
+                href="mailto:info@jurassiclearning.com"
                 className="font-semibold text-white underline underline-offset-2 transition hover:text-jurassic-gold"
               >
-                info@jurassicenglish.com
+                info@jurassiclearning.com
               </a>
               .
             </p>
@@ -70,7 +70,7 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
             onClick={onBack}
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-jurassic-accent px-7 py-3 text-sm font-bold text-jurassic-dark shadow-premium transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
           >
-            Visit jurassicenglish.com
+            Visit jurassiclearning.com
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

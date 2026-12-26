@@ -2,7 +2,7 @@
 
 /* Copy of src/components/GlobalContactPanel.tsx from the main site (keep the two in sync).
  * Mounted in the root layout so every ecosystem page (Student Academy, School Framework, ...)
- * has the same Contact button as jurassicenglish.com. */
+ * has the same Contact button as jurassiclearning.com. */
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { Mail, MessageCircle, X } from 'lucide-react';
@@ -25,7 +25,7 @@ const WECHAT_QR = '/images/wechat-qr.jpg';
 const WHATSAPP_LINK = 'https://wa.me/qr/GGEQLLXJBTWEK1';
 const ZALO_LINK = 'https://zalo.me/84396085076';
 const FACEBOOK_LINK = 'https://www.facebook.com/profile.php?id=61570824718837';
-const EMAIL_LINK = 'mailto:info@jurassicenglish.com?subject=Jurassic%20English%20enquiry';
+const EMAIL_LINK = 'mailto:info@jurassiclearning.com?subject=Jurassic%20English%20enquiry';
 
 export const contactCopy = {
   en: {

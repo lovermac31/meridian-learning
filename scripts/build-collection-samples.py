@@ -35,10 +35,10 @@ def watermark(png, out_webp):
     # Same view-only treatment as the existing sample sets: a diagonal "SAMPLE" across the page and an orange pill at the foot.
     sh(['magick', str(png),
         '(', '-size', f'{W}x{H}', 'xc:none', '-font', FONT, '-pointsize', '78', '-fill', 'rgba(30,30,30,0.17)',
-        '-gravity', 'center', '-annotate', '-36x-36+0+0', 'SAMPLE · jurassicenglish.com', ')', '-composite',
+        '-gravity', 'center', '-annotate', '-36x-36+0+0', 'SAMPLE · jurassiclearning.com', ')', '-composite',
         '(', '-size', f'{W}x{H}', 'xc:none', '-fill', '#e0612b', '-draw', 'roundrectangle 360,1648 840,1690 21,21',
         '-font', FONT, '-pointsize', '22', '-fill', 'white', '-gravity', 'south', '-annotate', '+0+12',
-        'SAMPLE · jurassicenglish.com/products', ')', '-composite',
+        'SAMPLE · jurassiclearning.com/products', ')', '-composite',
         '-define', 'webp:method=6', '-quality', '82', str(out_webp)])
 
 

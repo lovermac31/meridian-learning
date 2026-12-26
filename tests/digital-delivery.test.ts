@@ -694,7 +694,7 @@ test('receipt: every product shows VND and the same US$ figure as its page', () 
 });
 
 test('receipt and code email: what was bought, amount, Vietnam time, code, button and support; no name, no VAT claim', () => {
-  const data = { code: 'PR1B-SAMPLE', product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-23T18:30:00Z'), orderUrl: 'https://jurassicenglish.com/my-order#t=x', openUntil: new Date('2026-12-24T18:31:00Z') };
+  const data = { code: 'PR1B-SAMPLE', product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-23T18:30:00Z'), orderUrl: 'https://jurassiclearning.com/my-order#t=x', openUntil: new Date('2026-12-24T18:31:00Z') };
   for (const out of [receiptHtml(data), receiptText(data)]) {
     for (const part of ['PR1B-SAMPLE', '49,000₫', '24 December 2026', '25 December 2026, 01:31 (Vietnam time)', 'The Wind, the Sun and the Yellow Coat', '/my-order#t=x']) assert.ok(out.includes(part), part);
     assert.match(out, /not a VAT invoice/i);
@@ -702,7 +702,7 @@ test('receipt and code email: what was bought, amount, Vietnam time, code, butto
   }
   const saved = receiptHtml({ ...data, orderUrl: undefined, openUntil: undefined });
   assert.ok(!saved.includes('/my-order'));
-  for (const out of [saved, receiptText(data)]) assert.ok(out.includes('info@jurassicenglish.com'), 'the email itself says "reply", and replies go to this address');
+  for (const out of [saved, receiptText(data)]) assert.ok(out.includes('info@jurassiclearning.com'), 'the email itself says "reply", and replies go to this address');
   const mail = codeEmail('PR1B-SAMPLE', '012345', data.openUntil);
   assert.ok(mail.html.includes('012 345') && mail.text.includes('012 345') && !mail.subject.includes('012'));
 });

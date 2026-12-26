@@ -57,8 +57,11 @@ test('same-origin (no Origin header) is allowed, no ACAO emitted', () => {
 
 test('default allowlist accepts production apex and www', () => {
   clearEnv();
-  assert.equal(isAllowedOrigin('https://jurassicenglish.com'), true);
-  assert.equal(isAllowedOrigin('https://www.jurassicenglish.com'), true);
+  assert.equal(isAllowedOrigin('https://jurassiclearning.com'), true);
+  assert.equal(isAllowedOrigin('https://www.jurassiclearning.com'), true);
+  // The previous domain is outside our control, so its pages must not call this API.
+  assert.equal(isAllowedOrigin('https://jurassicenglish.com'), false);
+  assert.equal(isAllowedOrigin('https://www.jurassicenglish.com'), false);
 });
 
 test('default allowlist accepts the JurassicIELTS apex for the P5 pay step, nothing wider', () => {
@@ -72,17 +75,20 @@ test('default allowlist accepts the JurassicIELTS apex for the P5 pay step, noth
 test('default allowlist denies arbitrary origins', () => {
   clearEnv();
   assert.equal(isAllowedOrigin('https://evil.example.com'), false);
-  assert.equal(isAllowedOrigin('http://jurassicenglish.com'), false, 'plain http should be denied');
-  assert.equal(isAllowedOrigin('https://jurassicenglish.com.evil.com'), false, 'subdomain spoof must fail');
+  assert.equal(isAllowedOrigin('http://jurassiclearning.com'), false, 'plain http should be denied');
+  assert.equal(isAllowedOrigin('https://jurassiclearning.com.evil.com'), false, 'subdomain spoof must fail');
+  assert.equal(isAllowedOrigin('http://jurassiclearning.com'), false, 'plain http should be denied');
+  assert.equal(isAllowedOrigin('https://jurassiclearning.com.evil.com'), false, 'subdomain spoof must fail');
+  assert.equal(isAllowedOrigin('https://books.jurassiclearning.com'), false, 'subdomains are not implied');
 });
 
 test('allowed origin sets ACAO and Vary: Origin', () => {
   clearEnv();
   const res = fakeRes();
-  const result = applyCors(req('https://jurassicenglish.com'), res);
+  const result = applyCors(req('https://jurassiclearning.com'), res);
   assert.equal(result.allowed, true);
   assert.equal(result.reason, 'allowlist_match');
-  assert.equal(res.headers.get('access-control-allow-origin'), 'https://jurassicenglish.com');
+  assert.equal(res.headers.get('access-control-allow-origin'), 'https://jurassiclearning.com');
   assert.equal(res.headers.get('vary'), 'Origin');
 });
 
@@ -98,11 +104,11 @@ test('disallowed origin: no ACAO, no Vary, request still continues (returns allo
 
 test('env-driven extension: additional origins from API_CORS_ALLOWED_ORIGINS', () => {
   clearEnv();
-  process.env.API_CORS_ALLOWED_ORIGINS = 'https://staging.jurassicenglish.com, https://partner.edu';
+  process.env.API_CORS_ALLOWED_ORIGINS = 'https://staging.jurassiclearning.com, https://partner.edu';
   try {
-    assert.equal(isAllowedOrigin('https://staging.jurassicenglish.com'), true);
+    assert.equal(isAllowedOrigin('https://staging.jurassiclearning.com'), true);
     assert.equal(isAllowedOrigin('https://partner.edu'), true);
-    assert.equal(isAllowedOrigin('https://jurassicenglish.com'), true, 'defaults still apply');
+    assert.equal(isAllowedOrigin('https://jurassiclearning.com'), true, 'defaults still apply');
     assert.equal(isAllowedOrigin('https://evil.example.com'), false);
   } finally {
     clearEnv();
@@ -126,11 +132,11 @@ test('Vercel preview pattern: opt-in only', () => {
 test('preflight: allowed origin returns 204 with method/header/max-age', () => {
   clearEnv();
   const res = fakeRes();
-  const handled = handlePreflight(req('https://jurassicenglish.com', 'OPTIONS'), res);
+  const handled = handlePreflight(req('https://jurassiclearning.com', 'OPTIONS'), res);
   assert.equal(handled, true);
   assert.equal(res.statusCode, 204);
   assert.equal(res.ended, true);
-  assert.equal(res.headers.get('access-control-allow-origin'), 'https://jurassicenglish.com');
+  assert.equal(res.headers.get('access-control-allow-origin'), 'https://jurassiclearning.com');
   assert.ok(res.headers.get('access-control-allow-methods')?.includes('POST'));
   assert.ok(res.headers.get('access-control-allow-headers')?.includes('Content-Type'));
   assert.ok((Number(res.headers.get('access-control-max-age')) || 0) > 0);
@@ -150,7 +156,7 @@ test('preflight: disallowed origin returns 204 but NO ACAO (browser will block f
 test('preflight: non-OPTIONS returns false (caller continues normally)', () => {
   clearEnv();
   const res = fakeRes();
-  const handled = handlePreflight(req('https://jurassicenglish.com', 'POST'), res);
+  const handled = handlePreflight(req('https://jurassiclearning.com', 'POST'), res);
   assert.equal(handled, false);
   assert.equal(res.ended, false);
   assert.equal(res.statusCode, 0);
@@ -159,7 +165,7 @@ test('preflight: non-OPTIONS returns false (caller continues normally)', () => {
 test('classifyOrigin reasons map cleanly across the 4 input cases', () => {
   clearEnv();
   assert.equal(classifyOrigin(req(undefined)).reason, 'same_origin');
-  assert.equal(classifyOrigin(req('https://jurassicenglish.com')).reason, 'allowlist_match');
+  assert.equal(classifyOrigin(req('https://jurassiclearning.com')).reason, 'allowlist_match');
   assert.equal(classifyOrigin(req('https://evil.example.com')).reason, 'origin_denied');
 
   process.env.API_CORS_ALLOW_VERCEL_PREVIEWS = 'true';
@@ -176,8 +182,8 @@ test('classifyOrigin reasons map cleanly across the 4 input cases', () => {
 test('readCorsConfig: defaults shape is what callers expect', () => {
   clearEnv();
   const cfg = readCorsConfig();
-  assert.equal(cfg.staticOrigins.has('https://jurassicenglish.com'), true);
-  assert.equal(cfg.staticOrigins.has('https://www.jurassicenglish.com'), true);
+  assert.equal(cfg.staticOrigins.has('https://jurassiclearning.com'), true);
+  assert.equal(cfg.staticOrigins.has('https://www.jurassiclearning.com'), true);
   assert.equal(cfg.allowVercelPreviews, false);
   assert.ok(cfg.methods.includes('POST'));
   assert.ok(cfg.methods.includes('OPTIONS'));

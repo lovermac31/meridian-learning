@@ -2,7 +2,7 @@
  * Portal Buy Feature Flags & URL Generator
  * ─────────────────────────────────────────────────────────────────────────────
  * Step 11 of the Portal Go-Live Runbook.
- * Per-product flag map that enables direct checkout on https://my.jurassicenglish.com/buy
+ * Per-product flag map that enables direct checkout on https://my.jurassiclearning.com/buy
  * Defaults to false for EVERY product so existing Zalo ordering is untouched.
  */
 
@@ -61,5 +61,5 @@ export function setPortalBuyEnabled(productId: string, enabled: boolean): void {
 
 export function getPortalBuyUrl(productId: string, lang: 'vi' | 'en' | string): string {
   const normalizedLang = lang === 'vi' ? 'vi' : 'en';
-  return `https://my.jurassicenglish.com/buy?sku=${encodeURIComponent(productId)}&lang=${normalizedLang}&ref=site`;
+  return `https://my.jurassiclearning.com/buy?sku=${encodeURIComponent(productId)}&lang=${normalizedLang}&ref=site`;
 }

@@ -17,13 +17,13 @@ test('asset inventory covers published IELTS SEO pages, with localized anchors a
     assert.equal(card.links.length, 2, card.path);
     for (const link of card.links) {
       assert.ok(link.text.length > 15, 'descriptive anchor');
-      const url = new URL(link.href, 'https://jurassicenglish.com');
+      const url = new URL(link.href, 'https://jurassiclearning.com');
       assert.equal(url.searchParams.get('utm_source'), 'jurassicenglish');
       assert.equal(url.searchParams.get('utm_medium'), 'internal');
       assert.equal(url.searchParams.get('utm_content'), card.path.slice(1).replaceAll('/', '-'));
       if (link.href.startsWith('/')) assert.ok(publicRoutes.has(url.pathname) || url.pathname === '/ai-speaking/baseline', link.href);
       // IELTS migration P6: IELTS product links point at their jurassicielts.com pages (the JE pages redirect there).
-      else assert.ok(['books.jurassicenglish.com', 'story-quest.jurassicenglish.com', 'jurassicielts.com'].includes(url.hostname));
+      else assert.ok(['books.jurassiclearning.com', 'story-quest.jurassiclearning.com', 'jurassicielts.com'].includes(url.hostname));
     }
     if (/ielts|insights|cong-cu/.test(card.path)) {
       // Vietnamese cards open the Vietnamese Baseline page; it has no other translations.

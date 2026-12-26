@@ -62,7 +62,7 @@ export function headerCta(pathname: string, locale: Locale, copy: CtaCopy): Head
       // No PayPal route for Pakistan and Bangladesh: the button is the same email request as the rest of the page.
       if (NO_PAYPAL_MARKETS.has(market)) {
         const where = market[0].toUpperCase() + market.slice(1);
-        return { kind: 'baseline', label: `Request Baseline · ${usd}`, mobileLabel: `Baseline · ${usd}`, href: `mailto:info@jurassicenglish.com?subject=${encodeURIComponent(`Speaking Baseline request - ${where} (${usd})`)}` };
+        return { kind: 'baseline', label: `Request Baseline · ${usd}`, mobileLabel: `Baseline · ${usd}`, href: `mailto:info@jurassiclearning.com?subject=${encodeURIComponent(`Speaking Baseline request - ${where} (${usd})`)}` };
       }
       return { kind: 'baseline', label: `Book Baseline · ${usd}`, mobileLabel: `Baseline · ${usd}`, href: movedHref(tagged(`${copy.ctaHref}?market=${market}`)) };
     }

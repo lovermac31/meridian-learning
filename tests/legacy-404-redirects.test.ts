@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vercel from '../vercel.json';
 
-// Old jurassicenglish.com addresses that Google still requested and that returned 404 after the IELTS pages moved to
+// Old jurassiclearning.com addresses that Google still requested and that returned 404 after the IELTS pages moved to
 // jurassicielts.com. Each now sends a permanent redirect (308) to the nearest live JurassicIELTS page, with and without
 // the trailing slash. Destinations were confirmed live (HTTP 200) before this was written.
 const LEGACY: ReadonlyArray<readonly [string, string]> = [

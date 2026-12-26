@@ -100,7 +100,7 @@ function parseRouteTarget(target: string): ParsedRouteTarget {
       : target.startsWith('?')
         ? `/${target}`
         : target;
-  const url = new URL(normalizedTarget, 'https://jurassicenglish.com');
+  const url = new URL(normalizedTarget, 'https://jurassiclearning.com');
 
   return {
     pathname: normalizePathname(url.pathname),

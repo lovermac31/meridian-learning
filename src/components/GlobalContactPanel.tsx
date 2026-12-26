@@ -18,7 +18,7 @@ const WECHAT_QR = '/images/wechat-qr.jpg';
 const WHATSAPP_LINK = 'https://wa.me/qr/GGEQLLXJBTWEK1';
 const ZALO_LINK = '/go/zalo?utm_source=contact-panel&utm_content=talk-to-jay';
 const FACEBOOK_LINK = 'https://www.facebook.com/profile.php?id=61570824718837';
-const EMAIL_LINK = 'mailto:info@jurassicenglish.com?subject=Jurassic%20English%20enquiry';
+const EMAIL_LINK = 'mailto:info@jurassiclearning.com?subject=Jurassic%20English%20enquiry';
 
 export const contactCopy = {
   en: {

@@ -25,13 +25,13 @@ import { JsonLd } from "@/components/JsonLd";
 const EVIDENCE_WEBPAGE_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://jurassicenglish.com/evidence#webpage",
-  url: "https://jurassicenglish.com/evidence",
+  "@id": "https://jurassiclearning.com/evidence#webpage",
+  url: "https://jurassiclearning.com/evidence",
   name: "Evidence and Responsible Claims | Jurassic English™",
   description:
     "How Jurassic English™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#organization" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#organization" },
   inLanguage: "en",
 };
 

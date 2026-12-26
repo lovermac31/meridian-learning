@@ -26,8 +26,8 @@ test('all four tool routes are indexable with reciprocal alternates', () => {
       assert.ok(routes.includes(route));
       const metadata = resolveRouteMetadata(route);
       assert.equal(metadata.robots, 'index, follow');
-      assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'en')?.href, `https://jurassicenglish.com${en}`);
-      assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'vi')?.href, `https://jurassicenglish.com${vi}`);
+      assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'en')?.href, `https://jurassiclearning.com${en}`);
+      assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'vi')?.href, `https://jurassiclearning.com${vi}`);
     }
   }
 });

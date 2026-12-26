@@ -63,7 +63,7 @@ jobs:
             3. Click "New repository variable"
             4. Name: SITE_URL
             5. Value: the canonical production URL (e.g.,
-                     https://jurassicenglish.com — the live WWL property)
+                     https://jurassiclearning.com — the live WWL property)
             6. Re-run this workflow.
           Per-run overrides via workflow_dispatch.site_url also work.
           EOF

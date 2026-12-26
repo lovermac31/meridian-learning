@@ -46,15 +46,15 @@ export async function checkBuild(directory = 'dist', configuration = 'vercel.jso
       const destination = rule.destination.replace(/:[a-zA-Z]+\*?/g, () => match[i++] || '');
       // The app-shell rewrite deliberately does not make unknown paths valid.
       if (destination === '/index.html' && pathname !== '/') continue;
-      return resolveTarget(new URL(destination, 'https://jurassicenglish.com').pathname, [...chain, pathname]);
+      return resolveTarget(new URL(destination, 'https://jurassiclearning.com').pathname, [...chain, pathname]);
     }
     return false;
   }
   function inspect(href, from, kind) {
     if (!href || /^(data:|blob:|mailto:|tel:|javascript:)/i.test(href)) return;
     let url;
-    try { url = new URL(decodeEntities(href), 'https://jurassicenglish.com' + from); } catch { failures.push({ from, href, kind, reason: 'invalid-url' }); return; }
-    if (!['jurassicenglish.com', 'www.jurassicenglish.com'].includes(url.hostname)) return;
+    try { url = new URL(decodeEntities(href), 'https://jurassiclearning.com' + from); } catch { failures.push({ from, href, kind, reason: 'invalid-url' }); return; }
+    if (!['jurassiclearning.com', 'www.jurassiclearning.com'].includes(url.hostname)) return;
     const key = [from, href, kind].join('|');
     if (seen.has(key)) return;
     seen.add(key);

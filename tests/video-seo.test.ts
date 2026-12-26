@@ -10,7 +10,7 @@ import { mp4DurationSeconds, vttText } from '../scripts/lib/video-files.mjs';
 
 // Video SEO (Jay, 27 Oct 2026): every film on a page has a VideoObject and a video-sitemap entry, built from the
 // same manifest as the players, with lengths read from the real files.
-const SITE = 'https://jurassicenglish.com';
+const SITE = 'https://jurassiclearning.com';
 const pages = [
   ...PRODUCTS_WITH_VIDEO.flatMap((p) => [`/products/${p.id}`, `/vi/products/${p.id}`].map((path) => ({ path, slugs: [p.video!] }))),
   ...['/story-club', '/vi/story-club'].map((path) => ({ path, slugs: STORY_CLUB_VIDEOS })),

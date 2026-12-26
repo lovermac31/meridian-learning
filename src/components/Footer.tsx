@@ -116,8 +116,8 @@ export const Footer = ({ onNavigate }: FooterProps) => {
         {anyLemonSqueezy() ? <p className="mt-2 text-xs text-sb-slate" data-lemonsqueezy-footer="">{LEMONSQUEEZY_COPY[locale === 'vi' ? 'vi' : 'en'].footer}</p> : null}
         <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-sb-slate">
           {footer.legalLabel}{' '}
-          <a href="mailto:info@jurassicenglish.com" className="font-semibold text-sb-forest underline underline-offset-4">
-            info@jurassicenglish.com
+          <a href="mailto:info@jurassiclearning.com" className="font-semibold text-sb-forest underline underline-offset-4">
+            info@jurassiclearning.com
           </a>
         </p>
         <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-sb-slate">

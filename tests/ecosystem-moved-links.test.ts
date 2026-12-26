@@ -7,7 +7,7 @@ test('ecosystem app links straight to JurassicIELTS for moved AI Speaking pages'
   const root = 'docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src';
   for (const name of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
     if (!/\.tsx?$/.test(name)) continue;
-    assert.doesNotMatch(readFileSync(`${root}/${name}`, 'utf8'), /["'`](?:https:\/\/(?:www\.)?jurassicenglish\.com)?\/ai-speaking(?:[/?#"'`])/, name);
+    assert.doesNotMatch(readFileSync(`${root}/${name}`, 'utf8'), /["'`](?:https:\/\/(?:www\.)?jurassiclearning\.com)?\/ai-speaking(?:[/?#"'`])/, name);
   }
 });
 
@@ -18,7 +18,7 @@ test('ecosystem app links straight to JurassicIELTS for the moved Ages 9-18 Spea
   for (const name of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
     if (!/\.tsx?$/.test(name)) continue;
     const source = readFileSync(`${root}/${name}`, 'utf8');
-    assert.doesNotMatch(source, /["'`](?:https:\/\/(?:www\.)?jurassicenglish\.com)?\/(?:young-learners-speaking|vi\/luyen-noi-ielts)(?:[/?#"'`])/, name);
+    assert.doesNotMatch(source, /["'`](?:https:\/\/(?:www\.)?jurassiclearning\.com)?\/(?:young-learners-speaking|vi\/luyen-noi-ielts)(?:[/?#"'`])/, name);
     found += (source.match(/https:\/\/jurassicielts\.com\/(?:vi\/)?young-learners-speaking\//g) ?? []).length;
   }
   assert.ok(found >= 3, `expected the three academy links to the JI page, found ${found}`);

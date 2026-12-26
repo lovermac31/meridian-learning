@@ -27,8 +27,8 @@ import { track } from "@vercel/analytics";
 // /api/get-started serverless function (no new function added — Vercel
 // Hobby caps at 12). The branch is selected by the `source` field below.
 const REGISTER_ENDPOINT = "/api/get-started";
-const CANONICAL_URL = "https://jurassicenglish.com/student-academy";
-const SUPPORT_EMAIL = "info@jurassicenglish.com";
+const CANONICAL_URL = "https://jurassiclearning.com/student-academy";
+const SUPPORT_EMAIL = "info@jurassiclearning.com";
 
 type SubmissionState =
   | { kind: "idle" }

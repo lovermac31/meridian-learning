@@ -13,7 +13,7 @@ body="$(mktemp)"; trap 'rm -f "$body"' EXIT
 
 check() {
   local code keep
-  code="$(curl -sS -o "$body" -w '%{http_code}' --max-time 20 -H "Authorization: Bearer ${CRON_SECRET}" -H 'Host: jurassicenglish.com' "$URL" 2>/dev/null)" || code=000
+  code="$(curl -sS -o "$body" -w '%{http_code}' --max-time 20 -H "Authorization: Bearer ${CRON_SECRET}" -H 'Host: jurassiclearning.com' "$URL" 2>/dev/null)" || code=000
   keep="$(python3 -I -c 'import json,sys
 try: d=json.load(open(sys.argv[1]))
 except Exception: print("unparsable"); sys.exit()

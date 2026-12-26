@@ -65,8 +65,8 @@ test('every market CTA uses its approved tier and localized chrome', async () =>
       assert.doesNotMatch(hero, /mailto:/, page.path);
       if (page.locale === 'en') assert.match(hero, new RegExp(`>Book a Speaking Baseline · US\\$${prices.baseline_usd}<`), page.path);
     } else {
-      for (const href of ctaHrefs) assert.match(href, /^mailto:info@jurassicenglish\.com\?subject=/, page.path);
-      assert.match(hero, /class="insights-cta-note"[^>]*>[\s\S]*info@jurassicenglish\.com/, page.path);
+      for (const href of ctaHrefs) assert.match(href, /^mailto:info@jurassiclearning\.com\?subject=/, page.path);
+      assert.match(hero, /class="insights-cta-note"[^>]*>[\s\S]*info@jurassiclearning\.com/, page.path);
     }
     assert.ok(html.includes(`US$${prices.baseline_usd}`), page.path);
     assert.ok(html.includes(`US$${prices.lesson_usd}`), page.path);
@@ -112,7 +112,7 @@ test('market closing band offers the booking request, AI Speaking and a free too
     const slug = page.path.split('/').at(-1)!;
     const market = slug === 'ielts-speaking-online' ? undefined : slug === 'brasil' ? 'brazil' : slug;
     if (market && market !== 'pakistan' && market !== 'bangladesh') assert.equal(hrefs[0], `${JI}/ai-speaking/baseline?market=${market}`, page.path);
-    else assert.match(hrefs[0], /^mailto:info@jurassicenglish\.com\?subject=Speaking%20Baseline/, page.path);
+    else assert.match(hrefs[0], /^mailto:info@jurassiclearning\.com\?subject=Speaking%20Baseline/, page.path);
     assert.equal(hrefs[1], '/ai-speaking', page.path); // SearchInsightsPage.tsx still links the JE address (not a P7-JE owned file; it redirects to JI)
     assert.equal(hrefs[2], page.locale === 'vi' ? 'https://jurassicielts.com/vi/practice/tools/band-score-calculator/' : 'https://jurassicielts.com/practice/tools/band-score-calculator/', page.path);
     if (page.locale !== 'en') assert.doesNotMatch(closing, /See how AI Speaking|Free IELTS band/, page.path);

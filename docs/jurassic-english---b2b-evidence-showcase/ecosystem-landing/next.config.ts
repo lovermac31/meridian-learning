@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Family Rewards account pages are personalised: never cache them in a shared
-// CDN, never index them. (The jurassicenglish.com proxy in the root
+// CDN, never index them. (The jurassiclearning.com proxy in the root
 // vercel.json sets the same headers for these paths.)
 const PRIVATE_HEADERS = [
   { key: "Cache-Control", value: "private, no-store, max-age=0" },
