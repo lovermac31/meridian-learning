@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Jay runs this once from the repo root:  bash scripts/host/story-quest/install-site.sh
-# 1. Installs the nginx site for story-quest.jurassicenglish.com on the Jurassic server
+# 1. Installs the nginx site for story-quest.jurassiclearning.com on the Jurassic server
 #    (nginx -t first; if the test fails the site is removed again and nothing reloads).
 # 2. If the DNS A record already points at the server, gets the TLS certificate with
 #    certbot and turns on the HTTP->HTTPS redirect. Safe to re-run after adding DNS.
@@ -9,7 +9,7 @@ set -euo pipefail
 HOST="${JURASSIC_HOST:-je-admin@152.42.198.173}"
 IP="152.42.198.173"
 KEY="${JURASSIC_KEY:-$HOME/.ssh/id_ed25519_jurassic_admin}"
-NAME="story-quest.jurassicenglish.com"
+NAME="story-quest.jurassiclearning.com"
 DIR="$(cd "$(dirname "$0")" && pwd)"
 scp -q -i "$KEY" -o BatchMode=yes "$DIR/story-quest.nginx.conf" "$HOST:/tmp/story-quest.nginx.conf"
 ssh -i "$KEY" -o BatchMode=yes "$HOST" 'set -e

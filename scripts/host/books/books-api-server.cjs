@@ -1,4 +1,4 @@
-/* books.jurassicenglish.com API on Jay's server: runs the storybooks app's own api/book.js unchanged.
+/* books.jurassiclearning.com API on Jay's server: runs the storybooks app's own api/book.js unchanged.
    Usage: node books-api-server.cjs <release-dir> [port]   (listens on 127.0.0.1 only; nginx proxies /api/book here)
    The handler reads api/_auth.json and api/_content/*.json next to itself, exactly as on Vercel. */
 'use strict';
