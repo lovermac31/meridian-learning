@@ -1,4 +1,4 @@
-# books.jurassicenglish.com on Jay's server
+# books.jurassiclearning.com on Jay's server
 
 The storybooks reader (repo `lovermac31/academy-book-pages`, owned by the Book Build session) moves from Vercel project `je-storybooks-preview` to the Jurassic DigitalOcean host (152.42.198.173). The host name does not change, so Supabase sign-in and the Zalo callback URLs stay the same. No Supabase setting changes.
 

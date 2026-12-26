@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a books.jurassicenglish.com release for Jay's server from the storybooks repo, exactly as Book Build's
+# Build a books.jurassiclearning.com release for Jay's server from the storybooks repo, exactly as Book Build's
 # scripts/deploy-preview.sh builds it for Vercel (sign-up gate on, gate-split, art-only shelf, leak check).
 # Usage: build-release.sh <out-dir> [git-ref]      (default ref: HEAD of the local academy-book-pages repo)
 # Output: <out-dir>/release/{public/, api/, books-api-server.cjs} and <out-dir>/MANIFEST.sha256

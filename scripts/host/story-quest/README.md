@@ -1,6 +1,6 @@
 # Story Quest on Jay's server
 
-`https://story-quest.jurassicenglish.com` serves Story Quest from the Jurassic DigitalOcean host (152.42.198.173), replacing `worldwise-story-quest.vercel.app`.
+`https://story-quest.jurassiclearning.com` serves Story Quest from the Jurassic DigitalOcean host (152.42.198.173), replacing `worldwise-story-quest.vercel.app`.
 
 ## What is on the server (27 Oct 2026)
 
@@ -20,8 +20,8 @@
 ## Order (the homepage must never link to a dead host)
 
 1. Namecheap: add an A record `story-quest` → `152.42.198.173`.
-2. In Terminal: `cd ~/Downloads/JE_site_live/.claude/worktrees/off-vercel && bash scripts/host/story-quest/install-site.sh` (run it again if DNS was not visible yet). If certbot stops on account registration, run on the host: `sudo certbot --nginx -d story-quest.jurassicenglish.com --redirect --register-unsafely-without-email --agree-tos -n`.
-3. Check: `curl -sI https://story-quest.jurassicenglish.com/`. Expect 200, the six headers, and no `X-Robots-Tag`.
+2. In Terminal: `cd ~/Downloads/JE_site_live/.claude/worktrees/off-vercel && bash scripts/host/story-quest/install-site.sh` (run it again if DNS was not visible yet). If certbot stops on account registration, run on the host: `sudo certbot --nginx -d story-quest.jurassiclearning.com --redirect --register-unsafely-without-email --agree-tos -n`.
+3. Check: `curl -sI https://story-quest.jurassiclearning.com/`. Expect 200, the six headers, and no `X-Robots-Tag`.
 4. Only then merge the PR that points the homepage at the new address.
 
 ## Updating Story Quest
