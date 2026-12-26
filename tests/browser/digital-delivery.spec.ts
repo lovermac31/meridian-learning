@@ -282,7 +282,7 @@ test('email link: no link and an expired link each say what to do', async ({ pag
 for (const size of SIZES) test(`receipt ${size.name}: fits the screen`, async ({ page }) => {
   await page.setViewportSize(size);
   await page.route('**/*', route => route.request().url().includes('jurassic-english-logo') ? route.fulfill({ path: 'public/jurassic-english-logo-200.png' }) : route.abort());
-  await page.setContent(receiptHtml({ code: CODE, product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-24T00:37:00Z'), orderUrl: 'https://jurassicenglish.com/my-order#t=sample', openUntil: new Date(UNTIL) }));
+  await page.setContent(receiptHtml({ code: CODE, product: DIGITAL_PRODUCTS[0]!, amount: 49_000, paidAt: new Date('2026-12-24T00:37:00Z'), orderUrl: 'https://jurassiclearning.com/my-order#t=sample', openUntil: new Date(UNTIL) }));
   await noSideScroll(page);
   await page.screenshot({ path: `${SHOTS}/receipt-${size.name}.png`, fullPage: true });
 });

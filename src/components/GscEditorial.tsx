@@ -8,7 +8,7 @@ export function GscEditorial() {
     {(/thinking-cycle\//.test(pathname)) ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Article', headline: entry.title,
       articleBody: entry.paragraphs.join('\n\n'), inLanguage: pathname.startsWith('/vi/') ? 'vi' : 'en',
-      mainEntityOfPage: `https://jurassicenglish.com${pathname}`,
+      mainEntityOfPage: `https://jurassiclearning.com${pathname}`,
       author: { '@type': 'Organization', name: 'Jurassic English' },
     }).replace(/</g, '\\u003c') }} /> : null}
     <h2 className="mb-5 text-2xl font-bold">{entry.title}</h2>

@@ -37,8 +37,8 @@ footer img{width:56px;height:56px;object-fit:contain}footer span{margin-left:aut
 <main><p class="over">${esc(s.section[0])} · Speaking sample</p><h1>${esc(s.title[0])}</h1>
 <div class="task"><small>${s.id === 'guide' ? 'THE METHOD' : 'SAY IT ALOUD'}</small>${esc(s.task)}</div>
 ${s.blocks.map(blockHtml).join('')}
-</main><footer><img src="${worldwise}" alt="">A WorldWise Learning brand<span>© Jurassic English. Sample for preview only. Do not copy or share.<br><b>jurassicenglish.com/business-english</b></span></footer>
-<div class="mark">SAMPLE · jurassicenglish.com</div>`;
+</main><footer><img src="${worldwise}" alt="">A WorldWise Learning brand<span>© Jurassic English. Sample for preview only. Do not copy or share.<br><b>jurassiclearning.com/business-english</b></span></footer>
+<div class="mark">SAMPLE · jurassiclearning.com</div>`;
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const tab = await browser.newPage({ viewport: { width: 1200, height: 1699 } });

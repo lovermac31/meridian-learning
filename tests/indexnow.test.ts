@@ -35,28 +35,28 @@ test('key is 32 lowercase hex and the public key file contains exactly it', () =
   assert.match(INDEXNOW_KEY, /^[0-9a-f]{32}$/);
   const contents = readFileSync(new URL(`../public/${INDEXNOW_KEY}.txt`, import.meta.url), 'utf8');
   assert.equal(contents.trim(), INDEXNOW_KEY);
-  assert.equal(KEY_LOCATION, `https://jurassicenglish.com/${INDEXNOW_KEY}.txt`);
+  assert.equal(KEY_LOCATION, `https://jurassiclearning.com/${INDEXNOW_KEY}.txt`);
 });
 
 test('URL normalisation: paths become absolute, duplicates and hashes collapse, other hosts are refused', () => {
-  assert.deepEqual(normalizeUrls(['/methodology', 'https://jurassicenglish.com/methodology', '/#top', '/vi/framework']), [
-    'https://jurassicenglish.com/methodology',
-    'https://jurassicenglish.com/',
-    'https://jurassicenglish.com/vi/framework',
+  assert.deepEqual(normalizeUrls(['/methodology', 'https://jurassiclearning.com/methodology', '/#top', '/vi/framework']), [
+    'https://jurassiclearning.com/methodology',
+    'https://jurassiclearning.com/',
+    'https://jurassiclearning.com/vi/framework',
   ]);
-  assert.throws(() => normalizeUrls(['https://www.jurassicenglish.com/x']), /must be https:\/\/jurassicenglish.com/);
-  assert.throws(() => normalizeUrls(['http://jurassicenglish.com/x']));
+  assert.throws(() => normalizeUrls(['https://www.jurassiclearning.com/x']), /must be https:\/\/jurassiclearning.com/);
+  assert.throws(() => normalizeUrls(['http://jurassiclearning.com/x']));
   assert.throws(() => normalizeUrls(['https://je-ecosystem-landing-preview.vercel.app/student-academy']));
 });
 
 test('sitemap parsing, payload shape and the 10,000-URL batch limit', () => {
-  const xml = '<urlset><url><loc>https://jurassicenglish.com/</loc></url><url>\n<loc> https://jurassicenglish.com/companies </loc></url></urlset>';
-  assert.deepEqual(parseSitemapUrls(xml), ['https://jurassicenglish.com/', 'https://jurassicenglish.com/companies']);
-  assert.deepEqual(buildPayload(['https://jurassicenglish.com/']), {
-    host: 'jurassicenglish.com',
+  const xml = '<urlset><url><loc>https://jurassiclearning.com/</loc></url><url>\n<loc> https://jurassiclearning.com/companies </loc></url></urlset>';
+  assert.deepEqual(parseSitemapUrls(xml), ['https://jurassiclearning.com/', 'https://jurassiclearning.com/companies']);
+  assert.deepEqual(buildPayload(['https://jurassiclearning.com/']), {
+    host: 'jurassiclearning.com',
     key: INDEXNOW_KEY,
     keyLocation: KEY_LOCATION,
-    urlList: ['https://jurassicenglish.com/'],
+    urlList: ['https://jurassiclearning.com/'],
   });
   const batches = chunk(Array.from({ length: MAX_URLS_PER_REQUEST + 1 }, (_, index) => index));
   assert.deepEqual(batches.map((batch) => batch.length), [MAX_URLS_PER_REQUEST, 1]);
@@ -66,7 +66,7 @@ test('dry run (default) makes no network request', async () => {
   const { calls, impl } = fakeFetch({});
   const result = await run(['/methodology', '/vi/framework'], { fetchImpl: impl, log: quiet });
   assert.equal(result?.submitted, false);
-  assert.deepEqual(result?.urls, ['https://jurassicenglish.com/methodology', 'https://jurassicenglish.com/vi/framework']);
+  assert.deepEqual(result?.urls, ['https://jurassiclearning.com/methodology', 'https://jurassiclearning.com/vi/framework']);
   assert.equal(calls.length, 0);
 });
 
@@ -89,8 +89,8 @@ test('--submit verifies the key file, then POSTs the JSON payload to api.indexno
   assert.equal(post.init?.method, 'POST');
   assert.equal(post.init?.headers?.['Content-Type'], 'application/json; charset=utf-8');
   assert.deepEqual(JSON.parse(post.init?.body ?? '{}'), buildPayload([
-    'https://jurassicenglish.com/methodology',
-    'https://jurassicenglish.com/companies',
+    'https://jurassiclearning.com/methodology',
+    'https://jurassiclearning.com/companies',
   ]));
 });
 

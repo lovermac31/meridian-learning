@@ -38,7 +38,7 @@ jobs:
         run: |
           set -u
           fail=0
-          for url in https://jurassicenglish.com/api/sepay-webhook https://jurassicenglish.com/api/lemonsqueezy-webhook; do
+          for url in https://jurassiclearning.com/api/sepay-webhook https://jurassiclearning.com/api/lemonsqueezy-webhook; do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 15 --retry 1 --retry-delay 10 "$url")"
             [ -n "$code" ] || code="000"
             echo "$url -> $code"
@@ -80,11 +80,11 @@ jobs:
             fi
           }
           check "public-page"    "https://jurassicielts.com/ai-speaking"              page
-          check "app-health"     "https://jurassicenglish.com/ai-speaking/api/health" app
+          check "app-health"     "https://jurassiclearning.com/ai-speaking/api/health" app
           check "worker-healthz" "https://je-voice-worker.vercel.app/healthz"         healthz
           check "worker-readyz"  "https://je-voice-worker.vercel.app/readyz"          readyz
           if [ "$SIMULATE_FAILURE" = "1" ]; then
-            check "simulated-failure" "https://jurassicenglish.com/ai-speaking/api/health-simulated-failure" app
+            check "simulated-failure" "https://jurassiclearning.com/ai-speaking/api/health-simulated-failure" app
           fi
           rm -f "$body"
           if [ "$fail" != "0" ]; then

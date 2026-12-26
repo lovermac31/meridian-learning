@@ -82,7 +82,7 @@ const termsAndConditions: LegalDocument = {
         ]),
         sub('3.2 Account Registration', [
           p('Certain Services may require account registration. You agree to provide accurate, current, and complete information during registration and to keep that information up to date. You are responsible for maintaining the confidentiality of your account credentials and for all activity conducted under your account.'),
-          p('You must notify Us immediately at info@jurassicenglish.com if you suspect any unauthorised use of your account. We reserve the right to suspend or terminate accounts that contain false information or that violate these Terms.'),
+          p('You must notify Us immediately at info@jurassiclearning.com if you suspect any unauthorised use of your account. We reserve the right to suspend or terminate accounts that contain false information or that violate these Terms.'),
         ]),
         sub('3.3 Institutional Account Administration', [
           p('Institutional Clients may designate one or more administrators responsible for managing user access within their organisation. Institutional Clients are fully responsible for all activity conducted under their institutional account, including the conduct of individual users to whom they grant access.'),
@@ -127,7 +127,7 @@ const termsAndConditions: LegalDocument = {
       blocks: [
         p('All Content, frameworks, trade marks, logos, and methodologies—including the Jurassic Thinking Cycle™, CEIW Structure, Four-Level Reasoning Rubric, and all associated pedagogical tools—are the exclusive intellectual property of World Wise Learning and are protected by applicable copyright, trade mark, and other intellectual property laws.'),
         p('Nothing in these Terms transfers any intellectual property rights to you. Your licence to use Our Services does not constitute assignment or waiver of any intellectual property right. All goodwill generated through use of Our trade marks accrues solely to World Wise Learning.'),
-        p('If you believe any Content on Our platform infringes your intellectual property rights, please contact Us at info@jurassicenglish.com with full particulars of the alleged infringement.'),
+        p('If you believe any Content on Our platform infringes your intellectual property rights, please contact Us at info@jurassiclearning.com with full particulars of the alleged infringement.'),
       ],
     },
     {
@@ -135,14 +135,14 @@ const termsAndConditions: LegalDocument = {
       heading: 'Fees and Payment',
       blocks: [
         sub('6.1 Pricing', [
-          p('Access to certain Services is subject to fees as set out in your individual agreement, licensing contract, or as displayed on Our website at www.jurassicenglish.com. Fees are quoted exclusive of applicable taxes unless otherwise stated.'),
+          p('Access to certain Services is subject to fees as set out in your individual agreement, licensing contract, or as displayed on Our website at www.jurassiclearning.com. Fees are quoted exclusive of applicable taxes unless otherwise stated.'),
         ]),
         sub('6.2 Payment Terms', [
           p('Payment terms are specified in individual service agreements. Institutional Clients are subject to the payment schedule agreed at the time of contracting. Failure to make timely payment may result in suspension of access to licensed Services without prejudice to any outstanding obligations.'),
         ]),
         sub('6.3 Refund Policy', [
           p('Refunds are assessed on a case-by-case basis in accordance with the terms of your individual service agreement. Digital curriculum materials and downloaded resources are non-refundable once accessed.'),
-          p('1-to-1 lessons and sessions bought through jurassicenglish.com/ai-speaking are covered by the lesson terms shown at checkout and at jurassicenglish.com/ai-speaking/terms#lessons, which include a full refund within 14 days of payment if no lesson has been used. Each order keeps the terms version its buyer accepted. Nothing in this section limits any right you have under applicable law.'),
+          p('1-to-1 lessons and sessions bought through jurassiclearning.com/ai-speaking are covered by the lesson terms shown at checkout and at jurassiclearning.com/ai-speaking/terms#lessons, which include a full refund within 14 days of payment if no lesson has been used. Each order keeps the terms version its buyer accepted. Nothing in this section limits any right you have under applicable law.'),
         ]),
       ],
     },
@@ -234,8 +234,8 @@ const termsAndConditions: LegalDocument = {
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
     { label: 'Brand', value: 'Jurassic English™' },
-    { label: 'Website', value: 'www.jurassicenglish.com' },
-    { label: 'Legal Enquiries', value: 'info@jurassicenglish.com' },
+    { label: 'Website', value: 'www.jurassiclearning.com' },
+    { label: 'Legal Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
     { label: 'Last Updated', value: 'March 21, 2026' },
   ],
@@ -264,8 +264,8 @@ const privacyPolicy: LegalDocument = {
           [
             ['Data Controller', 'World Wise Learning'],
             ['Brand', 'Jurassic English™'],
-            ['Website', 'www.jurassicenglish.com'],
-            ['Contact', 'info@jurassicenglish.com'],
+            ['Website', 'www.jurassiclearning.com'],
+            ['Contact', 'info@jurassiclearning.com'],
           ],
         ),
       ],
@@ -376,7 +376,7 @@ const privacyPolicy: LegalDocument = {
           ],
         ),
         // Free sample pack (website assessment, 27 Oct 2026; master's wording, approved by Jay at merge).
-        p('Free sample pack: we keep your email or Zalo number and your request for 12 months, or delete them sooner if you ask: info@jurassicenglish.com.'),
+        p('Free sample pack: we keep your email or Zalo number and your request for 12 months, or delete them sooner if you ask: info@jurassiclearning.com.'),
       ],
     },
     {
@@ -393,7 +393,7 @@ const privacyPolicy: LegalDocument = {
           'Right to object: To object to processing based on legitimate interests or for direct marketing;',
           'Right to withdraw consent: Where processing is based on consent, to withdraw that consent at any time.',
         ]),
-        p('To exercise any of these rights, contact Us at info@jurassicenglish.com. We will respond within the timeframe required by applicable law (typically 30 days). We may request proof of identity before processing your request.'),
+        p('To exercise any of these rights, contact Us at info@jurassiclearning.com. We will respond within the timeframe required by applicable law (typically 30 days). We may request proof of identity before processing your request.'),
       ],
     },
     {
@@ -401,7 +401,7 @@ const privacyPolicy: LegalDocument = {
       heading: 'Children\'s Privacy',
       blocks: [
         p('Our Services are directed at educational institutions and professional educators. Where Our curriculum is delivered to students under 18, this occurs through the institutional relationship, and the Institutional Client is responsible for obtaining all necessary consents from parents or guardians.'),
-        p('We do not knowingly collect personal data directly from children under 13 without verifiable parental consent. If you believe We have inadvertently collected such data, contact Us immediately at info@jurassicenglish.com.'),
+        p('We do not knowingly collect personal data directly from children under 13 without verifiable parental consent. If you believe We have inadvertently collected such data, contact Us immediately at info@jurassiclearning.com.'),
       ],
     },
     {
@@ -416,7 +416,7 @@ const privacyPolicy: LegalDocument = {
       number: '11',
       heading: 'Cookies',
       blocks: [
-        p('We use cookies and similar tracking technologies on Our platforms. For detailed information on the types of cookies We use and how to manage your preferences, please refer to Our Cookie Policy available at www.jurassicenglish.com.'),
+        p('We use cookies and similar tracking technologies on Our platforms. For detailed information on the types of cookies We use and how to manage your preferences, please refer to Our Cookie Policy available at www.jurassiclearning.com.'),
       ],
     },
     {
@@ -437,7 +437,7 @@ const privacyPolicy: LegalDocument = {
       number: '14',
       heading: 'Complaints',
       blocks: [
-        p('If you have concerns about how We handle your personal data, please contact Us at info@jurassicenglish.com. You also have the right to lodge a complaint with your relevant supervisory authority (e.g., the UK Information Commissioner\'s Office, or the applicable national data protection authority in your jurisdiction).'),
+        p('If you have concerns about how We handle your personal data, please contact Us at info@jurassiclearning.com. You also have the right to lodge a complaint with your relevant supervisory authority (e.g., the UK Information Commissioner\'s Office, or the applicable national data protection authority in your jurisdiction).'),
       ],
     },
     {
@@ -449,8 +449,8 @@ const privacyPolicy: LegalDocument = {
   contact: [
     { label: 'Data Controller', value: 'World Wise Learning' },
     { label: 'Brand', value: 'Jurassic English™' },
-    { label: 'Website', value: 'www.jurassicenglish.com' },
-    { label: 'Privacy Enquiries', value: 'info@jurassicenglish.com' },
+    { label: 'Website', value: 'www.jurassiclearning.com' },
+    { label: 'Privacy Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
     { label: 'Last Updated', value: 'March 21, 2026' },
   ],
@@ -538,7 +538,7 @@ const cookiePolicy: LegalDocument = {
           p('Please note that blocking or deleting cookies may impair the functionality of Our platforms. Features including login persistence and personalised settings may not function correctly without cookies.'),
         ]),
         sub('5.3 Opt-Out Tools', [
-          p('For analytics cookies, you may use browser plug-ins or opt-out mechanisms provided by individual analytics service providers. Links to these opt-out tools are available in the full cookie declaration published on Our website at www.jurassicenglish.com.'),
+          p('For analytics cookies, you may use browser plug-ins or opt-out mechanisms provided by individual analytics service providers. Links to these opt-out tools are available in the full cookie declaration published on Our website at www.jurassiclearning.com.'),
         ]),
       ],
     },
@@ -574,8 +574,8 @@ const cookiePolicy: LegalDocument = {
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
     { label: 'Brand', value: 'Jurassic English™' },
-    { label: 'Website', value: 'www.jurassicenglish.com' },
-    { label: 'Cookie Enquiries', value: 'info@jurassicenglish.com' },
+    { label: 'Website', value: 'www.jurassiclearning.com' },
+    { label: 'Cookie Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Last Updated', value: 'March 21, 2026' },
   ],
 };
@@ -678,7 +678,7 @@ const accessibilityStatement: LegalDocument = {
             'High-contrast printing formats;',
             'Digital editable versions compatible with assistive technology.',
           ]),
-          p('To request materials in an accessible format, contact Us at info@jurassicenglish.com.'),
+          p('To request materials in an accessible format, contact Us at info@jurassiclearning.com.'),
         ]),
       ],
     },
@@ -708,9 +708,9 @@ const accessibilityStatement: LegalDocument = {
         table(
           ['Contact Detail', 'Information'],
           [
-            ['Accessibility Enquiries', 'info@jurassicenglish.com'],
+            ['Accessibility Enquiries', 'info@jurassiclearning.com'],
             ['Organisation', 'World Wise Learning'],
-            ['Website', 'www.jurassicenglish.com'],
+            ['Website', 'www.jurassiclearning.com'],
             ['Response Time', 'We aim to respond within 5 business days of receipt.'],
           ],
         ),
@@ -743,9 +743,9 @@ const accessibilityStatement: LegalDocument = {
     },
   ],
   contact: [
-    { label: 'Accessibility Enquiries', value: 'info@jurassicenglish.com' },
+    { label: 'Accessibility Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Organisation', value: 'World Wise Learning' },
-    { label: 'Website', value: 'www.jurassicenglish.com' },
+    { label: 'Website', value: 'www.jurassiclearning.com' },
   ],
 };
 
@@ -830,7 +830,7 @@ const disclaimer: LegalDocument = {
       heading: 'Errors and Omissions',
       blocks: [
         p('While We exercise diligence in producing and reviewing Our Content, curriculum materials may occasionally contain typographical errors, inaccuracies, or omissions. World Wise Learning reserves the right to correct any errors at any time without prior notice.'),
-        p('We do not accept liability for any errors or omissions in Our Content. If you identify an error in any of Our materials, please contact Us at info@jurassicenglish.com so that We may address it promptly.'),
+        p('We do not accept liability for any errors or omissions in Our Content. If you identify an error in any of Our materials, please contact Us at info@jurassiclearning.com so that We may address it promptly.'),
       ],
     },
     {
@@ -867,8 +867,8 @@ const disclaimer: LegalDocument = {
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
     { label: 'Brand', value: 'Jurassic English™' },
-    { label: 'Website', value: 'www.jurassicenglish.com' },
-    { label: 'Legal Enquiries', value: 'info@jurassicenglish.com' },
+    { label: 'Website', value: 'www.jurassiclearning.com' },
+    { label: 'Legal Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
     { label: 'Last Updated', value: 'March 21, 2026' },
   ],

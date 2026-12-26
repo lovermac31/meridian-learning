@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { AppRoot } from './AppRoot';
 import { takeOrderToken } from './lib/orderDownload';
+import { isPhonicsHoldHost } from './config/phonicsHold';
 import './index.css';
 // Scoped under .je-testimonials — safe to load globally; only the testimonials
 // section consumes it. Imported here (not in the component) so the component
@@ -13,6 +14,9 @@ import './styles/payg.css';
 
 // Before anything renders or measures the page: the private order token leaves the address bar.
 takeOrderToken(window);
+
+// Publication hold: index.css hides the phonics pictures and sample players on the held hosts.
+if (isPhonicsHoldHost(window.location.hostname)) document.documentElement.dataset.phonicsHold = '';
 
 const container = document.getElementById('root')!;
 

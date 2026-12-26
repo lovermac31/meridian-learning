@@ -538,10 +538,10 @@ function RegistrationForm({
       <p className="text-center text-[11px] text-white/30">
         {getUiString(locale, 'common.orEmail')}{' '}
         <a
-          href="mailto:info@jurassicenglish.com"
+          href="mailto:info@jurassiclearning.com"
           className="text-jurassic-accent/70 hover:text-jurassic-accent transition"
         >
-          info@jurassicenglish.com
+          info@jurassiclearning.com
         </a>
       </p>
     </form>

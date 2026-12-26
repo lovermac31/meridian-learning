@@ -15,7 +15,7 @@ export function LanguageSwitcher({ currentRoute, onNavigate }: LanguageSwitcherP
   // render different markup (and hid the switcher on any ?query/#hash URL).
   // switchLocaleRoute below still receives the full route so a language switch
   // preserves the query and hash.
-  const route = resolveLocalizedRoute(new URL(currentRoute, 'https://jurassicenglish.com').pathname);
+  const route = resolveLocalizedRoute(new URL(currentRoute, 'https://jurassiclearning.com').pathname);
 
   if (!route.isLocalizable || route.isPrivateOrNonLocalized) {
     return null;

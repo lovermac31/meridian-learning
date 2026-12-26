@@ -22,8 +22,8 @@ import type { NormalizedStudentAcademyRegistration } from '../../src/lib/student
 import { logEvent } from './observability.js';
 
 const RESEND_TIMEOUT_MS = 7_000;
-const CANONICAL_URL = 'https://jurassicenglish.com/student-academy';
-const SUPPORT_EMAIL = 'info@jurassicenglish.com';
+const CANONICAL_URL = 'https://jurassiclearning.com/student-academy';
+const SUPPORT_EMAIL = 'info@jurassiclearning.com';
 
 export type SendEmailResult =
   | { ok: true; reason: 'sent' }

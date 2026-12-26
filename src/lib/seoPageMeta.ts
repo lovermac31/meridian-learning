@@ -32,13 +32,13 @@ export function getInternationalAlternates(path: string) {
     return [
       { hrefLang: 'en', href: en },
       { hrefLang: 'vi', href: en.replace('https://jurassicielts.com/', 'https://jurassicielts.com/vi/') },
-      { hrefLang: page.locale, href: `https://jurassicenglish.com${page.path}` },
+      { hrefLang: page.locale, href: `https://jurassiclearning.com${page.path}` },
       { hrefLang: 'x-default', href: en },
     ];
   }
   return [
-    { hrefLang: english.locale, href: `https://jurassicenglish.com${english.path}` },
-    { hrefLang: page.locale === 'en' ? counterpart.locale : page.locale, href: `https://jurassicenglish.com${page.locale === 'en' ? counterpart.path : page.path}` },
-    { hrefLang: 'x-default', href: `https://jurassicenglish.com${english.path}` },
+    { hrefLang: english.locale, href: `https://jurassiclearning.com${english.path}` },
+    { hrefLang: page.locale === 'en' ? counterpart.locale : page.locale, href: `https://jurassiclearning.com${page.locale === 'en' ? counterpart.path : page.path}` },
+    { hrefLang: 'x-default', href: `https://jurassiclearning.com${english.path}` },
   ];
 }

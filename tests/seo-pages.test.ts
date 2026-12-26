@@ -5,7 +5,7 @@ import { seoPages, isInternationalMarketPath } from '../src/lib/seoPages';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { extractVisibleText } from '../scripts/lib/visible-text.mjs';
 
-const origin = 'https://jurassicenglish.com';
+const origin = 'https://jurassiclearning.com';
 const routes = new Set(getExpectedPublicIndexableRoutes());
 
 for (const page of seoPages) {

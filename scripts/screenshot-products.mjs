@@ -1,5 +1,5 @@
 // Full-page screenshots of /products and /vi/products at 390 and 1280 px (muted Chromium, no sound ever).
-// Usage: node scripts/screenshot-products.mjs <baseUrl> <outDir> <tag>   e.g. https://jurassicenglish.com docs/qa/products-stitch before
+// Usage: node scripts/screenshot-products.mjs <baseUrl> <outDir> <tag>   e.g. https://jurassiclearning.com docs/qa/products-stitch before
 import { mkdir } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 

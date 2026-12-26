@@ -35,7 +35,7 @@ if (!secret || secret.length < 32) {
 const email = requireArg('email').toLowerCase();
 const org = requireArg('org');
 const ref = readArg('ref') || undefined;
-const baseUrl = readArg('base-url', 'https://jurassicenglish.com').replace(/\/$/, '');
+const baseUrl = readArg('base-url', 'https://jurassiclearning.com').replace(/\/$/, '');
 const days = Number(readArg('days', '14'));
 const allowOver30Days = hasFlag('allow-over-30-days');
 const overrideReason = readArg('override-reason').trim();

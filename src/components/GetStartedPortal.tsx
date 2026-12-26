@@ -293,10 +293,10 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                 <p className="mt-8 text-sm text-gray-500">
                   {pageContent.urgentContact}{' '}
                   <a
-                    href="mailto:info@jurassicenglish.com"
+                    href="mailto:info@jurassiclearning.com"
                     className="font-semibold text-jurassic-accent-ink hover:underline"
                   >
-                    info@jurassicenglish.com
+                    info@jurassiclearning.com
                   </a>
                   .
                 </p>
@@ -656,8 +656,8 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                   </button>
                   <p className="text-sm text-gray-600">
                     {getUiString(locale, 'common.emailDirect')}{' '}
-                    <a href="mailto:info@jurassicenglish.com" className="font-semibold text-jurassic-accent-ink hover:underline">
-                      info@jurassicenglish.com
+                    <a href="mailto:info@jurassiclearning.com" className="font-semibold text-jurassic-accent-ink hover:underline">
+                      info@jurassiclearning.com
                     </a>
                     .
                   </p>

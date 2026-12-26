@@ -52,13 +52,13 @@ const CHIP_DEFS: ChipDef[] = [
     anchor: 'book',
     secondaryCta: {
       mailto:
-        'mailto:info@jurassicenglish.com?subject=Live%20Speaking%20Baseline%20for%20my%20child',
+        'mailto:info@jurassiclearning.com?subject=Live%20Speaking%20Baseline%20for%20my%20child',
     },
   },
   {
     key: 'email',
     mailto:
-      'mailto:info@jurassicenglish.com?subject=Question%20about%20IELTS%20Speaking%20for%20my%20child',
+      'mailto:info@jurassiclearning.com?subject=Question%20about%20IELTS%20Speaking%20for%20my%20child',
   },
 ];
 

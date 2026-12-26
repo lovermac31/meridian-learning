@@ -60,7 +60,7 @@ function resolveLocalizedHref(href: string, locale: Locale): string {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
 
   const localized = localizeRouteTarget(href, locale);
-  const { pathname } = new URL(localized, 'https://jurassicenglish.com');
+  const { pathname } = new URL(localized, 'https://jurassiclearning.com');
 
   return getLocaleForPathname(pathname) === locale && isIndexableRoute(pathname)
     ? localized

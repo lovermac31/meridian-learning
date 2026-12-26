@@ -49,7 +49,7 @@ case "${1:-}" in
     NAME="${2:?release name}"; PATHS="${3:?paths.json}"; OUT="${4:?out.json}"; name_ok "$NAME"
     ssh_ "cat > /tmp/parity-paths.json" < "$PATHS"
     ssh_ "$NODE_BIN/node $ROOT/releases/$NAME/scripts/host/parity-probe.mjs --paths /tmp/parity-paths.json \
-      --base http://127.0.0.1:3002 --host jurassicenglish.com --mode header --delay 50 --out /tmp/parity-candidate.json >&2 && cat /tmp/parity-candidate.json" > "$OUT"
+      --base http://127.0.0.1:3002 --host jurassiclearning.com --mode header --delay 50 --out /tmp/parity-candidate.json >&2 && cat /tmp/parity-candidate.json" > "$OUT"
     echo "probe -> $OUT"
     ;;
   activate)

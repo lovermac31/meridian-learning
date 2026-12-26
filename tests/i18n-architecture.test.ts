@@ -48,14 +48,14 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   const scaffoldedRoutes = getScaffoldedLocalizedRoutes();
 
   assert.equal(releasedHomeMetadata.robots, 'index, follow');
-  assert.equal(releasedHomeMetadata.canonical, 'https://jurassicenglish.com/vi');
-  assert.equal(releasedHomeMetadata.og.url, 'https://jurassicenglish.com/vi');
+  assert.equal(releasedHomeMetadata.canonical, 'https://jurassiclearning.com/vi');
+  assert.equal(releasedHomeMetadata.og.url, 'https://jurassiclearning.com/vi');
   assert.equal(releasedHomeMetadata.og.locale, 'vi_VN');
   assert.ok((releasedHomeMetadata.jsonLd?.length ?? 0) >= 1);
   assert.equal(releasedFrameworkMetadata.robots, 'index, follow');
   assert.equal(
     releasedFrameworkMetadata.canonical,
-    'https://jurassicenglish.com/vi/framework',
+    'https://jurassiclearning.com/vi/framework',
   );
   assert.equal(releasedFrameworkMetadata.og.url, releasedFrameworkMetadata.canonical);
   assert.equal(releasedFrameworkMetadata.og.locale, 'vi_VN');
@@ -64,7 +64,7 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   assert.equal(releasedMetadata.robots, 'index, follow');
   assert.equal(
     releasedMetadata.canonical,
-    'https://jurassicenglish.com/vi/series/level-3-expansion',
+    'https://jurassiclearning.com/vi/series/level-3-expansion',
   );
   assert.equal(releasedMetadata.og.url, releasedMetadata.canonical);
   assert.equal(releasedMetadata.og.locale, 'vi_VN');
@@ -72,21 +72,21 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   assert.equal(releasedSyllabusMetadata.robots, 'index, follow');
   assert.equal(
     releasedSyllabusMetadata.canonical,
-    'https://jurassicenglish.com/vi/series/level-3-expansion/syllabus',
+    'https://jurassiclearning.com/vi/series/level-3-expansion/syllabus',
   );
   assert.equal(releasedSyllabusMetadata.og.locale, 'vi_VN');
   assert.equal(releasedThinkingCycleCompareMetadata.robots, 'index, follow');
   assert.equal(
     releasedThinkingCycleCompareMetadata.canonical,
-    'https://jurassicenglish.com/vi/thinking-cycle/compare',
+    'https://jurassiclearning.com/vi/thinking-cycle/compare',
   );
   assert.equal(releasedThinkingCycleStageMetadata.robots, 'index, follow');
   assert.equal(
     releasedThinkingCycleStageMetadata.canonical,
-    'https://jurassicenglish.com/vi/thinking-cycle/justify',
+    'https://jurassiclearning.com/vi/thinking-cycle/justify',
   );
   assert.equal(releasedLegalMetadata.robots, 'index, follow');
-  assert.equal(releasedLegalMetadata.canonical, 'https://jurassicenglish.com/vi/legal/privacy');
+  assert.equal(releasedLegalMetadata.canonical, 'https://jurassiclearning.com/vi/legal/privacy');
   assert.equal(releasedLegalMetadata.og.locale, 'vi_VN');
 
   assert.equal(scaffoldedRoutes.includes('/vi'), false);

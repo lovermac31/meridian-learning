@@ -3,7 +3,7 @@ import concurrent.futures, csv, json, re, time, urllib.request, urllib.error, ur
 from html.parser import HTMLParser
 from pathlib import Path
 from collections import defaultdict
-BASE='https://jurassicenglish.com'
+BASE='https://jurassiclearning.com'
 class Parser(HTMLParser):
  def __init__(self):
   super().__init__(); self.tags=[]; self.text=[]; self.title=[]; self.h1=[]; self.stack=[]; self.skip=0
@@ -22,7 +22,7 @@ def fetch(url):
  class Redirect(urllib.request.HTTPRedirectHandler):
   def redirect_request(self,req,fp,code,msg,headers,newurl):
    chain.append({'status':code,'url':req.full_url,'location':newurl})
-   if urllib.parse.urlsplit(newurl).netloc!='jurassicenglish.com': raise ValueError('off-origin redirect')
+   if urllib.parse.urlsplit(newurl).netloc!='jurassiclearning.com': raise ValueError('off-origin redirect')
    return super().redirect_request(req,fp,code,msg,headers,newurl)
  try:
   op=urllib.request.build_opener(Redirect())
@@ -34,7 +34,7 @@ def fetch(url):
  except Exception as e: return dict(url=url,status=0,chain=chain,final=url,error=type(e).__name__,links=[],alternates=[],canonical=[],robots=[],xrobots='',title='',h1='',description='',lang='',text='')
 def page_url(href,base):
  u=urllib.parse.urlsplit(urllib.parse.urljoin(base,href))
- if u.scheme!='https' or u.netloc!='jurassicenglish.com' or u.query: return None
+ if u.scheme!='https' or u.netloc!='jurassiclearning.com' or u.query: return None
  if re.search(r'\.[a-z0-9]{2,5}$',u.path,re.I) or re.match(r'^/(api|go|film|internal|external|pilot)(/|$)',u.path): return None
  return urllib.parse.urlunsplit((u.scheme,u.netloc,u.path or '/','',''))
 def analyze(results,sitemap):
@@ -78,7 +78,7 @@ def main():
  while pending:
   u=pending.pop()
   if u in visited: continue
-  if urllib.parse.urlsplit(u).scheme!='https' or urllib.parse.urlsplit(u).netloc!='jurassicenglish.com': raise ValueError('off-origin sitemap')
+  if urllib.parse.urlsplit(u).scheme!='https' or urllib.parse.urlsplit(u).netloc!='jurassiclearning.com': raise ValueError('off-origin sitemap')
   visited.add(u)
   if len(visited)>20: raise RuntimeError('sitemap limit exceeded')
   data=urllib.request.urlopen(u,timeout=25).read(5_000_000).decode()

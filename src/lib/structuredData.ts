@@ -11,7 +11,7 @@ import { isPhonicsPaused } from './productsSource';
 import type { Product } from '../i18n/content/products';
 import sameAsSource from '../../docs/SAMEAS.json';
 
-const SITE_URL = 'https://jurassicenglish.com';
+const SITE_URL = 'https://jurassiclearning.com';
 /** Story Club is a waiting list until its next dates are set, so search engines must not be told it can be bought. */
 const enrolmentClosed = (productId: string) => productId === 'story-club' && !STORY_CLUB_ENROLMENT_OPEN;
 

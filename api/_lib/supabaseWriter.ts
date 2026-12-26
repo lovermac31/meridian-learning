@@ -463,7 +463,7 @@ export async function writeSupabasePilotAccessRequest(
 
 // ─── student_academy_registrations (B2C parent/student intake) ───────────────
 //
-// Writes a registration captured by /book-diagnostic on jurassicenglish.com to
+// Writes a registration captured by /book-diagnostic on jurassiclearning.com to
 // the `student_academy_registrations` table in Supabase. Schema is documented
 // in `docs/database/student_academy_registrations.sql`.
 //
@@ -503,7 +503,7 @@ export async function writeSupabaseStudentAcademyRegistration(
     learning_notes:             registration.learningNotes,
     preferred_diagnostic_time:  registration.preferredDiagnosticTime,
     consent_contact:            registration.consentContact,
-    canonical_access_url:       'https://jurassicenglish.com/student-academy',
+    canonical_access_url:       'https://jurassiclearning.com/student-academy',
     status:                     'new',
     email_sent:                 false,
     internal_notes:             `submission_id=${registration.submissionId}; submitted_at=${registration.submittedAt}`,

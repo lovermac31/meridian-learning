@@ -22,7 +22,7 @@ const ALERT_TIMEOUT_MS = 4_000;
 const STATUS_TIMEOUT_MS = 5_000;
 const UNPAID_BATCH = 40;
 const UNPAID_CHECK_MS = 30_000;
-const SITE = 'https://jurassicenglish.com';
+const SITE = 'https://jurassiclearning.com';
 
 // Prices repeat PRODUCT_MAP in api/sample-pack.ts; tests/digital-delivery.test.ts fails if the two differ.
 export const DIGITAL_PRODUCTS: readonly DigitalProduct[] = [{

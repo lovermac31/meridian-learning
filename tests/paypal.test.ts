@@ -39,7 +39,7 @@ test('checkout link is a fully encoded _xclick to the Jurassic English account',
 });
 
 test('payments go to the business account by merchant ID, never to an email', () => {
-  // info@jurassicenglish.com is a separate PayPal account (found 14 Oct 2026); the business account is
+  // info@jurassiclearning.com is a separate PayPal account (found 14 Oct 2026); the business account is
   // WorldWiseLearning. A PayPal merchant ID is 13 upper-case letters and digits.
   assert.match(PAYPAL_BUSINESS_ID, /^[A-Z0-9]{13}$/);
   for (const file of ['src/lib/paypal.ts', 'src/components/SearchInsightsPage.tsx', 'young-learners-speaking/index.html']) {

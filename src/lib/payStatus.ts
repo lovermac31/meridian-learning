@@ -2,7 +2,7 @@
 // there) so both sites poll and back off the same way.
 //
 // Where a code's status comes from:
-//   PR../LC  -> the AI Speaking app, which receives the one SePay webhook per bank account and matches JE codes. jurassicenglish.com
+//   PR../LC  -> the AI Speaking app, which receives the one SePay webhook per bank account and matches JE codes. jurassiclearning.com
 //               proxies it same-origin at /ai-speaking/api/pay/status?code=<CODE>: 200 {status: waiting|received|underpaid|overpaid},
 //               400 {error: unknown_code}, 429 when rate-limited.
 //   SC       -> JE's own /api/story-club/status?code=<CODE>: 200 {status: waiting|received} from story_club_reservations.paid_at.

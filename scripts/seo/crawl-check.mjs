@@ -4,10 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeEntities } from '../lib/visible-text.mjs';
 import { movedPathMatcher } from '../lib/moved-patterns.mjs';
-const ORIGIN = 'https://jurassicenglish.com';
+const ORIGIN = 'https://jurassiclearning.com';
 export function anchors(html, base) {
   return [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1/gi)].flatMap(m => {
-    try { const url = new URL(decodeEntities(m[2]), base); return ['jurassicenglish.com', 'www.jurassicenglish.com'].includes(url.hostname) ? [url] : []; } catch { return []; }
+    try { const url = new URL(decodeEntities(m[2]), base); return ['jurassiclearning.com', 'www.jurassiclearning.com'].includes(url.hostname) ? [url] : []; } catch { return []; }
   });
 }
 export function clickDepth(graph, start = '/') {
@@ -51,7 +51,7 @@ async function main() {
       const links = anchors(html, ORIGIN+pathname);
       graph.set(pathname, new Set(links.map(u => u.pathname).filter(p => inventory.has(p))));
       // Only actual hrefs count. Do not silently resolve redirects or canonicalise broken links.
-      for (const url of links) if (directRedirects.has(url.pathname) || url.hostname === 'www.jurassicenglish.com' || url.protocol === 'http:') (source === 'live-external-rewrite' && url.pathname.endsWith('/samples/basic') || source !== 'local-build' && movedAi(url.pathname) ? upstreamWarnings : failures).push({ from: pathname, error: 'redirecting-internal-link', href: url.href, source });
+      for (const url of links) if (directRedirects.has(url.pathname) || url.hostname === 'www.jurassiclearning.com' || url.protocol === 'http:') (source === 'live-external-rewrite' && url.pathname.endsWith('/samples/basic') || source !== 'local-build' && movedAi(url.pathname) ? upstreamWarnings : failures).push({ from: pathname, error: 'redirecting-internal-link', href: url.href, source });
     } catch(error) { failures.push({ from: pathname, error: error.message, source }); }
    }
  }));

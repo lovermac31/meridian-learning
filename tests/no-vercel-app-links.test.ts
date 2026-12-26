@@ -43,7 +43,7 @@ test('no vercel.app URL in src/, public/ or index.html', () => {
   assert.deepEqual(hits, [], `vercel.app URLs found (host them on Jay's server instead):\n${hits.join('\n')}`);
 });
 
-test('the homepage Story Quest link is on the jurassicenglish.com domain', async () => {
+test('the homepage Story Quest link is on the jurassiclearning.com domain', async () => {
   const { STORY_QUEST_URL } = await import('../src/i18n/content/overhaul');
-  assert.equal(new URL(STORY_QUEST_URL).hostname, 'story-quest.jurassicenglish.com');
+  assert.equal(new URL(STORY_QUEST_URL).hostname, 'story-quest.jurassiclearning.com');
 });

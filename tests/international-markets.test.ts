@@ -7,7 +7,7 @@ import { seoPages, isInternationalMarketPath, getInternationalAlternates } from 
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { extractVisibleText } from '../scripts/lib/visible-text.mjs';
 
-const origin = 'https://jurassicenglish.com';
+const origin = 'https://jurassiclearning.com';
 const hubs = new Set(['/ielts-speaking-online', '/es/ielts-speaking-online', '/pt/ielts-speaking-online']);
 const pages = seoPages.filter(page => isInternationalMarketPath(page.path));
 const countries = pages.filter(page => !hubs.has(page.path));

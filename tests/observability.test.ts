@@ -171,9 +171,9 @@ test('emailDomain is allowed (not PII per project policy)', () => {
   try {
     logEvent({
       event: 'submission_accepted',
-      emailDomain: 'jurassicenglish.com',
+      emailDomain: 'jurassiclearning.com',
     });
-    assert.equal(cap.events[0].payload.emailDomain, 'jurassicenglish.com');
+    assert.equal(cap.events[0].payload.emailDomain, 'jurassiclearning.com');
     assert.equal(cap.events[0].payload.piiStripped, undefined);
   } finally {
     cap.restore();

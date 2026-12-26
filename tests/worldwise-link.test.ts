@@ -80,7 +80,7 @@ test('LinkifyWorldWise renders the mention as a safe, announced external link', 
 });
 
 test('LinkifyWorldWise leaves strings without the organisation name untouched', () => {
-  for (const text of ['Jurassic English™', 'www.jurassicenglish.com', 'March 2026']) {
+  for (const text of ['Jurassic English™', 'www.jurassiclearning.com', 'March 2026']) {
     assert.equal(renderToStaticMarkup(createElement(LinkifyWorldWise, { text })), text);
   }
 });
@@ -91,7 +91,7 @@ test('the site footer links both organisation mentions', () => {
   assert.equal(links, 3, 'institutional line + copyright line + trademark line');
   assert.ok(html.includes('href="https://worldwiselearning.app"'), 'footer links to the requested apex');
   // The legal mailbox is a mailto on a domain we own (worldwiselearning.com is not ours: parked for sale, 19 Oct 2026).
-  assert.ok(html.includes('href="mailto:info@jurassicenglish.com"'));
+  assert.ok(html.includes('href="mailto:info@jurassiclearning.com"'));
   assert.ok(!html.includes('worldwiselearning.com"') && !html.includes('@worldwiselearning.com'), 'no mailbox on the unowned .com domain');
 });
 

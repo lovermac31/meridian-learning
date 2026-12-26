@@ -13,7 +13,7 @@ test('brand is self-contained, transparent and never stretched or placed on a wh
   assert.match(code, /ctx.drawImage\(logo,64,32,144,140\)/);
 });
 test('brand link name contains its visible text (WCAG 2.5.3 label in name)', () => {
-  assert.match(html, /<a class="brand" href="https:\/\/jurassicenglish\.com\/" aria-label="Jurassic English – Clarity\. Practice\. Independence\. – home">/);
+  assert.match(html, /<a class="brand" href="https:\/\/jurassiclearning\.com\/" aria-label="Jurassic English – Clarity\. Practice\. Independence\. – home">/);
   assert.match(html, /<span class="brand-text">Jurassic English <small>Clarity\. Practice\. Independence\.<\/small><\/span>/);
 });
 function element() {
@@ -28,7 +28,7 @@ function harness(search = '', privacy = false) {
   const elements = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], element()]));
   elements.case.options = [element(), element(), element()];
   const events: any[] = [], scripts: any[] = [], delivered: any[] = [];
-  const location = { protocol: 'https:', hostname: 'jurassicenglish.com', search, href: 'https://jurassicenglish.com/challenges/one-change' + search };
+  const location = { protocol: 'https:', hostname: 'jurassiclearning.com', search, href: 'https://jurassiclearning.com/challenges/one-change' + search };
   const window = { va: (...args: any[]) => delivered.push(args), dispatchEvent: (event: any) => events.push(event.detail) };
   const context = vm.createContext({
     document: { getElementById: (id: string) => elements[id], createElement: () => ({ ...element(), dataset: {} }), documentElement: {}, head: { append: (script: any) => scripts.push(script) } },
@@ -84,7 +84,7 @@ test('allowlisted privacy-safe events are deduplicated, analytics failure cannot
 
 test('public route, metadata, website placement, enquiry links and safety boundaries are wired', () => {
   assert.match(html, /name="robots" content="index,follow"/);
-  assert.match(html, /rel="canonical" href="https:\/\/jurassicenglish.com\/challenges\/one-change"/);
+  assert.match(html, /rel="canonical" href="https:\/\/jurassiclearning.com\/challenges\/one-change"/);
   assert.match(html, /social-preview.png/); assert.match(html, /https:\/\/zalo.me\/0396085076/);
   assert.match(html, /id="next-step" hidden/); assert.match(html, /<noscript>/);
   assert.match(html, /not sent or scored/);

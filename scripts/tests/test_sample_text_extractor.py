@@ -44,7 +44,7 @@ class SourceBoundaries(unittest.TestCase):
         (self.public / 'story-club-pg01.webp').write_bytes(b'different public version')
         with self.assertRaisesRegex(ValueError, 'differs from approved export'): self.run_extract()
     def test_footer_only_unreviewed_page_refused(self):
-        reader = Mock(return_value=Mock(pages=[Mock(extract_text=lambda:'SAMPLE · jurassicenglish.com')]))
+        reader = Mock(return_value=Mock(pages=[Mock(extract_text=lambda:'SAMPLE · jurassiclearning.com')]))
         with self.assertRaisesRegex(ValueError, 'no meaningful text layer'): self.run_extract(reader=reader)
     def test_ocr_outside_approved_public_pages_refused(self):
         self.ocr['pages'][0]['page'] = 999

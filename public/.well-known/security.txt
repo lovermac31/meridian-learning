@@ -1,4 +1,4 @@
-Contact: mailto:info@jurassicenglish.com
+Contact: mailto:info@jurassiclearning.com
 Expires: 2027-06-20T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://jurassicenglish.com/.well-known/security.txt
+Canonical: https://jurassiclearning.com/.well-known/security.txt

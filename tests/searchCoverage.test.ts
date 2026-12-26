@@ -84,9 +84,9 @@ test('pilot holding routes keep an internal app-shell rewrite after the index re
 
 test('Search Console crawled-not-indexed examples retain strong indexability signals', () => {
   const expected = [
-    ['https://jurassicenglish.com/vi/legal/terms', '/vi/legal/terms'],
-    ['https://jurassicenglish.com/series/level-5-advanced', '/series/level-5-advanced'],
-    ['https://jurassicenglish.com/legal/privacy', '/legal/privacy'],
+    ['https://jurassiclearning.com/vi/legal/terms', '/vi/legal/terms'],
+    ['https://jurassiclearning.com/series/level-5-advanced', '/series/level-5-advanced'],
+    ['https://jurassiclearning.com/legal/privacy', '/legal/privacy'],
   ] as const;
 
   for (const [canonical, route] of expected) {

@@ -59,7 +59,7 @@ jobs:
               fail=1
             fi
           }
-          J=https://jurassicenglish.com
+          J=https://jurassiclearning.com
           # Main site payment path (Vercel). A webhook GET must answer 405 (route loaded); 500 means it crashes on load.
           probe "main-sepay-webhook"      GET  "$J/api/sepay-webhook"              "405"
           probe "main-story-club-status"  GET  "$J/api/story-club/status"          "200 400"
@@ -76,9 +76,7 @@ jobs:
           # Entrance pages and the droplet hosts (public routes only; the IELTS app /api/health is auth-gated)
           probe "story-club-reserve"      GET  "$J/story-club/reserve"             "200"
           probe "ielts-app"               GET  "https://app.jurassicielts.com/"    "200"
-          # Old IELTS host during the P8 overlap: pages 301 to app.jurassicielts.com, /health keeps answering
-          probe "ielts-app-old-health"    GET  "https://ielts.jurassicenglish.com/health" "200"
-          probe "books"                   GET  "https://books.jurassicenglish.com/" "200"
+          probe "books"                   GET  "https://books.jurassiclearning.com/" "200"
           if [ "$SIMULATE_FAILURE" = "1" ]; then
             probe "simulated-failure"     GET  "$J/api/payment-probe-simulated-failure" "200"
           fi

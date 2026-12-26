@@ -57,6 +57,8 @@ test('same-origin (no Origin header) is allowed, no ACAO emitted', () => {
 
 test('default allowlist accepts production apex and www', () => {
   clearEnv();
+  assert.equal(isAllowedOrigin('https://jurassiclearning.com'), true);
+  assert.equal(isAllowedOrigin('https://www.jurassiclearning.com'), true);
   assert.equal(isAllowedOrigin('https://jurassicenglish.com'), true);
   assert.equal(isAllowedOrigin('https://www.jurassicenglish.com'), true);
 });
@@ -74,6 +76,9 @@ test('default allowlist denies arbitrary origins', () => {
   assert.equal(isAllowedOrigin('https://evil.example.com'), false);
   assert.equal(isAllowedOrigin('http://jurassicenglish.com'), false, 'plain http should be denied');
   assert.equal(isAllowedOrigin('https://jurassicenglish.com.evil.com'), false, 'subdomain spoof must fail');
+  assert.equal(isAllowedOrigin('http://jurassiclearning.com'), false, 'plain http should be denied');
+  assert.equal(isAllowedOrigin('https://jurassiclearning.com.evil.com'), false, 'subdomain spoof must fail');
+  assert.equal(isAllowedOrigin('https://books.jurassiclearning.com'), false, 'subdomains are not implied');
 });
 
 test('allowed origin sets ACAO and Vary: Origin', () => {

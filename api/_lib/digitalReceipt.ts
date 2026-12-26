@@ -7,8 +7,8 @@ import type { DigitalProduct } from './digitalDelivery.js';
 
 export type ReceiptData = { code: string; product: DigitalProduct; amount: number; paidAt: Date; orderUrl?: string; openUntil?: Date };
 
-export const SUPPORT_EMAIL = 'info@jurassicenglish.com';
-const SITE = 'https://jurassicenglish.com';
+export const SUPPORT_EMAIL = 'info@jurassiclearning.com';
+const SITE = 'https://jurassiclearning.com';
 /** The Vietnamese lines are part of the design but stay out until a native reader has approved them. */
 const VIETNAMESE_APPROVED = false;
 const vi = (text: string) => VIETNAMESE_APPROVED ? text : '';
@@ -49,7 +49,7 @@ function layout(title: string, preview: string, rows: string): string {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e4d9c5;">
 <tr><td align="center" style="background:#1f1a12;padding:28px 20px 20px;border-bottom:4px solid #c89b4a;"><img src="${SITE}/jurassic-english-logo-200.png" width="150" alt="Jurassic English" style="display:block;border:0;width:150px;height:auto;color:#ffffff;"></td></tr>
 ${rows}
-<tr><td align="center" style="background:#1f1a12;padding:18px;color:#cfc3ab;font-size:12px;line-height:1.6;">Jurassic English · <a href="${SITE}" style="color:#e2b866;text-decoration:none;">jurassicenglish.com</a></td></tr>
+<tr><td align="center" style="background:#1f1a12;padding:18px;color:#cfc3ab;font-size:12px;line-height:1.6;">Jurassic English · <a href="${SITE}" style="color:#e2b866;text-decoration:none;">jurassiclearning.com</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 const heading = (small: string, big: string, text: string) => `<tr><td style="padding:30px 32px 8px;">

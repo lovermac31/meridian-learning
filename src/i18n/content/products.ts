@@ -122,7 +122,7 @@ export type Product = {
   // Ordered only through Zalo (written order summary, then VietQR) or PayPal: no Buy now button and no automatic
   // VietQR checkout (Phonics, 15 Nov 2026: "there is no automatic checkout").
   orderOnly?: boolean;
-  // The public sample book in the storybook reader (books.jurassicenglish.com/book.html#<reader>).
+  // The public sample book in the storybook reader (books.jurassiclearning.com/book.html#<reader>).
   reader?: string;
   // A short audio clip from the product, above the price (public/audio/...; never autoplays).
   clip?: { src: string; seconds: number };
@@ -226,7 +226,7 @@ const storyWorkbook = (level: 1 | 2 | 3 | 4 | 5, price: string, count: number, e
 });
 
 /** Phonics (15 Nov 2026): the reader host for the public samples, and the intro line Jay chose (D7, wording 2). */
-export const READER_URL = 'https://books.jurassicenglish.com';
+export const READER_URL = 'https://books.jurassiclearning.com';
 export const PHONICS_INTRO: Record<Locale, string> = { en: 'Learn to read with Dane and Kate', vi: 'Học đọc cùng Dane và Kate' };
 /** The disclosure on every Phonics card and page, as on each book's Audio and Credits page. */
 export const PHONICS_CREDIT = {

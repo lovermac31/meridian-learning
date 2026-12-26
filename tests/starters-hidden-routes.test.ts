@@ -35,7 +35,7 @@ test('all four Starters products are routed, prerendered and indexable in Englis
     assert.ok(prerender.includes(path) && indexable.includes(path), `${path}: prerendered and in the sitemap source`);
     const meta = resolveRouteMetadata(path);
     assert.match(meta.robots ?? '', /^index/, `${path}: indexable`);
-    assert.equal(meta.canonical, `https://jurassicenglish.com${path}`);
+    assert.equal(meta.canonical, `https://jurassiclearning.com${path}`);
     // hreflang: the Vietnamese twin is published, so the English page points at it.
     assert.ok(JSON.stringify(meta.alternates ?? []).includes(`/vi/products/${id}`), `${path}: /vi alternate present`);
   }

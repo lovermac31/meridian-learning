@@ -6,7 +6,7 @@ test('normalizes static routes and strips query strings and hashes', () => {
   assert.equal(normalizeSpeedInsightsRoute('/'), '/');
   assert.equal(normalizeSpeedInsightsRoute('/get-started?interest=audit_sprint'), '/get-started');
   assert.equal(normalizeSpeedInsightsRoute('/discovery#agenda'), '/discovery');
-  assert.equal(normalizeSpeedInsightsRoute('https://jurassicenglish.com/worldwise?utm_source=test'), '/worldwise');
+  assert.equal(normalizeSpeedInsightsRoute('https://jurassiclearning.com/worldwise?utm_source=test'), '/worldwise');
 });
 
 test('normalizes dynamic curriculum and thinking-cycle routes to stable buckets', () => {

@@ -18,7 +18,7 @@ test('discovery pages preserve real English and Vietnamese alternates and self c
   for (const route of ['/', '/products', '/vi', '/vi/products']) {
     const meta = resolveRouteMetadata(route);
     assert.equal(meta.robots, 'index, follow');
-    assert.equal(meta.canonical, `https://jurassicenglish.com${route === '/' ? '' : route}`);
+    assert.equal(meta.canonical, `https://jurassiclearning.com${route === '/' ? '' : route}`);
     for (const lang of ['en', 'vi', 'x-default']) {
       assert.ok(meta.alternates?.some(item => item.hrefLang === lang), `${route}: ${lang}`);
     }

@@ -49,7 +49,7 @@ function generatePricingAccessToken({ approvedEmail, referenceId }) {
 }
 
 function buildPricingAccessUrl({ baseUrl, approvedEmail, referenceId }) {
-  const cleanBaseUrl = (baseUrl || 'https://jurassicenglish.com').replace(/\/+$/g, '');
+  const cleanBaseUrl = (baseUrl || 'https://jurassiclearning.com').replace(/\/+$/g, '');
   const { token, expiresAt } = generatePricingAccessToken({
     approvedEmail,
     referenceId,
@@ -80,10 +80,10 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 const approvedEmail = args.email || args.approvedEmail;
 const referenceId = args.referenceId || args.ref;
-const baseUrl = args.baseUrl || 'https://jurassicenglish.com';
+const baseUrl = args.baseUrl || 'https://jurassiclearning.com';
 
 if (!approvedEmail) {
-  console.error('Usage: node scripts/generate-pricing-access-link.mjs --email approved@example.com [--referenceId lead_123] [--baseUrl https://jurassicenglish.com]');
+  console.error('Usage: node scripts/generate-pricing-access-link.mjs --email approved@example.com [--referenceId lead_123] [--baseUrl https://jurassiclearning.com]');
   process.exit(1);
 }
 

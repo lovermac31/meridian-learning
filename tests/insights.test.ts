@@ -13,7 +13,7 @@ import {
 } from '../src/lib/insightsContent';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 
-const ORG_ID = 'https://jurassicenglish.com/#organization';
+const ORG_ID = 'https://jurassiclearning.com/#organization';
 
 test('createArticleJsonLd emits a valid Article graph tied to the canonical org', () => {
   const ld = createArticleJsonLd({
@@ -31,14 +31,14 @@ test('createArticleJsonLd emits a valid Article graph tied to the canonical org'
   // dateModified defaults to datePublished
   assert.equal(ld.dateModified, '2026-01-15');
   // image + url are absolutised
-  assert.equal(ld.image, 'https://jurassicenglish.com/images/insights/fluent-vs-academic.webp');
-  assert.equal(ld.url, 'https://jurassicenglish.com/insights/fluent-vs-academic-english');
+  assert.equal(ld.image, 'https://jurassiclearning.com/images/insights/fluent-vs-academic.webp');
+  assert.equal(ld.url, 'https://jurassiclearning.com/insights/fluent-vs-academic-english');
   // publisher references the canonical org @id (not a duplicated node)
   assert.deepEqual(ld.publisher, { '@id': ORG_ID });
   // mainEntityOfPage @id matches the article URL
   assert.deepEqual(ld.mainEntityOfPage, {
     '@type': 'WebPage',
-    '@id': 'https://jurassicenglish.com/insights/fluent-vs-academic-english',
+    '@id': 'https://jurassiclearning.com/insights/fluent-vs-academic-english',
   });
   // author is a real Person supplied by content (never fabricated by the builder)
   assert.deepEqual(ld.author, { '@type': 'Person', name: 'A. Educator' });
@@ -60,14 +60,14 @@ test('createArticleJsonLd honours subtype + explicit dateModified + author url',
   assert.equal(ld.image, 'https://cdn.example.com/x.jpg'); // already absolute → untouched
   assert.deepEqual(ld.author, {
     '@type': 'Person', name: 'Author',
-    url: 'https://jurassicenglish.com/insights/author/author',
+    url: 'https://jurassiclearning.com/insights/author/author',
   });
 });
 
 test('createPersonJsonLd ties the author to the org and omits unset optionals', () => {
   const ld = createPersonJsonLd({ name: 'Author', slug: 'author' });
   assert.equal(ld['@type'], 'Person');
-  assert.equal(ld['@id'], 'https://jurassicenglish.com/insights/author/author#person');
+  assert.equal(ld['@id'], 'https://jurassiclearning.com/insights/author/author#person');
   assert.deepEqual(ld.worksFor, { '@id': ORG_ID });
   assert.equal('sameAs' in ld, false); // never invents profiles
   assert.equal('jobTitle' in ld, false);
@@ -92,7 +92,7 @@ test('published discovery resources have stable routes and no placeholder articl
   for (const route of [...getInsightRoutePaths(), '/about/nathaniel-jay-adams']) {
     const metadata = resolveRouteMetadata(route);
     assert.equal(metadata.robots, 'index, follow', `${route} is released for English indexing`);
-    assert.equal(metadata.canonical, `https://jurassicenglish.com${route}`);
+    assert.equal(metadata.canonical, `https://jurassiclearning.com${route}`);
   }
   assert.equal(resolveRouteMetadata('/vi/insights').robots, 'index, follow');
   assert.equal(resolveRouteMetadata('/vi/about/nathaniel-jay-adams').robots, 'noindex, nofollow');

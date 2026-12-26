@@ -353,11 +353,11 @@ export const SyllabusExperience = ({
               {pageContent.cta.body.replace('{{levelTitle}}', level.title)}
             </p>
             <a
-              href="mailto:info@jurassicenglish.com"
+              href="mailto:info@jurassiclearning.com"
               className="inline-flex items-center gap-2 rounded-full bg-jurassic-accent px-8 py-4 text-sm font-bold text-jurassic-dark transition hover:bg-jurassic-accent/90"
             >
               <Mail className="w-4 h-4" />
-              info@jurassicenglish.com
+              info@jurassiclearning.com
             </a>
             <p className="mt-6 text-sm text-gray-600">
               <LinkifyWorldWise text={pageContent.cta.published} />

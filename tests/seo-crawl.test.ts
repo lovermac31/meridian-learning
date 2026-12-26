@@ -17,7 +17,7 @@ test('click graph finds shortest paths, cycles and unreachable pages', () => {
  assert.equal(clickDepth(new Map([['/',new Set(['/a'])],['/a',new Set(['/b'])],['/b',new Set(['/c'])],['/c',new Set(['/d'])]])).get('/d'),4);
 });
 test('only rendered anchor hrefs count; fragments and query are parsed', () => {
- const links=anchors('<a href="/products?a=1&amp;b=2#x">A</a><button data-href="/fake">B</button><a href="https://example.com/">C</a>', 'https://jurassicenglish.com/');
+ const links=anchors('<a href="/products?a=1&amp;b=2#x">A</a><button data-href="/fake">B</button><a href="https://example.com/">C</a>', 'https://jurassiclearning.com/');
  assert.equal(links.length,1);
  assert.equal(links[0].search,'?a=1&b=2');
  assert.equal(normalizeTarget('/ai-speaking/vi/samples/basic'),'/ai-speaking/vi/samples');
@@ -40,7 +40,7 @@ test('editorial is page-specific, substantial and rendered; Article and Course s
      const article=JSON.parse(raw!);
      assert.equal(article['@type'],'Article');
      assert.equal(article.articleBody,entry.paragraphs.join('\n\n'));
-     assert.equal(article.mainEntityOfPage,`https://jurassicenglish.com${pathname}`);
+     assert.equal(article.mainEntityOfPage,`https://jurassiclearning.com${pathname}`);
      assert.equal(article.inLanguage,pathname.startsWith('/vi/')?'vi':'en');
    }
  }
@@ -53,7 +53,9 @@ test('host and index redirects preserve canonical final destinations', async () 
  const index=config.redirects.find((r: any)=>r.source==='/index.html');
  assert.equal(index.destination,'/');
  assert.equal(index.permanent,true);
- const www=config.redirects.find((r: any)=>r.has?.some((h: any)=>h.type==='host'&&h.value==='www.jurassicenglish.com'));
- assert.ok(www.destination.startsWith('https://jurassicenglish.com/'));
- assert.equal(www.permanent,true);
+ for (const domain of ['jurassiclearning.com','jurassicenglish.com']) {
+  const www=config.redirects.find((r: any)=>r.source==='/:path(.*)'&&r.has?.some((h: any)=>h.type==='host'&&h.value===`www.${domain}`));
+  assert.equal(www.destination,`https://${domain}/:path`);
+  assert.equal(www.permanent,true);
+ }
 });

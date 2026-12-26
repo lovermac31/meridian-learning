@@ -1,7 +1,7 @@
 /** Standalone HTML directories: no client bundle and no SPA routing dependency. */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolveRouteMetadata } from '../../src/lib/routeMetadata.ts';
-const origin = 'https://jurassicenglish.com';
+const origin = 'https://jurassiclearning.com';
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname);

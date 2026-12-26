@@ -15,4 +15,4 @@ export const STORY_CLUB_GROUPS = [
 // The list price. What a parent pays on a given day is storyClubPriceAt() in storyClubOffer.ts.
 export const STORY_CLUB_PRICE_VND = STORY_CLUB_LIST_PRICE_VND;
 export const STORY_CLUB_QR_PATH = '/assets/pay/vietqr-story-club.png';
-export const STORY_CLUB_SAMPLE_URL = 'https://books.jurassicenglish.com/book.html?utm_source=reserve&utm_content=mina-and-the-midnight-drum#mina-and-the-midnight-drum';
+export const STORY_CLUB_SAMPLE_URL = 'https://books.jurassiclearning.com/book.html?utm_source=reserve&utm_content=mina-and-the-midnight-drum#mina-and-the-midnight-drum';

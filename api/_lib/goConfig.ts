@@ -20,6 +20,7 @@ export const GO_PRODUCT_IDS = {
 
 // Only known public hosts may enter logs; arbitrary subdomains can contain PII.
 export const GO_REF_HOSTS = [
+  'jurassiclearning.com', 'www.jurassiclearning.com',
   'jurassicenglish.com', 'www.jurassicenglish.com',
   'facebook.com', 'www.facebook.com', 'm.facebook.com', 'l.facebook.com', 'lm.facebook.com',
   'instagram.com', 'www.instagram.com', 'l.instagram.com',

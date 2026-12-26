@@ -5,7 +5,7 @@ import eventHandler, { ALLOWED_EVENTS, validateEventPayload } from '../api/event
 import { pageViewParams, type PageViewEnv } from '../src/lib/tracker';
 
 const human: PageViewEnv = {
-  pathname: '/story-club', referrer: 'https://l.facebook.com/l.php?u=x', host: 'jurassicenglish.com',
+  pathname: '/story-club', referrer: 'https://l.facebook.com/l.php?u=x', host: 'jurassiclearning.com',
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Version/17.5 Mobile/15E148 Safari/604.1',
   webdriver: false, prerendering: false, counting: true, firstViewOfLoad: true,
 };
@@ -25,7 +25,7 @@ test('pageViewParams: a person gets the path and the referrer host only', () => 
 });
 
 test('pageViewParams: own-site referrer and later in-app views carry no referrer', () => {
-  assert.equal(pageViewParams({ ...human, referrer: 'https://www.jurassicenglish.com/products' })!.referrer_host, undefined);
+  assert.equal(pageViewParams({ ...human, referrer: 'https://www.jurassiclearning.com/products' })!.referrer_host, undefined);
   assert.equal(pageViewParams({ ...human, firstViewOfLoad: false })!.referrer_host, undefined);
   assert.equal(pageViewParams({ ...human, referrer: 'not a url' })!.referrer_host, undefined);
 });

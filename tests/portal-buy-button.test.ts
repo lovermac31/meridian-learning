@@ -59,8 +59,8 @@ test('flipping the flag renders the Buy button with the exact portal checkout UR
     setPortalBuyEnabled(targetSku, true);
     assert.equal(isPortalBuyEnabled(targetSku), true);
 
-    const expectedUrlEn = 'https://my.jurassicenglish.com/buy?sku=printable-pack&lang=en&ref=site';
-    const expectedUrlVi = 'https://my.jurassicenglish.com/buy?sku=printable-pack&lang=vi&ref=site';
+    const expectedUrlEn = 'https://my.jurassiclearning.com/buy?sku=printable-pack&lang=en&ref=site';
+    const expectedUrlVi = 'https://my.jurassiclearning.com/buy?sku=printable-pack&lang=vi&ref=site';
 
     assert.equal(getPortalBuyUrl(targetSku, 'en'), expectedUrlEn);
     assert.equal(getPortalBuyUrl(targetSku, 'vi'), expectedUrlVi);

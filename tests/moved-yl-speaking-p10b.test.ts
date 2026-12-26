@@ -37,8 +37,8 @@ test('the redirects are narrow: page assets under the old path and unrelated add
 });
 
 test('moved-link map: every internal link to the old pages points straight at JurassicIELTS', () => {
-  for (const p of ['/young-learners-speaking', '/young-learners-speaking/', `https://jurassicenglish.com/young-learners-speaking/`]) assert.equal(movedHref(p), EN_JI, p);
-  for (const p of ['/vi/luyen-noi-ielts', '/vi/luyen-noi-ielts/', 'https://jurassicenglish.com/vi/luyen-noi-ielts/']) assert.equal(movedHref(p), VI_JI, p);
+  for (const p of ['/young-learners-speaking', '/young-learners-speaking/', `https://jurassiclearning.com/young-learners-speaking/`]) assert.equal(movedHref(p), EN_JI, p);
+  for (const p of ['/vi/luyen-noi-ielts', '/vi/luyen-noi-ielts/', 'https://jurassiclearning.com/vi/luyen-noi-ielts/']) assert.equal(movedHref(p), VI_JI, p);
   assert.equal(isMovedToJurassicielts('/young-learners-speaking/'), true);
   assert.equal(isMovedToJurassicielts('/vi/luyen-noi-ielts/'), true);
   const html = '<a href="/young-learners-speaking/">a</a><a href="/vi/luyen-noi-ielts/">b</a><a href="/young-learners-speaking/assets/x.png">c</a>';

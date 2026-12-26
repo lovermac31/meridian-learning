@@ -10,7 +10,7 @@
 //
 // CLI:
 //   node scripts/audit-site-health.mjs \
-//     --site https://jurassicenglish.com \
+//     --site https://jurassiclearning.com \
 //     [--output prod-report] \
 //     [--routes /,/framework,/get-started,/methodology] \
 //     [--api-routes /api/health,/api/verify-pricing-access?token=bad-token] \

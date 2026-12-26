@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs';
 import { trafficSource, pricedClick, formOpen } from '../src/lib/conversionEvents';
 
 test('source is utm_source, else referrer host, else direct', () => {
-  assert.equal(trafficSource('?utm_source=Zalo', '', 'jurassicenglish.com'), 'zalo');
-  assert.equal(trafficSource('', 'https://www.google.com/', 'jurassicenglish.com'), 'www-google-com');
-  assert.equal(trafficSource('', 'https://jurassicenglish.com/vi', 'jurassicenglish.com'), 'internal');
-  assert.equal(trafficSource('', '', 'jurassicenglish.com'), 'direct');
+  assert.equal(trafficSource('?utm_source=Zalo', '', 'jurassiclearning.com'), 'zalo');
+  assert.equal(trafficSource('', 'https://www.google.com/', 'jurassiclearning.com'), 'www-google-com');
+  assert.equal(trafficSource('', 'https://jurassiclearning.com/vi', 'jurassiclearning.com'), 'internal');
+  assert.equal(trafficSource('', '', 'jurassiclearning.com'), 'direct');
 });
 test('priced_click only for links with an offer id', () => {
   assert.deepEqual(pricedClick('baseline-adult', 'vi', 'direct'), { name: 'priced_click', params: { offer_id: 'baseline-adult', lang: 'vi', source: 'direct' } });

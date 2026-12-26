@@ -136,7 +136,7 @@ export function buildPricingAccessUrl(input: {
   approvedEmail: string;
   referenceId?: string;
 }) {
-  const baseUrl = (input.baseUrl || 'https://jurassicenglish.com').replace(/\/+$/g, '');
+  const baseUrl = (input.baseUrl || 'https://jurassiclearning.com').replace(/\/+$/g, '');
   const token = generatePricingAccessToken({
     approvedEmail: input.approvedEmail,
     referenceId: input.referenceId,

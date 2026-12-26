@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getExpectedPublicIndexableRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 
-const ORIGIN = 'https://jurassicenglish.com';
+const ORIGIN = 'https://jurassiclearning.com';
 const routes = getExpectedPublicIndexableRoutes();
 const indexable = new Set(routes);
 const toPath = (href: string) => href.replace(ORIGIN, '').replace(/\/$/, '') || '/';

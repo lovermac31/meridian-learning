@@ -26,7 +26,7 @@ import sourceJson from '../content/testimonials.json';
 export const MIN_REVIEWS_FOR_SCHEMA = 3;
 
 /** Existing organization node the reviews nest under (do not duplicate @id). */
-export const ORG_ID = 'https://jurassicenglish.com/#organization';
+export const ORG_ID = 'https://jurassiclearning.com/#organization';
 
 /**
  * Phase flag — each phase ships dark. Until explicitly enabled, the system

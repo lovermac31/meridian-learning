@@ -35,7 +35,7 @@ import {
 } from '../src/lib/routeMetadata';
 
 const noop = () => {};
-const ORIGIN = 'https://jurassicenglish.com';
+const ORIGIN = 'https://jurassiclearning.com';
 const INDEXABLE = new Set(getExpectedPublicIndexableRoutes());
 const NOINDEX_PLACEHOLDERS = new Set([...getScaffoldedLocalizedRoutes(), ...getPrivateOrNonIndexableRoutes()]);
 const CLIENT_ONLY = new Set(getClientOnlyRoutes());
@@ -220,7 +220,7 @@ test('getLocalizedHref never produces a placeholder and only ever returns the hr
     }
   }
 
-  for (const href of ['#main-content', 'mailto:info@jurassicenglish.com', 'https://www.worldwiselearning.app', '//cdn.example.com/x']) {
+  for (const href of ['#main-content', 'mailto:info@jurassiclearning.com', 'https://www.worldwiselearning.app', '//cdn.example.com/x']) {
     assert.equal(getLocalizedHref(href, 'vi'), href);
   }
 });

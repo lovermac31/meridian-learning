@@ -10,7 +10,7 @@ for(const locale of ['en','vi'] as const) test('business English '+locale+' enqu
  const pricing=renderToStaticMarkup(createElement(PricingPage,{locale}));
  assert.ok(pricing.includes(locale==='vi'?'/vi/business-english':'/business-english'));
  assert.ok(html.includes(offerPrice(catalogueOffer('lesson-single-adult'),locale)));
- assert.ok(html.includes('mailto:info@jurassicenglish.com'));
+ assert.ok(html.includes('mailto:info@jurassiclearning.com'));
  assert.ok(!html.includes('ai-speaking'));
  assert.deepEqual(stages.map(row=>row[0]),['A1','A2','B1','B2','C1','C2']);
  for (const row of stages) assert.equal(row[locale==='vi'?7:6].split(' • ').length,4);

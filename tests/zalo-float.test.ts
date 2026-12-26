@@ -47,7 +47,7 @@ test('both taps go through the tracked redirect with the float utm', () => {
   for (const locale of ['en', 'vi'] as const) {
     const href = zaloFloatHref(locale);
     assert.ok(href.startsWith('/go/zalo?'), href);
-    const params = new URL(href, 'https://jurassicenglish.com').searchParams;
+    const params = new URL(href, 'https://jurassiclearning.com').searchParams;
     assert.equal(params.get('utm_source'), 'float');
     assert.equal(params.get('utm_content'), 'zalo-float');
     assert.equal(params.get('locale'), locale);
@@ -69,7 +69,7 @@ test('copy: English and Vietnamese expose the same keys, Vietnamese reads as Vie
 });
 
 test('QR asset: committed SVG generated from the qrcode library, encoding the tracked redirect so scans are counted', () => {
-  assert.equal(ZALO_QR_TARGET, 'https://jurassicenglish.com/go/zalo?utm_source=float&utm_content=zalo-float-qr');
+  assert.equal(ZALO_QR_TARGET, 'https://jurassiclearning.com/go/zalo?utm_source=float&utm_content=zalo-float-qr');
   const params = new URL(ZALO_QR_TARGET).searchParams;
   assert.equal(params.get('utm_source'), 'float');
   assert.equal(params.get('utm_content'), 'zalo-float-qr', 'scans are counted apart from Open Zalo clicks (zalo-float)');

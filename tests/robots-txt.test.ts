@@ -7,7 +7,7 @@ const ROBOTS = readFileSync(new URL('../public/robots.txt', import.meta.url), 'u
 test('robots.txt advertises the JE sitemap (the AI Speaking sitemap moved to jurassicielts.com in P7)', () => {
   const sitemapLines = ROBOTS.split('\n').filter((line) => line.startsWith('Sitemap: '));
   assert.deepEqual(sitemapLines, [
-    'Sitemap: https://jurassicenglish.com/sitemap.xml',
+    'Sitemap: https://jurassiclearning.com/sitemap.xml',
   ]);
 });
 

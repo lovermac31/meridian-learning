@@ -8,7 +8,7 @@ spec=importlib.util.spec_from_file_location('audit',Path(__file__).with_name('au
 audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 out=Path('docs/seo'); before=json.loads((out/'indexing-audit-2026-10-29.json').read_text())
 checked=json.loads((out/'indexability-after-2026-10-29.json').read_text())
-base='https://jurassicenglish.com'
+base='https://jurassiclearning.com'
 normalize=lambda u: base+'/' if u==base else u
 indexable=lambda r:r['status']==200 and not r['chain'] and 'noindex' not in str(r['robots'])+r['xrobots'] and [normalize(u) for u in r['canonical']]==[normalize(r['url'])]
 missing=[r for r in before if not r['in_sitemap'] and indexable(r)]

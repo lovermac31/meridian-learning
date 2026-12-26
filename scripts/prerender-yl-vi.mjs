@@ -26,7 +26,7 @@ const SRC = resolve(ROOT, 'dist/young-learners-speaking/index.html');
 const OUT = resolve(ROOT, 'dist/vi/luyen-noi-ielts/index.html');
 const VI = JSON.parse(readFileSync(resolve(ROOT, 'src/yl/i18n.vi.json'), 'utf8'));
 
-export const SITE = 'https://jurassicenglish.com';
+export const SITE = 'https://jurassiclearning.com';
 export const EN_PATH = '/young-learners-speaking/';
 export const VI_PATH = '/vi/luyen-noi-ielts/';
 

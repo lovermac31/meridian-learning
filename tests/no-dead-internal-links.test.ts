@@ -31,7 +31,7 @@ register(
 );
 const { renderRoute } = await import('../src/entry-server');
 
-const ORIGIN = 'https://jurassicenglish.com';
+const ORIGIN = 'https://jurassiclearning.com';
 const ROOT = join(import.meta.dirname, '..');
 const CLIENT_ONLY = new Set(getClientOnlyRoutes());
 const SSR_ROUTES = getPrerenderRoutes().filter((route) => !CLIENT_ONLY.has(route));

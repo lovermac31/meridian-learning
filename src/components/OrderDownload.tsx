@@ -3,7 +3,7 @@ import { checkCode, fetchOrder, fileAddress, openFiles, readGrant, saveGrant, se
 
 const RETRIES_MS = [3_000, 6_000, 12_000, 20_000];
 const until = (iso: string) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso));
-const HELP = 'or email info@jurassicenglish.com and quote your order code.';
+const HELP = 'or email info@jurassiclearning.com and quote your order code.';
 const TOO_MANY = 'Too many codes or tries. Please wait an hour and try again,';
 
 /**

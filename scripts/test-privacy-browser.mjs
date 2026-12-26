@@ -16,11 +16,11 @@ try {
     requests.push(url.href);
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Local mock: no vendor network or data collection. */' });
    }
-   if (url.hostname !== 'jurassicenglish.com') return route.abort();
+   if (url.hostname !== 'jurassiclearning.com') return route.abort();
    const response = await fetch(`${preview}${url.pathname}${url.search}`);
    return route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
   });
-  await page.goto(`https://jurassicenglish.com${path}`);
+  await page.goto(`https://jurassiclearning.com${path}`);
   const vi = path.startsWith('/vi');
   const reject = vi ? 'Từ chối phân tích' : 'Reject analytics';
   const accept = vi ? 'Đồng ý phân tích' : 'Accept analytics';

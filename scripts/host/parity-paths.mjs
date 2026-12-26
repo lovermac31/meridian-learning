@@ -21,8 +21,8 @@ for (const r of vercel.redirects) {
   if (r.has?.some((h) => h.type === 'host')) continue;
   add(r.source.replace(/:path\(\.\+\)\//, 'pricing/').replace(/:path\(\.\*\)/, ''), { kind: 'redirect' });
 }
-add('/', { kind: 'host-redirect', host: 'www.jurassicenglish.com' });
-add('/young-learners-speaking/?utm_source=parity', { kind: 'host-redirect', host: 'www.jurassicenglish.com' });
+add('/', { kind: 'host-redirect', host: 'www.jurassiclearning.com' });
+add('/young-learners-speaking/?utm_source=parity', { kind: 'host-redirect', host: 'www.jurassiclearning.com' });
 add('/young-learners-speaking/?utm_source=parity', { kind: 'query' });
 
 // 3. Rewrite sources, instantiated.

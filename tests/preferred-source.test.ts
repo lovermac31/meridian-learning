@@ -6,9 +6,9 @@ import {
 } from '../src/lib/preferredSource';
 
 test('deeplink targets Google\'s documented Preferred Sources endpoint for the apex domain', () => {
-  assert.equal(PREFERRED_SOURCE_DOMAIN, 'jurassicenglish.com');
+  assert.equal(PREFERRED_SOURCE_DOMAIN, 'jurassiclearning.com');
   assert.equal(
     PREFERRED_SOURCE_DEEPLINK,
-    'https://www.google.com/preferences/source?q=jurassicenglish.com',
+    'https://www.google.com/preferences/source?q=jurassiclearning.com',
   );
 });

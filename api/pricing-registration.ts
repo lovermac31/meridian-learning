@@ -731,7 +731,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(503).json({
         ok: false,
         error:
-          'Plans & Pricing registration is temporarily unavailable. Please email info@jurassicenglish.com directly.',
+          'Plans & Pricing registration is temporarily unavailable. Please email info@jurassiclearning.com directly.',
       });
     }
 
@@ -744,7 +744,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(502).json({
         ok: false,
         error:
-          'We could not deliver your registration just now. Please try again shortly or email info@jurassicenglish.com directly.',
+          'We could not deliver your registration just now. Please try again shortly or email info@jurassiclearning.com directly.',
       });
     }
 
@@ -772,7 +772,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({
       ok: false,
       error:
-        'Pricing registration could not be processed. Please try again shortly or email info@jurassicenglish.com directly.',
+        'Pricing registration could not be processed. Please try again shortly or email info@jurassiclearning.com directly.',
     });
   }
 }

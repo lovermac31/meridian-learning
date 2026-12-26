@@ -8,7 +8,7 @@ test('every product page (EN + VI) has a wide share image and large card', () =>
   for (const product of PAGE_PRODUCTS) {
     for (const path of [productPath(product.id), `/vi${productPath(product.id)}`]) {
       const meta = resolveRouteMetadata(path);
-      assert.match(meta.og.image, /^https:\/\/jurassicenglish\.com\/images\/og\//, path);
+      assert.match(meta.og.image, /^https:\/\/jurassiclearning\.com\/images\/og\//, path);
       assert.equal(meta.og.imageWidth, 1200, path);
       assert.equal(meta.og.imageHeight, 630, path);
       assert.equal(meta.twitter.image, meta.og.image, path);

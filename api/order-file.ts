@@ -27,7 +27,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ticket = req.query.ticket;
   const file = typeof ticket === 'string' && /^[A-Za-z0-9_-]{43}$/.test(ticket) ? await openTicket(ticket) : null;
   if (file === null) return say(404, 'This download has ended. Please go back to your order page and press the button again.');
-  if (!file) return say(503, 'We could not open this file just now. Please go back and try again, or email info@jurassicenglish.com with your order code.');
+  if (!file) return say(503, 'We could not open this file just now. Please go back and try again, or email info@jurassiclearning.com with your order code.');
 
   // "Completed" means every byte left this server; what the buyer's device did with it cannot be known.
   const sent = new Promise<boolean>((resolve) => { res.once('finish', () => resolve(true)); res.once('close', () => resolve(res.writableFinished)); });

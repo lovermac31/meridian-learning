@@ -35,6 +35,6 @@ export function marketHeaderCta(pathname: string) {
     return { href: checkoutHref('baseline', market), label: `Book Baseline · ${price}`, mobileLabel: `Baseline · ${price}` };
   }
   const where = market ? market[0].toUpperCase() + market.slice(1) : 'International';
-  const href = `mailto:info@jurassicenglish.com?subject=${encodeURIComponent(`Speaking Baseline request - ${where} (${price})`)}`;
+  const href = `mailto:info@jurassiclearning.com?subject=${encodeURIComponent(`Speaking Baseline request - ${where} (${price})`)}`;
   return { href, label: `Request Baseline · ${price}`, mobileLabel: `Baseline · ${price}` };
 }

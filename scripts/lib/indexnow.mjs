@@ -6,11 +6,11 @@
  * changed. One POST to api.indexnow.org is shared with every participant.
  *
  * The key is public by design: search engines verify ownership by fetching
- * https://jurassicenglish.com/<key>.txt and comparing its contents to the key.
+ * https://jurassiclearning.com/<key>.txt and comparing its contents to the key.
  */
 
-export const SITE_ORIGIN = 'https://jurassicenglish.com';
-export const SITE_HOST = 'jurassicenglish.com';
+export const SITE_ORIGIN = 'https://jurassiclearning.com';
+export const SITE_HOST = 'jurassiclearning.com';
 export const INDEXNOW_KEY = '474778a35f518368eaaf77d2571e95b3';
 export const KEY_LOCATION = `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`;
 export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -33,7 +33,7 @@ export function parseSitemapUrls(xml) {
 
 /**
  * Normalise CLI input (full URLs or site paths like "/methodology") to
- * absolute https://jurassicenglish.com URLs, de-duplicated in order.
+ * absolute https://jurassiclearning.com URLs, de-duplicated in order.
  * Throws on any URL for another host — IndexNow rejects mixed-host batches.
  */
 export function normalizeUrls(inputs) {

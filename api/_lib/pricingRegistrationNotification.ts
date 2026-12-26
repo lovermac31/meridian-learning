@@ -308,7 +308,7 @@ export async function sendPricingRegistrationNotification(
   const notifyEmail =
     process.env.PRICING_NOTIFY_EMAIL ||
     process.env.GET_STARTED_NOTIFY_EMAIL ||
-    'info@jurassicenglish.com';
+    'info@jurassiclearning.com';
   const fromEmail =
     process.env.PRICING_FROM_EMAIL ||
     process.env.GET_STARTED_FROM_EMAIL ||

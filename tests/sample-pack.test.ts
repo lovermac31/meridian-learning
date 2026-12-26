@@ -62,8 +62,8 @@ test('privacy notice: the sample pack retention line, EN + VI (master, 27 Oct 20
   const { getLocalizedLegalDocument } = await import('../src/i18n/content/legal');
   const en = JSON.stringify(legalDocuments['/legal/privacy'].sections);
   const vi = JSON.stringify(getLocalizedLegalDocument('/legal/privacy', 'vi')!.sections);
-  assert.ok(en.includes('Free sample pack: we keep your email or Zalo number and your request for 12 months, or delete them sooner if you ask: info@jurassicenglish.com.'));
-  assert.ok(vi.includes('Bộ mẫu miễn phí: chúng tôi lưu email hoặc số Zalo và yêu cầu của bạn trong 12 tháng, hoặc xóa sớm hơn nếu bạn yêu cầu: info@jurassicenglish.com.'));
+  assert.ok(en.includes('Free sample pack: we keep your email or Zalo number and your request for 12 months, or delete them sooner if you ask: info@jurassiclearning.com.'));
+  assert.ok(vi.includes('Bộ mẫu miễn phí: chúng tôi lưu email hoặc số Zalo và yêu cầu của bạn trong 12 tháng, hoặc xóa sớm hơn nếu bạn yêu cầu: info@jurassiclearning.com.'));
 });
 
 // "JE Leads" was retired on 7 Oct 2026 (no rows since 12 Aug); the live B2C database is "Leads" (RevOps Hub). Its schema,

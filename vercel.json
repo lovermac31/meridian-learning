@@ -20,6 +20,182 @@
   ],
   "redirects": [
     {
+      "source": "/products/:slug(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/vi/products/:slug(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/audio/phonics/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/pages/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/small/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/images/products/w/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/images/products/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/products/:slug(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/vi/products/:slug(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/audio/phonics/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/pages/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/small/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/samples/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/images/products/w/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
+      "source": "/images/products/:file(phonics-.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "/phonics-unavailable.html",
+      "permanent": false
+    },
+    {
       "source": "/go/zalo/:product(phonics-b[0-9]+)",
       "destination": "/phonics-unavailable.html",
       "permanent": false
@@ -1117,6 +1293,17 @@
         }
       ],
       "destination": "https://jurassicenglish.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jurassiclearning.com"
+        }
+      ],
+      "destination": "https://jurassiclearning.com/:path",
       "permanent": true
     },
     {
