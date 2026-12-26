@@ -5,7 +5,7 @@ import { getSyllabusPageContent } from '../src/i18n/content/syllabus';
 import { methodologyPageContent } from '../src/i18n/content/methodology';
 
 // Audit fix 8 (11 Nov 2026): no stale academic year, and the novel-based curriculum is labelled as being rewritten
-// onto original Jurassic English stories. Factual wording only; headlines unchanged.
+// onto original Jurassic Learning stories. Factual wording only; headlines unchanged.
 test('no "Academic Year 2025–26" anywhere in src, EN or VI', () => {
   let hits = '';
   // git grep exits 1 when nothing matches, which is the pass case.
@@ -13,8 +13,8 @@ test('no "Academic Year 2025–26" anywhere in src, EN or VI', () => {
   assert.equal(hits, '');
 });
 
-test('syllabus pages say the current curriculum is being rewritten onto original Jurassic English stories (EN + VI)', () => {
-  for (const [locale, phrase] of [['en', 'being rewritten onto original Jurassic English stories'], ['vi', 'viết lại trên các truyện gốc của Jurassic English']] as const) {
+test('syllabus pages say the current curriculum is being rewritten onto original Jurassic Learning stories (EN + VI)', () => {
+  for (const [locale, phrase] of [['en', 'being rewritten onto original Jurassic Learning stories'], ['vi', 'viết lại trên các truyện gốc của Jurassic Learning']] as const) {
     const c = getSyllabusPageContent(locale);
     assert.match(c.hero.eyebrow, new RegExp(phrase, 'i'));
     assert.match(c.coreTexts.body, new RegExp(phrase, 'i'));
@@ -24,5 +24,5 @@ test('syllabus pages say the current curriculum is being rewritten onto original
 
 test('methodology no longer claims "real books, not controlled readers"', () => {
   assert.doesNotMatch(methodologyPageContent.literature.body, /controlled readers|real books/i);
-  assert.match(methodologyPageContent.literature.body, /being rewritten onto original Jurassic English stories/);
+  assert.match(methodologyPageContent.literature.body, /being rewritten onto original Jurassic Learning stories/);
 });

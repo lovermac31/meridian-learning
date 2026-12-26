@@ -3,14 +3,14 @@ import type { DeepWiden } from './types';
 
 const enGetStartedContent = {
   badge: 'Get Started',
-  title: 'Start the Jurassic English conversation.',
+  title: 'Start the Jurassic Learning conversation.',
   intro:
     'This intake form helps us route your enquiry to the right pathway for teacher training, school licensing, curriculum review, academic consulting, or institutional partnership discussions.',
   audienceCards: [
     'For schools, academies, educators, and institutional partners',
     'Takes around 3 minutes to complete',
     'Choose the path that best matches your implementation goal',
-    'Reviewed by the Jurassic English team for the next best response',
+    'Reviewed by the Jurassic Learning team for the next best response',
   ],
   professionalIntakeTitle: 'Professional intake only',
   professionalIntakeBody:
@@ -48,14 +48,14 @@ const enGetStartedContent = {
 
 const viGetStartedContent = {
   badge: 'Bắt đầu',
-  title: 'Bắt đầu cuộc trao đổi cùng Jurassic English.',
+  title: 'Bắt đầu cuộc trao đổi cùng Jurassic Learning.',
   intro:
     'Biểu mẫu này giúp chúng tôi chuyển yêu cầu của bạn đến đúng lộ trình cho đào tạo giáo viên, cấp phép cho trường, rà soát chương trình, tư vấn học thuật hoặc thảo luận hợp tác tổ chức.',
   audienceCards: [
     'Dành cho trường học, học viện, nhà giáo dục và đối tác tổ chức',
     'Mất khoảng 3 phút để hoàn thành',
     'Chọn lộ trình phù hợp nhất với mục tiêu triển khai của bạn',
-    'Được đội ngũ Jurassic English xem xét để đưa ra phản hồi phù hợp nhất',
+    'Được đội ngũ Jurassic Learning xem xét để đưa ra phản hồi phù hợp nhất',
   ],
   professionalIntakeTitle: 'Biểu mẫu tiếp nhận chuyên nghiệp',
   professionalIntakeBody:

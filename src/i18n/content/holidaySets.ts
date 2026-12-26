@@ -104,7 +104,7 @@ export const holidayPageSeo = (id: HolidaySet['id'], locale: Locale) => {
   const t = SET_TEXT[id][locale];
   const sale = money(set.saleVnd, locale);
   return {
-    title: locale === 'vi' ? `${t.title}, ${sale}, 28/11 đến 6/12 | Jurassic English™` : `${t.title}, ${sale}, 28 Nov to 6 Dec | Jurassic English™`,
+    title: locale === 'vi' ? `${t.title}, ${sale}, 28/11 đến 6/12 | Jurassic Learning™` : `${t.title}, ${sale}, 28 Nov to 6 Dec | Jurassic Learning`,
     description: locale === 'vi'
       ? `${t.label}. ${sale} thay vì ${money(set.listVnd, 'vi')} khi mua lẻ, chỉ từ 28/11 đến hết 6/12/2026. Xem mẫu trước khi mua.`
       : `${t.label}. ${sale} instead of ${money(set.listVnd, 'en')} bought one by one, from 28 November to 6 December 2026 only. See the samples before you buy.`,

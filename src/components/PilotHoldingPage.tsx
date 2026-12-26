@@ -48,7 +48,7 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
 
           <p className="mt-5 text-base leading-relaxed text-white/65">
             This pilot portal link will become available after approval by the
-            Jurassic English™ team.
+            Jurassic Learning™ team.
           </p>
 
           <div className="mt-8 flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">

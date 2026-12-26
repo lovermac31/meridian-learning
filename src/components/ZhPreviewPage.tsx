@@ -10,7 +10,7 @@ export function ZhPreviewPage({ pathname }: { pathname: string }) {
       <div className="centre-licence-bar border-b border-sb-border bg-sb-cream">
         <div className="mx-auto flex h-14 max-w-4xl items-center px-5">
           <a href="/" className="font-wordmark text-[1.05rem] text-sb-forest" dir="ltr">
-            Jurassic English<sup className="text-sb-amber-deep">™</sup>
+            Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
           </a>
         </div>
       </div>

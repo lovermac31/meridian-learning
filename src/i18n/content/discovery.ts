@@ -42,7 +42,7 @@ export const discoveryPageContent = {
         role: 'I want teacher development',
         icon: 'training',
         headline: 'You want your teachers trained in a methodology that holds up at scale.',
-        body: 'If your focus is on building consistent, high-quality classroom delivery across your team — rather than curriculum architecture — this call will map your current teacher capability against the Jurassic English™ Thinking Cycle and iPGCE standards, and identify the right training entry point.',
+        body: 'If your focus is on building consistent, high-quality classroom delivery across your team — rather than curriculum architecture — this call will map your current teacher capability against the Jurassic Learning™ Thinking Cycle and iPGCE standards, and identify the right training entry point.',
         agenda: [
           'Current teacher capability and training history',
           'Jurassic Thinking Cycle™ methodology overview',
@@ -66,7 +66,7 @@ export const discoveryPageContent = {
       {
         step: '02',
         title: 'Gap and Fit Assessment',
-        body: 'We walk through how WorldWise Learning and Jurassic English™ would address your specific context. We are honest about fit — if the methodology is not right for your setting, we will tell you.',
+        body: 'We walk through how WorldWise Learning and Jurassic Learning™ would address your specific context. We are honest about fit — if the methodology is not right for your setting, we will tell you.',
       },
       {
         step: '03',

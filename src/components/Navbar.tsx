@@ -228,7 +228,7 @@ export const Navbar = ({
           dir="ltr"
           aria-label={getUiString(locale, 'navbar.brandAriaLabel')}
         >
-          Jurassic English<sup className="text-sb-amber-deep">™</sup>
+          Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
         </button>
 
         {/* Show the full link row only when the logo, links, language control and CTA fit. */}

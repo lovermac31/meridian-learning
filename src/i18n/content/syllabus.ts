@@ -31,7 +31,7 @@ const enSyllabusPageContent = {
   hero: {
     backCta: 'Back',
     // Audit fix 8 (11 Nov 2026): no stale academic year; the page says what the curriculum is today.
-    eyebrow: 'Curriculum Syllabus · Being rewritten onto original Jurassic English stories',
+    eyebrow: 'Curriculum Syllabus · Being rewritten onto original Jurassic Learning stories',
     viewLevelDetails: 'View Level Details',
   },
   glance: {
@@ -52,7 +52,7 @@ const enSyllabusPageContent = {
     eyebrow: 'Core Texts',
     title: 'Literature selected to develop real thinking',
     body:
-      'Every text is chosen because it raises questions that do not have easy answers. 10 core texts per year; 4 structured lessons per text. These are the published books the current lessons are built on. The lessons are being rewritten onto original Jurassic English stories, level by level.',
+      'Every text is chosen because it raises questions that do not have easy answers. 10 core texts per year; 4 structured lessons per text. These are the published books the current lessons are built on. The lessons are being rewritten onto original Jurassic Learning stories, level by level.',
     ecoBadge: 'Eco',
     additionalTextsLabel: 'Additional texts:',
   },
@@ -85,7 +85,7 @@ const enSyllabusPageContent = {
     body:
       'Interested in introducing {{levelTitle}} at your school? Contact us to discuss teacher training, school licensing, and curriculum review.',
     published:
-      'Published by World Wise Learning · Jurassic English™ Version 3.0 · Being rewritten onto original Jurassic English stories',
+      'Published by World Wise Learning · Jurassic Learning™ Version 3.0 · Being rewritten onto original Jurassic Learning stories',
     viewFullLevel: 'View full Level {{order}} detail page',
   },
 } as const;
@@ -93,7 +93,7 @@ const enSyllabusPageContent = {
 const viSyllabusPageContent = {
   hero: {
     backCta: 'Quay lại',
-    eyebrow: 'Đề cương chương trình · Đang được viết lại trên các truyện gốc của Jurassic English',
+    eyebrow: 'Đề cương chương trình · Đang được viết lại trên các truyện gốc của Jurassic Learning',
     viewLevelDetails: 'Xem chi tiết cấp độ',
   },
   glance: {
@@ -114,7 +114,7 @@ const viSyllabusPageContent = {
     eyebrow: 'Văn bản cốt lõi',
     title: 'Văn học được tuyển chọn để nuôi dưỡng tư duy thực chất',
     body:
-      'Mỗi văn bản đều được chọn vì nó đặt ra những câu hỏi không có câu trả lời đơn giản. 10 văn bản cốt lõi mỗi năm; 4 bài học có cấu trúc cho mỗi văn bản. Đây là các cuốn sách đã xuất bản mà giáo án hiện tại dựa trên. Giáo án đang được viết lại trên các truyện gốc của Jurassic English, theo từng cấp độ.',
+      'Mỗi văn bản đều được chọn vì nó đặt ra những câu hỏi không có câu trả lời đơn giản. 10 văn bản cốt lõi mỗi năm; 4 bài học có cấu trúc cho mỗi văn bản. Đây là các cuốn sách đã xuất bản mà giáo án hiện tại dựa trên. Giáo án đang được viết lại trên các truyện gốc của Jurassic Learning, theo từng cấp độ.',
     ecoBadge: 'Sinh thái',
     additionalTextsLabel: 'Các văn bản bổ sung:',
   },
@@ -146,7 +146,7 @@ const viSyllabusPageContent = {
     title: 'Tìm hiểu về cấp độ này',
     body:
       'Nếu quý trường muốn triển khai {{levelTitle}}, hãy liên hệ với chúng tôi để trao đổi về đào tạo giáo viên, cấp phép cho trường và rà soát chương trình.',
-    published: 'Được phát hành bởi World Wise Learning · Jurassic English™ Phiên bản 3.0 · Đang được viết lại trên các truyện gốc của Jurassic English',
+    published: 'Được phát hành bởi World Wise Learning · Jurassic Learning™ Phiên bản 3.0 · Đang được viết lại trên các truyện gốc của Jurassic Learning',
     viewFullLevel: 'Xem trang chi tiết đầy đủ của Cấp độ {{order}}',
   },
 } as const;
@@ -207,7 +207,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   'level-1-foundation': {
     welcomeText: [
       'Chào mừng đến với Cấp độ 1: Nền tảng — khởi đầu của một hành trình tư duy thật đặc biệt.',
-      'Ở cấp độ này, con bạn khám phá thế giới qua những sách tranh và truyện ngắn được tuyển chọn cẩn thận. Nhưng đây không phải những giờ kể chuyện thông thường. Mỗi cuốn sách trong chương trình Jurassic English™ đều được chọn vì nó đặt ra một câu hỏi thật: về công bằng, cảm xúc, cộng đồng, hay vị trí của con người trong thế giới tự nhiên.',
+      'Ở cấp độ này, con bạn khám phá thế giới qua những sách tranh và truyện ngắn được tuyển chọn cẩn thận. Nhưng đây không phải những giờ kể chuyện thông thường. Mỗi cuốn sách trong chương trình Jurassic Learning™ đều được chọn vì nó đặt ra một câu hỏi thật: về công bằng, cảm xúc, cộng đồng, hay vị trí của con người trong thế giới tự nhiên.',
       'Ngay từ những buổi học đầu tiên, con sẽ được mời suy nghĩ thành lời, chia sẻ quan điểm, và dùng chính ngôn ngữ của văn bản để giải thích điều mình tin là đúng. Đến cuối năm, con không chỉ đọc truyện. Con sẽ phân tích, đánh giá lựa chọn của nhân vật, và viết những ý kiến có lý lẽ đầu tiên của mình.',
     ],
     levelAtAGlance: {
@@ -546,7 +546,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-4-mastery': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 4: Làm chủ — trung tâm của chương trình Jurassic English™.',
+      'Chào mừng đến với Cấp độ 4: Làm chủ — trung tâm của chương trình Jurassic Learning™.',
       'Đây là năm học của những tiểu thuyết trọn vẹn, những cách diễn giải có tranh luận, và kiểu lập luận đạo đức chuẩn bị cho học sinh bước vào đời sống học thuật ở mức cao nhất. Giai đoạn chuyển B1–B2 — B2 Plateau — là chặng đòi hỏi nhận thức nhiều nhất trong sự phát triển ngôn ngữ. Khái niệm trừu tượng, hàm ý, mỉa mai và phân tích đa góc nhìn đều được làm sắc nét ở đây.',
       'Ở Cấp độ 4, học sinh chuyển từ hiểu sang tranh luận. Các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện, và viết bằng độ chính xác của diễn ngôn học thuật. Trong mạch lập luận sinh thái, các em đi vào công lý khí hậu, hệ tri thức bản địa, và đạo đức của stewardship.',
     ],
@@ -659,7 +659,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-5-advanced': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 5: Nâng cao — đỉnh cao của hành trình Jurassic English™.',
+      'Chào mừng đến với Cấp độ 5: Nâng cao — đỉnh cao của hành trình Jurassic Learning™.',
       'Đây là cấp độ của năng lực ngôn ngữ học thuật đầy đủ (CALP): ngôn ngữ của tạp chí học thuật, bài luận đại học, lập luận pháp lý và tranh biện trí tuệ. Ở Cấp độ 5, học sinh đi vào phân tích liên văn bản — so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
       'Năm học này chuẩn bị trực tiếp cho học sinh bước vào các kỳ thi quốc tế — IB English, Cambridge Advanced, AP Literature — cũng như những yêu cầu của bài viết học thuật ở bậc đại học. Với những học sinh bắt đầu từ Cấp độ 1, đây cũng là sự hoàn tất của một hành trình phi thường: từ câu chuyện đầu tiên tới tiếng nói học thuật trọn vẹn.',
     ],
@@ -711,7 +711,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
         units: 'Học phần 8–10',
         focusPoints: [
           'Bài luận nghiên cứu mở rộng: tổng hợp chủ đề qua nhiều văn bản với trích dẫn chính thức',
-          'Tường thuật tăng trưởng cuối cùng trong portfolio: “Hành trình lập luận của em qua mọi cấp độ của Jurassic English™”',
+          'Tường thuật tăng trưởng cuối cùng trong portfolio: “Hành trình lập luận của em qua mọi cấp độ của Jurassic Learning™”',
           'Tự đánh giá CEFR C1',
           'Chuẩn bị cho các kỳ thi quốc tế — IB, Cambridge Advanced, AP Literature',
         ],
@@ -746,7 +746,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
         method: 'Hồ sơ học tập (portfolio)',
         frequency: 'Mỗi học phần × 10',
         detail:
-          'Đoạn bài luận tốt nhất cộng với phản tư sinh thái cho từng học phần. Cuối năm: growth narrative tổng hợp toàn bộ hành trình Jurassic English™.',
+          'Đoạn bài luận tốt nhất cộng với phản tư sinh thái cho từng học phần. Cuối năm: growth narrative tổng hợp toàn bộ hành trình Jurassic Learning™.',
       },
       {
         method: 'Tự đánh giá CEFR',
@@ -768,7 +768,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       'Trao đổi về triết học sinh thái tại nhà: “Con có nghĩ rừng cũng có quyền không? Kimmerer sẽ trả lời thế nào?”',
       'Khuyến khích việc đọc tiếng Anh từ nhiều nguồn tin quốc tế — lập luận ở Cấp độ 5 đòi hỏi năng lực đọc hiểu thông tin đa góc nhìn.',
       'Yêu cầu con chia sẻ và thực sự bảo vệ một phản biện mà mình đã viết — hãy đáp lại như thể bạn là phía đối lập trong một cuộc tranh biện chính thức.',
-      'Nếu con đã đi cùng Jurassic English™ từ Cấp độ 1, hãy dành thời gian ghi nhận một hành trình trí tuệ phi thường — từ những câu đầu tiên tới các bài luận học thuật.',
+      'Nếu con đã đi cùng Jurassic Learning™ từ Cấp độ 1, hãy dành thời gian ghi nhận một hành trình trí tuệ phi thường — từ những câu đầu tiên tới các bài luận học thuật.',
     ],
   },
 };

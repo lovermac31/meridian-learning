@@ -35,7 +35,7 @@ test('the international hub links the priority country pages', () => {
 });
 
 // P4 (13 Nov 2026): the English pages (P0) and their Malay and Arabic counterparts (P4) both live on jurassicielts.com now,
-// so no Jurassic English page may link to the old counterpart path (it would be a redirect hop).
+// so no Jurassic Learning page may link to the old counterpart path (it would be a redirect hop).
 test('English market pages never link to a counterpart that moved to jurassicielts.com', async () => {
   const counterparts = [
     ['/ielts-speaking-online/malaysia', '/ms/ielts-speaking-online/malaysia'],

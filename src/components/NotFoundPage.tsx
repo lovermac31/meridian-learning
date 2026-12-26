@@ -22,7 +22,7 @@ export function NotFoundPage({ onBack, onGetStarted }: NotFoundPageProps) {
           Page not found
         </p>
         <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">
-          This Jurassic English page could not be found.
+          This Jurassic Learning page could not be found.
         </h1>
         <p className="mb-8 max-w-2xl text-lg leading-8 text-white/70">
           The link may be outdated, or the section may not be part of the public site.

@@ -1,6 +1,6 @@
 export const enUi = {
   navbar: {
-    brandAriaLabel: 'Jurassic English™ home',
+    brandAriaLabel: 'Jurassic Learning™ home',
     links: {
       // P0 — reduced two-audience nav (route links, not homepage anchors).
       forSchools: 'For Schools',
@@ -82,7 +82,7 @@ export const enUi = {
     legalPrivacy: 'Legal & Privacy',
     responseTime: 'We typically respond within 2 business days.',
     copyright: '© 2026 World Wise Learning. All rights reserved.',
-    trademark: 'Jurassic English™ is a trademark of World Wise Learning.',
+    trademark: 'Jurassic Learning™ is a trademark of World Wise Learning.',
     ecosystem: {
       heading: 'Ecosystem',
       navLabel: 'Ecosystem pages',
@@ -98,7 +98,7 @@ export const enUi = {
     },
   },
   hero: {
-    imageAlt: 'Jurassic English compass and curated book collection',
+    imageAlt: 'Jurassic Learning compass and curated book collection',
   },
   errorBoundary: {
     title: 'Something went wrong',
@@ -150,14 +150,14 @@ export const enUi = {
   },
   getStarted: {
     badge: 'Get Started',
-    title: 'Start the Jurassic English conversation.',
+    title: 'Start the Jurassic Learning conversation.',
     intro:
       'This intake form helps us route your enquiry to the right pathway for teacher training, school licensing, curriculum review, academic consulting, or institutional partnership discussions.',
     audienceCards: [
       'For schools, academies, educators, and institutional partners',
       'Takes around 3 minutes to complete',
       'Choose the path that best matches your implementation goal',
-      'Reviewed by the Jurassic English team for the next best response',
+      'Reviewed by the Jurassic Learning team for the next best response',
     ],
     professionalIntakeTitle: 'Professional intake only',
     professionalIntakeBody:
@@ -188,7 +188,7 @@ export const enUi = {
       successDefinition: 'What would success look like?',
       notes: 'Additional notes',
       contactConsent: 'I agree to be contacted about this enquiry.',
-      newsletterOptIn: 'Send me occasional Jurassic English insights and updates.',
+      newsletterOptIn: 'Send me occasional Jurassic Learning insights and updates.',
     },
     placeholders: {
       selectOrganizationType: 'Select organization type',
@@ -211,7 +211,7 @@ export const enUi = {
     dialogLabel: 'Education Affiliate Program — Coming Soon',
     title: 'Education Affiliate Program',
     body:
-      'This pathway is coming soon. Jurassic English™ is preparing a structured partner pathway for educators, centers, and aligned education organizations.',
+      'This pathway is coming soon. Jurassic Learning™ is preparing a structured partner pathway for educators, centers, and aligned education organizations.',
     support:
       'For early partnership inquiries, contact us and we will follow up directly.',
     close: 'Close',
@@ -260,6 +260,6 @@ export const enUi = {
     },
     successTitle: 'Registration received',
     successBody:
-      'Thank you. Your registration has been received. A member of the Jurassic English / World Wise Learning team will review your details and follow up with the appropriate next step.',
+      'Thank you. Your registration has been received. A member of the Jurassic Learning / World Wise Learning team will review your details and follow up with the appropriate next step.',
   },
 } as const;

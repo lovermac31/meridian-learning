@@ -157,13 +157,13 @@ type Dict = Record<string, string>;
  */
 const en: Dict = {
   // ---- Metadata (head) ----
-  'meta.title': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic English',
+  'meta.title': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic Learning',
   'meta.description':
-    'Jurassic English provides IELTS-aligned 1-to-1 and small-group speaking coaching for ages 9-18. Start with a Live Speaking Baseline: 15–20 minutes live on Google Meet with an assessor, 690,000₫ (≈ US$26).',
-  'meta.ogTitle': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic English',
+    'Jurassic Learning provides IELTS-aligned 1-to-1 and small-group speaking coaching for ages 9-18. Start with a Live Speaking Baseline: 15–20 minutes live on Google Meet with an assessor, 690,000₫ (≈ US$26).',
+  'meta.ogTitle': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic Learning',
   'meta.ogDescription':
     'IELTS-aligned speaking coaching for young learners, built around fluency, vocabulary, grammar, pronunciation, confidence, and academic response structure.',
-  'meta.twitterTitle': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic English',
+  'meta.twitterTitle': 'IELTS Speaking Coaching for Ages 9-18 | Jurassic Learning',
   'meta.twitterDescription':
     'Book a Live Speaking Baseline for your child: four criterion bands, an overall band and a written plan.',
 
@@ -177,7 +177,7 @@ const en: Dict = {
   'nav.langLabel': 'Language',
 
   // ---- Hero ----
-  'hero.kicker': 'Jurassic English · Young Learners · Speaking Mastery',
+  'hero.kicker': 'Jurassic Learning · Young Learners · Speaking Mastery',
   'hero.h1': 'Speaking <span class="orange">Confidence</span> for Ages 9-18',
   'hero.subtitle':
     'IELTS-aligned coaching that helps young learners speak more clearly, think more confidently, and communicate with purpose.',
@@ -338,10 +338,10 @@ const en: Dict = {
   'evidence.ref2': 'Cambridge English / CEFR-aligned progression: communicative competence, spoken production, spoken interaction, and increasing control across levels.',
   'evidence.ref3': 'Assessment-for-learning: clear goals, evidence of performance, feedback, and next-step action.',
   'evidence.ref4': 'Second-language speaking research: output practice, interaction, corrective feedback, retrieval, and reflection improve spoken fluency and accuracy over time.',
-  'evidence.disclaimer': 'Jurassic English is an independent education provider. It is not endorsed by or affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP. IELTS is a registered trademark of its respective owners. Band references are coaching targets and internal estimates; only an authorised IELTS test produces an official IELTS score, and results are not guaranteed.',
+  'evidence.disclaimer': 'Jurassic Learning is an independent education provider. It is not endorsed by or affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP. IELTS is a registered trademark of its respective owners. Band references are coaching targets and internal estimates; only an authorised IELTS test produces an official IELTS score, and results are not guaranteed.',
 
   // ---- Why-families section ----
-  'why.kicker': 'Why families choose Jurassic English',
+  'why.kicker': 'Why families choose Jurassic Learning',
   'why.h2': 'More than a tutor',
   'why.p': 'A specialist method, measured progress, and a caring structured place your child looks forward to.',
   'why.benefit1H': 'Progress you can see',
@@ -410,7 +410,7 @@ const en: Dict = {
   'book.kicker': 'Who will teach your child',
   'book.h2': 'Coaching built on a real method',
   'book.teacherName': 'Mr. Jay Adams',
-  'book.teacherRole': 'Founder & Lead Coach · WorldWise Learning · Jurassic English',
+  'book.teacherRole': 'Founder & Lead Coach · WorldWise Learning · Jurassic Learning',
   'book.teacherBio': 'An international educator who designs standards-aligned English programmes mapped to CEFR and built on assessment-for-learning principles. Mr. Adams specialises in IELTS Speaking and confident, durable spoken fluency for young learners.',
   'book.giftP': '<strong>The gift that lasts.</strong> The confidence to speak English well does not just pass an exam. It changes which universities, scholarships, and careers are open to your child.',
   'book.step1h': 'Book a Speaking Baseline',
@@ -445,7 +445,7 @@ const en: Dict = {
 
   // ---- Certifications strip (quiet YL logo marquee) ----
   'certstrip.label': 'Framework-informed teaching',
-  'certstrip.note': 'Our programme draws on the public IELTS Speaking criteria, CEFR-referenced progression, and assessment-for-learning principles. Jurassic English is independent and is not endorsed by IELTS, Cambridge, British Council, IDP, TOEFL, or TOEIC.',
+  'certstrip.note': 'Our programme draws on the public IELTS Speaking criteria, CEFR-referenced progression, and assessment-for-learning principles. Jurassic Learning is independent and is not endorsed by IELTS, Cambridge, British Council, IDP, TOEFL, or TOEIC.',
 
   // ---- Legal & claims disclaimers (footer) ----
   'legal.h3': 'Important information for families',
@@ -489,8 +489,8 @@ const en: Dict = {
   'brand.subLabel': 'Young Learners',
   // Attribute strings (alt / aria-label) applied via data-i18n-attr="attr:key".
   'attr.navPrimary': 'Primary',
-  'attr.brandHome': 'Jurassic English™ home',
-  'attr.emblemAlt': 'Jurassic English emblem',
+  'attr.brandHome': 'Jurassic Learning™ home',
+  'attr.emblemAlt': 'Jurassic Learning emblem',
   'attr.agePathway': 'Age pathway',
   'attr.imgTeen': 'Teen student speaking in a warm study room',
   'attr.imgYoung': 'Young learner speaking with a coach',
@@ -503,7 +503,7 @@ const en: Dict = {
   'attr.paymentFlex': 'Flexible payment options',
   'attr.paymentChecks': 'Payment safeguards',
   'attr.qrZalo': 'Zalo booking QR code',
-  'attr.qrWebsite': 'Jurassic English website QR code',
+  'attr.qrWebsite': 'Jurassic Learning website QR code',
 };
 
 const vi: Dict = viStrings as Dict;

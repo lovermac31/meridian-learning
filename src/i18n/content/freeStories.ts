@@ -61,7 +61,7 @@ export const FREE_STORIES: FreeStory[] = [
 export const freeStoriesContent = {
   en: {
     title: 'Free stories',
-    eyebrow: 'Jurassic English · free editions',
+    eyebrow: 'Jurassic Learning · free editions',
     lead: 'Browse the free story samples below. Each card shows whether its PDF is available.',
     cardsLabel: 'Free story editions',
     level: 'Level',
@@ -79,7 +79,7 @@ export const freeStoriesContent = {
   },
   vi: {
     title: 'Truyện miễn phí',
-    eyebrow: 'Jurassic English · bản đọc miễn phí',
+    eyebrow: 'Jurassic Learning · bản đọc miễn phí',
     lead: 'Xem các bản đọc thử miễn phí bên dưới. Mỗi mục cho biết bản PDF đã có hay chưa.',
     cardsLabel: 'Các bản truyện miễn phí',
     level: 'Cấp độ',

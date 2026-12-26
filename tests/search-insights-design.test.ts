@@ -42,7 +42,7 @@ test('RTL markets set direction and isolate price and range runs', async () => {
     assert.match(html, /class="insights-page" lang="(?:ar|ur)" dir="rtl"/, page.path);
     assert.match(html, /<bdi dir="ltr">US\$\d+<\/bdi>/, page.path);
     assert.match(html, /<bdi dir="ltr">15–20<\/bdi>/, page.path);
-    assert.match(html, /<button[^>]*dir="ltr"[^>]*>Jurassic English<sup[^>]*>™<\/sup><\/button>/, page.path);
+    assert.match(html, /<button[^>]*dir="ltr"[^>]*>Jurassic Learning<sup[^>]*>™<\/sup><\/button>/, page.path);
     assert.match(html, /<bdi dir="ltr">Mr\. Jay Adams \(CELTA\)<\/bdi>/, page.path);
     assert.doesNotMatch(html, /&<bdi[^>]*>amp<\/bdi>;/, page.path);
   }

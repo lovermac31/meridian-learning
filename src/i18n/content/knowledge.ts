@@ -51,7 +51,7 @@ const enKnowledge: KnowledgeContent = {
       entries: [
         {
           id: 'framework',
-          question: 'What is the Jurassic English™ framework?',
+          question: 'What is the Jurassic Learning™ framework?',
           summary:
             'A literature-based curriculum that integrates the Jurassic Thinking Cycle™, CEFR progression, and structured academic writing into one coherent, research-informed school programme from Pre-A1 to C1.',
           readMorePath: '/framework',
@@ -128,7 +128,7 @@ const viKnowledge: KnowledgeContent = {
       entries: [
         {
           id: 'framework',
-          question: 'Khung Jurassic English™ là gì?',
+          question: 'Khung Jurassic Learning™ là gì?',
           summary:
             'Chương trình dựa trên văn học, tích hợp Jurassic Thinking Cycle™, tiến trình CEFR và viết học thuật có cấu trúc thành một chương trình mạch lạc từ Pre-A1 đến C1.',
           readMorePath: '/framework',

@@ -24,9 +24,9 @@ const enHomeContent = {
     teacher: {
       kicker: "Meet your child's teacher",
       name: 'Mr. Jay',
-      role: 'Jurassic English IELTS teacher',
+      role: 'Jurassic Learning IELTS teacher',
       experienceLine: '',
-      portraitAlt: 'Portrait of Mr. Jay, Jurassic English IELTS teacher',
+      portraitAlt: 'Portrait of Mr. Jay, Jurassic Learning IELTS teacher',
       commitmentsTitle: 'How we teach',
       commitments: [
         "We review your child's work before we teach.",
@@ -143,7 +143,7 @@ const enHomeContent = {
   },
   decisionSnapshot: {
     eyebrow: 'Institutional Decision Snapshot',
-    headline: 'Know in 60 seconds whether Jurassic English fits your institution.',
+    headline: 'Know in 60 seconds whether Jurassic Learning fits your institution.',
     subheadline:
       'A structured literature-based English framework for schools that need clearer reasoning outcomes, CEFR-aware progression, and implementation support.',
     cards: [
@@ -170,10 +170,10 @@ const enHomeContent = {
   },
   about: {
     eyebrow: 'Institutional Positioning',
-    title: 'What is Jurassic English™?',
+    title: 'What is Jurassic Learning™?',
     paragraphs: [
-      'Jurassic English™ is a literature-centered framework for English, reasoning, and structured intellectual development. It is designed for implementation in real school contexts, and for review, alignment, and scale across programmes, teams, and institutional settings.',
-      'Like the fossil record, language preserves layers of human thought, values, and imagination. Jurassic English™ uses literary study to help students examine evidence, develop reasoned judgment, and express their thinking with disciplined clarity and confidence.',
+      'Jurassic Learning™ is a literature-centered framework for English, reasoning, and structured intellectual development. It is designed for implementation in real school contexts, and for review, alignment, and scale across programmes, teams, and institutional settings.',
+      'Like the fossil record, language preserves layers of human thought, values, and imagination. Jurassic Learning™ uses literary study to help students examine evidence, develop reasoned judgment, and express their thinking with disciplined clarity and confidence.',
     ],
     quote: '"Language is the fossil record of thought."',
     quoteAttribution: 'World Wise Learning',
@@ -189,13 +189,13 @@ const enHomeContent = {
     positioningQuote:
       '"This is not traditional English instruction. This is English as an intellectual discipline."',
     imageAlt:
-      'Jurassic English curated book collection with paleontology field notes and amber fossil',
+      'Jurassic Learning curated book collection with paleontology field notes and amber fossil',
   },
   frameworkFoundations: {
     eyebrow: 'Framework Foundations',
     title: 'Mission, structure, and non-negotiables.',
     intro: [
-      'Jurassic English™ is a structured instructional system designed to cultivate four interconnected competencies through literature-based English education: critical thinking, moral reasoning, structured reflection, and academic expression.',
+      'Jurassic Learning™ is a structured instructional system designed to cultivate four interconnected competencies through literature-based English education: critical thinking, moral reasoning, structured reflection, and academic expression.',
       'The framework treats literature as primary evidence to be excavated, examined, and understood in depth. English functions as the medium of reasoning development, not merely the object of study.',
     ],
     pedagogicalTitle: 'Pedagogical Positioning',
@@ -211,7 +211,7 @@ const enHomeContent = {
     pillarsEyebrow: 'Five Structural Pillars',
     pillarsTitle: 'The framework is rigorous by design.',
     pillarsBody:
-      'These pillars define how Jurassic English™ is planned, taught, and protected at scale.',
+      'These pillars define how Jurassic Learning™ is planned, taught, and protected at scale.',
     prohibitedEyebrow: 'Prohibited Practices',
     prohibitedTitle: 'What the framework does not allow',
     prohibitedBody:
@@ -296,7 +296,7 @@ const enHomeContent = {
   },
   series: {
     eyebrow: 'Curriculum Map',
-    title: 'The Jurassic English™ Series',
+    title: 'The Jurassic Learning™ Series',
     body:
       'A complete, vertically aligned curriculum — from first stories to full novels. Each syllabus includes 40 structured lessons per academic year and 10 core texts (4 lessons each).',
     compareAllCta: 'Compare All Levels',
@@ -339,7 +339,7 @@ const enHomeContent = {
     eyebrow: 'Accessibility & Inclusion',
     title: 'Built for Every Learner',
     body:
-      'Jurassic English™ Version 2.1 introduces the most comprehensive neuroinclusive layer in any literature-based English framework.',
+      'Jurassic Learning™ Version 2.1 introduces the most comprehensive neuroinclusive layer in any literature-based English framework.',
     principleTitle: 'The Regulation-Before-Reasoning Principle',
     principleQuote:
       '"Cognitive performance is state-dependent. A learner who is physiologically dysregulated does not have access to higher-order reasoning. We address the state before demanding the task."',
@@ -377,7 +377,7 @@ const enHomeContent = {
     eyebrow: 'Services & Partnerships',
     title: 'Choose the right implementation path.',
     body:
-      'Jurassic English™ supports institutions at different stages of adoption, from teacher preparation and curriculum review to licensing, consulting, and long-term partnership.',
+      'Jurassic Learning™ supports institutions at different stages of adoption, from teacher preparation and curriculum review to licensing, consulting, and long-term partnership.',
     quote:
       '"Implementation quality depends on teacher quality, programme clarity, and support at the right scale."',
     cards: [
@@ -393,7 +393,7 @@ const enHomeContent = {
         title: 'School Licensing',
         audience: 'For schools, academies, and institutional programmes',
         desc:
-          'Programme licensing for institutions adopting Jurassic English™ as a structured literature-based English framework with quality assurance and update pathways.',
+          'Programme licensing for institutions adopting Jurassic Learning™ as a structured literature-based English framework with quality assurance and update pathways.',
         outcome:
           'Supports consistent rollout, governance, and long-term programme continuity.',
       },
@@ -463,7 +463,7 @@ const viHomeContent = {
     titleHighlight: 'TƯ DUY LOGIC',
     titleLineThree: 'THÔNG QUA LÝ LUẬN HỌC THUẬT',
     institutionalTagline:
-      'Jurassic English™ và WorldWise Learning hỗ trợ nhà trường, trung tâm đào tạo và các tổ chức giáo dục với khung chương trình phát triển năng lực tư duy thực chất — vượt xa thành tích thi cử.',
+      'Jurassic Learning™ và WorldWise Learning hỗ trợ nhà trường, trung tâm đào tạo và các tổ chức giáo dục với khung chương trình phát triển năng lực tư duy thực chất — vượt xa thành tích thi cử.',
     body:
       'Chương trình tiếng Anh dựa trên văn học, giúp con đọc hiểu sâu, lập luận và viết có dẫn chứng.',
     storyQuest: {
@@ -474,9 +474,9 @@ const viHomeContent = {
     teacher: {
       kicker: 'Gặp giáo viên của con',
       name: 'Thầy Jay',
-      role: 'Giáo viên IELTS Jurassic English',
+      role: 'Giáo viên IELTS Jurassic Learning',
       experienceLine: '',
-      portraitAlt: 'Ảnh chân dung thầy Jay, giáo viên IELTS Jurassic English',
+      portraitAlt: 'Ảnh chân dung thầy Jay, giáo viên IELTS Jurassic Learning',
       commitmentsTitle: 'Cách chúng tôi dạy',
       commitments: [
         'Xem kỹ bài làm của con trước khi dạy.',
@@ -575,7 +575,7 @@ const viHomeContent = {
   },
   decisionSnapshot: {
     eyebrow: 'Tóm tắt quyết định cho tổ chức',
-    headline: 'Biết trong 60 giây liệu Jurassic English có phù hợp với tổ chức của bạn hay không.',
+    headline: 'Biết trong 60 giây liệu Jurassic Learning có phù hợp với tổ chức của bạn hay không.',
     subheadline:
       'Một khung tiếng Anh dựa trên văn học có cấu trúc dành cho nhà trường cần kết quả lập luận rõ hơn, tiến trình có đối sánh CEFR và hỗ trợ triển khai.',
     cards: [
@@ -602,10 +602,10 @@ const viHomeContent = {
   },
   about: {
     eyebrow: 'Định vị tổ chức',
-    title: 'Jurassic English™ là gì?',
+    title: 'Jurassic Learning™ là gì?',
     paragraphs: [
-      'Jurassic English™ là một khung học thuật lấy văn học làm trung tâm để phát triển tiếng Anh, lập luận và năng lực tư duy có cấu trúc. Hệ thống được thiết kế để triển khai trong bối cảnh trường học thực tế, đồng thời hỗ trợ rà soát, chuẩn hóa và mở rộng trên quy mô chương trình, đội ngũ và tổ chức.',
-      'Giống như hồ sơ hóa thạch, ngôn ngữ lưu giữ nhiều lớp của tư duy, giá trị và trí tưởng tượng của con người. Jurassic English™ dùng việc học văn học để giúp học sinh xem xét bằng chứng, hình thành phán đoán có cơ sở và diễn đạt suy nghĩ của mình với sự rõ ràng, kỷ luật và tự tin.',
+      'Jurassic Learning™ là một khung học thuật lấy văn học làm trung tâm để phát triển tiếng Anh, lập luận và năng lực tư duy có cấu trúc. Hệ thống được thiết kế để triển khai trong bối cảnh trường học thực tế, đồng thời hỗ trợ rà soát, chuẩn hóa và mở rộng trên quy mô chương trình, đội ngũ và tổ chức.',
+      'Giống như hồ sơ hóa thạch, ngôn ngữ lưu giữ nhiều lớp của tư duy, giá trị và trí tưởng tượng của con người. Jurassic Learning™ dùng việc học văn học để giúp học sinh xem xét bằng chứng, hình thành phán đoán có cơ sở và diễn đạt suy nghĩ của mình với sự rõ ràng, kỷ luật và tự tin.',
     ],
     quote: '"Ngôn ngữ là hồ sơ hóa thạch của tư duy."',
     quoteAttribution: 'World Wise Learning',
@@ -621,13 +621,13 @@ const viHomeContent = {
     positioningQuote:
       '"Đây không phải là cách dạy tiếng Anh truyền thống. Đây là tiếng Anh như một bộ môn trí tuệ."',
     imageAlt:
-      'Bộ sưu tập sách của Jurassic English cùng ghi chép thực địa cổ sinh vật học và hóa thạch hổ phách',
+      'Bộ sưu tập sách của Jurassic Learning cùng ghi chép thực địa cổ sinh vật học và hóa thạch hổ phách',
   },
   frameworkFoundations: {
     eyebrow: 'Nền tảng khung học thuật',
     title: 'Sứ mệnh, cấu trúc và những nguyên tắc không thể thỏa hiệp.',
     intro: [
-      'Jurassic English™ là một hệ thống giảng dạy có cấu trúc, được thiết kế để phát triển bốn năng lực liên kết chặt chẽ thông qua giáo dục tiếng Anh dựa trên văn học: tư duy phản biện, tư duy luân lý, phản tư có cấu trúc và diễn đạt học thuật.',
+      'Jurassic Learning™ là một hệ thống giảng dạy có cấu trúc, được thiết kế để phát triển bốn năng lực liên kết chặt chẽ thông qua giáo dục tiếng Anh dựa trên văn học: tư duy phản biện, tư duy luân lý, phản tư có cấu trúc và diễn đạt học thuật.',
       'Khung học thuật xem văn học là bằng chứng cốt lõi cần được khai mở, phân tích và hiểu sâu. Tiếng Anh hoạt động như phương tiện phát triển tư duy, chứ không chỉ là đối tượng được học.',
     ],
     pedagogicalTitle: 'Định vị sư phạm',
@@ -643,7 +643,7 @@ const viHomeContent = {
     pillarsEyebrow: 'Năm trụ cột cấu trúc',
     pillarsTitle: 'Khung học thuật được thiết kế chặt chẽ ngay từ đầu.',
     pillarsBody:
-      'Những trụ cột này định hình cách Jurassic English™ được lập kế hoạch, giảng dạy và bảo vệ ở quy mô lớn.',
+      'Những trụ cột này định hình cách Jurassic Learning™ được lập kế hoạch, giảng dạy và bảo vệ ở quy mô lớn.',
     prohibitedEyebrow: 'Các thực hành bị loại trừ',
     prohibitedTitle: 'Khung học thuật không chấp nhận điều gì',
     prohibitedBody:
@@ -728,7 +728,7 @@ const viHomeContent = {
   },
   series: {
     eyebrow: 'Bản đồ chương trình',
-    title: 'Chuỗi Jurassic English™',
+    title: 'Chuỗi Jurassic Learning™',
     body:
       'Một chương trình hoàn chỉnh, phát triển dọc từ những câu chuyện đầu tiên đến tiểu thuyết trọn vẹn. Mỗi đề cương gồm 40 bài học có cấu trúc cho mỗi năm học và 10 văn bản cốt lõi (4 bài học cho mỗi văn bản).',
     compareAllCta: 'So sánh tất cả cấp độ',
@@ -771,7 +771,7 @@ const viHomeContent = {
     eyebrow: 'Khả năng tiếp cận & hòa nhập',
     title: 'Được thiết kế cho mọi người học',
     body:
-      'Jurassic English™ Phiên bản 2.1 giới thiệu lớp hỗ trợ thần kinh bao trùm toàn diện nhất trong bất kỳ khung tiếng Anh dựa trên văn học nào.',
+      'Jurassic Learning™ Phiên bản 2.1 giới thiệu lớp hỗ trợ thần kinh bao trùm toàn diện nhất trong bất kỳ khung tiếng Anh dựa trên văn học nào.',
     principleTitle: 'Nguyên tắc điều hòa trước lập luận',
     principleQuote:
       '"Hiệu suất nhận thức phụ thuộc vào trạng thái. Một người học đang mất điều hòa về mặt sinh lý sẽ không thể tiếp cận lập luận bậc cao. Chúng tôi điều chỉnh trạng thái trước khi yêu cầu nhiệm vụ."',
@@ -809,7 +809,7 @@ const viHomeContent = {
     eyebrow: 'Dịch vụ & hợp tác',
     title: 'Chọn lộ trình triển khai phù hợp.',
     body:
-      'Jurassic English™ hỗ trợ các tổ chức ở nhiều giai đoạn áp dụng khác nhau, từ chuẩn bị giáo viên và rà soát chương trình đến cấp phép, tư vấn và hợp tác dài hạn.',
+      'Jurassic Learning™ hỗ trợ các tổ chức ở nhiều giai đoạn áp dụng khác nhau, từ chuẩn bị giáo viên và rà soát chương trình đến cấp phép, tư vấn và hợp tác dài hạn.',
     quote:
       '"Chất lượng triển khai phụ thuộc vào chất lượng giáo viên, độ rõ của chương trình và mức hỗ trợ phù hợp với quy mô."',
     cards: [
@@ -825,7 +825,7 @@ const viHomeContent = {
         title: 'Cấp phép nhà trường',
         audience: 'Dành cho trường học, học viện và các chương trình tổ chức',
         desc:
-          'Cấp phép chương trình cho các tổ chức áp dụng Jurassic English™ như một khung tiếng Anh dựa trên văn học có cấu trúc, đi kèm bảo đảm chất lượng và lộ trình cập nhật.',
+          'Cấp phép chương trình cho các tổ chức áp dụng Jurassic Learning™ như một khung tiếng Anh dựa trên văn học có cấu trúc, đi kèm bảo đảm chất lượng và lộ trình cập nhật.',
         outcome:
           'Hỗ trợ triển khai đồng bộ, quản trị rõ ràng và tính liên tục lâu dài của chương trình.',
       },

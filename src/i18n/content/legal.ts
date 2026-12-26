@@ -43,7 +43,7 @@ function section(number: string, heading: string, blocks: ContentBlock[]): Legal
 }
 
 const viLegalPageChrome = {
-  backCta: 'Quay lại Jurassic English',
+  backCta: 'Quay lại Jurassic Learning',
   eyebrow: 'Pháp lý',
   effectiveDate: 'Ngày hiệu lực',
   lastUpdated: 'Cập nhật lần cuối',
@@ -53,26 +53,26 @@ const viLegalPageChrome = {
 const termsVi: LegalDocument = {
   title: 'Điều khoản & Điều kiện',
   effectiveDate: 'Tháng 3 năm 2026',
-  lastUpdated: '21 tháng 3 năm 2026',
+  lastUpdated: '27 tháng 12 năm 2026',
   callout: {
     label: 'VUI LÒNG ĐỌC KỸ',
-    body: 'Khi truy cập hoặc sử dụng bất kỳ tài liệu, nền tảng, chương trình hoặc dịch vụ nào của Jurassic English™ do World Wise Learning vận hành, bạn đồng ý chịu sự ràng buộc của các Điều khoản & Điều kiện này. Nếu bạn không đồng ý, bạn phải ngừng sử dụng ngay lập tức.',
+    body: 'Khi truy cập hoặc sử dụng bất kỳ tài liệu, nền tảng, chương trình hoặc dịch vụ nào của Jurassic Learning™ do World Wise Learning vận hành, bạn đồng ý chịu sự ràng buộc của các Điều khoản & Điều kiện này. Nếu bạn không đồng ý, bạn phải ngừng sử dụng ngay lập tức.',
   },
   sections: [
     section('1', 'Giới thiệu và chấp nhận', [
-      p('Các Điều khoản và Điều kiện này ("Điều khoản") điều chỉnh việc bạn truy cập và sử dụng tất cả sản phẩm, dịch vụ, nền tảng số, tài liệu chương trình in ấn, thỏa thuận cấp phép và chương trình chuyên môn do World Wise Learning ("Chúng tôi", "Của chúng tôi") cung cấp dưới thương hiệu Jurassic English™.'),
+      p('Các Điều khoản và Điều kiện này ("Điều khoản") điều chỉnh việc bạn truy cập và sử dụng tất cả sản phẩm, dịch vụ, nền tảng số, tài liệu chương trình in ấn, thỏa thuận cấp phép và chương trình chuyên môn do World Wise Learning ("Chúng tôi", "Của chúng tôi") cung cấp dưới thương hiệu Jurassic Learning™.'),
       p('Khi truy cập Dịch vụ của Chúng tôi — dù với tư cách là giáo viên cá nhân, khách hàng tổ chức, phụ huynh, học sinh hay tổ chức đối tác — bạn xác nhận rằng mình đã đọc, hiểu và đồng ý chịu sự ràng buộc của các Điều khoản này cùng mọi chính sách bổ sung được viện dẫn trong đây, bao gồm Chính sách quyền riêng tư, Chính sách cookie và Tuyên bố miễn trừ trách nhiệm của Chúng tôi.'),
       p('Các Điều khoản này tạo thành một thỏa thuận có giá trị ràng buộc pháp lý giữa bạn và World Wise Learning. Chúng tôi có quyền cập nhật các Điều khoản này vào bất kỳ thời điểm nào. Việc tiếp tục sử dụng Dịch vụ của Chúng tôi sau khi được thông báo về thay đổi sẽ cấu thành sự chấp nhận của bạn đối với các Điều khoản đã được sửa đổi.'),
     ]),
     section('2', 'Định nghĩa', [
       p('Trong phạm vi các Điều khoản này, các định nghĩa sau được áp dụng:'),
       list([
-        '"Dịch vụ" nghĩa là toàn bộ tài liệu chương trình Jurassic English™, nền tảng số, chương trình đào tạo giáo viên, thỏa thuận cấp phép, tư vấn học thuật và các thỏa thuận hợp tác tổ chức do World Wise Learning cung cấp.',
+        '"Dịch vụ" nghĩa là toàn bộ tài liệu chương trình Jurassic Learning™, nền tảng số, chương trình đào tạo giáo viên, thỏa thuận cấp phép, tư vấn học thuật và các thỏa thuận hợp tác tổ chức do World Wise Learning cung cấp.',
         '"Người dùng" nghĩa là bất kỳ cá nhân hoặc tổ chức nào truy cập Dịch vụ của Chúng tôi, bao gồm giáo viên, quản trị viên nhà trường, học sinh, phụ huynh, khách hàng tổ chức và bên được cấp phép.',
         '"Nội dung" nghĩa là toàn bộ văn bản, hình ảnh, âm thanh, video, bài đánh giá, khung chương trình, kế hoạch bài học, rubric và các tài liệu khác được cung cấp thông qua Dịch vụ của Chúng tôi.',
         '"Khách hàng tổ chức" nghĩa là bất kỳ trường học, học viện, tổ chức hoặc cơ quan giáo dục nào ký kết thỏa thuận cấp phép hoặc hợp tác chính thức với World Wise Learning.',
         '"Nền tảng" nghĩa là bất kỳ giao diện số, cổng thông tin, hệ thống quản lý học tập hoặc công cụ trực tuyến nào do World Wise Learning cung cấp liên quan đến Dịch vụ.',
-        '"Quyền sở hữu trí tuệ" nghĩa là toàn bộ bằng sáng chế, nhãn hiệu (bao gồm Jurassic English™ và Jurassic Thinking Cycle™), kiểu dáng đã đăng ký, bản quyền, quyền cơ sở dữ liệu, bí mật thương mại và các quyền độc quyền khác do World Wise Learning sở hữu hoặc được cấp phép.',
+        '"Quyền sở hữu trí tuệ" nghĩa là toàn bộ bằng sáng chế, nhãn hiệu (bao gồm Jurassic Learning™ và Jurassic Thinking Cycle™), kiểu dáng đã đăng ký, bản quyền, quyền cơ sở dữ liệu, bí mật thương mại và các quyền độc quyền khác do World Wise Learning sở hữu hoặc được cấp phép.',
       ]),
     ]),
     section('3', 'Điều kiện đủ tư cách và đăng ký tài khoản', [
@@ -94,7 +94,7 @@ const termsVi: LegalDocument = {
       sub('4.2 Các hình thức sử dụng được phép', [
         p('Theo giấy phép này, bạn có thể:'),
         list([
-          'Triển khai chương trình Jurassic English™ cho học sinh đã ghi danh trong cơ sở giáo dục được cấp phép của bạn;',
+          'Triển khai chương trình Jurassic Learning™ cho học sinh đã ghi danh trong cơ sở giáo dục được cấp phép của bạn;',
           'Tham gia các chương trình đào tạo giáo viên và phát triển chuyên môn;',
           'Truy cập, in và phân phối tài liệu chương trình cho học sinh đã ghi danh nhằm phục vụ giảng dạy trong phạm vi được cấp phép;',
           'Tương tác với các nền tảng số để lập kế hoạch giảng dạy và đánh giá.',
@@ -175,30 +175,30 @@ const termsVi: LegalDocument = {
   ],
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
-    { label: 'Thương hiệu', value: 'Jurassic English™' },
+    { label: 'Thương hiệu', value: 'Jurassic Learning™' },
     { label: 'Trang web', value: 'www.jurassiclearning.com' },
     { label: 'Liên hệ pháp lý', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
-    { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
+    { label: 'Cập nhật lần cuối', value: '27 tháng 12 năm 2026' },
   ],
 };
 
 const privacyVi: LegalDocument = {
   title: 'Chính sách quyền riêng tư',
   effectiveDate: 'Tháng 3 năm 2026',
-  lastUpdated: '27 tháng 10 năm 2026',
+  lastUpdated: '27 tháng 12 năm 2026',
   callout: {
     label: 'QUYỀN RIÊNG TƯ CỦA BẠN RẤT QUAN TRỌNG',
     body: 'World Wise Learning cam kết bảo vệ dữ liệu cá nhân của bạn. Chính sách quyền riêng tư này giải thích chúng tôi thu thập những dữ liệu nào, sử dụng chúng ra sao, và các quyền của bạn theo pháp luật bảo vệ dữ liệu hiện hành, bao gồm UK GDPR, EU GDPR và các quy định quốc tế tương đương.',
   },
   sections: [
     section('1', 'Chúng tôi là ai', [
-      p('World Wise Learning ("Chúng tôi", "Của chúng tôi") là bên kiểm soát dữ liệu chịu trách nhiệm đối với dữ liệu cá nhân của bạn. Chúng tôi phát triển và cung cấp chương trình Jurassic English™, các chương trình phát triển chuyên môn và các dịch vụ giáo dục hỗ trợ cho trường học và nhà giáo dục trên phạm vi quốc tế.'),
+      p('World Wise Learning ("Chúng tôi", "Của chúng tôi") là bên kiểm soát dữ liệu chịu trách nhiệm đối với dữ liệu cá nhân của bạn. Chúng tôi phát triển và cung cấp chương trình Jurassic Learning™, các chương trình phát triển chuyên môn và các dịch vụ giáo dục hỗ trợ cho trường học và nhà giáo dục trên phạm vi quốc tế.'),
       table(
         ['Chi tiết', 'Thông tin'],
         [
           ['Bên kiểm soát dữ liệu', 'World Wise Learning'],
-          ['Thương hiệu', 'Jurassic English™'],
+          ['Thương hiệu', 'Jurassic Learning™'],
           ['Trang web', 'www.jurassiclearning.com'],
           ['Liên hệ', 'info@jurassiclearning.com'],
         ],
@@ -325,21 +325,21 @@ const privacyVi: LegalDocument = {
   ],
   contact: [
     { label: 'Bên kiểm soát dữ liệu', value: 'World Wise Learning' },
-    { label: 'Thương hiệu', value: 'Jurassic English™' },
+    { label: 'Thương hiệu', value: 'Jurassic Learning™' },
     { label: 'Trang web', value: 'www.jurassiclearning.com' },
     { label: 'Liên hệ về quyền riêng tư', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
-    { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
+    { label: 'Cập nhật lần cuối', value: '27 tháng 12 năm 2026' },
   ],
 };
 
 const cookiesVi: LegalDocument = {
   title: 'Chính sách cookie',
   effectiveDate: 'Tháng 3 năm 2026',
-  lastUpdated: '21 tháng 3 năm 2026',
+  lastUpdated: '27 tháng 12 năm 2026',
   callout: {
     label: 'VỀ CHÍNH SÁCH NÀY',
-    body: 'Chính sách cookie này giải thích cookie là gì, World Wise Learning sử dụng chúng như thế nào trên các nền tảng Jurassic English™, và bạn có thể quản lý tùy chọn cookie của mình ra sao.',
+    body: 'Chính sách cookie này giải thích cookie là gì, World Wise Learning sử dụng chúng như thế nào trên các nền tảng Jurassic Learning™, và bạn có thể quản lý tùy chọn cookie của mình ra sao.',
   },
   sections: [
     section('1', 'Cookie là gì?', [
@@ -410,20 +410,20 @@ const cookiesVi: LegalDocument = {
   ],
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
-    { label: 'Thương hiệu', value: 'Jurassic English™' },
+    { label: 'Thương hiệu', value: 'Jurassic Learning™' },
     { label: 'Trang web', value: 'www.jurassiclearning.com' },
     { label: 'Liên hệ về cookie', value: 'info@jurassiclearning.com' },
-    { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
+    { label: 'Cập nhật lần cuối', value: '27 tháng 12 năm 2026' },
   ],
 };
 
 const accessibilityVi: LegalDocument = {
   title: 'Tuyên bố trợ năng',
   effectiveDate: 'Tháng 3 năm 2026',
-  lastUpdated: '21 tháng 3 năm 2026',
+  lastUpdated: '27 tháng 12 năm 2026',
   callout: {
     label: 'CAM KẾT CỦA CHÚNG TÔI',
-    body: 'World Wise Learning cam kết bảo đảm rằng tất cả các nền tảng số và tài liệu chương trình Jurassic English™ đều có thể được tiếp cận bởi mọi người dùng, bao gồm cả người khuyết tật. Chúng tôi chủ động làm việc để đáp ứng các tiêu chuẩn trợ năng được công nhận trên toàn cầu.',
+    body: 'World Wise Learning cam kết bảo đảm rằng tất cả các nền tảng số và tài liệu chương trình Jurassic Learning™ đều có thể được tiếp cận bởi mọi người dùng, bao gồm cả người khuyết tật. Chúng tôi chủ động làm việc để đáp ứng các tiêu chuẩn trợ năng được công nhận trên toàn cầu.',
   },
   sections: [
     section('1', 'Cam kết của chúng tôi về trợ năng', [
@@ -474,7 +474,7 @@ const accessibilityVi: LegalDocument = {
       p('Nếu bạn gặp một rào cản trợ năng không được liệt kê ở trên, vui lòng liên hệ với Chúng tôi theo mô tả ở Mục 7.'),
     ]),
     section('5', 'Trợ năng của chương trình', [
-      p('Tài liệu chương trình Jurassic English™ được thiết kế theo các nguyên tắc Universal Design for Learning (UDL). Các hỗ trợ sau được tích hợp trong khung sư phạm của chương trình Jurassic English™:'),
+      p('Tài liệu chương trình Jurassic Learning™ được thiết kế theo các nguyên tắc Universal Design for Learning (UDL). Các hỗ trợ sau được tích hợp trong khung sư phạm của chương trình Jurassic Learning™:'),
       sub('5.1 Hỗ trợ cho nhu cầu giáo dục đặc biệt (SEN)', [
         p('Chương trình bao gồm các hỗ trợ được ghi nhận cho các nhóm người học sau:'),
         list([
@@ -549,18 +549,18 @@ const accessibilityVi: LegalDocument = {
 const disclaimerVi: LegalDocument = {
   title: 'Tuyên bố miễn trừ trách nhiệm',
   effectiveDate: 'Tháng 3 năm 2026',
-  lastUpdated: '21 tháng 3 năm 2026',
+  lastUpdated: '27 tháng 12 năm 2026',
   callout: {
     label: 'THÔNG BÁO QUAN TRỌNG',
-    body: 'Vui lòng đọc kỹ Tuyên bố miễn trừ trách nhiệm này trước khi sử dụng bất kỳ tài liệu, dịch vụ hoặc nền tảng nào của Jurassic English™ do World Wise Learning cung cấp. Tuyên bố miễn trừ trách nhiệm này là một phần của Điều khoản & Điều kiện của Chúng tôi và áp dụng cho mọi người dùng.',
+    body: 'Vui lòng đọc kỹ Tuyên bố miễn trừ trách nhiệm này trước khi sử dụng bất kỳ tài liệu, dịch vụ hoặc nền tảng nào của Jurassic Learning™ do World Wise Learning cung cấp. Tuyên bố miễn trừ trách nhiệm này là một phần của Điều khoản & Điều kiện của Chúng tôi và áp dụng cho mọi người dùng.',
   },
   sections: [
     section('1', 'Tuyên bố miễn trừ chung', [
-      p('Các thông tin, tài liệu chương trình, dịch vụ và nội dung ("Nội dung") do World Wise Learning cung cấp dưới thương hiệu Jurassic English™ được đưa ra với thiện chí cho mục đích giáo dục. Dù Chúng tôi nỗ lực bảo đảm rằng mọi Nội dung đều chính xác, cập nhật và đạt chất lượng giáo dục cao nhất, World Wise Learning không đưa ra bất kỳ cam đoan hay bảo đảm nào, dù rõ ràng hay ngụ ý, về tính đầy đủ, chính xác, độ tin cậy, sự phù hợp hay khả năng sẵn có của Nội dung cho bất kỳ mục đích cụ thể nào.'),
+      p('Các thông tin, tài liệu chương trình, dịch vụ và nội dung ("Nội dung") do World Wise Learning cung cấp dưới thương hiệu Jurassic Learning™ được đưa ra với thiện chí cho mục đích giáo dục. Dù Chúng tôi nỗ lực bảo đảm rằng mọi Nội dung đều chính xác, cập nhật và đạt chất lượng giáo dục cao nhất, World Wise Learning không đưa ra bất kỳ cam đoan hay bảo đảm nào, dù rõ ràng hay ngụ ý, về tính đầy đủ, chính xác, độ tin cậy, sự phù hợp hay khả năng sẵn có của Nội dung cho bất kỳ mục đích cụ thể nào.'),
       p('Mọi sự dựa vào Nội dung của Chúng tôi đều hoàn toàn do bạn tự chịu rủi ro. World Wise Learning sẽ không bị coi là chịu trách nhiệm đối với bất kỳ mất mát, thiệt hại hoặc kết quả bất lợi nào phát sinh trực tiếp hoặc gián tiếp từ việc bạn sử dụng hoặc dựa vào bất kỳ Nội dung nào được cung cấp thông qua Dịch vụ của Chúng tôi.'),
     ]),
     section('2', 'Miễn trừ đối với nội dung giáo dục', [
-      p('Tài liệu chương trình Jurassic English™ được thiết kế để hỗ trợ việc học có cấu trúc, có giáo viên điều phối, phù hợp với các khung học thuật được công nhận quốc tế bao gồm CEFR, CCSS và các chuẩn iPGCE/PGCE. Chúng không nhằm phục vụ như một chương trình giáo dục độc lập hoặc thay thế hoàn toàn nếu không có sự giám sát chuyên môn thích hợp của các nhà giáo dục đủ năng lực.'),
+      p('Tài liệu chương trình Jurassic Learning™ được thiết kế để hỗ trợ việc học có cấu trúc, có giáo viên điều phối, phù hợp với các khung học thuật được công nhận quốc tế bao gồm CEFR, CCSS và các chuẩn iPGCE/PGCE. Chúng không nhằm phục vụ như một chương trình giáo dục độc lập hoặc thay thế hoàn toàn nếu không có sự giám sát chuyên môn thích hợp của các nhà giáo dục đủ năng lực.'),
       p('Các kết quả học tập được mô tả trong tài liệu chương trình của Chúng tôi thể hiện các mục tiêu và kỳ vọng trong một bối cảnh giảng dạy có cấu trúc. Kết quả của từng học sinh sẽ khác nhau tùy thuộc vào chất lượng triển khai, kiến thức nền trước đó của học sinh, môi trường học tập và bối cảnh giáo dục rộng hơn. World Wise Learning không bảo đảm các kết quả học thuật cụ thể đối với từng người học.'),
       p('Các khung chương trình của Chúng tôi — bao gồm Jurassic Thinking Cycle™, CEIW Structure và các công cụ sư phạm liên quan — là các mô hình giảng dạy độc quyền dựa trên nền tảng nghiên cứu giáo dục đã được thiết lập. Chúng nên được triển khai bởi các nhà giáo dục đủ năng lực, những người thực hiện phán đoán nghề nghiệp khi điều chỉnh tài liệu cho nhóm học sinh và bối cảnh tổ chức cụ thể của mình.'),
     ]),
@@ -599,12 +599,12 @@ const disclaimerVi: LegalDocument = {
       p('Chúng tôi không chấp nhận trách nhiệm đối với bất kỳ sai sót hoặc thiếu sót nào trong Nội dung của mình. Nếu bạn phát hiện lỗi trong bất kỳ tài liệu nào của Chúng tôi, vui lòng liên hệ info@jurassiclearning.com để Chúng tôi có thể xử lý kịp thời.'),
     ]),
     section('8', 'Miễn trừ về quy định và khu vực tài phán', [
-      p('Các khung chương trình Jurassic English™ được phát triển có tham chiếu đến các chuẩn giáo dục quốc tế bao gồm CEFR, CCSS và iPGCE/PGCE. Tuy nhiên, việc tuân thủ các yêu cầu chương trình quốc gia cụ thể, chuẩn quy định hoặc chính sách tổ chức trong khu vực tài phán của bạn là trách nhiệm của Khách hàng tổ chức và các nhà giáo dục đủ năng lực trực tiếp triển khai chương trình.'),
+      p('Các khung chương trình Jurassic Learning™ được phát triển có tham chiếu đến các chuẩn giáo dục quốc tế bao gồm CEFR, CCSS và iPGCE/PGCE. Tuy nhiên, việc tuân thủ các yêu cầu chương trình quốc gia cụ thể, chuẩn quy định hoặc chính sách tổ chức trong khu vực tài phán của bạn là trách nhiệm của Khách hàng tổ chức và các nhà giáo dục đủ năng lực trực tiếp triển khai chương trình.'),
       p('World Wise Learning không bảo đảm rằng chương trình hoặc Dịch vụ của Chúng tôi tuân thủ các yêu cầu quy định cụ thể của bất kỳ cơ quan giáo dục quốc gia hay khu vực nào. Khách hàng tổ chức nên tự thực hiện quá trình thẩm định để bảo đảm tính phù hợp trong bối cảnh quy định và văn hóa của mình.'),
     ]),
     section('9', 'Thông báo về sở hữu trí tuệ', [
       p('Mọi khung phương pháp, phương pháp luận, nhãn hiệu và nội dung thương hiệu độc quyền có trong tài liệu của Chúng tôi đều là tài sản sở hữu trí tuệ của World Wise Learning. Tuyên bố miễn trừ trách nhiệm này không chuyển giao bất kỳ quyền sở hữu trí tuệ nào cho người dùng. Việc sao chép, phân phối hoặc khai thác thương mại Nội dung của Chúng tôi khi chưa được phép là hành vi bị nghiêm cấm và có thể dẫn tới trách nhiệm dân sự và/hoặc hình sự.'),
-      p('Jurassic English™, Jurassic Thinking Cycle™ và mọi nhãn liên quan là nhãn hiệu đã đăng ký hoặc chưa đăng ký của World Wise Learning. Mọi quyền được bảo lưu trên phạm vi toàn cầu.'),
+      p('Jurassic Learning™, Jurassic Thinking Cycle™ và mọi nhãn liên quan là nhãn hiệu đã đăng ký hoặc chưa đăng ký của World Wise Learning. Mọi quyền được bảo lưu trên phạm vi toàn cầu.'),
     ]),
     section('10', 'Thay đổi đối với Tuyên bố miễn trừ trách nhiệm này', [
       p('World Wise Learning có quyền sửa đổi Tuyên bố miễn trừ trách nhiệm này vào bất kỳ thời điểm nào. Những thay đổi trọng yếu sẽ được thông báo qua website của Chúng tôi hoặc qua email tới người dùng đã đăng ký. Việc bạn tiếp tục sử dụng Dịch vụ của Chúng tôi sau thông báo đó cấu thành sự chấp nhận của bạn đối với Tuyên bố miễn trừ trách nhiệm đã được cập nhật.'),
@@ -615,11 +615,11 @@ const disclaimerVi: LegalDocument = {
   ],
   contact: [
     { label: 'Tổ chức', value: 'World Wise Learning' },
-    { label: 'Thương hiệu', value: 'Jurassic English™' },
+    { label: 'Thương hiệu', value: 'Jurassic Learning™' },
     { label: 'Trang web', value: 'www.jurassiclearning.com' },
     { label: 'Liên hệ pháp lý', value: 'info@jurassiclearning.com' },
     { label: 'Ngày hiệu lực', value: 'Tháng 3 năm 2026' },
-    { label: 'Cập nhật lần cuối', value: '21 tháng 3 năm 2026' },
+    { label: 'Cập nhật lần cuối', value: '27 tháng 12 năm 2026' },
   ],
 };
 
@@ -641,7 +641,7 @@ export function getLocalizedLegalDocument(pathname: string, locale: Locale): Leg
 
 export function getLegalPageChrome(locale: Locale) {
   return locale === 'vi' ? viLegalPageChrome : {
-    backCta: 'Back to Jurassic English',
+    backCta: 'Back to Jurassic Learning',
     eyebrow: 'Legal',
     effectiveDate: 'Effective Date',
     lastUpdated: 'Last Updated',

@@ -17,13 +17,13 @@ const STRIP_COPY = {
     heading: 'Framework-informed teaching',
     listLabel: 'Frameworks our programmes draw on',
     frameworks: ['Public IELTS Speaking criteria', 'CEFR', 'Assessment for learning'],
-    note: 'Our programmes draw on these public frameworks. Jurassic English™ is independent and is not endorsed by IELTS, IDP, British Council, Cambridge, ETS, Pearson or Oxford.',
+    note: 'Our programmes draw on these public frameworks. Jurassic Learning™ is independent and is not endorsed by IELTS, IDP, British Council, Cambridge, ETS, Pearson or Oxford.',
   },
   vi: {
     heading: 'Giảng dạy dựa trên khung tham chiếu',
     listLabel: 'Các khung tham chiếu chương trình sử dụng',
     frameworks: ['Tiêu chí IELTS Speaking công khai', 'CEFR', 'Đánh giá vì việc học'],
-    note: 'Chương trình của chúng tôi tham chiếu các khung công khai này. Jurassic English™ hoạt động độc lập, không được IELTS, IDP, British Council, Cambridge, ETS, Pearson hay Oxford bảo trợ.',
+    note: 'Chương trình của chúng tôi tham chiếu các khung công khai này. Jurassic Learning™ hoạt động độc lập, không được IELTS, IDP, British Council, Cambridge, ETS, Pearson hay Oxford bảo trợ.',
   },
 } as const;
 

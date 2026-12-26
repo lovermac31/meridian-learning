@@ -471,7 +471,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     ecoExtension:
       'Phiên bản 3.0 bổ sung câu hỏi Phản tư sinh thái như miền phản tư thứ năm. Đầu ra mục tiêu là một phát biểu cam kết stewardship, được ghi vào Nature Journal và gắn với thành phần portfolio lập luận sinh thái.',
     crossStageConnection:
-      'Phản tư không phải hoạt động hạ nhiệt cuối giờ. Một bài học kết thúc trước Phản tư sẽ dừng ở mức hiểu; mục tiêu của Jurassic English là sự chuyển hóa, không chỉ là sự lĩnh hội.',
+      'Phản tư không phải hoạt động hạ nhiệt cuối giờ. Một bài học kết thúc trước Phản tư sẽ dừng ở mức hiểu; mục tiêu của Jurassic Learning là sự chuyển hóa, không chỉ là sự lĩnh hội.',
   },
 };
 

@@ -9,7 +9,7 @@ export const PAYG: PaygConfig = {
   end: '2026-12-21T00:00:00+07:00',
   image: '/images/payg/hero.webp',
   routes: ['/', '/products', '/story-club', '/free-stories'],
-  brand: 'Jurassic English',
+  brand: 'Jurassic Learning',
   // Dollar figures are the approved ones (ceil of dong / 25,897). Yuan is approximate, at 6.686 CNY per US$ (open.er-api.com, 10 Dec 2026).
   amount: {vnd: '800,000 VND', vi: '800.000₫', usd: 'US$31', cny: '约 ¥207（US$31）'},
   href: {default: '/products/one-to-one', vi: '/vi/products/one-to-one'},

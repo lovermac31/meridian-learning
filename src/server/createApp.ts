@@ -15,7 +15,7 @@ export type CreateAppOptions = {
 };
 
 /**
- * The self-hosted Jurassic English origin, routed the way Vercel routes this project (vercel.json):
+ * The self-hosted Jurassic Learning origin, routed the way Vercel routes this project (vercel.json):
  * headers and redirects, then the filesystem (static files and functions), then rewrites, then 404. A rewrite to an
  * internal path is looked up in the filesystem again. There is no SPA fallback: an unknown path is a 404, as on Vercel.
  */

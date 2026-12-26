@@ -1,5 +1,5 @@
 /**
- * PreferredSourceButton — invites users to add Jurassic English as a Google
+ * PreferredSourceButton — invites users to add Jurassic Learning as a Google
  * "Preferred Source". See src/lib/preferredSource.ts for the integration model.
  *
  * Accessibility & graceful failure:
@@ -29,17 +29,17 @@ type Props = {
 
 const PREFERRED_SOURCE_COPY = {
   en: {
-    heading: 'Prefer Jurassic English on Google',
+    heading: 'Prefer Jurassic Learning on Google',
     description:
-      'Add Jurassic English as one of your preferred sources so our academic-English and reasoning insights surface more prominently in your Google experience.',
+      'Add Jurassic Learning as one of your preferred sources so our academic-English and reasoning insights surface more prominently in your Google experience.',
     label: 'Add as a preferred source',
     eyebrow: 'Follow our work',
     ariaSuffix: 'on Google (opens Google in a new tab)',
   },
   vi: {
-    heading: 'Ưu tiên Jurassic English trên Google',
+    heading: 'Ưu tiên Jurassic Learning trên Google',
     description:
-      'Thêm Jurassic English vào danh sách nguồn ưu tiên để các bài viết về tiếng Anh học thuật và lập luận của chúng tôi hiển thị nổi bật hơn trên Google.',
+      'Thêm Jurassic Learning vào danh sách nguồn ưu tiên để các bài viết về tiếng Anh học thuật và lập luận của chúng tôi hiển thị nổi bật hơn trên Google.',
     label: 'Thêm làm nguồn ưu tiên',
     eyebrow: 'Theo dõi chúng tôi',
     ariaSuffix: 'trên Google (mở Google trong thẻ mới)',

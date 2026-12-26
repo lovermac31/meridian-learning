@@ -136,7 +136,7 @@ test('resolver returns route-specific public metadata', () => {
   const stage = resolveRouteMetadata('/thinking-cycle/justify');
   const legal = resolveRouteMetadata('/legal/privacy');
 
-  assert.equal(home.title, 'English Tutors, Storybooks & Workbooks | Jurassic English™');
+  assert.equal(home.title, 'English Tutors, Storybooks & Workbooks | Jurassic Learning™');
   assert.equal(home.canonical, 'https://jurassiclearning.com');
   assert.equal(home.robots, 'index, follow');
   // P1 — homepage JSON-LD = EducationalOrganization + WebSite + Service
@@ -147,7 +147,7 @@ test('resolver returns route-specific public metadata', () => {
   assert.equal(home.og.imageHeight, 630);
 
   assert.equal(framework.canonical, 'https://jurassiclearning.com/framework');
-  assert.match(framework.description, /jurassic english™ framework integrates/i);
+  assert.match(framework.description, /jurassic learning™ framework integrates/i);
   assert.equal(framework.twitter.title, framework.title);
   assert.equal(framework.alternates?.[0]?.href, 'https://jurassiclearning.com/framework');
 
@@ -233,18 +233,18 @@ test('resolver returns localized metadata for released Vietnamese legal routes',
   assert.equal(legalVi.robots, 'index, follow');
   assert.equal(legalVi.og.locale, 'vi_VN');
   assert.match(legalVi.title, /Chính sách quyền riêng tư/);
-  assert.match(legalVi.description, /Jurassic English™/);
+  assert.match(legalVi.description, /Jurassic Learning™/);
 });
 
 test('resolver keeps the available-soon route non-indexable in both locales', () => {
   const availableSoon = resolveRouteMetadata('/available-soon');
   const availableSoonVi = resolveRouteMetadata('/vi/available-soon');
 
-  assert.equal(availableSoon.title, 'Available soon | Jurassic English™');
+  assert.equal(availableSoon.title, 'Available soon | Jurassic Learning™');
   assert.equal(availableSoon.robots, 'noindex, nofollow');
   assert.equal(availableSoon.canonical, undefined);
 
-  assert.equal(availableSoonVi.title, 'Available soon | Jurassic English™');
+  assert.equal(availableSoonVi.title, 'Available soon | Jurassic Learning™');
   assert.equal(availableSoonVi.robots, 'noindex, nofollow');
   assert.equal(availableSoonVi.canonical, undefined);
   assert.equal(availableSoonVi.og.locale, 'vi_VN');
@@ -254,12 +254,12 @@ test('resolver returns available-soon metadata for unreleased Vietnamese institu
   const worldwiseVi = resolveRouteMetadata('/vi/worldwise');
   const pilotVi = resolveRouteMetadata('/vi/pilot-programme');
 
-  assert.equal(worldwiseVi.title, 'Available soon | Jurassic English™');
+  assert.equal(worldwiseVi.title, 'Available soon | Jurassic Learning™');
   assert.equal(worldwiseVi.description, 'This section is being prepared and will be available shortly.');
   assert.equal(worldwiseVi.robots, 'noindex, nofollow');
   assert.equal(worldwiseVi.canonical, undefined);
 
-  assert.equal(pilotVi.title, 'Available soon | Jurassic English™');
+  assert.equal(pilotVi.title, 'Available soon | Jurassic Learning™');
   assert.equal(pilotVi.description, 'This section is being prepared and will be available shortly.');
   assert.equal(pilotVi.robots, 'noindex, nofollow');
   assert.equal(pilotVi.canonical, undefined);
@@ -315,13 +315,13 @@ test('resolver returns a noindex holding page for /pilot/:id and never the not-f
   const anotherHolding = resolveRouteMetadata('/pilot/anything-else');
 
   // Dynamic id segment resolves to the dedicated holding metadata...
-  assert.equal(holding.title, 'Pilot Portal | Jurassic English™');
+  assert.equal(holding.title, 'Pilot Portal | Jurassic Learning™');
   assert.equal(holding.robots, 'noindex, nofollow');
   assert.equal(holding.canonical, undefined);
   assert.equal(holding.jsonLd?.length ?? 0, 0);
   assert.equal(holding.og.url, 'https://jurassiclearning.com');
   // ...and crucially NOT the generic not-found state.
-  assert.notEqual(holding.title, 'Page not found | Jurassic English™');
+  assert.notEqual(holding.title, 'Page not found | Jurassic Learning™');
 
   // Any id resolves the same way (the id is never read into metadata).
   assert.equal(anotherHolding.title, holding.title);
@@ -329,21 +329,21 @@ test('resolver returns a noindex holding page for /pilot/:id and never the not-f
 
   // Boundary: bare /pilot and deeper nesting do NOT match the holding
   // resolver — they fall through to the not-found fallback (still noindex).
-  assert.equal(resolveRouteMetadata('/pilot').title, 'Page not found | Jurassic English™');
-  assert.equal(resolveRouteMetadata('/pilot/').title, 'Page not found | Jurassic English™');
-  assert.equal(resolveRouteMetadata('/pilot/a/b').title, 'Page not found | Jurassic English™');
+  assert.equal(resolveRouteMetadata('/pilot').title, 'Page not found | Jurassic Learning™');
+  assert.equal(resolveRouteMetadata('/pilot/').title, 'Page not found | Jurassic Learning™');
+  assert.equal(resolveRouteMetadata('/pilot/a/b').title, 'Page not found | Jurassic Learning™');
 });
 
 test('resolver keeps unknown routes non-indexable and non-canonical', () => {
   const unknown = resolveRouteMetadata('/definitely-not-a-route');
   const unknownVi = resolveRouteMetadata('/vi/definitely-not-a-route');
 
-  assert.equal(unknown.title, 'Page not found | Jurassic English™');
+  assert.equal(unknown.title, 'Page not found | Jurassic Learning™');
   assert.equal(unknown.robots, 'noindex, nofollow');
   assert.equal(unknown.canonical, undefined);
   assert.equal(unknown.jsonLd?.length ?? 0, 0);
 
-  assert.equal(unknownVi.title, 'Page not found | Jurassic English™');
+  assert.equal(unknownVi.title, 'Page not found | Jurassic Learning™');
   assert.equal(unknownVi.robots, 'noindex, nofollow');
   assert.equal(unknownVi.canonical, undefined);
   assert.equal(unknownVi.jsonLd?.length ?? 0, 0);
@@ -355,7 +355,7 @@ test('head manager replaces stale public metadata when navigating to a private r
   applyHeadMetadata(resolveRouteMetadata('/framework'));
 
   assert.equal(document.documentElement.lang, 'en');
-  assert.equal(document.title, 'Critical Thinking Framework | Jurassic English™');
+  assert.equal(document.title, 'Critical Thinking Framework | Jurassic Learning™');
   assert.equal(
     document.head.querySelector<FakeElement>('link[rel="canonical"]')?.href,
     'https://jurassiclearning.com/framework',
@@ -368,7 +368,7 @@ test('head manager replaces stale public metadata when navigating to a private r
   applyHeadMetadata(resolveRouteMetadata('/plans-pricing-access'));
 
   assert.equal(document.documentElement.lang, 'en');
-  assert.equal(document.title, 'Private Plans and Pricing Access | Jurassic English™');
+  assert.equal(document.title, 'Private Plans and Pricing Access | Jurassic Learning™');
   assert.equal(document.head.querySelector('link[rel="canonical"]'), null);
   assert.equal(
     document.head.querySelector<FakeElement>('meta[name="robots"]')?.content,

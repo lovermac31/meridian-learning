@@ -998,7 +998,7 @@ export function ProductsPage({ locale }: { locale: Locale }) {
           </div>
         </section>
       </div>
-      {/* Why Jurassic English: the three "what you can expect" lines from Mr. Jay's section of the home page. */}
+      {/* Why Jurassic Learning: the three "what you can expect" lines from Mr. Jay's section of the home page. */}
       <section className="products-why" aria-labelledby="products-why-h" data-products-why="">
         <div className="products-why-inner">
           <p>{why.eyebrow}</p>

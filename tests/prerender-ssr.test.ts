@@ -101,7 +101,7 @@ test('page components render their full body on the server (no window at render 
   const framework = renderToStaticMarkup(
     createElement(FrameworkExperience, { onBack: noop, onGetStarted: noop }),
   );
-  assert.match(framework, /Kiến trúc sâu hơn phía sau Jurassic English/);
+  assert.match(framework, /Kiến trúc sâu hơn phía sau Jurassic Learning/);
 
   setServerLocation('/vi/legal/privacy');
   const privacy = renderToStaticMarkup(createElement(LegalPage, { onBack: noop }));

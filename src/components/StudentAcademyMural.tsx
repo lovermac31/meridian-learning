@@ -57,7 +57,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
               </span>
             </h2>
             <p className="text-lg text-jurassic-dark/70 font-light leading-relaxed mb-8 max-w-xl">
-              Jurassic English<span className="align-super text-xs text-jurassic-accent">™</span>{' '}
+              Jurassic Learning<span className="align-super text-xs text-jurassic-accent">™</span>{' '}
               Kids Academy is a five-level academic English program built
               around authentic literature, regulated thinking, and visible
               reasoning. Your child reads real stories, thinks aloud, writes

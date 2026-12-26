@@ -43,17 +43,17 @@ function sub(heading: string, blocks: ContentBlock[]): ContentBlock {
 const termsAndConditions: LegalDocument = {
   title: 'Terms & Conditions',
   effectiveDate: 'March 2026',
-  lastUpdated: 'March 21, 2026',
+  lastUpdated: 'December 27, 2026',
   callout: {
     label: 'PLEASE READ CAREFULLY',
-    body: 'By accessing or using any Jurassic English™ materials, platforms, programmes, or services operated by World Wise Learning, you agree to be bound by these Terms & Conditions. If you do not agree, you must discontinue use immediately.',
+    body: 'By accessing or using any Jurassic Learning™ materials, platforms, programmes, or services operated by World Wise Learning, you agree to be bound by these Terms & Conditions. If you do not agree, you must discontinue use immediately.',
   },
   sections: [
     {
       number: '1',
       heading: 'Introduction and Acceptance',
       blocks: [
-        p('These Terms and Conditions ("Terms") govern your access to and use of all products, services, digital platforms, printed curriculum materials, licensing arrangements, and professional programmes offered by World Wise Learning ("We," "Us," or "Our") under the Jurassic English™ brand.'),
+        p('These Terms and Conditions ("Terms") govern your access to and use of all products, services, digital platforms, printed curriculum materials, licensing arrangements, and professional programmes offered by World Wise Learning ("We," "Us," or "Our") under the Jurassic Learning™ brand.'),
         p('By accessing Our Services—whether as an individual educator, institutional client, parent, student, or partner organisation—you confirm that you have read, understood, and agree to be bound by these Terms and any additional policies referenced herein, including Our Privacy Policy, Cookie Policy, and Disclaimer.'),
         p('These Terms constitute a legally binding agreement between you and World Wise Learning. We reserve the right to update these Terms at any time. Continued use of Our Services following notification of changes constitutes your acceptance of the revised Terms.'),
       ],
@@ -64,12 +64,12 @@ const termsAndConditions: LegalDocument = {
       blocks: [
         p('For the purposes of these Terms, the following definitions apply:'),
         list([
-          '"Services" means all Jurassic English™ curriculum materials, digital platforms, teacher training programmes, licensing agreements, academic consulting, and institutional partnership arrangements provided by World Wise Learning.',
+          '"Services" means all Jurassic Learning™ curriculum materials, digital platforms, teacher training programmes, licensing agreements, academic consulting, and institutional partnership arrangements provided by World Wise Learning.',
           '"User" means any individual or entity accessing Our Services, including educators, school administrators, students, parents, institutional clients, and licensees.',
           '"Content" means all text, images, audio, video, assessments, curriculum frameworks, lesson plans, rubrics, and other materials made available through Our Services.',
           '"Institutional Client" means any school, academy, organisation, or educational body that enters into a formal licensing or partnership agreement with World Wise Learning.',
           '"Platform" means any digital interface, portal, learning management system, or online tool provided by World Wise Learning in connection with the Services.',
-          '"Intellectual Property" means all patents, trade marks (including Jurassic English™ and Jurassic Thinking Cycle™), registered designs, copyrights, database rights, trade secrets, and other proprietary rights owned or licensed by World Wise Learning.',
+          '"Intellectual Property" means all patents, trade marks (including Jurassic Learning™ and Jurassic Thinking Cycle™), registered designs, copyrights, database rights, trade secrets, and other proprietary rights owned or licensed by World Wise Learning.',
         ]),
       ],
     },
@@ -99,7 +99,7 @@ const termsAndConditions: LegalDocument = {
         sub('4.2 Permitted Uses', [
           p('Under this licence you may:'),
           list([
-            'Deliver Jurassic English™ curriculum to enrolled students within your licensed institution;',
+            'Deliver Jurassic Learning™ curriculum to enrolled students within your licensed institution;',
             'Participate in teacher training and professional development programmes;',
             'Access, print, and distribute curriculum materials to enrolled students for classroom use within your licensed scope;',
             'Engage with digital platforms for instructional planning and assessment purposes.',
@@ -233,11 +233,11 @@ const termsAndConditions: LegalDocument = {
   ],
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
-    { label: 'Brand', value: 'Jurassic English™' },
+    { label: 'Brand', value: 'Jurassic Learning™' },
     { label: 'Website', value: 'www.jurassiclearning.com' },
     { label: 'Legal Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
-    { label: 'Last Updated', value: 'March 21, 2026' },
+    { label: 'Last Updated', value: 'December 27, 2026' },
   ],
 };
 
@@ -248,7 +248,7 @@ const termsAndConditions: LegalDocument = {
 const privacyPolicy: LegalDocument = {
   title: 'Privacy Policy',
   effectiveDate: 'March 2026',
-  lastUpdated: 'October 27, 2026',
+  lastUpdated: 'December 27, 2026',
   callout: {
     label: 'YOUR PRIVACY MATTERS',
     body: 'World Wise Learning is committed to protecting your personal data. This Privacy Policy explains what data we collect, how we use it, and your rights under applicable data protection law including the UK GDPR, EU GDPR, and equivalent international legislation.',
@@ -258,12 +258,12 @@ const privacyPolicy: LegalDocument = {
       number: '1',
       heading: 'Who We Are',
       blocks: [
-        p('World Wise Learning ("We," "Us," "Our") is the data controller responsible for your personal data. We develop and deliver the Jurassic English™ curriculum, professional development programmes, and supporting educational services to schools and educators internationally.'),
+        p('World Wise Learning ("We," "Us," "Our") is the data controller responsible for your personal data. We develop and deliver the Jurassic Learning™ curriculum, professional development programmes, and supporting educational services to schools and educators internationally.'),
         table(
           ['Detail', 'Information'],
           [
             ['Data Controller', 'World Wise Learning'],
-            ['Brand', 'Jurassic English™'],
+            ['Brand', 'Jurassic Learning™'],
             ['Website', 'www.jurassiclearning.com'],
             ['Contact', 'info@jurassiclearning.com'],
           ],
@@ -448,11 +448,11 @@ const privacyPolicy: LegalDocument = {
   ],
   contact: [
     { label: 'Data Controller', value: 'World Wise Learning' },
-    { label: 'Brand', value: 'Jurassic English™' },
+    { label: 'Brand', value: 'Jurassic Learning™' },
     { label: 'Website', value: 'www.jurassiclearning.com' },
     { label: 'Privacy Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
-    { label: 'Last Updated', value: 'March 21, 2026' },
+    { label: 'Last Updated', value: 'December 27, 2026' },
   ],
 };
 
@@ -463,10 +463,10 @@ const privacyPolicy: LegalDocument = {
 const cookiePolicy: LegalDocument = {
   title: 'Cookie Policy',
   effectiveDate: 'March 2026',
-  lastUpdated: 'March 21, 2026',
+  lastUpdated: 'December 27, 2026',
   callout: {
     label: 'ABOUT THIS POLICY',
-    body: 'This Cookie Policy explains what cookies are, how World Wise Learning uses them across Jurassic English™ platforms, and how you can manage your cookie preferences.',
+    body: 'This Cookie Policy explains what cookies are, how World Wise Learning uses them across Jurassic Learning™ platforms, and how you can manage your cookie preferences.',
   },
   sections: [
     {
@@ -573,10 +573,10 @@ const cookiePolicy: LegalDocument = {
   ],
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
-    { label: 'Brand', value: 'Jurassic English™' },
+    { label: 'Brand', value: 'Jurassic Learning™' },
     { label: 'Website', value: 'www.jurassiclearning.com' },
     { label: 'Cookie Enquiries', value: 'info@jurassiclearning.com' },
-    { label: 'Last Updated', value: 'March 21, 2026' },
+    { label: 'Last Updated', value: 'December 27, 2026' },
   ],
 };
 
@@ -587,10 +587,10 @@ const cookiePolicy: LegalDocument = {
 const accessibilityStatement: LegalDocument = {
   title: 'Accessibility Statement',
   effectiveDate: 'March 2026',
-  lastUpdated: 'March 21, 2026',
+  lastUpdated: 'December 27, 2026',
   callout: {
     label: 'OUR COMMITMENT',
-    body: 'World Wise Learning is committed to ensuring that all Jurassic English™ digital platforms and curriculum materials are accessible to every user, including individuals with disabilities. We actively work to meet internationally recognised accessibility standards.',
+    body: 'World Wise Learning is committed to ensuring that all Jurassic Learning™ digital platforms and curriculum materials are accessible to every user, including individuals with disabilities. We actively work to meet internationally recognised accessibility standards.',
   },
   sections: [
     {
@@ -660,7 +660,7 @@ const accessibilityStatement: LegalDocument = {
       number: '5',
       heading: 'Curriculum Accessibility',
       blocks: [
-        p('Jurassic English™ curriculum materials are designed using Universal Design for Learning (UDL) principles. The following accommodations are built into the pedagogical framework of the Jurassic English™ programme:'),
+        p('Jurassic Learning™ curriculum materials are designed using Universal Design for Learning (UDL) principles. The following accommodations are built into the pedagogical framework of the Jurassic Learning™ programme:'),
         sub('5.1 Special Educational Needs (SEN) Accommodations', [
           p('The curriculum includes documented accommodations for the following learner profiles:'),
           list([
@@ -756,17 +756,17 @@ const accessibilityStatement: LegalDocument = {
 const disclaimer: LegalDocument = {
   title: 'Disclaimer',
   effectiveDate: 'March 2026',
-  lastUpdated: 'March 21, 2026',
+  lastUpdated: 'December 27, 2026',
   callout: {
     label: 'IMPORTANT NOTICE',
-    body: 'Please read this Disclaimer carefully before using any Jurassic English™ materials, services, or platforms provided by World Wise Learning. This Disclaimer forms part of Our Terms & Conditions and applies to all users.',
+    body: 'Please read this Disclaimer carefully before using any Jurassic Learning™ materials, services, or platforms provided by World Wise Learning. This Disclaimer forms part of Our Terms & Conditions and applies to all users.',
   },
   sections: [
     {
       number: '1',
       heading: 'General Disclaimer',
       blocks: [
-        p('The information, curriculum materials, services, and content ("Content") provided by World Wise Learning under the Jurassic English™ brand are offered in good faith for educational purposes. While we endeavour to ensure that all Content is accurate, current, and of the highest educational quality, World Wise Learning makes no representations or warranties of any kind, express or implied, as to the completeness, accuracy, reliability, suitability, or availability of the Content for any particular purpose.'),
+        p('The information, curriculum materials, services, and content ("Content") provided by World Wise Learning under the Jurassic Learning™ brand are offered in good faith for educational purposes. While we endeavour to ensure that all Content is accurate, current, and of the highest educational quality, World Wise Learning makes no representations or warranties of any kind, express or implied, as to the completeness, accuracy, reliability, suitability, or availability of the Content for any particular purpose.'),
         p('Any reliance you place on Our Content is strictly at your own risk. World Wise Learning shall not be held liable for any loss, damage, or adverse outcome arising directly or indirectly from your use of, or reliance on, any Content provided through Our Services.'),
       ],
     },
@@ -774,7 +774,7 @@ const disclaimer: LegalDocument = {
       number: '2',
       heading: 'Educational Content Disclaimer',
       blocks: [
-        p('Jurassic English™ curriculum materials are designed to support structured, teacher-facilitated learning aligned with internationally recognised academic frameworks including CEFR, CCSS, and iPGCE/PGCE standards. They are not intended to serve as a standalone or replacement educational programme without appropriate professional oversight by qualified educators.'),
+        p('Jurassic Learning™ curriculum materials are designed to support structured, teacher-facilitated learning aligned with internationally recognised academic frameworks including CEFR, CCSS, and iPGCE/PGCE standards. They are not intended to serve as a standalone or replacement educational programme without appropriate professional oversight by qualified educators.'),
         p('Learning outcomes described in Our curriculum materials represent targets and expectations within a structured instructional context. Individual student outcomes will vary based on factors including instructional delivery quality, student prior knowledge, learning environment, and wider educational context. World Wise Learning does not guarantee specific academic outcomes for individual learners.'),
         p('Our curriculum frameworks—including the Jurassic Thinking Cycle™, CEIW Structure, and associated pedagogical tools—are proprietary instructional models grounded in established educational research. They should be implemented by qualified educators who exercise professional judgment in adapting materials to their specific student populations and institutional contexts.'),
       ],
@@ -837,7 +837,7 @@ const disclaimer: LegalDocument = {
       number: '8',
       heading: 'Regulatory and Jurisdictional Disclaimer',
       blocks: [
-        p('Jurassic English™ curriculum frameworks are developed with reference to international educational standards including CEFR, CCSS, and iPGCE/PGCE. However, compliance with specific national curriculum requirements, regulatory standards, or institutional policies in your jurisdiction is the responsibility of the Institutional Client and the qualified educators delivering the curriculum.'),
+        p('Jurassic Learning™ curriculum frameworks are developed with reference to international educational standards including CEFR, CCSS, and iPGCE/PGCE. However, compliance with specific national curriculum requirements, regulatory standards, or institutional policies in your jurisdiction is the responsibility of the Institutional Client and the qualified educators delivering the curriculum.'),
         p('World Wise Learning does not warrant that Our curriculum or Services comply with the specific regulatory requirements of any particular national or regional education authority. Institutional Clients should conduct their own due diligence to ensure suitability within their regulatory and cultural context.'),
       ],
     },
@@ -846,7 +846,7 @@ const disclaimer: LegalDocument = {
       heading: 'Intellectual Property Notice',
       blocks: [
         p('All proprietary frameworks, methodologies, trade marks, and branded content included in Our materials are the intellectual property of World Wise Learning. This Disclaimer does not transfer any intellectual property rights to users. Unauthorised reproduction, distribution, or commercial exploitation of Our Content is strictly prohibited and may result in civil and/or criminal legal action.'),
-        p('Jurassic English™, Jurassic Thinking Cycle™, and all associated marks are registered or unregistered trade marks of World Wise Learning. All rights reserved worldwide.'),
+        p('Jurassic Learning™, Jurassic Thinking Cycle™, and all associated marks are registered or unregistered trade marks of World Wise Learning. All rights reserved worldwide.'),
       ],
     },
     {
@@ -866,11 +866,11 @@ const disclaimer: LegalDocument = {
   ],
   contact: [
     { label: 'Organisation', value: 'World Wise Learning' },
-    { label: 'Brand', value: 'Jurassic English™' },
+    { label: 'Brand', value: 'Jurassic Learning™' },
     { label: 'Website', value: 'www.jurassiclearning.com' },
     { label: 'Legal Enquiries', value: 'info@jurassiclearning.com' },
     { label: 'Effective Date', value: 'March 2026' },
-    { label: 'Last Updated', value: 'March 21, 2026' },
+    { label: 'Last Updated', value: 'December 27, 2026' },
   ],
 };
 

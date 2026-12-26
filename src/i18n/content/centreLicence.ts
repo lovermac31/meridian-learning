@@ -53,7 +53,7 @@ const en: CentreLicenceCopy = {
   eyebrow: 'For centre owners · Ages 4–8 · Level 1 Foundation',
   title: 'A full school year of thinking-English for ages 4–\u20608, Monday-ready.',
   lead:
-    'The Jurassic English Level 1 Centre Licence gives your campus 40 lessons scripted minute by minute, teacher training and ten original Jurassic English storybooks. A new teacher can run it next week.',
+    'The Jurassic Learning Level 1 Centre Licence gives your campus 40 lessons scripted minute by minute, teacher training and ten original Jurassic Learning storybooks. A new teacher can run it next week.',
   cta: 'Message Mr. Jay on Zalo',
   ctaNote: 'Mr. Jay replies personally and can walk you through a full lesson on your phone.',
   why: {
@@ -69,7 +69,7 @@ const en: CentreLicenceCopy = {
       },
       {
         title: 'Thinking-English parents can see',
-        body: 'Original Jurassic English storybooks, activity books and printables, and the “I think … because …” thinking routine that shows in children’s work.',
+        body: 'Original Jurassic Learning storybooks, activity books and printables, and the “I think … because …” thinking routine that shows in children’s work.',
       },
     ],
   },
@@ -136,7 +136,7 @@ const en: CentreLicenceCopy = {
   },
   books: {
     heading: 'Ten original storybooks, included',
-    intro: 'Written for Jurassic English, with original art. The teacher reads each story aloud from the printed edition, then children work through its activity book. Three of the ten are shown here.',
+    intro: 'Written for Jurassic Learning, with original art. The teacher reads each story aloud from the printed edition, then children work through its activity book. Three of the ten are shown here.',
     items: [
       {
         id: 'mina-and-the-midnight-drum',
@@ -166,7 +166,7 @@ const en: CentreLicenceCopy = {
       'For use inside your campus only: no resale, sharing or uploading elsewhere.',
       'Shared to your centre’s named Gmail accounts.',
       'Every PDF footer reads “Licensed to [your centre], [campus], [school year]”.',
-      'Every story and lesson is a Jurassic English original. The ten storybooks are included, so your centre buys no picture books.',
+      'Every story and lesson is a Jurassic Learning original. The ten storybooks are included, so your centre buys no picture books.',
     ],
   },
   price: {
@@ -189,7 +189,7 @@ const en: CentreLicenceCopy = {
     items: [
       {
         q: 'Do we need to buy any books?',
-        a: 'No. The ten storybooks the lessons use are Jurassic English originals and come with the licence, ready to print.',
+        a: 'No. The ten storybooks the lessons use are Jurassic Learning originals and come with the licence, ready to print.',
       },
       {
         q: 'Can a teacher who is new to the course teach it?',
@@ -214,7 +214,7 @@ const en: CentreLicenceCopy = {
     body: 'Mr. Jay will walk you through it on your phone. Nothing is sent or charged until you accept a written order summary.',
   },
   footer: {
-    rights: '© 2026 World Wise Learning. Jurassic English™ is a trademark of World Wise Learning.',
+    rights: '© 2026 World Wise Learning. Jurassic Learning™ is a trademark of World Wise Learning.',
     privacy: 'Privacy',
     terms: 'Terms',
   },
@@ -225,7 +225,7 @@ const vi: CentreLicenceCopy = {
   eyebrow: 'Dành cho chủ trung tâm · Bé 4–8 tuổi · Level 1 Foundation',
   title: 'Trọn một năm “tiếng Anh tư duy” cho bé 4–\u20608 tuổi — giáo viên mới dạy được ngay từ thứ Hai.',
   lead:
-    'Giấy phép Trung tâm Level 1 của Jurassic English mang đến cho cơ sở của bạn 40 giáo án soạn sẵn từng phút, tài liệu đào tạo giáo viên và mười truyện tranh gốc của Jurassic English. Giáo viên mới có thể dạy ngay tuần sau.',
+    'Giấy phép Trung tâm Level 1 của Jurassic Learning mang đến cho cơ sở của bạn 40 giáo án soạn sẵn từng phút, tài liệu đào tạo giáo viên và mười truyện tranh gốc của Jurassic Learning. Giáo viên mới có thể dạy ngay tuần sau.',
   cta: 'Nhắn thầy Jay qua Zalo',
   ctaNote: 'Thầy Jay trả lời trực tiếp và có thể cho bạn xem trọn một bài học ngay trên điện thoại.',
   why: {
@@ -241,7 +241,7 @@ const vi: CentreLicenceCopy = {
       },
       {
         title: '“Tiếng Anh tư duy” phụ huynh nhìn thấy được',
-        body: 'Truyện tranh gốc của Jurassic English, sách hoạt động và tài liệu in, cùng thói quen tư duy “I think … because …” thể hiện qua bài làm của bé.',
+        body: 'Truyện tranh gốc của Jurassic Learning, sách hoạt động và tài liệu in, cùng thói quen tư duy “I think … because …” thể hiện qua bài làm của bé.',
       },
     ],
   },
@@ -308,7 +308,7 @@ const vi: CentreLicenceCopy = {
   },
   books: {
     heading: 'Mười truyện tranh gốc, đi kèm giấy phép',
-    intro: 'Viết riêng cho Jurassic English, với tranh minh họa gốc. Giáo viên đọc từng truyện cho bé nghe từ bản in, rồi bé làm sách hoạt động đi kèm. Dưới đây là ba trong mười truyện.',
+    intro: 'Viết riêng cho Jurassic Learning, với tranh minh họa gốc. Giáo viên đọc từng truyện cho bé nghe từ bản in, rồi bé làm sách hoạt động đi kèm. Dưới đây là ba trong mười truyện.',
     items: [
       {
         id: 'mina-and-the-midnight-drum',
@@ -337,7 +337,7 @@ const vi: CentreLicenceCopy = {
       'Chỉ dùng trong cơ sở của bạn: không bán lại, chia sẻ hay tải lên nơi khác.',
       'Chia sẻ tới các tài khoản Gmail có tên của trung tâm.',
       'Chân trang mỗi tệp PDF ghi “Licensed to [trung tâm], [cơ sở], [năm học]”.',
-      'Mọi truyện và bài học đều là bản gốc của Jurassic English. Mười truyện tranh đã có trong giấy phép, nên trung tâm không cần mua thêm truyện.',
+      'Mọi truyện và bài học đều là bản gốc của Jurassic Learning. Mười truyện tranh đã có trong giấy phép, nên trung tâm không cần mua thêm truyện.',
     ],
   },
   price: {
@@ -360,7 +360,7 @@ const vi: CentreLicenceCopy = {
     items: [
       {
         q: 'Trung tâm có cần mua sách không?',
-        a: 'Không. Mười truyện tranh dùng trong các bài học là bản gốc của Jurassic English, đi kèm giấy phép và sẵn sàng để in.',
+        a: 'Không. Mười truyện tranh dùng trong các bài học là bản gốc của Jurassic Learning, đi kèm giấy phép và sẵn sàng để in.',
       },
       {
         q: 'Giáo viên mới với chương trình có dạy được không?',
@@ -385,7 +385,7 @@ const vi: CentreLicenceCopy = {
     body: 'Thầy Jay sẽ hướng dẫn bạn ngay trên điện thoại. Không gửi tài liệu hay thu tiền cho đến khi bạn đồng ý bản tóm tắt đơn hàng bằng văn bản.',
   },
   footer: {
-    rights: '© 2026 World Wise Learning. Jurassic English™ là nhãn hiệu của World Wise Learning.',
+    rights: '© 2026 World Wise Learning. Jurassic Learning™ là nhãn hiệu của World Wise Learning.',
     privacy: 'Quyền riêng tư',
     terms: 'Điều khoản',
   },

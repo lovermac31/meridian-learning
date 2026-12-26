@@ -1,5 +1,5 @@
 /**
- * /products — every Jurassic English product with its price and how to buy it (master directive P-1, Jay 27 Oct 2026:
+ * /products — every Jurassic Learning product with its price and how to buy it (master directive P-1, Jay 27 Oct 2026:
  * "start building things that I can sell").
  *
  * Follows the JE Page Infrastructure Standard: one hub (reached from the footer and Kids Academy, never the header or
@@ -19,8 +19,8 @@
  * Baseline page describes it (no fee-credit promise), and 1-to-1 lessons name no single teacher (Jay, 23 Dec 2026).
  * The IELTS Speaking Ladder, Teacher Training Course and Curriculum Overview cards follow their cleared Drive 00 READ MEs
  * (27 Oct): the Ladder is 18 self-study lessons plus a separate 1-lesson One-to-One Starter, not a one-to-one course.
- * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic English's own storybooks are named;
- * the Teacher Packs are built on the original Jurassic English stories (13 Nov 2026).
+ * The Vietnamese copy is machine-drafted and needs a native read. Only Jurassic Learning's own storybooks are named;
+ * the Teacher Packs are built on the original Jurassic Learning stories (13 Nov 2026).
  */
 import { shownPrice } from '../../lib/shownPrice.js';
 import type { Locale } from '../locales';
@@ -57,7 +57,7 @@ export type ProductSectionId = (typeof PRODUCT_SECTIONS)[number];
 // Story Workbooks get their own tile on /products and the home page (Jay, 3 Nov 2026: "I can't find them"). The five cards
 // stay in Families (data, prices, JSON-LD and product pages are unchanged); the tile is a cross-section view of them.
 export const WORKBOOKS_SEGMENT = 'story-workbooks';
-// Jurassic English Phonics (Jay, 15 Nov 2026: "GO, your recommendations D1 to D9"): a tile second in the row, built like
+// Jurassic Learning Phonics (Jay, 15 Nov 2026: "GO, your recommendations D1 to D9"): a tile second in the row, built like
 // Story Workbooks: the book cards stay in Families data, the tile is a view of them, each book has its own page.
 export const PHONICS_SEGMENT = 'phonics';
 // Practice tests (Jay, 27 Nov 2026, D1): a tile after Story Workbooks, built the same way: the cards stay in Families data and the
@@ -114,7 +114,7 @@ export type Product = {
   // The #ielts sub-group (Speaking or Writing); set on every 'ielts' product.
   group?: IeltsGroup;
   // 'workbooks': listed under a "Workbooks" heading at the end of its section (Families and Teachers). Jay, 3 Nov 2026.
-  // 'phonics': a Jurassic English Phonics book, shown in the Phonics tile (15 Nov 2026).
+  // 'phonics': a Jurassic Learning Phonics book, shown in the Phonics tile (15 Nov 2026).
   // 'practice-tests': a Starters Practice Test or the 3-test set, shown in the Practice tests tile (27 Nov 2026).
   category?: 'workbooks' | 'phonics' | 'practice-tests';
   // A fixed US$ price approved by Jay (Phonics, 14 Nov 2026: US$7.99 a book); otherwise ceil(VND ÷ 25,897) or the regional tier.
@@ -145,12 +145,12 @@ export type Product = {
   vi: CardText;
 };
 
-// Story Workbooks, Levels 1 to 5 (Jay, 3 Nov 2026): the original Jurassic English storybooks as print-ready A4 workbooks
+// Story Workbooks, Levels 1 to 5 (Jay, 3 Nov 2026): the original Jurassic Learning storybooks as print-ready A4 workbooks
 // (30 pages each: cover, six chapters with a write-in page each, activities, teacher guide, answer key). Level 1 is 11
 // workbooks (16 Nov 2026: Lina and the Orchard Map is back, with the art Jay approved on 11 Nov, as book 11), Levels 2 to 5 are 3 each. One card per level, in Families under "Workbooks", with a pointer from Teachers.
 // The sample is 3 watermarked pages of one lead book per level, view-only (no PDF is published). Each full PDF carries
 // the licence line and file properties (security Tier 1) and is delivered only after payment.
-/** The books in each level: the original Jurassic English storybooks, in the order of the print PDFs. */
+/** The books in each level: the original Jurassic Learning storybooks, in the order of the print PDFs. */
 export const WORKBOOK_BOOKS: Record<1 | 2 | 3 | 4 | 5, string[]> = {
   1: ['Mina and the Midnight Drum', 'The Lantern With Two Handles', 'Kim and the Thunder Inside', 'The Song Across the Lake', 'Not Now, Rosa!', 'Ivy and the Big Umbrella', 'Tess Tells Tales', 'Skip and the Red Roof', 'The Wind, the Sun and the Yellow Coat', 'Grandpa’s Sunflowers', 'Lina and the Orchard Map'],
   // Level 2 is nine books here: the tenth, Mango, the Market Cat, is its own pilot product (mango-l2) and stays untouched.
@@ -162,30 +162,30 @@ export const WORKBOOK_BOOKS: Record<1 | 2 | 3 | 4 | 5, string[]> = {
 
 /** Audit fix 7 (11 Nov 2026): the line every Story Workbooks page shows before the price, as printed in the PDFs. */
 export const WORKBOOK_CREDIT = {
-  en: 'Original stories by Jurassic English; text AI-assisted and human-edited; illustrations AI-generated.',
-  vi: 'Truyện gốc của Jurassic English; phần chữ có AI hỗ trợ và được người biên tập; tranh minh họa do AI tạo.',
+  en: 'Original stories by Jurassic Learning; text AI-assisted and human-edited; illustrations AI-generated.',
+  vi: 'Truyện gốc của Jurassic Learning; phần chữ có AI hỗ trợ và được người biên tập; tranh minh họa do AI tạo.',
 };
 /** The Mango single workbook's credit line (Jay's brief, 11 Nov 2026), matching the footer of the v3.1 PDF. */
 export const MANGO_CREDIT = {
-  en: 'Original story by Jurassic English; activities AI-assisted and human-edited; illustrations AI-generated.',
-  vi: 'Truyện gốc của Jurassic English; phần hoạt động có AI hỗ trợ và được người biên tập; tranh minh họa do AI tạo.',
+  en: 'Original story by Jurassic Learning; activities AI-assisted and human-edited; illustrations AI-generated.',
+  vi: 'Truyện gốc của Jurassic Learning; phần hoạt động có AI hỗ trợ và được người biên tập; tranh minh họa do AI tạo.',
 };
 /**
  * Reading & Reasoning Library pilot (WW-20261116-RL20): the credit line printed in the JE-L1-18 commercial build 16b PDFs.
  * A retelling of a public-domain fable with no recorded human editor, so it never uses the Story Workbooks or Mango line.
  */
 export const RR_CREDIT = {
-  en: 'Retold by Jurassic English from Aesop’s fable (public domain), with new characters, setting and words. Text drafted with AI assistance; illustrations AI-generated.',
-  vi: 'Jurassic English kể lại từ truyện ngụ ngôn của Aesop (phạm vi công cộng), với nhân vật, bối cảnh và lời văn mới. Phần chữ được soạn với sự hỗ trợ của AI; tranh minh họa do AI tạo.',
+  en: 'Retold by Jurassic Learning from Aesop’s fable (public domain), with new characters, setting and words. Text drafted with AI assistance; illustrations AI-generated.',
+  vi: 'Jurassic Learning kể lại từ truyện ngụ ngôn của Aesop (phạm vi công cộng), với nhân vật, bối cảnh và lời văn mới. Phần chữ được soạn với sự hỗ trợ của AI; tranh minh họa do AI tạo.',
 };
 /**
  * Thinking Expeditions Level 1 (WW-20261117-CT60): the credit printed on the copyright page (p3) of the first edition v1.0 PDF
- * ("Text and puzzles: Jurassic English, written with AI assistance. Illustrations ... painted for this book with AI image
- * generation (ChatGPT, OpenAI) to Jurassic English art direction. Diagrams, grids and tables: drawn by Jurassic English.").
+ * ("Text and puzzles: Jurassic Learning, written with AI assistance. Illustrations ... painted for this book with AI image
+ * generation (ChatGPT, OpenAI) to Jurassic Learning art direction. Diagrams, grids and tables: drawn by Jurassic Learning.").
  */
 export const CT_CREDIT = {
-  en: 'Text and puzzles by Jurassic English, written with AI assistance; illustrations painted with AI image generation (ChatGPT, OpenAI) to Jurassic English art direction; diagrams, grids and tables drawn by Jurassic English.',
-  vi: 'Phần chữ và câu đố của Jurassic English, được viết với sự hỗ trợ của AI; tranh minh họa vẽ bằng công cụ tạo ảnh AI (ChatGPT, OpenAI) theo chỉ đạo mỹ thuật của Jurassic English; sơ đồ, lưới và bảng do Jurassic English vẽ.',
+  en: 'Text and puzzles by Jurassic Learning, written with AI assistance; illustrations painted with AI image generation (ChatGPT, OpenAI) to Jurassic Learning art direction; diagrams, grids and tables drawn by Jurassic Learning.',
+  vi: 'Phần chữ và câu đố của Jurassic Learning, được viết với sự hỗ trợ của AI; tranh minh họa vẽ bằng công cụ tạo ảnh AI (ChatGPT, OpenAI) theo chỉ đạo mỹ thuật của Jurassic Learning; sơ đồ, lưới và bảng do Jurassic Learning vẽ.',
 };
 /**
  * Thinking Expeditions Level 1 licence (Jay, KING MASTER EXECUTION DIRECTIVE, 17 Nov 2026), verbatim. Shown in full on the
@@ -197,8 +197,8 @@ export const CT_LICENCE = {
 };
 /** Paused products (audit fix 4, 11 Nov 2026): shown instead of every buy button. */
 export const PAUSED_COPY: Record<Locale, { note: string; cta: string }> = {
-  en: { note: 'Being rewritten onto original Jurassic English stories: ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
-  vi: { note: 'Đang được viết lại trên các truyện gốc của Jurassic English: hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
+  en: { note: 'Being rewritten onto original Jurassic Learning stories: ask about the waitlist on Zalo.', cta: 'Ask about the waitlist' },
+  vi: { note: 'Đang được viết lại trên các truyện gốc của Jurassic Learning: hỏi về danh sách chờ qua Zalo.', cta: 'Hỏi về danh sách chờ' },
 };
 // utm_source=products comes last, as on every /products link (tests/products.test.ts).
 export const pausedWaitlistHref = (id: string) => `/go/zalo/${id}?utm_content=${id}-waitlist&utm_source=products`;
@@ -242,7 +242,7 @@ export const HAND_DELIVERY = {
   en: 'Pay by VietQR after a written order summary; your files arrive by Google Drive within 24 hours.',
   vi: 'Thanh toán qua VietQR sau khi nhận bản tóm tắt đơn hàng; tài liệu được gửi qua Google Drive trong vòng 24 giờ.',
 };
-// Jurassic English Phonics, Books 1 and 2 (Jay, 14 Nov 2026: "GO, these prices"; 15 Nov: D1 to D9). Books 3 to 5 and the
+// Jurassic Learning Phonics, Books 1 and 2 (Jay, 14 Nov 2026: "GO, these prices"; 15 Nov: D1 to D9). Books 3 to 5 and the
 // Complete Series join one PR each as their gates clear: a book with no PASS has no card at all. Series name as on the
 // covers, no ™; nothing about who holds the rights (record still open). Copy from PHONICS-LISTING-PACK-2026-11-14 ("what the buyer
 // gets", licence line, disclosure). Order: Zalo (written summary, then VietQR) or PayPal US$7.99; no Buy now.
@@ -265,7 +265,7 @@ const phonicsBook = (n: 1 | 2, title: { en: string; vi: string }, price: string,
   credit: PHONICS_CREDIT,
   en: {
     label: 'Digital download · Phonics · New',
-    title: `Jurassic English Phonics, Book ${n}: ${title.en}`,
+    title: `Jurassic Learning Phonics, Book ${n}: ${title.en}`,
     problem: problem.en,
     inside: `Listen, read, write, play: 8 themed units, 2 review units and a challenge, with audio tracks for every listening page (${tracks} MP3s), an answer key, a teacher guide and parent homework sheets in English and Vietnamese. A colour, print-friendly PDF.`,
     forWho: 'Children aged 4–7 (CEFR Pre-A1 → A1). Start here, before Story Workbooks. Licensed to one learner for one copy. Not for sharing, classroom redistribution, reselling, or public upload.',
@@ -274,7 +274,7 @@ const phonicsBook = (n: 1 | 2, title: { en: string; vi: string }, price: string,
   },
   vi: {
     label: 'Tài liệu số · Phonics · Mới',
-    title: `Jurassic English Phonics, Quyển ${n}: ${title.vi}`,
+    title: `Jurassic Learning Phonics, Quyển ${n}: ${title.vi}`,
     problem: problem.vi,
     inside: `Nghe, đọc, viết, chơi: 8 bài theo chủ đề, 2 bài ôn tập và 1 phần thử thách, có file âm thanh cho mọi bài nghe (${tracks} file MP3), đáp án, hướng dẫn cho giáo viên và phiếu bài tập về nhà cho phụ huynh bằng tiếng Anh và tiếng Việt. File PDF màu, dễ in.`,
     forWho: 'Bé 4–7 tuổi (CEFR Pre-A1 → A1). Bắt đầu từ đây, trước Sách truyện bài tập. Cấp phép cho một học viên, một bản sao. Không chia sẻ, phân phối cho lớp học, bán lại hoặc đăng công khai.',
@@ -304,12 +304,12 @@ const STORY_WORKBOOKS: Product[] = [
   storyWorkbook(1, '290.000₫', 11, {
     title: 'Level 1 Story Workbooks',
     problem: 'Your child enjoys stories, but you want pages to write on, questions that check they understood, and a reason to talk about the story together.',
-    inside: '11 original Jurassic English storybooks as print-ready workbooks, 30 A4 pages each: the story in six short chapters, a fill-in, circle and draw page for every chapter, a word search, a reading log, a teacher guide and an answer key.',
+    inside: '11 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: the story in six short chapters, a fill-in, circle and draw page for every chapter, a word search, a reading log, a teacher guide and an answer key.',
     forWho: 'Children aged 4–8 (CEFR Pre-A1 → A1), read with a parent or teacher. One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 1',
     problem: 'Con thích nghe truyện, nhưng bố mẹ muốn có trang để con viết, câu hỏi kiểm tra con hiểu truyện chưa, và lý do để hai bố con cùng trò chuyện về câu chuyện.',
-    inside: '11 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia sáu chương ngắn, mỗi chương một trang điền từ, khoanh đáp án và vẽ, thêm trò tìm từ, nhật ký đọc, hướng dẫn cho giáo viên và đáp án.',
+    inside: '11 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia sáu chương ngắn, mỗi chương một trang điền từ, khoanh đáp án và vẽ, thêm trò tìm từ, nhật ký đọc, hướng dẫn cho giáo viên và đáp án.',
     forWho: 'Trẻ 4–8 tuổi (CEFR Pre-A1 → A1), đọc cùng bố mẹ hoặc giáo viên. Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
   // Reading & Reasoning Library pilot (WW-20261116-RL20; master, 16 Nov 2026: option A, the approved Mango single-story price,
@@ -332,7 +332,7 @@ const STORY_WORKBOOKS: Product[] = [
       label: 'Digital download · Reading & Reasoning · New',
       title: 'The Wind, the Sun and the Yellow Coat',
       problem: 'Your child can follow a short story, but you want them to point to the clue in the text and say why, not just guess.',
-      inside: 'A new Jurassic English retelling of Aesop’s fable, with a new girl, Ruby, and her yellow coat. Three print-ready A4 PDFs: a story reader (6 illustrated story pages, glossary and index; 14 pages), a workbook (numbered questions for every story page, four Think pages, Listen and choose, Put the story in order, and an answer key; 21 pages), and a teacher and parent guide (three 25-minute sessions, expected answers, a rubric and ideas for different learners; 18 pages).',
+      inside: 'A new Jurassic Learning retelling of Aesop’s fable, with a new girl, Ruby, and her yellow coat. Three print-ready A4 PDFs: a story reader (6 illustrated story pages, glossary and index; 14 pages), a workbook (numbered questions for every story page, four Think pages, Listen and choose, Put the story in order, and an answer key; 21 pages), and a teacher and parent guide (three 25-minute sessions, expected answers, a rubric and ideas for different learners; 18 pages).',
       forWho: 'Children aged 4–8, Level 1 · Foundation (intended CEFR Pre-A1 → A1, a design target, not a certificate), read with a parent or teacher. One-learner licence: print for your own child. An earlier edition of this story is one of the 10 books in the Level 1 Story Workbooks; this Reading & Reasoning edition is new and is sold on its own.',
       unit: 'one-time · 1 story: reader, workbook and guide',
       cta: 'Order on Zalo',
@@ -341,7 +341,7 @@ const STORY_WORKBOOKS: Product[] = [
       label: 'Tài liệu số · Đọc & Tư duy · Mới',
       title: 'The Wind, the Sun and the Yellow Coat',
       problem: 'Con theo được một câu chuyện ngắn, nhưng bố mẹ muốn con chỉ ra chi tiết trong truyện và nói được vì sao, chứ không chỉ đoán.',
-      inside: 'Một bản kể lại mới của Jurassic English từ truyện ngụ ngôn Aesop, với cô bé Ruby và chiếc áo khoác vàng. Ba file PDF khổ A4 in sẵn: sách truyện (6 trang truyện có tranh, bảng từ và mục lục tra cứu; 14 trang), sách bài tập (câu hỏi đánh số cho từng trang truyện, bốn trang Suy nghĩ, Nghe và chọn, Sắp xếp câu chuyện, và đáp án; 21 trang), và hướng dẫn cho giáo viên và phụ huynh (ba buổi 25 phút, đáp án mong đợi, thang đánh giá và gợi ý cho từng nhóm học sinh; 18 trang).',
+      inside: 'Một bản kể lại mới của Jurassic Learning từ truyện ngụ ngôn Aesop, với cô bé Ruby và chiếc áo khoác vàng. Ba file PDF khổ A4 in sẵn: sách truyện (6 trang truyện có tranh, bảng từ và mục lục tra cứu; 14 trang), sách bài tập (câu hỏi đánh số cho từng trang truyện, bốn trang Suy nghĩ, Nghe và chọn, Sắp xếp câu chuyện, và đáp án; 21 trang), và hướng dẫn cho giáo viên và phụ huynh (ba buổi 25 phút, đáp án mong đợi, thang đánh giá và gợi ý cho từng nhóm học sinh; 18 trang).',
       forWho: 'Trẻ 4–8 tuổi, Level 1 · Foundation (CEFR dự kiến Pre-A1 → A1, là mục tiêu thiết kế, không phải chứng chỉ), đọc cùng bố mẹ hoặc giáo viên. Bản quyền cho một học viên: in cho con bạn. Một phiên bản trước của truyện này nằm trong 10 cuốn của bộ Sách truyện bài tập Level 1; phiên bản Đọc & Tư duy này là bản mới và được bán riêng.',
       unit: 'mua một lần · 1 truyện: sách truyện, sách bài tập và hướng dẫn',
       cta: 'Đặt mua qua Zalo',
@@ -350,12 +350,12 @@ const STORY_WORKBOOKS: Product[] = [
   { ...storyWorkbook(2, '290.000₫', 9, {
     title: 'Level 2 Story Workbooks',
     problem: 'Your child reads short texts, but you can’t tell whether they understand the story or only decode the words.',
-    inside: '9 original Jurassic English storybooks as print-ready workbooks, 30 A4 pages each: the story in chapters, a fill-in, circle and write page for every chapter, a Thinking Cycle page, a word search, a reading log, a teacher guide and an answer key.',
+    inside: '9 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: the story in chapters, a fill-in, circle and write page for every chapter, a Thinking Cycle page, a word search, a reading log, a teacher guide and an answer key.',
     forWho: 'Children aged 8–10 (CEFR A1 → A2). One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 2',
     problem: 'Con đọc được các đoạn ngắn, nhưng bố mẹ chưa chắc con hiểu câu chuyện hay chỉ đọc đúng từng chữ.',
-    inside: '9 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương, mỗi chương một trang điền từ, khoanh đáp án và viết, thêm trang Chu trình Tư duy, trò tìm từ, nhật ký đọc, hướng dẫn cho giáo viên và đáp án.',
+    inside: '9 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương, mỗi chương một trang điền từ, khoanh đáp án và viết, thêm trang Chu trình Tư duy, trò tìm từ, nhật ký đọc, hướng dẫn cho giáo viên và đáp án.',
     forWho: 'Trẻ 8–10 tuổi (CEFR A1 → A2). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }), link: { href: `/products/${MANGO_ID}`, en: 'Try one book first: Mango, the Market Cat, 49,000₫', vi: 'Muốn thử một cuốn trước: Mango, the Market Cat, 49.000₫' } },
   // Mango pilot (Jay, 11 Nov 2026: "Yes, 49k"; pilot 11–25 Nov): one Level 2 book on its own, 49.000₫, order code MANGO-L2
@@ -377,7 +377,7 @@ const STORY_WORKBOOKS: Product[] = [
       label: 'Digital download · one story workbook',
       title: 'Mango, the Market Cat',
       problem: 'Your child reads English but struggles to explain why a character did something.',
-      inside: 'One original Jurassic English storybook as a print-ready workbook, 30 A4 pages: three neighbours claim the same orange cat, and a notebook helps one child find the truth. Six short chapters, a fill-in, circle and write page for every chapter, a Thinking Cycle page, word games, parent and teacher pages and an answer key.',
+      inside: 'One original Jurassic Learning storybook as a print-ready workbook, 30 A4 pages: three neighbours claim the same orange cat, and a notebook helps one child find the truth. Six short chapters, a fill-in, circle and write page for every chapter, a Thinking Cycle page, word games, parent and teacher pages and an answer key.',
       forWho: 'Children aged 8–10 (CEFR A1 → A2). One-learner licence: print for your own child. Mango is sold on its own; it is not one of the nine books in the Level 2 Story Workbooks.',
       unit: 'one-time · 1 workbook',
       cta: 'Order on Zalo',
@@ -386,7 +386,7 @@ const STORY_WORKBOOKS: Product[] = [
       label: 'Tài liệu số · một sách truyện bài tập',
       title: 'Mango, the Market Cat',
       problem: 'Con đọc được tiếng Anh nhưng chưa giải thích được vì sao nhân vật làm vậy.',
-      inside: 'Một truyện gốc của Jurassic English thành sách bài tập in sẵn, 30 trang A4: một chú mèo cam ở chợ, ba người hàng xóm đều nói mèo là của mình, và một cuốn sổ tay giúp bé tìm ra sự thật. Sáu chương ngắn, mỗi chương một trang điền từ, khoanh đáp án và viết, trang Chu trình Tư duy, trò chơi từ vựng, trang cho phụ huynh và giáo viên, và đáp án.',
+      inside: 'Một truyện gốc của Jurassic Learning thành sách bài tập in sẵn, 30 trang A4: một chú mèo cam ở chợ, ba người hàng xóm đều nói mèo là của mình, và một cuốn sổ tay giúp bé tìm ra sự thật. Sáu chương ngắn, mỗi chương một trang điền từ, khoanh đáp án và viết, trang Chu trình Tư duy, trò chơi từ vựng, trang cho phụ huynh và giáo viên, và đáp án.',
       forWho: 'Trẻ 8–10 tuổi (CEFR A1 → A2). Bản quyền cho một học viên: in cho con bạn. Mango được bán riêng, không nằm trong 9 cuốn của bộ Sách truyện bài tập Level 2.',
       unit: 'mua một lần · 1 cuốn',
       cta: 'Đặt mua qua Zalo',
@@ -395,40 +395,40 @@ const STORY_WORKBOOKS: Product[] = [
   storyWorkbook(3, '290.000₫', 10, {
     title: 'Level 3 Story Workbooks',
     problem: 'Your child reads longer stories but rarely explains why a character did something, or what in the text proves it.',
-    inside: '10 original Jurassic English storybooks as print-ready workbooks, 30 A4 pages each: the story in chapters, questions that ask for the clue, a Thinking Cycle page (analyse, evaluate, justify, reflect), a word search, a teacher guide, a rubric and an answer key.',
+    inside: '10 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: the story in chapters, questions that ask for the clue, a Thinking Cycle page (analyse, evaluate, justify, reflect), a word search, a teacher guide, a rubric and an answer key.',
     forWho: 'Children aged 10–12 (CEFR A2 → B1). One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 3',
     problem: 'Con đọc được truyện dài hơn nhưng ít khi giải thích được vì sao nhân vật làm vậy, hay chi tiết nào trong truyện chứng minh điều đó.',
-    inside: '10 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương, câu hỏi yêu cầu chỉ ra chi tiết, trang Chu trình Tư duy (phân tích, đánh giá, lập luận, suy ngẫm), trò tìm từ, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
+    inside: '10 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương, câu hỏi yêu cầu chỉ ra chi tiết, trang Chu trình Tư duy (phân tích, đánh giá, lập luận, suy ngẫm), trò tìm từ, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
     forWho: 'Trẻ 10–12 tuổi (CEFR A2 → B1). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
   storyWorkbook(4, '290.000₫', 10, {
     title: 'Level 4 Story Workbooks',
     problem: 'Your teenager reads fluently, but their answers about a text stay vague: no evidence, no weighing of two readings.',
-    inside: '10 original Jurassic English storybooks as print-ready workbooks, 30 A4 pages each: longer chapters, questions that ask for a quoted clue, a Thinking Cycle page that asks for a claim with evidence, a teacher guide, a rubric and an answer key.',
+    inside: '10 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: longer chapters, questions that ask for a quoted clue, a Thinking Cycle page that asks for a claim with evidence, a teacher guide, a rubric and an answer key.',
     forWho: 'Learners aged 12–14 (CEFR B1 → B2). One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 4',
     problem: 'Con đọc trôi chảy, nhưng câu trả lời về văn bản vẫn chung chung: thiếu dẫn chứng, chưa biết cân nhắc hai cách hiểu.',
-    inside: '10 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: chương dài hơn, câu hỏi yêu cầu trích dẫn chi tiết, trang Chu trình Tư duy yêu cầu nêu nhận định kèm dẫn chứng, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
+    inside: '10 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: chương dài hơn, câu hỏi yêu cầu trích dẫn chi tiết, trang Chu trình Tư duy yêu cầu nêu nhận định kèm dẫn chứng, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
     forWho: 'Học sinh 12–14 tuổi (CEFR B1 → B2). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
   storyWorkbook(5, '290.000₫', 10, {
     title: 'Level 5 Story Workbooks',
     problem: 'Your older learner can summarise a text, but not yet argue a position from it, answer a counterargument or weigh a consequence.',
-    inside: '10 original Jurassic English storybooks as print-ready workbooks, 30 A4 pages each: chapter stories on real-world decisions, evidence questions, a Thinking Cycle page with claim, evidence, interpretation and counterargument, a teacher guide, a rubric and an answer key.',
+    inside: '10 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: chapter stories on real-world decisions, evidence questions, a Thinking Cycle page with claim, evidence, interpretation and counterargument, a teacher guide, a rubric and an answer key.',
     forWho: 'Learners aged 14+ (CEFR B2 → C1). One-learner licence: print for your own use. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 5',
     problem: 'Học sinh lớn đã tóm tắt được văn bản, nhưng chưa biết bảo vệ một quan điểm từ văn bản, đáp lại phản biện hay cân nhắc hệ quả.',
-    inside: '10 truyện gốc của Jurassic English thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương về những quyết định thực tế, câu hỏi dẫn chứng, trang Chu trình Tư duy với nhận định, dẫn chứng, diễn giải và phản biện, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
+    inside: '10 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương về những quyết định thực tế, câu hỏi dẫn chứng, trang Chu trình Tư duy với nhận định, dẫn chứng, diễn giải và phản biện, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
     forWho: 'Học sinh từ 14 tuổi (CEFR B2 → C1). Bản quyền cho một học viên: in cho riêng bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
 ];
 
 // Starters Practice Tests (Jay, 27 Nov 2026, D1 to D8): original Pre A1 practice material for ages 6 to 8, written and designed by
-// Jurassic English. Tests 1 and 2 are live in English from the launch PR; Test 3 and the 3-test set follow only after Jay has listened
+// Jurassic Learning. Tests 1 and 2 are live in English from the launch PR; Test 3 and the 3-test set follow only after Jay has listened
 // to the Test 3 tracks (STARTERS_TEST3_AND_SET_PUBLIC, startersFlags.ts); the Vietnamese copy stays unrouted until a native read
 // (STARTERS_VI_PUBLIC). Order: Zalo (written summary, then VietQR), or PayPal US$ outside Vietnam, then a private Drive folder within
 // 24 hours: manual, exactly like Phonics (orderOnly: no Buy now, no automatic checkout, no portal). Prices (D5, a test price, review at
@@ -441,8 +441,8 @@ export const STARTERS_LICENCE = {
   vi: 'Giấy phép: một học viên hoặc một lớp học. Bạn được in sách và phát âm thanh cho các học viên đó. Vui lòng không chia sẻ tệp, đăng lên mạng hoặc bán lại. Trường và trung tâm: hãy hỏi chúng tôi về giấy phép trung tâm.',
 };
 export const STARTERS_CREDIT = {
-  en: 'Pictures were made with AI image tools and arranged by Jurassic English. The audio uses synthetic AI voices.',
-  vi: 'Hình minh họa được tạo bằng công cụ AI và do Jurassic English sắp xếp. Âm thanh dùng giọng đọc AI tổng hợp.',
+  en: 'Pictures were made with AI image tools and arranged by Jurassic Learning. The audio uses synthetic AI voices.',
+  vi: 'Hình minh họa được tạo bằng công cụ AI và do Jurassic Learning sắp xếp. Âm thanh dùng giọng đọc AI tổng hợp.',
 };
 export const STARTERS_DELIVERY = {
   en: 'Digital download. After you confirm your order on Zalo and your VietQR payment arrives, we share a private Google Drive folder with the PDF (colour and greyscale) and the four listening tracks, within 24 hours.',
@@ -454,8 +454,8 @@ export const STARTERS_SET_DELIVERY = {
   vi: 'Tải về kỹ thuật số. Sau khi bạn xác nhận đơn trên Zalo và thanh toán VietQR được ghi nhận, chúng tôi chia sẻ thư mục Google Drive riêng gồm ba tệp PDF (bản màu và thang xám) cùng mười hai bài nghe, trong vòng 24 giờ.',
 };
 export const STARTERS_INDEPENDENCE = {
-  en: 'Original practice material written and designed by Jurassic English for ages 6 to 8, at the Pre A1 level. It is a practice test, not an official exam.',
-  vi: 'Tài liệu luyện tập gốc do Jurassic English biên soạn và thiết kế cho trẻ 6 đến 8 tuổi, ở mức Pre A1. Đây là bài luyện tập, không phải kỳ thi chính thức.',
+  en: 'Original practice material written and designed by Jurassic Learning for ages 6 to 8, at the Pre A1 level. It is a practice test, not an official exam.',
+  vi: 'Tài liệu luyện tập gốc do Jurassic Learning biên soạn và thiết kế cho trẻ 6 đến 8 tuổi, ở mức Pre A1. Đây là bài luyện tập, không phải kỳ thi chính thức.',
 };
 const STARTERS_COMMON = {
   section: 'families', category: 'practice-tests', href: 'zalo', orderOnly: true, delivery: true, paypal: true,
@@ -616,7 +616,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download',
       title: 'Level 1 Printable Storybook Pack',
       problem: 'Your young child loves the free stories on screen, but you want something to read together away from the screen, with activities that turn reading into talking.',
-      inside: 'Print-ready PDFs of the 3 original Jurassic English Level 1 storybooks (Mina and the Midnight Drum, The Lantern With Two Handles, Lina and the Orchard Map) with their activity books, plus certificates.',
+      inside: 'Print-ready PDFs of the 3 original Jurassic Learning Level 1 storybooks (Mina and the Midnight Drum, The Lantern With Two Handles, Lina and the Orchard Map) with their activity books, plus certificates.',
       forWho: 'Families with children aged 4–8. One-family licence: print as many copies as you like for your own home.',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -625,7 +625,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số',
       title: 'Bộ truyện in Level 1',
       problem: 'Con thích đọc truyện miễn phí trên màn hình, nhưng bố mẹ muốn có truyện in để cùng đọc với con, kèm hoạt động giúp con nói về câu chuyện.',
-      inside: 'Bản PDF sẵn sàng để in của 3 cuốn truyện gốc Jurassic English Level 1 (Mina and the Midnight Drum, The Lantern With Two Handles, Lina and the Orchard Map) kèm sách hoạt động và giấy chứng nhận.',
+      inside: 'Bản PDF sẵn sàng để in của 3 cuốn truyện gốc Jurassic Learning Level 1 (Mina and the Midnight Drum, The Lantern With Two Handles, Lina and the Orchard Map) kèm sách hoạt động và giấy chứng nhận.',
       forWho: 'Gia đình có bé 4–8 tuổi. Bản quyền cho một gia đình: in bao nhiêu bản cũng được để dùng trong nhà.',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -842,7 +842,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher',
       title: 'Level 1 Teacher Pack',
       problem: 'You teach young children privately and spend your evenings planning lessons from scratch.',
-      inside: 'The Level 1 course and its method, and 40 ready lesson plans, each built on one of ten original Jurassic English stories, plus four bonus lessons on Lina and the Orchard Map (139 A4 pages in all). Also eleven Teacher Books, one for each of those stories and one for Lina and the Orchard Map: how to teach it, a unit plan, a rubric and the answer key. 12 PDFs.',
+      inside: 'The Level 1 course and its method, and 40 ready lesson plans, each built on one of ten original Jurassic Learning stories, plus four bonus lessons on Lina and the Orchard Map (139 A4 pages in all). Also eleven Teacher Books, one for each of those stories and one for Lina and the Orchard Map: how to teach it, a unit plan, a rubric and the answer key. 12 PDFs.',
       forWho: 'One named tutor or teacher, for their own classes (ages 4–8, CEFR Pre-A1 → A1). Not for use across a centre; centres need the Centre Licence. Students read the stories in the Level 1 Story Workbooks (sold separately).',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -851,7 +851,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên',
       title: 'Bộ tài liệu Giáo viên Level 1',
       problem: 'Thầy cô dạy kèm các bé và mất cả buổi tối để tự soạn bài từ đầu.',
-      inside: 'Khóa học Level 1 và phương pháp, cùng 40 giáo án soạn sẵn, mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic English, và bốn giáo án bổ sung về Lina and the Orchard Map (tổng cộng 139 trang A4). Kèm mười một Sách giáo viên, một cuốn cho mỗi truyện đó và một cuốn cho Lina and the Orchard Map: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 12 tệp PDF.',
+      inside: 'Khóa học Level 1 và phương pháp, cùng 40 giáo án soạn sẵn, mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic Learning, và bốn giáo án bổ sung về Lina and the Orchard Map (tổng cộng 139 trang A4). Kèm mười một Sách giáo viên, một cuốn cho mỗi truyện đó và một cuốn cho Lina and the Orchard Map: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 12 tệp PDF.',
       forWho: 'Một giáo viên đứng tên, dùng cho lớp của chính mình (4–8 tuổi, CEFR Pre-A1 → A1). Không dùng cho cả trung tâm; trung tâm cần Giấy phép Trung tâm. Học viên đọc truyện trong bộ Sách truyện bài tập Level 1 (bán riêng).',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -872,7 +872,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher',
       title: 'Level 2 Teacher Pack',
       problem: 'Your students have moved past picture books, and planning a year of lessons that make them explain why takes every evening.',
-      inside: 'The Level 2 course and its method, and 40 ready lesson plans (128 A4 pages), each built on one of ten original Jurassic English stories. Also the Teacher Books for the nine stories sold as the Level 2 Story Workbooks: how to teach it, a unit plan, a rubric and the answer key. 10 PDFs.',
+      inside: 'The Level 2 course and its method, and 40 ready lesson plans (128 A4 pages), each built on one of ten original Jurassic Learning stories. Also the Teacher Books for the nine stories sold as the Level 2 Story Workbooks: how to teach it, a unit plan, a rubric and the answer key. 10 PDFs.',
       forWho: 'One named tutor or teacher, for their own classes (ages 8–10, CEFR A1 → A2). Not for use across a centre; centres need the Centre Licence. Students read the stories in the Level 2 Story Workbooks and in Mango, the Market Cat (both sold separately).',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -881,7 +881,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên',
       title: 'Bộ tài liệu Giáo viên Level 2',
       problem: 'Học sinh đã vượt qua truyện tranh, và việc soạn cả năm bài học giúp các em giải thích “vì sao” chiếm hết buổi tối của thầy cô.',
-      inside: 'Khóa học Level 2 và phương pháp, cùng 40 giáo án soạn sẵn (128 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic English. Kèm Sách giáo viên cho chín truyện bán trong bộ Sách truyện bài tập Level 2: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 10 tệp PDF.',
+      inside: 'Khóa học Level 2 và phương pháp, cùng 40 giáo án soạn sẵn (128 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic Learning. Kèm Sách giáo viên cho chín truyện bán trong bộ Sách truyện bài tập Level 2: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 10 tệp PDF.',
       forWho: 'Một giáo viên đứng tên, dùng cho lớp của chính mình (8–10 tuổi, CEFR A1 → A2). Không dùng cho cả trung tâm; trung tâm cần Giấy phép Trung tâm. Học viên đọc truyện trong bộ Sách truyện bài tập Level 2 và trong Mango, the Market Cat (bán riêng).',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -902,7 +902,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher',
       title: 'Level 3 Teacher Pack',
       problem: 'Your students can read, but explaining and weighing ideas in English is where they stall, and building those lessons from scratch takes weeks.',
-      inside: 'The Level 3 course and its method, and 40 ready lesson plans (124 A4 pages), each built on one of ten original Jurassic English stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
+      inside: 'The Level 3 course and its method, and 40 ready lesson plans (124 A4 pages), each built on one of ten original Jurassic Learning stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
       forWho: 'One named tutor or teacher, for their own classes (ages 10–12, CEFR A2 → B1). Not for use across a centre; centres need the Centre Licence. Students read the stories in the Level 3 Story Workbooks (sold separately).',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -911,7 +911,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên',
       title: 'Bộ tài liệu Giáo viên Level 3',
       problem: 'Học sinh đọc được, nhưng lại chững lại khi phải giải thích và cân nhắc ý kiến bằng tiếng Anh, còn tự soạn bài từ đầu mất hàng tuần.',
-      inside: 'Khóa học Level 3 và phương pháp, cùng 40 giáo án soạn sẵn (124 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic English. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
+      inside: 'Khóa học Level 3 và phương pháp, cùng 40 giáo án soạn sẵn (124 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic Learning. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
       forWho: 'Một giáo viên đứng tên, dùng cho lớp của chính mình (10–12 tuổi, CEFR A2 → B1). Không dùng cho cả trung tâm; trung tâm cần Giấy phép Trung tâm. Học viên đọc truyện trong bộ Sách truyện bài tập Level 3 (bán riêng).',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -932,7 +932,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher',
       title: 'Level 4 Teacher Pack',
       problem: 'Your older students need essay-level reasoning and discussion, and you are writing every lesson yourself.',
-      inside: 'The Level 4 course and its method, and 40 ready lesson plans (145 A4 pages), each built on one of ten original Jurassic English stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
+      inside: 'The Level 4 course and its method, and 40 ready lesson plans (145 A4 pages), each built on one of ten original Jurassic Learning stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
       forWho: 'One named tutor or teacher, for their own classes (ages 12–14, CEFR B1 → B2). Not for use across a centre; centres need the Centre Licence. Students read the stories in the Level 4 Story Workbooks (sold separately).',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -941,7 +941,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên',
       title: 'Bộ tài liệu Giáo viên Level 4',
       problem: 'Học sinh lớn cần lập luận ở mức bài luận và thảo luận, mà thầy cô đang phải tự viết từng bài.',
-      inside: 'Khóa học Level 4 và phương pháp, cùng 40 giáo án soạn sẵn (145 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic English. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
+      inside: 'Khóa học Level 4 và phương pháp, cùng 40 giáo án soạn sẵn (145 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic Learning. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
       forWho: 'Một giáo viên đứng tên, dùng cho lớp của chính mình (12–14 tuổi, CEFR B1 → B2). Không dùng cho cả trung tâm; trung tâm cần Giấy phép Trung tâm. Học viên đọc truyện trong bộ Sách truyện bài tập Level 4 (bán riêng).',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -962,7 +962,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher',
       title: 'Level 5 Teacher Pack',
       problem: 'Your advanced students need to argue, answer counter-arguments and write at exam level, and lesson plans for that are hard to find.',
-      inside: 'The Level 5 course and its method, and 40 ready lesson plans (130 A4 pages), each built on one of ten original Jurassic English stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
+      inside: 'The Level 5 course and its method, and 40 ready lesson plans (130 A4 pages), each built on one of ten original Jurassic Learning stories. Also the ten Teacher Books, one for each story: how to teach it, a unit plan, a rubric and the answer key. 11 PDFs.',
       forWho: 'One named tutor or teacher, for their own classes (ages 14+, CEFR B2 → C1). Not for use across a centre; centres need the Centre Licence. Students read the stories in the Level 5 Story Workbooks (sold separately).',
       unit: 'one-time',
       cta: 'Order on Zalo',
@@ -971,7 +971,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên',
       title: 'Bộ tài liệu Giáo viên Level 5',
       problem: 'Học sinh nâng cao cần tranh luận, phản biện và viết ở mức bài thi, nhưng giáo án cho việc này rất khó tìm.',
-      inside: 'Khóa học Level 5 và phương pháp, cùng 40 giáo án soạn sẵn (130 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic English. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
+      inside: 'Khóa học Level 5 và phương pháp, cùng 40 giáo án soạn sẵn (130 trang A4), mỗi giáo án dựa trên một trong mười truyện gốc của Jurassic Learning. Kèm mười Sách giáo viên, mỗi truyện một cuốn: cách dạy, kế hoạch bài học, thang đánh giá và đáp án. 11 tệp PDF.',
       forWho: 'Một giáo viên đứng tên, dùng cho lớp của chính mình (từ 14 tuổi, CEFR B2 → C1). Không dùng cho cả trung tâm; trung tâm cần Giấy phép Trung tâm. Học viên đọc truyện trong bộ Sách truyện bài tập Level 5 (bán riêng).',
       unit: 'mua một lần',
       cta: 'Đặt mua qua Zalo',
@@ -992,7 +992,7 @@ export const PRODUCTS: Product[] = [
       label: 'Digital download · one teacher · Levels 1–5',
       title: 'Complete Teacher Bundle, Levels 1–5',
       problem: 'You teach several age groups and want one consistent programme from age 4 to 14+, not five different sets of notes.',
-      inside: 'All five Teacher Packs: the course and 40 lesson plans for each level (200 lesson plans in all), each built on original Jurassic English stories, and the Teacher Books for every level’s stories (50 in all).',
+      inside: 'All five Teacher Packs: the course and 40 lesson plans for each level (200 lesson plans in all), each built on original Jurassic Learning stories, and the Teacher Books for every level’s stories (50 in all).',
       forWho: 'One named tutor or teacher who teaches across levels. Bought separately, the five packs cost 3,450,000₫. Students read the stories in the Story Workbooks for each level (sold separately).',
       unit: 'one-time · all 5 levels',
       cta: 'Order on Zalo',
@@ -1001,7 +1001,7 @@ export const PRODUCTS: Product[] = [
       label: 'Tài liệu số · một giáo viên · Level 1–5',
       title: 'Trọn bộ tài liệu Giáo viên Level 1–5',
       problem: 'Thầy cô dạy nhiều lứa tuổi và muốn một chương trình thống nhất từ 4 đến trên 14 tuổi, thay vì năm bộ ghi chú khác nhau.',
-      inside: 'Cả năm Bộ tài liệu Giáo viên: khóa học và 40 giáo án cho mỗi cấp độ (tổng cộng 200 giáo án), mỗi giáo án dựa trên truyện gốc của Jurassic English, cùng Sách giáo viên cho các truyện của mọi cấp độ (tổng cộng 50 cuốn).',
+      inside: 'Cả năm Bộ tài liệu Giáo viên: khóa học và 40 giáo án cho mỗi cấp độ (tổng cộng 200 giáo án), mỗi giáo án dựa trên truyện gốc của Jurassic Learning, cùng Sách giáo viên cho các truyện của mọi cấp độ (tổng cộng 50 cuốn).',
       forWho: 'Một giáo viên đứng tên dạy nhiều cấp độ. Mua lẻ, năm bộ có giá 3.450.000₫. Học viên đọc truyện trong các bộ Sách truyện bài tập của từng cấp độ (bán riêng).',
       unit: 'mua một lần · cả 5 cấp độ',
       cta: 'Đặt mua qua Zalo',
@@ -1020,15 +1020,15 @@ export const PRODUCTS: Product[] = [
     paypal: true,
     alsoIn: {
       section: 'families',
-      en: 'Doing Level 1 at home? The {link} has a page for every lesson: {price} a learner, built on the ten Jurassic English stories.',
-      vi: 'Học Level 1 ở nhà? {link} có một trang cho mỗi bài học: {price} mỗi học viên, dựa trên mười truyện gốc của Jurassic English.',
+      en: 'Doing Level 1 at home? The {link} has a page for every lesson: {price} a learner, built on the ten Jurassic Learning stories.',
+      vi: 'Học Level 1 ở nhà? {link} có một trang cho mỗi bài học: {price} mỗi học viên, dựa trên mười truyện gốc của Jurassic Learning.',
     },
     en: {
       label: 'Digital download · per learner · class sets',
       title: 'Level 1 Student Workbook',
       problem: 'Your Level 1 learners need their own page for every lesson, and copying worksheets together each week takes hours.',
       inside: '63 printable A4 pages: 40 lesson pages in the order of the Level 1 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 4–8, CEFR Pre-A1 → A1) doing Level 1 with a teacher, tutor or parent. The ten lesson stories are original Jurassic English storybooks, all included in the Level 1 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 4–8, CEFR Pre-A1 → A1) doing Level 1 with a teacher, tutor or parent. The ten lesson stories are original Jurassic Learning storybooks, all included in the Level 1 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1037,7 +1037,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 1',
       problem: 'Học viên Level 1 cần trang riêng cho mỗi bài học, còn tự photo phiếu bài tập mỗi tuần thì tốn hàng giờ.',
       inside: '63 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 1, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (4–8 tuổi, CEFR Pre-A1 → A1) học Level 1 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện dùng trong bài học là truyện gốc của Jurassic English, đều có trong bộ Sách truyện bài tập Level 1; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (4–8 tuổi, CEFR Pre-A1 → A1) học Level 1 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện dùng trong bài học là truyện gốc của Jurassic Learning, đều có trong bộ Sách truyện bài tập Level 1; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1058,7 +1058,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 2 Student Workbook',
       problem: 'Your Level 2 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '58 printable A4 pages: 40 lesson pages in the order of the Level 2 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 8–10, CEFR A1 → A2) doing Level 2 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 2 Story Workbooks and Mango, the Market Cat; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 8–10, CEFR A1 → A2) doing Level 2 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 2 Story Workbooks and Mango, the Market Cat; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1067,7 +1067,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 2',
       problem: 'Học viên Level 2 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '58 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 2, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (8–10 tuổi, CEFR A1 → A2) học Level 2 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic English, bán trong bộ Sách truyện bài tập Level 2 và Mango, the Market Cat; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (8–10 tuổi, CEFR A1 → A2) học Level 2 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 2 và Mango, the Market Cat; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1088,7 +1088,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 3 Student Workbook',
       problem: 'Your Level 3 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '62 printable A4 pages: 40 lesson pages in the order of the Level 3 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 10–12, CEFR A2 → B1) doing Level 3 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 3 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 10–12, CEFR A2 → B1) doing Level 3 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 3 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1097,7 +1097,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 3',
       problem: 'Học viên Level 3 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '62 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 3, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (10–12 tuổi, CEFR A2 → B1) học Level 3 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic English, bán trong bộ Sách truyện bài tập Level 3; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (10–12 tuổi, CEFR A2 → B1) học Level 3 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 3; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1118,7 +1118,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 4 Student Workbook',
       problem: 'Your Level 4 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '58 printable A4 pages: 40 lesson pages in the order of the Level 4 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 12–14, CEFR B1 → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 12–14, CEFR B1 → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1127,7 +1127,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 4',
       problem: 'Học viên Level 4 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '58 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 4, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (12–14 tuổi, CEFR B1 → B2) học Level 4 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic English, bán trong bộ Sách truyện bài tập Level 4; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (12–14 tuổi, CEFR B1 → B2) học Level 4 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 4; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1148,7 +1148,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 5 Student Workbook',
       problem: 'Your Level 5 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '62 printable A4 pages: 40 lesson pages in the order of the Level 5 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 14+, CEFR B2 → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic English storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 14+, CEFR B2 → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1157,7 +1157,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 5',
       problem: 'Học viên Level 5 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '62 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 5, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (từ 14 tuổi, CEFR B2 → C1) học Level 5 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic English, bán trong bộ Sách truyện bài tập Level 5; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (từ 14 tuổi, CEFR B2 → C1) học Level 5 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 5; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1330,7 +1330,7 @@ export const PRODUCTS: Product[] = [
       title: 'Teacher Training Course (train-the-trainer)',
       problem: 'Every new teacher learns your method differently, so lessons drift and quality depends on who is teaching.',
       inside: 'The Train-the-Trainer manual (Edition 1.1), a trainer toolkit with a 3-hour rubric calibration session, a lesson observation checklist, a teacher certification checklist and a common-error coaching guide, and a bank of scored examples for every level.',
-      forWho: 'Academic leads who train their own teachers in the Jurassic English method. One centre.',
+      forWho: 'Academic leads who train their own teachers in the Jurassic Learning method. One centre.',
       unit: 'per centre',
       cta: 'Order on Zalo',
     },
@@ -1339,7 +1339,7 @@ export const PRODUCTS: Product[] = [
       title: 'Khóa đào tạo giáo viên (đào tạo người đào tạo)',
       problem: 'Mỗi giáo viên mới tiếp thu phương pháp một kiểu, nên bài dạy lệch dần và chất lượng phụ thuộc vào người dạy.',
       inside: 'Sổ tay Đào tạo người đào tạo (Phiên bản 1.1), bộ công cụ cho người đào tạo gồm buổi hiệu chuẩn thang đánh giá 3 giờ, danh sách quan sát giờ dạy, danh sách cấp chứng nhận giáo viên và hướng dẫn kèm cặp các lỗi thường gặp, cùng ngân hàng bài mẫu đã chấm cho mọi cấp độ.',
-      forWho: 'Trưởng học thuật tự đào tạo giáo viên theo phương pháp Jurassic English. Một trung tâm.',
+      forWho: 'Trưởng học thuật tự đào tạo giáo viên theo phương pháp Jurassic Learning. Một trung tâm.',
       unit: 'mỗi trung tâm',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1879,9 +1879,9 @@ const IELTS_MOVED_UTM = 'utm_source=jurassicenglish&utm_medium=moved';
 const PAGE: Record<Locale, PageCopy> = {
   en: {
     eyebrow: 'Products and prices',
-    title: 'Jurassic English products',
+    title: 'Jurassic Learning products',
     lead: 'Small, personal English for children who need to think, explain and speak, not just memorise. Pick the problem you want solved.',
-    back: 'Jurassic English home',
+    back: 'Jurassic Learning home',
     delivery: 'Pay by VietQR and we email you a download link once your payment is confirmed. For orders on Zalo or by PayPal, your files arrive by Google Drive within 24 hours.',
     leadIns: { problem: 'The problem', inside: 'What’s inside', forWho: 'Who it’s for', books: 'The books' },
     sample: { heading: 'See a sample', note: 'See exactly what you get before you pay.', open: 'See the sample pages', cover: '{title} cover', page: '{title}, sample page {n}' },
@@ -1889,7 +1889,7 @@ const PAGE: Record<Locale, PageCopy> = {
     workbooks: 'Story Workbooks',
     workbooksBand: {
       heading: 'Story Workbooks',
-      intro: 'Original Jurassic English storybooks as print-ready A4 workbooks, with a teacher guide and an answer key. Pick a level, see the sample pages, then order.',
+      intro: 'Original Jurassic Learning storybooks as print-ready A4 workbooks, with a teacher guide and an answer key. Pick a level, see the sample pages, then order.',
       levels: 'Story Workbooks by level',
       ages: 'Ages {ages}',
       agesFrom: 'Ages {ages}+',
@@ -1899,16 +1899,16 @@ const PAGE: Record<Locale, PageCopy> = {
     },
     practiceBand: {
       heading: 'Practice tests',
-      intro: 'Original Pre A1 practice tests written and designed by Jurassic English for ages 6 to 8. A practice test, not an official exam. Print the PDF, play the audio, and see real sample pages before you order.',
+      intro: 'Original Pre A1 practice tests written and designed by Jurassic Learning for ages 6 to 8. A practice test, not an official exam. Print the PDF, play the audio, and see real sample pages before you order.',
       tests: 'Starters practice tests',
       test: 'Test {n}',
       set: 'Tests 1 to 3',
       ages: 'Ages 6–8 · with audio',
     },
     phonicsBand: {
-      heading: 'Jurassic English Phonics',
+      heading: 'Jurassic Learning Phonics',
       intro: 'Learn to read with Dane and Kate',
-      books: 'Jurassic English Phonics books',
+      books: 'Jurassic Learning Phonics books',
       book: 'Book {n}',
       ages: 'Ages 4–7 · with audio',
       isNew: 'New',
@@ -1934,9 +1934,9 @@ const PAGE: Record<Locale, PageCopy> = {
   // Machine-drafted (27 Oct 2026, P-3). Needs a native read before merge.
   vi: {
     eyebrow: 'Sản phẩm và học phí',
-    title: 'Sản phẩm Jurassic English',
+    title: 'Sản phẩm Jurassic Learning',
     lead: 'Tiếng Anh nhóm nhỏ, kèm riêng, dành cho các con cần biết suy nghĩ, giải thích và nói, không chỉ học thuộc. Chọn đúng vấn đề nhà mình đang cần giải quyết.',
-    back: 'Trang chủ Jurassic English',
+    back: 'Trang chủ Jurassic Learning',
     delivery: 'Thanh toán qua VietQR sau khi nhận bản tóm tắt đơn hàng; tài liệu được gửi qua Google Drive trong vòng 24 giờ.',
     leadIns: { problem: 'Vấn đề', inside: 'Gồm có', forWho: 'Dành cho', books: 'Các cuốn' },
     sample: { heading: 'Xem mẫu', note: 'Xem đúng những gì bạn nhận được trước khi thanh toán.', open: 'Xem các trang mẫu', cover: 'Bìa {title}', page: '{title}, trang mẫu {n}' },
@@ -1944,7 +1944,7 @@ const PAGE: Record<Locale, PageCopy> = {
     workbooks: 'Sách truyện bài tập',
     workbooksBand: {
       heading: 'Sách truyện bài tập',
-      intro: 'Truyện gốc của Jurassic English thành sách bài tập in sẵn khổ A4, có hướng dẫn cho giáo viên và đáp án. Chọn cấp độ, xem các trang mẫu, rồi đặt mua.',
+      intro: 'Truyện gốc của Jurassic Learning thành sách bài tập in sẵn khổ A4, có hướng dẫn cho giáo viên và đáp án. Chọn cấp độ, xem các trang mẫu, rồi đặt mua.',
       levels: 'Sách truyện bài tập theo cấp độ',
       ages: '{ages} tuổi',
       agesFrom: 'Từ {ages} tuổi',
@@ -1954,16 +1954,16 @@ const PAGE: Record<Locale, PageCopy> = {
     },
     practiceBand: {
       heading: 'Bài luyện tập',
-      intro: 'Bài luyện tập Pre A1 gốc do Jurassic English biên soạn và thiết kế cho trẻ 6 đến 8 tuổi. Đây là bài luyện tập, không phải kỳ thi chính thức. In PDF, phát âm thanh và xem trang mẫu thật trước khi đặt mua.',
+      intro: 'Bài luyện tập Pre A1 gốc do Jurassic Learning biên soạn và thiết kế cho trẻ 6 đến 8 tuổi. Đây là bài luyện tập, không phải kỳ thi chính thức. In PDF, phát âm thanh và xem trang mẫu thật trước khi đặt mua.',
       tests: 'Các bài luyện tập Starters',
       test: 'Bài {n}',
       set: 'Bài 1 đến 3',
       ages: 'Bé 6–8 tuổi · có âm thanh',
     },
     phonicsBand: {
-      heading: 'Jurassic English Phonics',
+      heading: 'Jurassic Learning Phonics',
       intro: 'Học đọc cùng Dane và Kate',
-      books: 'Các quyển Jurassic English Phonics',
+      books: 'Các quyển Jurassic Learning Phonics',
       book: 'Quyển {n}',
       ages: 'Bé 4–7 tuổi · có âm thanh',
       isNew: 'Mới',

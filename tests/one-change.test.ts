@@ -13,8 +13,8 @@ test('brand is self-contained, transparent and never stretched or placed on a wh
   assert.match(code, /ctx.drawImage\(logo,64,32,144,140\)/);
 });
 test('brand link name contains its visible text (WCAG 2.5.3 label in name)', () => {
-  assert.match(html, /<a class="brand" href="https:\/\/jurassiclearning\.com\/" aria-label="Jurassic English – Clarity\. Practice\. Independence\. – home">/);
-  assert.match(html, /<span class="brand-text">Jurassic English <small>Clarity\. Practice\. Independence\.<\/small><\/span>/);
+  assert.match(html, /<a class="brand" href="https:\/\/jurassiclearning\.com\/" aria-label="Jurassic Learning – Clarity\. Practice\. Independence\. – home">/);
+  assert.match(html, /<span class="brand-text">Jurassic Learning <small>Clarity\. Practice\. Independence\.<\/small><\/span>/);
 });
 function element() {
   return { value: '', textContent: '', hidden: false, disabled: false, tabIndex: 0, href: '',

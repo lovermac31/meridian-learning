@@ -24,7 +24,7 @@ const STATIC_PUBLIC_PATHS = [
 test('llms.txt follows the llmstxt.org shape and stays under 60 lines', () => {
   const lines = LLMS.trimEnd().split('\n');
   assert.ok(lines.length < 60, `llms.txt has ${lines.length} lines`);
-  assert.match(lines[0], /^# Jurassic English/);
+  assert.match(lines[0], /^# Jurassic Learning/);
   assert.ok(lines.some((line) => line.startsWith('> ')), 'needs a blockquote summary');
   assert.match(LLMS, /^## /m);
 });
@@ -59,7 +59,7 @@ test('surfaces the public IELTS Speaking discovery cluster', () => {
   ]) {
     assert.match(LLMS, new RegExp(`https://jurassiclearning\\.com${path.replaceAll('/', '\\/')}(?:[)\\s])`));
   }
-  // IELTS migration P10: no moved or held IELTS address is listed as Jurassic English's; JurassicIELTS is named as the sister brand.
+  // IELTS migration P10: no moved or held IELTS address is listed as Jurassic Learning's; JurassicIELTS is named as the sister brand.
   assert.doesNotMatch(LLMS, /jurassiclearning\.com\/(?:ai-speaking|insights|tools|challenges\/one-change|ielts-speaking-online)/);
   assert.match(LLMS, /sister brand for IELTS/);
   assert.ok(LLMS.includes('https://jurassicielts.com/guides/)'));

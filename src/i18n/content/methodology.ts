@@ -3,7 +3,7 @@ export const methodologyPageContent = {
     backCta: 'Back to main site',
     eyebrow: 'Instructional Architecture',
     title: 'The methodology that separates structured thinking from surface fluency.',
-    body: 'The Jurassic Thinking Cycle™ is not a teaching style. It is the instructional architecture through which Jurassic English™ moves students from text comprehension to moral evaluation to evidence-based argument — at every level, in every lesson.',
+    body: 'The Jurassic Thinking Cycle™ is not a teaching style. It is the instructional architecture through which Jurassic Learning™ moves students from text comprehension to moral evaluation to evidence-based argument — at every level, in every lesson.',
     primaryCta: 'Request an Audit Sprint',
     secondaryCta: 'Book a Discovery Call',
     badge: 'Jurassic Thinking Cycle™',
@@ -12,7 +12,7 @@ export const methodologyPageContent = {
   problem: {
     eyebrow: 'The Problem with Generic ELT',
     title: 'Most English programmes produce test results. Very few produce thinkers.',
-    body: 'The standard ELT model optimises for measurable output: scores, pass rates, level progressions. What it rarely measures — and rarely builds — is the capacity to reason, evaluate evidence, and argue from a position. That is the gap Jurassic English™ was designed to close.',
+    body: 'The standard ELT model optimises for measurable output: scores, pass rates, level progressions. What it rarely measures — and rarely builds — is the capacity to reason, evaluate evidence, and argue from a position. That is the gap Jurassic Learning™ was designed to close.',
     modes: [
       {
         title: 'Test-Prep Mimicry',
@@ -32,7 +32,7 @@ export const methodologyPageContent = {
   cycle: {
     eyebrow: 'The Jurassic Thinking Cycle™',
     title: 'Four stages. One architecture. Every lesson.',
-    body: 'The Thinking Cycle is the instructional sequence that structures every Jurassic English™ lesson. It is not an overlay applied to content — it is the architecture through which content is taught. The sequence is not optional. Each stage builds on the last.',
+    body: 'The Thinking Cycle is the instructional sequence that structures every Jurassic Learning™ lesson. It is not an overlay applied to content — it is the architecture through which content is taught. The sequence is not optional. Each stage builds on the last.',
     stages: [
       {
         id: 'analyze',
@@ -77,8 +77,8 @@ export const methodologyPageContent = {
     eyebrow: 'Authentic Literature',
     title: 'The text is not the vehicle. The text is the methodology.',
     // Audit fix 8 (11 Nov 2026): factual wording. The current curriculum is built on published books; it is being
-    // rewritten onto original Jurassic English stories (the Story Workbooks are original graded stories).
-    body: 'The current Jurassic English™ curriculum is built on published literature, because the complexity that drives reasoning cannot be manufactured. It is being rewritten onto original Jurassic English stories, level by level.',
+    // rewritten onto original Jurassic Learning stories (the Story Workbooks are original graded stories).
+    body: 'The current Jurassic Learning™ curriculum is built on published literature, because the complexity that drives reasoning cannot be manufactured. It is being rewritten onto original Jurassic Learning stories, level by level.',
     principles: [
       {
         title: 'Complexity That Earns Its Place',
@@ -90,7 +90,7 @@ export const methodologyPageContent = {
       },
       {
         title: 'CEFR Progression Through Reasoning Demand',
-        body: 'Progression in Jurassic English™ is tracked through text complexity and reasoning demand — not simply vocabulary load or grammar scope. A student\'s CEFR level is a description of what they can think through, not only what they can say.',
+        body: 'Progression in Jurassic Learning™ is tracked through text complexity and reasoning demand — not simply vocabulary load or grammar scope. A student\'s CEFR level is a description of what they can think through, not only what they can say.',
       },
     ],
   },
@@ -110,7 +110,7 @@ export const methodologyPageContent = {
       },
       {
         title: 'Teachers Are Prepared, Not Just Informed',
-        body: 'Jurassic English™ teachers are prepared in co-regulation techniques and the distinction between a reasoning failure and a regulatory one — so that their intervention is accurate, targeted, and does not inadvertently penalise a student for a cognitive state rather than a cognitive gap.',
+        body: 'Jurassic Learning™ teachers are prepared in co-regulation techniques and the distinction between a reasoning failure and a regulatory one — so that their intervention is accurate, targeted, and does not inadvertently penalise a student for a cognitive state rather than a cognitive gap.',
       },
     ],
   },
@@ -141,7 +141,7 @@ export const methodologyPageContent = {
   cta: {
     eyebrow: 'The Next Step',
     title: 'If the methodology is right, the entry point is straightforward.',
-    body: 'Jurassic English™ and WorldWise Learning offer structured institutional entry points — designed to move from first contact to pilot in a defined sequence. The Discovery Call is where your specific institutional context is assessed against the framework in detail.',
+    body: 'Jurassic Learning™ and WorldWise Learning offer structured institutional entry points — designed to move from first contact to pilot in a defined sequence. The Discovery Call is where your specific institutional context is assessed against the framework in detail.',
     primaryCta: 'Request an Audit Sprint',
     discoveryCta: 'Book a Discovery Call',
     seriesCta: 'Explore the Curriculum Series',

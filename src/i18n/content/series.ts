@@ -24,7 +24,7 @@ const enSeriesComparisonContent = {
   hero: {
     backCta: 'Back to homepage',
     eyebrow: 'Series Comparison',
-    title: 'Compare all five Jurassic English™ levels',
+    title: 'Compare all five Jurassic Learning™ levels',
     body:
       'This view is designed for school leaders, curriculum reviewers, and adult decision-makers who need a clear progression map across ages, CEFR, text complexity, and academic focus.',
   },
@@ -53,7 +53,7 @@ const viSeriesComparisonContent = {
   hero: {
     backCta: 'Quay lại trang chủ',
     eyebrow: 'So sánh chuỗi cấp độ',
-    title: 'So sánh cả năm cấp độ Jurassic English™',
+    title: 'So sánh cả năm cấp độ Jurassic Learning™',
     body:
       'Trang này dành cho lãnh đạo nhà trường, người rà soát chương trình và người ra quyết định cần một bản đồ tiến trình rõ ràng theo độ tuổi, CEFR, độ phức tạp văn bản và trọng tâm học thuật.',
   },
@@ -369,7 +369,7 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
       'B2 Plateau: khái niệm trừu tượng, ẩn ý, mỉa mai và phân tích đa góc nhìn. Văn học chất lượng cao là phương tiện hiệu quả nhất cho bước chuyển này.',
     textComplexity: 'Tiểu thuyết hoàn chỉnh với các cách diễn giải có thể tranh luận',
     intro: [
-      'Chào mừng đến với Cấp độ 4: Thành thạo — trái tim của chương trình Jurassic English™.',
+      'Chào mừng đến với Cấp độ 4: Thành thạo — trái tim của chương trình Jurassic Learning™.',
       'Đây là năm học của tiểu thuyết trọn vẹn, của những cách diễn giải có thể tranh luận và của kiểu lập luận đạo đức chuẩn bị cho đời sống học thuật ở mức cao nhất. Ở Cấp độ 4, học sinh chuyển từ hiểu sang tranh luận: các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện và viết với độ chính xác của diễn ngôn học thuật.',
     ],
     competencies: [
@@ -422,7 +422,7 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
       'CALP đầy đủ: sắc thái nghĩa, hàm ý, tổng hợp học thuật và thanh giọng của IB HL / Cambridge Advanced',
     textComplexity: 'Văn bản phức tạp, đa lớp, có chiều sâu liên văn bản',
     intro: [
-      'Chào mừng đến với Cấp độ 5: Nâng cao — điểm hoàn tất của hành trình Jurassic English™.',
+      'Chào mừng đến với Cấp độ 5: Nâng cao — điểm hoàn tất của hành trình Jurassic Learning™.',
       'Đây là cấp độ của Cognitive Academic Language Proficiency (CALP) hoàn chỉnh: thanh giọng của bài luận đại học, tranh luận học thuật và tổng hợp tri thức nghiêm ngặt. Ở Cấp độ 5, học sinh phân tích liên văn bản, so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
     ],
     competencies: [

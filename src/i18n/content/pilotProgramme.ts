@@ -4,7 +4,7 @@ export const pilotProgrammePageContent = {
     eyebrow: 'Institutional Pilot Programme',
     badge: '6–8 Week Evaluation Pathway',
     title: 'A governed pilot framework for institutional adoption decisions.',
-    body: 'The Jurassic English Pilot Programme gives schools, academies, and training centres a structured way to evaluate academic fit, teacher readiness, operational load, and commercial rollout logic before committing to full licensing or multi-class deployment.',
+    body: 'The Jurassic Learning Pilot Programme gives schools, academies, and training centres a structured way to evaluate academic fit, teacher readiness, operational load, and commercial rollout logic before committing to full licensing or multi-class deployment.',
     primaryCta: 'Request Full Pilot Pack',
     consultationCta: 'Request a Pilot Consultation',
     secondaryCta: 'Book a Discovery Call',
@@ -30,7 +30,7 @@ export const pilotProgrammePageContent = {
       {
         role: 'School Leaders',
         headline: 'You need board-ready evidence before approving a new curriculum pathway.',
-        body: 'Use the pilot to evaluate whether Jurassic English supports your standards, academic positioning, teacher capacity, and parent-facing curriculum story.',
+        body: 'Use the pilot to evaluate whether Jurassic Learning supports your standards, academic positioning, teacher capacity, and parent-facing curriculum story.',
       },
       {
         role: 'Academic Directors',
@@ -154,7 +154,7 @@ export const pilotProgrammePageContent = {
   measures: {
     eyebrow: 'What Gets Measured',
     title: 'The pilot is judged by evidence, not enthusiasm.',
-    body: 'Each pilot produces a practical evidence base that helps institutional buyers decide whether Jurassic English should move into a larger implementation pathway.',
+    body: 'Each pilot produces a practical evidence base that helps institutional buyers decide whether Jurassic Learning should move into a larger implementation pathway.',
     items: [
       {
         label: 'Student Reasoning Evidence',
@@ -235,7 +235,7 @@ export const pilotProgrammePageContent = {
   proof: {
     eyebrow: 'Institutional Proof Assets',
     title: 'The pilot sits inside a broader evaluation pack.',
-    body: 'Jurassic English evaluation materials are structured around three institutional proof assets. They can be requested through the enquiry pathway as part of a serious review conversation.',
+    body: 'Jurassic Learning evaluation materials are structured around three institutional proof assets. They can be requested through the enquiry pathway as part of a serious review conversation.',
     assets: [
       {
         title: 'Curriculum Overview',
@@ -303,7 +303,7 @@ export const pilotProgrammePageContent = {
   cta: {
     eyebrow: 'Next Step',
     title: 'Request a pilot consultation.',
-    body: 'Use the enquiry pathway if your institution is ready to evaluate Jurassic English in a defined, evidence-producing pilot. If you are still exploring fit, begin with a Discovery Call.',
+    body: 'Use the enquiry pathway if your institution is ready to evaluate Jurassic Learning in a defined, evidence-producing pilot. If you are still exploring fit, begin with a Discovery Call.',
     primaryCta: 'Request Full Pilot Pack',
     consultationCta: 'Request a Pilot Consultation',
     secondaryCta: 'Book a Discovery Call',

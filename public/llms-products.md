@@ -1,4 +1,4 @@
-# Jurassic English product catalogue
+# Jurassic Learning product catalogue
 
 > Machine-readable index of live product pages. Names, descriptions, prices and availability are generated from the website source.
 
@@ -8,7 +8,7 @@
 - International buyers: products marked PayPal can be paid for in USD; digital files are delivered after payment is matched.
 - Services such as Baseline and one-to-one lessons use their own booking or enquiry route.
 - IELTS products, practice, guides and coaching are not sold here: they are on https://jurassicielts.com, a sister brand of World Wise Learning.
-- Jurassic English is independent and is not affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP.
+- Jurassic Learning is independent and is not affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP.
 
 ## Products
 
@@ -36,7 +36,7 @@
 - ID: `printable-pack`
 - English: https://jurassiclearning.com/products/printable-pack
 - Vietnamese: https://jurassiclearning.com/vi/products/printable-pack
-- English description: Print-ready PDFs of 3 original Jurassic English Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149,000₫.
+- English description: Print-ready PDFs of 3 original Jurassic Learning Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149,000₫.
 - Vietnamese title: Truyện tiếng Anh cho bé 4–8 tuổi bản in PDF
 - VND price: 149.000 VND
 - PayPal USD: available on the product page
@@ -102,7 +102,7 @@
 - PayPal USD: not listed
 - Sample: view-only pages on the product page
 
-### Jurassic English Phonics, Book 1: The Alphabet
+### Jurassic Learning Phonics, Book 1: The Alphabet
 - ID: `phonics-b1`
 - English: https://jurassiclearning.com/products/phonics-b1
 - Vietnamese: https://jurassiclearning.com/vi/products/phonics-b1
@@ -112,7 +112,7 @@
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
 
-### Jurassic English Phonics, Book 2: Short Vowels
+### Jurassic Learning Phonics, Book 2: Short Vowels
 - ID: `phonics-b2`
 - English: https://jurassiclearning.com/products/phonics-b2
 - Vietnamese: https://jurassiclearning.com/vi/products/phonics-b2
@@ -286,7 +286,7 @@
 - ID: `teacher-bundle`
 - English: https://jurassiclearning.com/products/teacher-bundle
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-bundle
-- English description: All five Jurassic English Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.
+- English description: All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.
 - Vietnamese title: Trọn bộ 200 giáo án tiếng Anh Level 1–5
 - VND price: 2.900.000 VND
 - PayPal USD: available on the product page
@@ -396,7 +396,7 @@
 - ID: `teacher-training-course`
 - English: https://jurassiclearning.com/products/teacher-training-course
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-training-course
-- English description: Train your own teachers in the Jurassic English method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1,490,000₫.
+- English description: Train your own teachers in the Jurassic Learning method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1,490,000₫.
 - Vietnamese title: Khóa đào tạo giáo viên tiếng Anh cho trung tâm
 - VND price: 1.490.000 VND
 - PayPal USD: available on the product page
