@@ -24,10 +24,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   /*
-   * Production www.jurassicenglish.com uses this exact system font stack
+   * Production www.jurassiclearning.com uses this exact system font stack
    * for body and nav text. Matching it here keeps the Student Academy
    * page typographically inside the same Jurassic English™ brand family
-   * when the page is mounted at jurassicenglish.com/student-academy via
+   * when the page is mounted at jurassiclearning.com/student-academy via
    * Vercel rewrites. Previously this was `var(--font-sans)` which was
    * self-referential and resolved to nothing — causing nav links, the
    * mobile drawer, and the footer to fall back to the browser default

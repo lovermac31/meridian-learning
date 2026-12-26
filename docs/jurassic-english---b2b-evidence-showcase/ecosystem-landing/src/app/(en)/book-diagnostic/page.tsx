@@ -11,13 +11,13 @@ import { JsonLd } from "@/components/JsonLd";
 const BOOK_DIAGNOSTIC_LD = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "@id": "https://jurassicenglish.com/book-diagnostic#webpage",
-  url: "https://jurassicenglish.com/book-diagnostic",
+  "@id": "https://jurassiclearning.com/book-diagnostic#webpage",
+  url: "https://jurassiclearning.com/book-diagnostic",
   name: "Book a Student Thinking Diagnostic | Jurassic English™",
   description:
     "Find the right starting point for your child. Tell us about their English level, goals and needs, and we will follow up with the next step.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#student-academy-course" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#student-academy-course" },
   inLanguage: "en",
 };
 

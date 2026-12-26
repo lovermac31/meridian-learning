@@ -38,7 +38,7 @@ export const ROUTE = "/student-academy/referrals";
 
 // Contact fallback: the verified academy contact already published on
 // /student-academy and in the academy footer.
-export const CONTACT_EMAIL = "info@jurassicenglish.com";
+export const CONTACT_EMAIL = "info@jurassiclearning.com";
 export const EMAIL_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Family Rewards: join the programme")}`;
 export const ZALO_HREF = "https://zalo.me/84396085076";
 export const ZALO_LABEL = "+84 396 085 076";

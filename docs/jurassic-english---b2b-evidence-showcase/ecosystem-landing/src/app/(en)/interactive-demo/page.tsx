@@ -24,13 +24,13 @@ import { parentEvidenceItems } from "@/lib/interactiveDemoLevels";
 const INTERACTIVE_DEMO_WEBPAGE_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://jurassicenglish.com/interactive-demo#webpage",
-  url: "https://jurassicenglish.com/interactive-demo",
+  "@id": "https://jurassiclearning.com/interactive-demo#webpage",
+  url: "https://jurassiclearning.com/interactive-demo",
   name: "Interactive Demo: Academy Pathway | Jurassic English™",
   description:
     "Preview how a Jurassic English™ student moves from first story claims at Level 1 to advanced exam-transfer reasoning at Level 5.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#student-academy-course" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#student-academy-course" },
   inLanguage: "en",
 };
 

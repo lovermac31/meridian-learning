@@ -12,12 +12,12 @@ import { familyRewardsMode } from "@/lib/familyRewards/flag";
 const STUDENT_ACADEMY_COURSE_LD = {
   "@context": "https://schema.org",
   "@type": "Course",
-  "@id": "https://jurassicenglish.com/#student-academy-course",
+  "@id": "https://jurassiclearning.com/#student-academy-course",
   name: "Jurassic English™ Kids Academy",
   description:
     "A five-level literature-based English program for ages 6–14. Students read real storybooks, explain their ideas with Point + Proof + Explain, and build a written Growth Portfolio of vocabulary logs and revised paragraphs.",
-  url: "https://jurassicenglish.com/student-academy",
-  provider: { "@id": "https://jurassicenglish.com/#organization" },
+  url: "https://jurassiclearning.com/student-academy",
+  provider: { "@id": "https://jurassiclearning.com/#organization" },
   educationalLevel:
     "Level 1 to Level 5; CEFR Pre-A1 through C1 reading, speaking, writing, and reasoning.",
   inLanguage: "en",
@@ -26,13 +26,13 @@ const STUDENT_ACADEMY_COURSE_LD = {
 const STUDENT_ACADEMY_WEBPAGE_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://jurassicenglish.com/student-academy#webpage",
-  url: "https://jurassicenglish.com/student-academy",
+  "@id": "https://jurassiclearning.com/student-academy#webpage",
+  url: "https://jurassiclearning.com/student-academy",
   name: "Kids Academy: Literature-Based English | Jurassic English",
   description:
     "Literature-based English for ages 6–14: real storybooks, speaking, evidence-backed writing and a Growth Portfolio. Start with a 45-minute consultation.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#student-academy-course" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#student-academy-course" },
   inLanguage: "en",
 };
 
@@ -42,19 +42,19 @@ const STUDENT_ACADEMY_WEBPAGE_LD = {
 const STUDENT_ACADEMY_BREADCRUMB_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://jurassicenglish.com/student-academy#breadcrumb",
+  "@id": "https://jurassiclearning.com/student-academy#breadcrumb",
   itemListElement: [
     {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://jurassicenglish.com/",
+      item: "https://jurassiclearning.com/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Kids Academy",
-      item: "https://jurassicenglish.com/student-academy",
+      item: "https://jurassiclearning.com/student-academy",
     },
   ],
 };

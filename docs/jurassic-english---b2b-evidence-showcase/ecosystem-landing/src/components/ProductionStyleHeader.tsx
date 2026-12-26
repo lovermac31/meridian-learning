@@ -2,7 +2,7 @@ import { ArrowRight, Menu } from "lucide-react";
 import { HeaderMenuDismiss } from "./HeaderMenuDismiss";
 import { getHeaderProducts, type HeaderLang } from "./headerProducts";
 
-// Same header as the main jurassicenglish.com SPA (src/components/Navbar.tsx and
+// Same header as the main jurassiclearning.com SPA (src/components/Navbar.tsx and
 // src/i18n/content/overhaul.ts nav), header wording Option A (Jay, 15 Nov 2026): Kids Academy · Speaking 9–18 ·
 // IELTS (one link to JurassicIELTS.com) · Story Club · Books & Prices, the Baseline CTA,
 // EN | Tiếng Việt. Every link is a
@@ -64,7 +64,7 @@ export function ProductionStyleHeader({ lang = "en" }: { lang?: HeaderLang }) {
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-1.5 px-3 min-[360px]:gap-3 min-[360px]:px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-6">
           {/* Below 430px the wordmark wraps to two lines, as in the main Navbar, so the Baseline CTA never covers it. */}
-          {/* "/" on jurassicenglish.com is the main SPA, not this app's own index, so a document navigation is intended. */}
+          {/* "/" on jurassiclearning.com is the main SPA, not this app's own index, so a document navigation is intended. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/"

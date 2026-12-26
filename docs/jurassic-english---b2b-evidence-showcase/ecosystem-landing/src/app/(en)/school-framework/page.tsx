@@ -33,13 +33,13 @@ import { JsonLd } from "@/components/JsonLd";
 const SCHOOL_FRAMEWORK_WEBPAGE_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://jurassicenglish.com/school-framework#webpage",
-  url: "https://jurassicenglish.com/school-framework",
+  "@id": "https://jurassiclearning.com/school-framework#webpage",
+  url: "https://jurassiclearning.com/school-framework",
   name: "School Framework | Jurassic English™",
   description:
     "A coherent literature-based English curriculum for schools and centers: curriculum alignment, teacher consistency and visible portfolio evidence.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#organization" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#organization" },
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "school",
@@ -452,7 +452,7 @@ export default function SchoolFramework() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href="https://jurassicenglish.com/get-started"
+                href="https://jurassiclearning.com/get-started"
                 className={JE_CTA_PRIMARY_DARK}
               >
                 Get Started

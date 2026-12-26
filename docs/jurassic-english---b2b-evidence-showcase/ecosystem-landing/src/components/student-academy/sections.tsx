@@ -63,7 +63,7 @@ import {
 // `/images/student-academy/student-academy-hero.webp` for its home-page
 // mural. Renaming this folder avoids a path collision when the
 // ecosystem-landing Student Academy page is mounted at
-// jurassicenglish.com/student-academy via Vercel rewrites.
+// jurassiclearning.com/student-academy via Vercel rewrites.
 const STUDENT_ACADEMY_IMAGE_DIR = "/images/student-academy-page";
 
 const thinkingCycleIconMap: Record<
@@ -574,7 +574,7 @@ export function LevelPathwaySection() {
  * Cycle structural sections and the CEIW writing-with-evidence detail.
  *
  * Purpose: surface a clear path to /interactive-demo from /student-academy.
- * The production-parity header (mirroring www.jurassicenglish.com) does not
+ * The production-parity header (mirroring www.jurassiclearning.com) does not
  * include "Interactive Demo" as a top-level link, so this section is the
  * primary discoverability hook for that route on the SA page.
  *

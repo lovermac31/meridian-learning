@@ -12,9 +12,9 @@
 // can never ship a localhost or preview-domain book link. Setting it (one edit,
 // no trailing slash) turns every accepted story into a link to
 // `${BOOKS_BASE_URL}/book.html#<id>` with its cover image.
-export const BOOKS_BASE_URL = "https://books.jurassicenglish.com";
+export const BOOKS_BASE_URL = "https://books.jurassiclearning.com";
 
-/** `theme` is the book's own theme line from the book app's catalogue (books.jurassicenglish.com/data/original-stories.js,
+/** `theme` is the book's own theme line from the book app's catalogue (books.jurassiclearning.com/data/original-stories.js,
  * read 2 Nov 2026); the story cards show it as their one feature tag. */
 export type Book = { id: string; title: string; theme: string };
 
@@ -119,9 +119,9 @@ export function bookHref(level: AcademyLevel, book: Book): string | null {
 
 /**
  * Cover image for a story card: a resized WebP of the book's cover (public/student-academy/covers/<id>-400|640.webp,
- * made from books.jurassicenglish.com/assets/art/<id>/cover.jpg). The full 1440 px JPGs were 270–380 KB each, about
+ * made from books.jurassiclearning.com/assets/art/<id>/cover.jpg). The full 1440 px JPGs were 270–380 KB each, about
  * 2 MB per page, for a card drawn about 324 px wide on a phone (QA, 27 Oct 2026). The path sits under /student-academy,
- * which jurassicenglish.com already proxies to this app.
+ * which jurassiclearning.com already proxies to this app.
  */
 export const COVER_WIDTHS = [400, 640] as const;
 export const COVER_SIZES = "(min-width: 1024px) 300px, (min-width: 640px) 45vw, calc(100vw - 66px)";

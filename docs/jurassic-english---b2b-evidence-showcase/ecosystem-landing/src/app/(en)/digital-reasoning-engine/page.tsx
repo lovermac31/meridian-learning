@@ -28,13 +28,13 @@ import { JsonLd } from "@/components/JsonLd";
 const DRE_WEBPAGE_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://jurassicenglish.com/digital-reasoning-engine#webpage",
-  url: "https://jurassicenglish.com/digital-reasoning-engine",
+  "@id": "https://jurassiclearning.com/digital-reasoning-engine#webpage",
+  url: "https://jurassiclearning.com/digital-reasoning-engine",
   name: "Digital Reasoning Engine | Jurassic English™",
   description:
     "How the Jurassic English™ Digital Reasoning Engine helps students build claims, organize evidence, construct CEIW arguments, and generate portfolio proof.",
-  isPartOf: { "@id": "https://jurassicenglish.com/#website" },
-  about: { "@id": "https://jurassicenglish.com/#organization" },
+  isPartOf: { "@id": "https://jurassiclearning.com/#website" },
+  about: { "@id": "https://jurassiclearning.com/#organization" },
   inLanguage: "en",
 };
 
