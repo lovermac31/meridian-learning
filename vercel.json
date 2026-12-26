@@ -20,6 +20,26 @@
   ],
   "redirects": [
     {
+      "source": "/contact",
+      "destination": "/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/vi/contact",
+      "destination": "/vi/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/books",
+      "destination": "https://books.jurassiclearning.com",
+      "permanent": false
+    },
+    {
+      "source": "/story-quest",
+      "destination": "https://story-quest.jurassiclearning.com",
+      "permanent": false
+    },
+    {
       "source": "/products/:slug(phonics-.*)",
       "has": [
         {

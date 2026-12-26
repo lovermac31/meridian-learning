@@ -90,10 +90,10 @@ function internalHrefs(html: string) {
 }
 
 test('the matcher itself: real routes pass, made-up ones fail', () => {
-  for (const ok of ['/', '/get-started', '/vi/get-started', '/ai-speaking/lessons', '/young-learners-speaking/', '/legal/privacy']) {
+  for (const ok of ['/', '/get-started', '/vi/get-started', '/ai-speaking/lessons', '/young-learners-speaking/', '/legal/privacy', '/contact', '/vi/contact', '/books', '/story-quest']) {
     assert.ok(isServed(ok), `${ok} should be served`);
   }
-  for (const bad of ['/contact', '/story-club-typo', '/vi/not-a-page']) {
+  for (const bad of ['/contact-typo', '/story-club-typo', '/vi/not-a-page']) {
     assert.equal(isServed(bad), false, `${bad} should not be served`);
   }
 });
