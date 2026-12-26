@@ -5,7 +5,7 @@ import { familyRewardsMode } from "@/lib/familyRewards/flag";
 
 // Sprint 3A — page-level structured data.
 //
-// Course: describes Jurassic English™ Student Academy as an educational
+// Course: describes Jurassic Learning™ Student Academy as an educational
 // program. No offers, prices, ratings, reviews, accreditation claims, or
 // guarantee fields per spec — only public-safe facts already visible on
 // the rendered page.
@@ -13,7 +13,7 @@ const STUDENT_ACADEMY_COURSE_LD = {
   "@context": "https://schema.org",
   "@type": "Course",
   "@id": "https://jurassiclearning.com/#student-academy-course",
-  name: "Jurassic English™ Kids Academy",
+  name: "Jurassic Learning™ Kids Academy",
   description:
     "A five-level literature-based English program for ages 6–14. Students read real storybooks, explain their ideas with Point + Proof + Explain, and build a written Growth Portfolio of vocabulary logs and revised paragraphs.",
   url: "https://jurassiclearning.com/student-academy",
@@ -28,7 +28,7 @@ const STUDENT_ACADEMY_WEBPAGE_LD = {
   "@type": "WebPage",
   "@id": "https://jurassiclearning.com/student-academy#webpage",
   url: "https://jurassiclearning.com/student-academy",
-  name: "Kids Academy: Literature-Based English | Jurassic English",
+  name: "Kids Academy: Literature-Based English | Jurassic Learning",
   description:
     "Literature-based English for ages 6–14: real storybooks, speaking, evidence-backed writing and a Growth Portfolio. Start with a 45-minute consultation.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
@@ -61,7 +61,7 @@ const STUDENT_ACADEMY_BREADCRUMB_LD = {
 
 export const metadata: Metadata = {
   title:
-    "Kids Academy: Literature-Based English | Jurassic English",
+    "Kids Academy: Literature-Based English | Jurassic Learning",
   description:
     "Literature-based English for ages 6–14: real storybooks, speaking, evidence-backed writing and a Growth Portfolio. Start with a 45-minute consultation.",
   alternates: {
@@ -69,24 +69,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Jurassic English™ Kids Academy | Literature-Based English Thinking",
+      "Jurassic Learning™ Kids Academy | Literature-Based English Thinking",
     description:
       "A literature-based English thinking pathway for students who need more than tutoring: fluency, academic reasoning, structured writing, speaking confidence, and visible progress.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/student-academy",
     images: [
       {
         url: "/images/overhaul/hero-story-expedition.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Kids Academy",
+        alt: "Jurassic Learning™ Kids Academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jurassic English™ Kids Academy",
+    title: "Jurassic Learning™ Kids Academy",
     description:
       "Read deeper, speak smarter, write stronger, and defend ideas in English. A five-level literature-based pathway.",
     images: [

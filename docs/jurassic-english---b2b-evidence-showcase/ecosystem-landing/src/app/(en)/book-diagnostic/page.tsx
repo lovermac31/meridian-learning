@@ -13,7 +13,7 @@ const BOOK_DIAGNOSTIC_LD = {
   "@type": "ContactPage",
   "@id": "https://jurassiclearning.com/book-diagnostic#webpage",
   url: "https://jurassiclearning.com/book-diagnostic",
-  name: "Book a Student Thinking Diagnostic | Jurassic English™",
+  name: "Book a Student Thinking Diagnostic | Jurassic Learning™",
   description:
     "Find the right starting point for your child. Tell us about their English level, goals and needs, and we will follow up with the next step.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
@@ -23,7 +23,7 @@ const BOOK_DIAGNOSTIC_LD = {
 
 export const metadata: Metadata = {
   title:
-    "Book a Student Thinking Diagnostic | Jurassic English™",
+    "Book a Student Thinking Diagnostic | Jurassic Learning™",
   description:
     "Find the right starting point for your child. Tell us about their English level, goals and needs, and we will follow up with the next step.",
   alternates: {
@@ -31,25 +31,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Book a Student Thinking Diagnostic | Jurassic English™",
+      "Book a Student Thinking Diagnostic | Jurassic Learning™",
     description:
       "Find the right starting point for your child. A clear, parent-friendly next step after the Interactive Demo.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/book-diagnostic",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Kids Academy",
+        alt: "Jurassic Learning™ Kids Academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Book a Student Thinking Diagnostic | Jurassic English™",
+      "Book a Student Thinking Diagnostic | Jurassic Learning™",
     description:
       "Find the right starting point for your child. A clear, parent-friendly next step.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],

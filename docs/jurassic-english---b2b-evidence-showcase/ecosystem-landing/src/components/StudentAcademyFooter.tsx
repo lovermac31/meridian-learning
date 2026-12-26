@@ -29,7 +29,7 @@ export function StudentAcademyFooter({ familyRewards = false }: { familyRewards?
             className="text-[1.2rem] uppercase text-[#1E4D3B]"
             style={{ fontFamily: '"Neuland-Inline", Copperplate, Georgia, serif' }}
           >
-            Jurassic English<sup className="text-[0.5em] text-[#B45309]">™</sup>
+            Jurassic Learning<sup className="text-[0.5em] text-[#B45309]">™</sup>
           </span>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -51,7 +51,7 @@ export function StudentAcademyFooter({ familyRewards = false }: { familyRewards?
           .
         </p>
         <p className="mt-4 max-w-4xl border-t border-[#E6DEC8] pt-4 text-xs leading-relaxed text-[#4A5568]">
-          Jurassic English™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam
+          Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam
           (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP,
           the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.
         </p>

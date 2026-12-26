@@ -42,7 +42,7 @@ const COPY = {
     back: "Back to the 5-level pathway",
     title: "Level stories",
     intro:
-      "Two original Jurassic English storybooks for each level, then the next step with Mr. Jay. Reading progress is saved on your device only.",
+      "Two original Jurassic Learning storybooks for each level, then the next step with Mr. Jay. Reading progress is saved on your device only.",
     filterLabel: "Show one level",
     all: "All levels",
     level: "Level",
@@ -79,14 +79,14 @@ const COPY = {
     teacherPack: (level: number) => `For teachers: Level ${level} Teacher Pack`,
     // Phonics (15 Nov 2026): one content card inside Level 1, above Story 1; the Level 1 next step stays Story Club.
     phonicsKicker: "Before Level 1",
-    phonicsTitle: "Jurassic English Phonics, with audio",
+    phonicsTitle: "Jurassic Learning Phonics, with audio",
     phonicsLine: "Learn to read with Dane and Kate: letters and sounds for ages 4–7.",
   },
   vi: {
     back: "Quay lại lộ trình 5 cấp độ",
     title: "Truyện theo cấp độ",
     intro:
-      "Hai truyện tranh gốc của Jurassic English cho mỗi cấp độ, rồi bước tiếp theo cùng thầy Jay. Tiến độ đọc chỉ được lưu trên thiết bị của bạn.",
+      "Hai truyện tranh gốc của Jurassic Learning cho mỗi cấp độ, rồi bước tiếp theo cùng thầy Jay. Tiến độ đọc chỉ được lưu trên thiết bị của bạn.",
     filterLabel: "Chọn một cấp độ",
     all: "Tất cả cấp độ",
     level: "Cấp độ",
@@ -119,7 +119,7 @@ const COPY = {
     consultation: "Gửi yêu cầu tư vấn xếp lớp",
     teacherPack: (level: number) => `Dành cho giáo viên: Bộ tài liệu Giáo viên Level ${level}`,
     phonicsKicker: "Trước Level 1",
-    phonicsTitle: "Jurassic English Phonics, có âm thanh",
+    phonicsTitle: "Jurassic Learning Phonics, có âm thanh",
     phonicsLine: "Học đọc cùng Dane và Kate: chữ cái và âm cho bé 4–7 tuổi.",
   },
 } as const;

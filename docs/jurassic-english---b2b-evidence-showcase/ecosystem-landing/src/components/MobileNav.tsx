@@ -204,7 +204,7 @@ export function MobileNav() {
                 className="inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-sm font-medium text-foreground/60 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
               >
                 <span aria-hidden="true">←</span>
-                <span>Back to JurassicEnglish.com</span>
+                <span>Back to JurassicLearning.com</span>
               </a>
             </div>
           </div>

@@ -82,7 +82,7 @@ export async function sendSignInEmail(to: string, link: string): Promise<void> {
       from,
       to: [to],
       subject: "Your Family Rewards sign-in link",
-      text: `Use this link within 30 minutes to open your Jurassic English Family Rewards account:\n\n${link}\n\nIf you did not ask for it, you can ignore this email.`,
+      text: `Use this link within 30 minutes to open your Jurassic Learning Family Rewards account:\n\n${link}\n\nIf you did not ask for it, you can ignore this email.`,
     }),
   });
   if (!response.ok) throw new Error(`Email provider returned ${response.status}`);

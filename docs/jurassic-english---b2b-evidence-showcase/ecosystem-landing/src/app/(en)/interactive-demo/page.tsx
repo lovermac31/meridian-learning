@@ -26,9 +26,9 @@ const INTERACTIVE_DEMO_WEBPAGE_LD = {
   "@type": "WebPage",
   "@id": "https://jurassiclearning.com/interactive-demo#webpage",
   url: "https://jurassiclearning.com/interactive-demo",
-  name: "Interactive Demo: Academy Pathway | Jurassic English™",
+  name: "Interactive Demo: Academy Pathway | Jurassic Learning™",
   description:
-    "Preview how a Jurassic English™ student moves from first story claims at Level 1 to advanced exam-transfer reasoning at Level 5.",
+    "Preview how a Jurassic Learning™ student moves from first story claims at Level 1 to advanced exam-transfer reasoning at Level 5.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
   about: { "@id": "https://jurassiclearning.com/#student-academy-course" },
   inLanguage: "en",
@@ -36,32 +36,32 @@ const INTERACTIVE_DEMO_WEBPAGE_LD = {
 
 export const metadata: Metadata = {
   title:
-    "Interactive Demo: Academy Pathway | Jurassic English™",
+    "Interactive Demo: Academy Pathway | Jurassic Learning™",
   description:
-    "Preview how a Jurassic English™ student moves from first story claims at Level 1 to advanced exam-transfer reasoning at Level 5, in a guided demo.",
+    "Preview how a Jurassic Learning™ student moves from first story claims at Level 1 to advanced exam-transfer reasoning at Level 5, in a guided demo.",
   alternates: {
     canonical: "/interactive-demo",
   },
   openGraph: {
     title:
-      "Jurassic English™ Kids Academy — Interactive Pathway Demo",
+      "Jurassic Learning™ Kids Academy — Interactive Pathway Demo",
     description:
       "Explore how students move from first story claims to evidence-based interpretation, academic writing, and advanced argument across five levels.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/interactive-demo",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Kids Academy Interactive Demo",
+        alt: "Jurassic Learning™ Kids Academy Interactive Demo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jurassic English™ Kids Academy Interactive Pathway Demo",
+    title: "Jurassic Learning™ Kids Academy Interactive Pathway Demo",
     description:
       "Preview the five-level student thinking pathway, from claim-making to academic argument.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],
@@ -135,7 +135,7 @@ function InteractiveDemoHero() {
             id="interactive-demo-hero-heading"
             className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
           >
-            See how Jurassic English
+            See how Jurassic Learning
             <span className="align-super text-base text-[#B45309]">™</span>{" "}
             grows student thinking from
             <span className="block text-[#B45309] font-serif font-light italic mt-2">
@@ -183,7 +183,7 @@ function ParentEvidencePanel() {
             Visible learning evidence at every level.
           </h2>
           <p className="text-[15px] md:text-base font-light text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Jurassic English<span className="align-super text-xs text-[#B45309]">™</span>{" "}
+            Jurassic Learning<span className="align-super text-xs text-[#B45309]">™</span>{" "}
             does not ask parents to trust vague progress. Each level produces
             visible learning evidence: claim cards, evidence notes,
             interpretation paragraphs, CEIW writing, reflections, and portfolio
@@ -219,7 +219,7 @@ function ParentEvidencePanel() {
           <p className="text-sm md:text-[15px] text-foreground/75 leading-relaxed">
             <ScrollText className="inline-block w-4 h-4 mr-1.5 align-text-bottom text-[#B45309]" />
             Portfolio evidence is reviewed and described by your child&rsquo;s
-            teacher. Jurassic English<span className="align-super text-[10px] text-[#B45309]">™</span>{" "}
+            teacher. Jurassic Learning<span className="align-super text-[10px] text-[#B45309]">™</span>{" "}
             does not replace teacher judgement — it makes student thinking
             easier to see.
           </p>

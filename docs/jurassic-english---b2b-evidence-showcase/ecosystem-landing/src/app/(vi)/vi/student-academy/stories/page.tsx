@@ -7,8 +7,8 @@ import { STORIES_PATH, STORIES_VI_PATH } from "@/lib/academy/levelBooks";
 // Copy is machine-drafted: native read needed.
 
 export const metadata: Metadata = {
-  title: "Truyện theo cấp độ | Học viện Jurassic English™",
-  description: "Hai truyện tranh gốc của Jurassic English cho mỗi cấp độ của Học viện, và bước tiếp theo cùng thầy Jay.",
+  title: "Truyện theo cấp độ | Học viện Jurassic Learning™",
+  description: "Hai truyện tranh gốc của Jurassic Learning cho mỗi cấp độ của Học viện, và bước tiếp theo cùng thầy Jay.",
   alternates: { canonical: STORIES_VI_PATH, languages: { en: STORIES_PATH, vi: STORIES_VI_PATH } },
 };
 

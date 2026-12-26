@@ -1,7 +1,7 @@
 export const brandPathways = [
   {
     id: "student-academy",
-    name: "Jurassic English™ Kids Academy",
+    name: "Jurassic Learning™ Kids Academy",
     audience: "Parents & Students",
     headline: "Read Deeper. Speak Smarter. Write Stronger.",
     promise: "A student pathway for fluency, academic reasoning, structured writing, and visible progress.",
@@ -11,7 +11,7 @@ export const brandPathways = [
   },
   {
     id: "school-framework",
-    name: "Jurassic English™ School Framework",
+    name: "Jurassic Learning™ School Framework",
     audience: "Schools & Centers",
     headline: "Build a Coherent English Curriculum.",
     promise: "A standards-informed framework for curriculum coherence, teacher consistency, and visible learning evidence.",
@@ -21,7 +21,7 @@ export const brandPathways = [
   },
   {
     id: "dre",
-    name: "Jurassic English™ Digital Reasoning Engine",
+    name: "Jurassic Learning™ Digital Reasoning Engine",
     audience: "Teachers, Centers & Schools",
     headline: "Make Student Thinking Visible.",
     promise: "A digital scaffold for claims, evidence, interpretation, warrants, and portfolio proof.",
@@ -31,7 +31,7 @@ export const brandPathways = [
   },
   {
     id: "academic-thinker",
-    name: "Jurassic English™ Academic Thinker Program",
+    name: "Jurassic Learning™ Academic Thinker Program",
     audience: "Advanced Learners",
     headline: "Think, Write, and Argue Academically in English.",
     promise: "A premium academic track for literature analysis, CEIW writing, seminar discussion, and international-school readiness.",
@@ -41,7 +41,7 @@ export const brandPathways = [
   },
   {
     id: "ielts-lab",
-    name: "Jurassic English™ IELTS Reasoning Lab",
+    name: "Jurassic Learning™ IELTS Reasoning Lab",
     audience: "IELTS & University-Pathway Students",
     headline: "Stop Memorizing Templates. Build Arguments.",
     promise: "An IELTS-focused reasoning program for Task 2 argument quality and Speaking Part 3 confidence.",

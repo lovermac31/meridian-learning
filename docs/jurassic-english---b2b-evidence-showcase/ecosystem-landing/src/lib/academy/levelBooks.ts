@@ -145,7 +145,7 @@ export function teacherPackHref(level: number, locale: Locale = "en"): string {
 }
 
 /**
- * "Before Level 1: Jurassic English Phonics" (Phonics blueprint section 5, Jay 15 Nov 2026): the Phonics tile on the main
+ * "Before Level 1: Jurassic Learning Phonics" (Phonics blueprint section 5, Jay 15 Nov 2026): the Phonics tile on the main
  * site's /products, tagged utm_source=academy before the #anchor like the hub's other links.
  */
 export function phonicsHref(locale: Locale = "en"): string {

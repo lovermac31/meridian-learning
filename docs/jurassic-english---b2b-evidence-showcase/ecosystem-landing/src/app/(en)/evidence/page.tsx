@@ -27,9 +27,9 @@ const EVIDENCE_WEBPAGE_LD = {
   "@type": "WebPage",
   "@id": "https://jurassiclearning.com/evidence#webpage",
   url: "https://jurassiclearning.com/evidence",
-  name: "Evidence and Responsible Claims | Jurassic English™",
+  name: "Evidence and Responsible Claims | Jurassic Learning™",
   description:
-    "How Jurassic English™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
+    "How Jurassic Learning™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
   about: { "@id": "https://jurassiclearning.com/#organization" },
   inLanguage: "en",
@@ -38,35 +38,35 @@ const EVIDENCE_WEBPAGE_LD = {
 // Page-specific metadata (Sprint 1 — preserved unchanged in Sprint 2).
 export const metadata: Metadata = {
   title:
-    "Evidence and Responsible Claims | Jurassic English™",
+    "Evidence and Responsible Claims | Jurassic Learning™",
   description:
-    "How Jurassic English™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
+    "How Jurassic Learning™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
   alternates: {
     canonical: "/evidence",
   },
   openGraph: {
     title:
-      "Evidence and Responsible Claims | Jurassic English™",
+      "Evidence and Responsible Claims | Jurassic Learning™",
     description:
-      "Visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress — the Jurassic English™ Claims and Evidence Policy.",
+      "Visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress — the Jurassic Learning™ Claims and Evidence Policy.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/evidence",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Claims and Evidence Policy",
+        alt: "Jurassic Learning™ Claims and Evidence Policy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Evidence and Responsible Claims | Jurassic English™",
+      "Evidence and Responsible Claims | Jurassic Learning™",
     description:
-      "How Jurassic English™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
+      "How Jurassic Learning™ tracks learning through visible student work, diagnostic evidence, portfolio artifacts, and teacher-reviewed progress.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],
   },
 };
@@ -102,7 +102,7 @@ export default function EvidencePolicy() {
                 </span>
               </h1>
               <p className="text-lg md:text-xl font-light leading-relaxed text-primary-foreground/80 max-w-2xl mx-auto">
-                Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+                Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
                 tracks learning through visible student work, diagnostic
                 evidence, portfolio artifacts, and teacher-reviewed progress.
               </p>
@@ -186,7 +186,7 @@ export default function EvidencePolicy() {
                   </div>
                   <p className="text-[15px] md:text-base text-foreground/85 leading-relaxed font-medium">
                     Until sufficient pilot data has been collected, Jurassic
-                    English<span className="align-super text-xs text-accent">™</span>{" "}
+                    Learning<span className="align-super text-xs text-accent">™</span>{" "}
                     does not claim guaranteed score increases, guaranteed
                     IELTS bands, guaranteed school admission, or
                     statistically proven outcomes.
@@ -216,7 +216,7 @@ export default function EvidencePolicy() {
                     </div>
                   </div>
                   <p className="text-[15px] md:text-base text-foreground/85 leading-relaxed font-medium">
-                    Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+                    Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
                     is designed to develop the underlying skills connected to
                     academic English performance: reading comprehension,
                     evidence use, argument structure, speaking confidence,

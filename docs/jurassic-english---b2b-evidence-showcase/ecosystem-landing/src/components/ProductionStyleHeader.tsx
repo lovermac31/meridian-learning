@@ -68,11 +68,11 @@ export function ProductionStyleHeader({ lang = "en" }: { lang?: HeaderLang }) {
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/"
-            aria-label="Jurassic English™ home"
+            aria-label="Jurassic Learning™ home"
             className="shrink-0 whitespace-nowrap max-[429px]:w-min max-[429px]:whitespace-normal rounded-md px-1 py-0.5 text-left leading-tight text-[0.875rem] uppercase min-[360px]:text-[1.05rem] text-[#1E4D3B] sm:text-[1.2rem]"
             style={{ fontFamily: '"Neuland-Inline", Copperplate, Georgia, serif' }}
           >
-            Jurassic English<sup className="text-[0.5em] text-[#B45309]">™</sup>
+            Jurassic Learning<sup className="text-[0.5em] text-[#B45309]">™</sup>
           </a>
           <nav aria-label="Main" className="hidden items-center gap-6 2xl:flex">
             {NAV.map((item) => (
