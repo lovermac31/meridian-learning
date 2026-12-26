@@ -37,27 +37,27 @@ export function generateMetadata(): Metadata {
 }
 
 const METADATA: Metadata = {
-  title: "Family Rewards | Jurassic English™ Kids Academy",
+  title: "Family Rewards | Jurassic Learning™ Kids Academy",
   description: DESCRIPTION,
   alternates: { canonical: ROUTE },
   openGraph: {
-    title: "Family Rewards | Jurassic English™ Kids Academy",
+    title: "Family Rewards | Jurassic Learning™ Kids Academy",
     description: DESCRIPTION,
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: ROUTE,
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Kids Academy",
+        alt: "Jurassic Learning™ Kids Academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Family Rewards | Jurassic English™ Kids Academy",
+    title: "Family Rewards | Jurassic Learning™ Kids Academy",
     description: DESCRIPTION,
     images: ["/images/student-academy-page/student-academy-hero.webp"],
   },

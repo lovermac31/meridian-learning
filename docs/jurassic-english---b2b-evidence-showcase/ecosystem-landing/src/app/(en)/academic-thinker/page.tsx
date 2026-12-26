@@ -16,7 +16,7 @@ export default function AcademicThinker() {
         <div className="container mx-auto max-w-4xl text-center">
           <AudienceTag audience="Advanced Learners" />
           <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
-            Jurassic English™ Academic Thinker Program<br />
+            Jurassic Learning™ Academic Thinker Program<br />
             <span className="text-2xl md:text-3xl font-serif text-accent block mt-4 font-normal">
               For Students Who Can Speak English — But Need to Think, Write, and Argue Academically.
             </span>
@@ -127,7 +127,7 @@ export default function AcademicThinker() {
 
           <PathwayFooterWarning 
             text="Need help with IELTS arguments specifically?"
-            linkText="Explore Jurassic English™ IELTS Reasoning Lab"
+            linkText="Explore Jurassic Learning™ IELTS Reasoning Lab"
             href="/ielts-reasoning-lab"
           />
 

@@ -23,7 +23,7 @@ export default function Home() {
             The Complete Ecosystem
           </Badge>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-            Jurassic English™<br />
+            Jurassic Learning™<br />
             <span className="text-accent font-serif font-light text-3xl md:text-5xl mt-2 block">From English Fluency to Academic Thought</span>
           </h1>
           <p className="text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -62,7 +62,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-primary mb-4">Choose Your Pathway</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Different goals require different tools. Select the pathway that best describes what you need Jurassic English™ to help you do.
+              Different goals require different tools. Select the pathway that best describes what you need Jurassic Learning™ to help you do.
             </p>
           </div>
           
@@ -79,7 +79,7 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-2xl font-bold text-primary mb-4">Our Commitment to Evidence</h2>
           <p className="text-muted-foreground mb-8">
-            Jurassic English™ tracks learning through visible student work, diagnostic evidence, and portfolio artifacts — not unsupported guarantees.
+            Jurassic Learning™ tracks learning through visible student work, diagnostic evidence, and portfolio artifacts — not unsupported guarantees.
           </p>
           <Link href="/evidence" className={buttonVariants({ variant: "outline", className: "border-primary/20 text-primary" })}>
             Read Our Claims Policy

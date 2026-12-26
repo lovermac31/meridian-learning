@@ -35,7 +35,7 @@ const SCHOOL_FRAMEWORK_WEBPAGE_LD = {
   "@type": "WebPage",
   "@id": "https://jurassiclearning.com/school-framework#webpage",
   url: "https://jurassiclearning.com/school-framework",
-  name: "School Framework | Jurassic English™",
+  name: "School Framework | Jurassic Learning™",
   description:
     "A coherent literature-based English curriculum for schools and centers: curriculum alignment, teacher consistency and visible portfolio evidence.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
@@ -49,31 +49,31 @@ const SCHOOL_FRAMEWORK_WEBPAGE_LD = {
 
 // Page-specific metadata (Sprint 1 — preserved unchanged in Sprint 2).
 export const metadata: Metadata = {
-  title: "School Framework | Jurassic English™",
+  title: "School Framework | Jurassic Learning™",
   description:
     "A coherent literature-based English curriculum for schools and centers: curriculum alignment, teacher consistency and visible portfolio evidence.",
   alternates: {
     canonical: "/school-framework",
   },
   openGraph: {
-    title: "School Framework | Jurassic English™",
+    title: "School Framework | Jurassic Learning™",
     description:
       "Curriculum coherence, teacher consistency, visible portfolio evidence, and a premium academic English pathway for schools and centers.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/school-framework",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ School Framework",
+        alt: "Jurassic Learning™ School Framework",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "School Framework | Jurassic English™",
+    title: "School Framework | Jurassic Learning™",
     description:
       "Curriculum coherence, teacher consistency, visible portfolio evidence, and a premium academic English pathway for schools and centers.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],
@@ -105,7 +105,7 @@ export default function SchoolFramework() {
                 id="sf-hero-heading"
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
               >
-                Jurassic English
+                Jurassic Learning
                 <span className="align-super text-base text-accent">™</span>{" "}
                 School Framework
                 <span className="block text-accent font-serif font-light italic mt-2 text-2xl md:text-3xl lg:text-4xl">
@@ -321,7 +321,7 @@ export default function SchoolFramework() {
 
             <PathwayFooterWarning
               text="Looking for individual student support instead?"
-              linkText="Explore Jurassic English™ Kids Academy"
+              linkText="Explore Jurassic Learning™ Kids Academy"
               href="/student-academy"
             />
           </div>
@@ -446,7 +446,7 @@ export default function SchoolFramework() {
               Want to explore this framework for your school?
             </h2>
             <p className="text-base md:text-lg font-light text-primary-foreground/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Review the framework, then contact Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+              Review the framework, then contact Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
               to discuss curriculum alignment, teacher training, or a school
               pilot.
             </p>

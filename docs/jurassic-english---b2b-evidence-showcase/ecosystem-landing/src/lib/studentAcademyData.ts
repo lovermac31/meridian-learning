@@ -560,7 +560,7 @@ export const studentAcademyFAQs: FAQItem[] = [
 
 export const claimsSafeCopy = {
   approvedClaim:
-    "Jurassic English™ is designed to make student reasoning visible through structured learning artifacts, writing samples, speaking evidence, and portfolio records.",
+    "Jurassic Learning™ is designed to make student reasoning visible through structured learning artifacts, writing samples, speaking evidence, and portfolio records.",
   unsupportedClaimToAvoid:
     "Guaranteed IELTS, Cambridge, IB, or admission results.",
   evidenceTypes: [

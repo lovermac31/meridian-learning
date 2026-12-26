@@ -166,7 +166,7 @@ export function StudentAcademyOverhaul({ familyRewards = false }: { familyReward
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${IMG}/w/professor-rex-mascot-160.webp`} alt="Professor Rex, the storybook dinosaur guide of Jurassic English Story Quest (illustration)" width={80} height={80} loading="lazy" decoding="async" className="h-16 w-16 flex-none rounded-2xl object-cover" />
+            <img src={`${IMG}/w/professor-rex-mascot-160.webp`} alt="Professor Rex, the storybook dinosaur guide of Jurassic Learning Story Quest (illustration)" width={80} height={80} loading="lazy" decoding="async" className="h-16 w-16 flex-none rounded-2xl object-cover" />
             <h2 id="levels-heading" className={H2}>The 5-level pathway, placed by readiness, not just age</h2>
           </div>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">

@@ -30,9 +30,9 @@ const DRE_WEBPAGE_LD = {
   "@type": "WebPage",
   "@id": "https://jurassiclearning.com/digital-reasoning-engine#webpage",
   url: "https://jurassiclearning.com/digital-reasoning-engine",
-  name: "Digital Reasoning Engine | Jurassic English™",
+  name: "Digital Reasoning Engine | Jurassic Learning™",
   description:
-    "How the Jurassic English™ Digital Reasoning Engine helps students build claims, organize evidence, construct CEIW arguments, and generate portfolio proof.",
+    "How the Jurassic Learning™ Digital Reasoning Engine helps students build claims, organize evidence, construct CEIW arguments, and generate portfolio proof.",
   isPartOf: { "@id": "https://jurassiclearning.com/#website" },
   about: { "@id": "https://jurassiclearning.com/#organization" },
   inLanguage: "en",
@@ -40,31 +40,31 @@ const DRE_WEBPAGE_LD = {
 
 // Page-specific metadata (Sprint 1 — preserved unchanged in Sprint 2).
 export const metadata: Metadata = {
-  title: "Digital Reasoning Engine | Jurassic English™",
+  title: "Digital Reasoning Engine | Jurassic Learning™",
   description:
-    "How the Jurassic English™ Digital Reasoning Engine helps students build claims, organize evidence, construct CEIW arguments, and generate portfolio proof.",
+    "How the Jurassic Learning™ Digital Reasoning Engine helps students build claims, organize evidence, construct CEIW arguments, and generate portfolio proof.",
   alternates: {
     canonical: "/digital-reasoning-engine",
   },
   openGraph: {
-    title: "Digital Reasoning Engine | Jurassic English™",
+    title: "Digital Reasoning Engine | Jurassic Learning™",
     description:
       "A digital reasoning scaffold that supports claim-making, evidence organization, CEIW arguments, and portfolio evidence — reviewed by teachers.",
     type: "website",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     url: "/digital-reasoning-engine",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™ Digital Reasoning Engine",
+        alt: "Jurassic Learning™ Digital Reasoning Engine",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Reasoning Engine | Jurassic English™",
+    title: "Digital Reasoning Engine | Jurassic Learning™",
     description:
       "A digital reasoning scaffold for claims, evidence, CEIW arguments, and portfolio evidence.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],
@@ -97,7 +97,7 @@ export default function DigitalReasoningEngine() {
                 id="dre-hero-heading"
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
               >
-                Jurassic English
+                Jurassic Learning
                 <span className="align-super text-base text-accent">™</span>{" "}
                 Digital Reasoning Engine
                 <span className="block text-accent font-serif font-light italic mt-2 text-3xl md:text-4xl lg:text-5xl">

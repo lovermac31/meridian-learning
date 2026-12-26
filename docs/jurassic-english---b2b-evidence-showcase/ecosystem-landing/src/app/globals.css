@@ -26,7 +26,7 @@
   /*
    * Production www.jurassiclearning.com uses this exact system font stack
    * for body and nav text. Matching it here keeps the Student Academy
-   * page typographically inside the same Jurassic English™ brand family
+   * page typographically inside the same Jurassic Learning™ brand family
    * when the page is mounted at jurassiclearning.com/student-academy via
    * Vercel rewrites. Previously this was `var(--font-sans)` which was
    * self-referential and resolved to nothing — causing nav links, the
@@ -149,7 +149,7 @@
   }
 }
 
-/* Vietnamese fallback for the Jurassic English™ display font.
+/* Vietnamese fallback for the Jurassic Learning™ display font.
    Neuland-Inline lacks Vietnamese glyph coverage, so VI pages fall back to a serif. */
 html[lang='vi'] {
   --font-display: Georgia, "Times New Roman", serif;
@@ -191,7 +191,7 @@ html[lang='vi'] {
 }
 
 /* Student Academy BotUI shell.
-   Ported from the production Jurassic English site so the in-app
+   Ported from the production Jurassic Learning site so the in-app
    conversation surface matches the brand palette (parchment / deep-green /
    jurassic-accent orange) and respects accessible focus rings. Scoped to
    the .je-botui-shell wrapper so it cannot leak into other UI. */

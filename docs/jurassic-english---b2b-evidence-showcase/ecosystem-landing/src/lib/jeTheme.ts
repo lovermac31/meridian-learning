@@ -1,4 +1,4 @@
-// Shared Jurassic English™ visual-theme factory.
+// Shared Jurassic Learning™ visual-theme factory.
 //
 // /student-academy and /interactive-demo each carry their own inline copy
 // of these CSS variables (see `sa-theme` and `id-theme` style blocks in

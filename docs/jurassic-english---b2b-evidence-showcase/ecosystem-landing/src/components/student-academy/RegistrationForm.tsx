@@ -569,7 +569,7 @@ export function RegistrationForm() {
             aria-describedby={errors.consentContact ? `${formId}-consent-error` : undefined}
           />
           <span>
-            I agree to be contacted about Jurassic English<span className="text-jurassic-accent text-xs align-top">™</span>{" "}
+            I agree to be contacted about Jurassic Learning<span className="text-jurassic-accent text-xs align-top">™</span>{" "}
             Kids Academy.
           </span>
         </label>

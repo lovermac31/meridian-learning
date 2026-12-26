@@ -305,7 +305,7 @@ export function TryOneThinkingMove() {
           </h2>
           <p className="text-base md:text-[17px] font-light text-primary-foreground/75 max-w-2xl mx-auto leading-relaxed">
             Read a short passage, choose a claim that feels stronger, pick the
-            line that supports it, then reveal one way a Jurassic English
+            line that supports it, then reveal one way a Jurassic Learning
             <span className="align-super text-xs text-[#B45309]">™</span> student
             might reason. There is no score and no grading.
           </p>
@@ -463,7 +463,7 @@ export function TryOneThinkingMove() {
               >
                 <div className="flex items-center gap-2 mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-background/70">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309]" />
-                  One possible Jurassic English
+                  One possible Jurassic Learning
                   <span className="align-super text-[9px] text-[#B45309]">™</span>{" "}
                   response
                 </div>

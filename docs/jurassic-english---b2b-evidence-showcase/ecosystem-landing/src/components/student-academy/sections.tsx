@@ -121,12 +121,12 @@ function HeroVisual() {
     <div
       className="relative w-full overflow-hidden rounded-2xl border border-white/10"
       role="img"
-      aria-label="Jurassic English Kids Academy — premium literature-based learning visual"
+      aria-label="Jurassic Learning Kids Academy — premium literature-based learning visual"
     >
       <div className="aspect-[16/10] w-full relative">
         <Image
           src={`${STUDENT_ACADEMY_IMAGE_DIR}/student-academy-hero.webp`}
-          alt="Six diverse students gathered around a literature table in a warm Jurassic English academy library, looking at a tablet showing a thinking-cycle visualization"
+          alt="Six diverse students gathered around a literature table in a warm Jurassic Learning academy library, looking at a tablet showing a thinking-cycle visualization"
           fill
           priority
           sizes="(min-width: 1024px) 800px, 100vw"
@@ -169,7 +169,7 @@ export function StudentAcademyHero() {
               </span>
             </h1>
             <p className="text-xl font-light leading-relaxed text-primary-foreground/70 mb-8 max-w-xl">
-              Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+              Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
               Kids Academy is a five-level academic English program built
               around authentic literature, regulated thinking, and visible
               reasoning. Your child reads real stories, thinks aloud, writes
@@ -355,7 +355,7 @@ export function ThreeBeatSolution() {
             id="three-beats-heading"
             className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
           >
-            How Jurassic English<span className="align-super text-base text-accent">™</span>{" "}
+            How Jurassic Learning<span className="align-super text-base text-accent">™</span>{" "}
             Works
           </h2>
           <p className="text-lg font-light text-muted-foreground leading-relaxed">
@@ -604,7 +604,7 @@ export function InteractiveDemoCTASection() {
               <p className="text-base md:text-lg text-foreground/75 leading-relaxed max-w-xl">
                 On the Interactive Demo, you can read a short passage, choose a
                 stronger claim, pick supporting evidence, and reveal one
-                possible Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+                possible Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
                 response &mdash; in about two minutes. Then book a diagnostic
                 if you&rsquo;re ready.
               </p>
@@ -856,7 +856,7 @@ export function BuiltForEveryLearnerSection() {
               We diversify the route, not the academic demand.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Jurassic English<span className="align-super text-[10px]">™</span>{" "}
+              Jurassic Learning<span className="align-super text-[10px]">™</span>{" "}
               gives students structured ways to read, speak, write, and show
               their thinking while keeping expectations high. Learners may need
               different routes into the work, but every student is still
@@ -994,7 +994,7 @@ export function PortfolioEvidenceSection() {
               Progress You Can See
             </h2>
             <p className="text-lg font-light text-muted-foreground leading-relaxed mb-8">
-              Each Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+              Each Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
               student builds a Growth Portfolio over time — not a grade, but
               visible evidence of how their reasoning, writing, and academic
               English are developing.
@@ -1231,7 +1231,7 @@ export function StudentAcademyFAQ() {
             Parent &amp; Student Questions
           </h2>
           <p className="text-lg font-light text-muted-foreground leading-relaxed">
-            Clear answers about the Jurassic English<span className="align-super text-xs text-accent">™</span>{" "}
+            Clear answers about the Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
             Kids Academy.
           </p>
         </div>
@@ -1290,7 +1290,7 @@ export function StudentFinalCTA() {
           in English?
         </h2>
         <p className="text-lg font-light text-secondary-foreground/85 mb-10 leading-relaxed">
-          Start with a diagnostic and receive a recommended Jurassic English
+          Start with a diagnostic and receive a recommended Jurassic Learning
           <span className="align-super text-base text-accent">™</span> pathway.
           No score guarantees — just a clear, evidence-led plan for your
           student.

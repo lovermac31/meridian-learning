@@ -21,7 +21,7 @@ function MinimalEcosystemFooter() {
       <div className="container mx-auto px-4 text-center">
         <div className="flex items-center justify-center mb-6 opacity-90">
           <span className="font-sans font-semibold text-2xl tracking-tight text-primary-foreground">
-            Jurassic English
+            Jurassic Learning
             <span className="text-xs align-top text-jurassic-accent">™</span>
           </span>
         </div>
@@ -37,7 +37,7 @@ function MinimalEcosystemFooter() {
           >
             Claims &amp; Evidence Policy
           </Link>
-          <span>© {year} Jurassic English™</span>
+          <span>© {year} Jurassic Learning™</span>
         </div>
       </div>
     </footer>

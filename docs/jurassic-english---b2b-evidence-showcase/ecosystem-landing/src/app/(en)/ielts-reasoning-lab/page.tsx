@@ -17,7 +17,7 @@ export default function IELTSReasoningLab() {
         <div className="container mx-auto max-w-4xl text-center">
           <AudienceTag audience="IELTS & University-Pathway Students" />
           <h1 className="text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">
-            Jurassic English™ IELTS Reasoning Lab<br />
+            Jurassic Learning™ IELTS Reasoning Lab<br />
             <span className="text-2xl md:text-3xl font-serif text-accent block mt-4 font-normal">
               Stop Memorizing Templates. Build Arguments That Survive Pressure.
             </span>
@@ -126,7 +126,7 @@ export default function IELTSReasoningLab() {
 
           <PathwayFooterWarning 
             text="Looking to build general academic foundations before IELTS?"
-            linkText="Explore Jurassic English™ Academic Thinker Program"
+            linkText="Explore Jurassic Learning™ Academic Thinker Program"
             href="/academic-thinker"
           />
 

@@ -19,10 +19,10 @@ const ORGANIZATION_LD = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "@id": "https://jurassiclearning.com/#organization",
-  name: "Jurassic English™",
+  name: "Jurassic Learning™",
   url: "https://jurassiclearning.com",
   description:
-    "Jurassic English™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.",
+    "Jurassic Learning™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.",
   parentOrganization: {
     "@type": "Organization",
     name: "World Wise Learning",
@@ -30,7 +30,7 @@ const ORGANIZATION_LD = {
   },
   brand: {
     "@type": "Brand",
-    name: "Jurassic English™",
+    name: "Jurassic Learning™",
   },
   logo: "https://jurassiclearning.com/icon-512.png",
 };
@@ -40,7 +40,7 @@ const WEBSITE_LD = {
   "@type": "WebSite",
   "@id": "https://jurassiclearning.com/#website",
   url: "https://jurassiclearning.com",
-  name: "Jurassic English™",
+  name: "Jurassic Learning™",
   publisher: { "@id": "https://jurassiclearning.com/#organization" },
 };
 
@@ -60,26 +60,26 @@ export const rootMetadata: Metadata = {
   // All page-level relative metadata URLs (canonical, OG, Twitter images)
   // resolve against this base.
   metadataBase: new URL("https://jurassiclearning.com"),
-  title: "Jurassic English™ Ecosystem",
+  title: "Jurassic Learning™ Ecosystem",
   description: "From English fluency to academic thought.",
   openGraph: {
-    title: "Jurassic English™ Ecosystem",
+    title: "Jurassic Learning™ Ecosystem",
     description: "From English fluency to academic thought.",
     type: "website",
     url: "/",
-    siteName: "Jurassic English™",
+    siteName: "Jurassic Learning™",
     images: [
       {
         url: "/images/student-academy-page/student-academy-hero.webp",
         width: 1200,
         height: 630,
-        alt: "Jurassic English™",
+        alt: "Jurassic Learning™",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jurassic English™ Ecosystem",
+    title: "Jurassic Learning™ Ecosystem",
     description: "From English fluency to academic thought.",
     images: ["/images/student-academy-page/student-academy-hero.webp"],
   },

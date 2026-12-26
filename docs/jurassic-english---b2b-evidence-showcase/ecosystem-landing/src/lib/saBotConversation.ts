@@ -24,7 +24,7 @@ export type SaBotIntentOption = {
 };
 
 export const SA_BOT_WELCOME_MESSAGE =
-  "Welcome to Jurassic English™ Kids Academy. I can help you understand the five-level pathway, the Student Thinking Diagnostic, portfolio evidence, and how the program supports different learners.";
+  "Welcome to Jurassic Learning™ Kids Academy. I can help you understand the five-level pathway, the Student Thinking Diagnostic, portfolio evidence, and how the program supports different learners.";
 
 export const SA_BOT_INTENT_PROMPT =
   "Choose what would help you most right now.";

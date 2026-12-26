@@ -55,7 +55,7 @@ test('host and index redirects preserve canonical final destinations', async () 
  assert.equal(index.permanent,true);
  for (const domain of ['jurassiclearning.com','jurassicenglish.com']) {
   const www=config.redirects.find((r: any)=>r.source==='/:path(.*)'&&r.has?.some((h: any)=>h.type==='host'&&h.value===`www.${domain}`));
-  assert.equal(www.destination,`https://${domain}/:path`);
+  assert.equal(www.destination,"https://jurassiclearning.com/:path");
   assert.equal(www.permanent,true);
  }
 });

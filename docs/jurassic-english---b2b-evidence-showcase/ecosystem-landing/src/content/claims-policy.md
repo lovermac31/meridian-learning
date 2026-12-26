@@ -1,4 +1,4 @@
-# Jurassic English™ Claims Policy
+# Jurassic Learning™ Claims Policy
 
 ## Rule 1
 Do not claim guaranteed exam results unless supported by verified pilot data.
@@ -13,7 +13,7 @@ Evidence must come from student artifacts, diagnostic samples, portfolio records
 Do not publish student data without permission.
 
 ## Rule 5
-Do not compare Jurassic English™ to named competitors without verified evidence.
+Do not compare Jurassic Learning™ to named competitors without verified evidence.
 
 ## Rule 6
 Keep school-facing and student-facing CTAs separate.
