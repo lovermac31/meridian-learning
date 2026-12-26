@@ -77,7 +77,7 @@ export function formatSchoolDemoNotice(r: NormalizedSchoolDemoRequest): string {
 async function sendInternalNotice(r: NormalizedSchoolDemoRequest): Promise<'sent' | 'skipped' | 'failed'> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const notifyEmail = process.env.GET_STARTED_NOTIFY_EMAIL?.trim();
-  const fromEmail = process.env.GET_STARTED_FROM_EMAIL?.trim() || 'Jurassic English <onboarding@jurassicenglish.com>';
+  const fromEmail = process.env.GET_STARTED_FROM_EMAIL?.trim() || 'Jurassic English <onboarding@jurassiclearning.com>';
   if (!apiKey || !notifyEmail) return 'skipped';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);

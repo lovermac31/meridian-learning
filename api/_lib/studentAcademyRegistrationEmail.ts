@@ -9,7 +9,7 @@
  * Required env vars (already set on the jurassic-english Vercel project):
  *   RESEND_API_KEY            — backend-only Resend API key
  *   GET_STARTED_FROM_EMAIL    — verified Resend sender, e.g.
- *                                 "Jurassic English <info@jurassicenglish.com>"
+ *                                 "Jurassic English <info@jurassiclearning.com>"
  *
  * Claims-safety contract:
  *   The plain-text body and HTML body MUST contain only language that has

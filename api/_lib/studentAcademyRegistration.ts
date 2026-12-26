@@ -16,7 +16,7 @@
  *   SUPABASE_URL, SUPABASE_WRITE_KEY  (or SUPABASE_SECRET_KEY /
  *                                       SUPABASE_SERVICE_ROLE_KEY fallbacks)
  *   RESEND_API_KEY
- *   GET_STARTED_FROM_EMAIL  ("Jurassic English <info@jurassicenglish.com>")
+ *   GET_STARTED_FROM_EMAIL  ("Jurassic English <info@jurassiclearning.com>")
  *
  * No new env vars are introduced.
  */

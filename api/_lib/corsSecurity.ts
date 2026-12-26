@@ -50,9 +50,6 @@ export type CorsConfig = {
 export const DEFAULT_STATIC_ALLOWLIST = [
   'https://jurassiclearning.com',
   'https://www.jurassiclearning.com',
-  // The previous domain stays allowed while it can still serve pages.
-  'https://jurassicenglish.com',
-  'https://www.jurassicenglish.com',
   // JurassicIELTS pay step (IELTS migration P5) prepares its payment memo through
   // POST /api/sample-pack. Apex only: www.jurassicielts.com redirects to the apex.
   'https://jurassicielts.com',
