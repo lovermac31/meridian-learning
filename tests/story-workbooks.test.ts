@@ -150,8 +150,8 @@ test('audit fix 7: every Story Workbooks page (EN + VI) shows the AI credit line
     assert.ok(page.includes(`data-ai-credit="${id}">${line}<`), `${id} ${locale}: credit line`);
     assert.ok(page.indexOf(`data-ai-credit="${id}"`) < page.indexOf(`data-price="${id}"`), `${id} ${locale}: before the price`);
   }
-  assert.equal(MANGO_CREDIT.en, 'Original story by Jurassic English; activities AI-assisted and human-edited; illustrations AI-generated.');
-  assert.equal(WORKBOOK_CREDIT.en, 'Original stories by Jurassic English; text AI-assisted and human-edited; illustrations AI-generated.');
+  assert.equal(MANGO_CREDIT.en, 'Original story by Jurassic Learning; activities AI-assisted and human-edited; illustrations AI-generated.');
+  assert.equal(WORKBOOK_CREDIT.en, 'Original stories by Jurassic Learning; text AI-assisted and human-edited; illustrations AI-generated.');
 });
 
 test('audit fix 1: Mango has its page with real samples and a checkout, reachable from Level 2 and /products (EN + VI)', async () => {

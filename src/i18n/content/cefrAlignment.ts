@@ -50,7 +50,7 @@ export const cefrAlignmentPageContent = {
         howAddressed: 'The Justify stage produces structured academic writing at every level. The CEIW framework (Claim, Evidence, Interpretation, Warrant) scaffolds progression from single sentence to multi-paragraph to extended essay.',
       },
     ],
-    note: 'The Jurassic English™ curriculum is built around CEFR CAN-DO descriptors at every level — not retrofitted to them after design.',
+    note: 'The Jurassic Learning™ curriculum is built around CEFR CAN-DO descriptors at every level — not retrofitted to them after design.',
   },
 
   vietnam: {
@@ -77,7 +77,7 @@ export const cefrAlignmentPageContent = {
   progressionMap: {
     eyebrow: 'Curriculum Progression Map',
     title: 'Pre-A1 through C1. Five levels. One coherent architecture.',
-    body: 'Every Jurassic English™ level is mapped to CEFR communicative competence descriptors. Progression is determined by reasoning demand and text complexity — not simply vocabulary load or grammar scope.',
+    body: 'Every Jurassic Learning™ level is mapped to CEFR communicative competence descriptors. Progression is determined by reasoning demand and text complexity — not simply vocabulary load or grammar scope.',
     levels: [
       {
         number: '01',

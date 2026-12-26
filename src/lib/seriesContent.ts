@@ -232,7 +232,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
       'The B2 Plateau: abstract concepts, subtext, irony, and multi-perspectival analysis. High-quality literature is the most effective vehicle for this transition.',
     textComplexity: 'Full novels with contested interpretations',
     intro: [
-      'Welcome to Level 4: Mastery — the heart of the Jurassic English™ programme.',
+      'Welcome to Level 4: Mastery — the heart of the Jurassic Learning™ programme.',
       'This is the year of full novels, contested interpretations, and the kind of moral reasoning that prepares students for academic life at the highest level. At Level 4, students move from understanding to argumentation: they construct evidence-based cases, anticipate counterarguments, and write with the precision of academic discourse.',
     ],
     competencies: [
@@ -293,7 +293,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
       'Full CALP (Cognitive Academic Language Proficiency): nuance, subtext, academic synthesis, and the register of IB HL / Cambridge Advanced',
     textComplexity: 'Diverse genres — memoir, satire, postcolonial fiction, scientific essay',
     intro: [
-      'Welcome to Level 5: Advanced — the culmination of the Jurassic English™ journey.',
+      'Welcome to Level 5: Advanced — the culmination of the Jurassic Learning™ journey.',
       'This is the level of full Cognitive Academic Language Proficiency (CALP): the register of academic journals, university essays, legal argument, and intellectual debate. Students engage in intertextual analysis, write with academic precision, and construct multi-source arguments with the rigour of scholarly discourse.',
     ],
     competencies: [
@@ -310,7 +310,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
       {
         title: 'Structured Reflection',
         description:
-          'Students write extended ecological philosophy reflections, policy critique arguments, and growth narratives that synthesise their entire Jurassic English™ journey.',
+          'Students write extended ecological philosophy reflections, policy critique arguments, and growth narratives that synthesise their entire Jurassic Learning™ journey.',
       },
       {
         title: 'Academic Expression',

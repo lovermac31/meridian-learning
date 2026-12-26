@@ -220,7 +220,7 @@ function UnlockedPricingContent({
             <SectionHeading
               eyebrow="Service Structure"
               title="Five implementation pathways"
-              description="Jurassic English is scoped through modular pathways that can stand alone or be combined into a phased institutional proposal."
+              description="Jurassic Learning is scoped through modular pathways that can stand alone or be combined into a phased institutional proposal."
             />
             <div className="grid gap-4 sm:grid-cols-2">
               {[

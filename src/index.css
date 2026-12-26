@@ -64,7 +64,7 @@
     font-style: normal;
   }
 
-  /* Brand wordmark "JURASSIC ENGLISH™" — one treatment site-wide, matching the young-learners page (.brand strong).
+  /* Brand wordmark "JURASSIC LEARNING™" — one treatment site-wide, matching the young-learners page (.brand strong).
      Explicit stack (not var(--font-display)) so the wordmark stays in the brand font on html[lang='vi'],
      where --font-display falls back to Georgia for diacritics; the wordmark itself has none. */
   .font-wordmark {

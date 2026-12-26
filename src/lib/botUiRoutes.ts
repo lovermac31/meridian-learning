@@ -71,7 +71,7 @@ export type BotUIPublicDestination = {
 };
 
 const BOTUI_PUBLIC_DESTINATIONS: Record<BotUIPublicDestinationKey, BotUIPublicDestination> = {
-  homeAbout: { key: 'homeAbout', label: 'About Jurassic English™', path: '/framework' },
+  homeAbout: { key: 'homeAbout', label: 'About Jurassic Learning™', path: '/framework' },
   framework: { key: 'framework', label: 'View the full framework', path: '/framework' },
   worldwise: { key: 'worldwise', label: 'WorldWise Learning — institutional curriculum', path: '/worldwise' },
   auditSprint: { key: 'auditSprint', label: 'Curriculum Coherence Audit Sprint (10-day review)', path: '/audit-sprint' },

@@ -1,6 +1,6 @@
 export const viUi = {
   navbar: {
-    brandAriaLabel: 'Jurassic English™ – Trang chủ',
+    brandAriaLabel: 'Jurassic Learning™ – Trang chủ',
     links: {
       // P0 — reduced two-audience nav (route links, not homepage anchors).
       forSchools: 'Cho Nhà trường',
@@ -81,7 +81,7 @@ export const viUi = {
     legalPrivacy: 'Pháp lý & Quyền riêng tư',
     responseTime: 'Chúng tôi thường phản hồi trong vòng 2 ngày làm việc.',
     copyright: '© 2026 World Wise Learning. Bảo lưu mọi quyền.',
-    trademark: 'Jurassic English™ là nhãn hiệu của World Wise Learning.',
+    trademark: 'Jurassic Learning™ là nhãn hiệu của World Wise Learning.',
     // Kids Academy shows as Học viện Thiếu nhi, its Vietnamese header label (Option A, 15 Nov 2026); Digital Reasoning Engine stays in English.
     ecosystem: {
       heading: 'Hệ sinh thái',
@@ -98,7 +98,7 @@ export const viUi = {
     },
   },
   hero: {
-    imageAlt: 'La bàn Jurassic English và bộ sưu tập sách được tuyển chọn',
+    imageAlt: 'La bàn Jurassic Learning và bộ sưu tập sách được tuyển chọn',
   },
   errorBoundary: {
     title: 'Đã xảy ra lỗi',
@@ -150,14 +150,14 @@ export const viUi = {
   },
   getStarted: {
     badge: 'Bắt đầu',
-    title: 'Bắt đầu cuộc trao đổi cùng Jurassic English.',
+    title: 'Bắt đầu cuộc trao đổi cùng Jurassic Learning.',
     intro:
       'Biểu mẫu này giúp chúng tôi chuyển yêu cầu của bạn đến đúng lộ trình cho đào tạo giáo viên, cấp phép cho trường, rà soát chương trình, tư vấn học thuật hoặc thảo luận hợp tác tổ chức.',
     audienceCards: [
       'Dành cho trường học, học viện, nhà giáo dục và đối tác tổ chức',
       'Mất khoảng 3 phút để hoàn thành',
       'Chọn lộ trình phù hợp nhất với mục tiêu triển khai của bạn',
-      'Được đội ngũ Jurassic English xem xét để đưa ra phản hồi phù hợp nhất',
+      'Được đội ngũ Jurassic Learning xem xét để đưa ra phản hồi phù hợp nhất',
     ],
     professionalIntakeTitle: 'Biểu mẫu tiếp nhận chuyên nghiệp',
     professionalIntakeBody:
@@ -188,7 +188,7 @@ export const viUi = {
       successDefinition: 'Kết quả thành công sẽ trông như thế nào?',
       notes: 'Ghi chú bổ sung',
       contactConsent: 'Tôi đồng ý để đội ngũ liên hệ về yêu cầu này.',
-      newsletterOptIn: 'Gửi cho tôi các cập nhật và góc nhìn từ Jurassic English theo từng đợt.',
+      newsletterOptIn: 'Gửi cho tôi các cập nhật và góc nhìn từ Jurassic Learning theo từng đợt.',
     },
     placeholders: {
       selectOrganizationType: 'Chọn loại hình tổ chức',
@@ -211,7 +211,7 @@ export const viUi = {
     dialogLabel: 'Education Affiliate Program — Sắp ra mắt',
     title: 'Education Affiliate Program',
     body:
-      'Lộ trình này sắp ra mắt. Jurassic English™ đang chuẩn bị một lộ trình đối tác có cấu trúc dành cho giáo viên, trung tâm và các tổ chức giáo dục cùng định hướng.',
+      'Lộ trình này sắp ra mắt. Jurassic Learning™ đang chuẩn bị một lộ trình đối tác có cấu trúc dành cho giáo viên, trung tâm và các tổ chức giáo dục cùng định hướng.',
     support:
       'Nếu muốn hợp tác sớm, hãy liên hệ với chúng tôi và chúng tôi sẽ phản hồi trực tiếp.',
     close: 'Đóng',
@@ -260,6 +260,6 @@ export const viUi = {
     },
     successTitle: 'Đã nhận đăng ký',
     successBody:
-      'Cảm ơn bạn. Đăng ký của bạn đã được ghi nhận. Một thành viên của đội ngũ Jurassic English / World Wise Learning sẽ xem xét thông tin và phản hồi với bước tiếp theo phù hợp.',
+      'Cảm ơn bạn. Đăng ký của bạn đã được ghi nhận. Một thành viên của đội ngũ Jurassic Learning / World Wise Learning sẽ xem xét thông tin và phản hồi với bước tiếp theo phù hợp.',
   },
 } as const;

@@ -9,7 +9,7 @@
  * Required env vars (already set on the jurassic-english Vercel project):
  *   RESEND_API_KEY            — backend-only Resend API key
  *   GET_STARTED_FROM_EMAIL    — verified Resend sender, e.g.
- *                                 "Jurassic English <info@jurassiclearning.com>"
+ *                                 "Jurassic Learning <info@jurassiclearning.com>"
  *
  * Claims-safety contract:
  *   The plain-text body and HTML body MUST contain only language that has
@@ -53,14 +53,14 @@ function firstName(fullName: string): string {
 export function buildStudentAcademyRegistrationEmail(
   registration: NormalizedStudentAcademyRegistration,
 ): { subject: string; html: string; text: string } {
-  const subject = 'Your Jurassic English™ Kids Academy Registration';
+  const subject = 'Your Jurassic Learning™ Kids Academy Registration';
   const greetingName = firstName(registration.parentFullName);
   const greeting = greetingName.length > 0 ? `Hello ${escapeHtml(greetingName)},` : 'Hello,';
 
   const text = [
     `${greetingName ? `Hello ${greetingName},` : 'Hello,'}`,
     '',
-    'Thank you for registering your interest in Jurassic English™ Kids Academy.',
+    'Thank you for registering your interest in Jurassic Learning™ Kids Academy.',
     '',
     'We received your registration and will review the learner details you provided. The next step is to confirm the most appropriate pathway and, when suitable, arrange a Student Thinking Diagnostic.',
     '',
@@ -73,7 +73,7 @@ export function buildStudentAcademyRegistrationEmail(
     '',
     `If you have questions, reply to this email or contact ${SUPPORT_EMAIL}.`,
     '',
-    'Jurassic English™',
+    'Jurassic Learning™',
     'A trademark of World Wise Learning.',
     '',
     `© ${new Date().getFullYear()} World Wise Learning.`,
@@ -95,7 +95,7 @@ export function buildStudentAcademyRegistrationEmail(
             <tr>
               <td style="background:#0b3b24;padding:28px 32px;color:#f4f1ea;">
                 <div style="font-size:20px;font-weight:600;letter-spacing:-0.3px;">
-                  Jurassic English<span style="color:#f26419;font-size:11px;vertical-align:top;">&#8482;</span> Kids Academy
+                  Jurassic Learning<span style="color:#f26419;font-size:11px;vertical-align:top;">&#8482;</span> Kids Academy
                 </div>
                 <div style="font-size:13px;color:rgba(244,241,234,0.75);margin-top:4px;">
                   Registration confirmation
@@ -108,7 +108,7 @@ export function buildStudentAcademyRegistrationEmail(
               <td style="padding:32px;font-size:15px;line-height:1.65;color:#112a46;">
                 <p style="margin:0 0 16px 0;">${greeting}</p>
                 <p style="margin:0 0 16px 0;">
-                  Thank you for registering your interest in Jurassic English<span style="color:#f26419;font-size:10px;vertical-align:super;">&#8482;</span> Kids Academy.
+                  Thank you for registering your interest in Jurassic Learning<span style="color:#f26419;font-size:10px;vertical-align:super;">&#8482;</span> Kids Academy.
                 </p>
                 <p style="margin:0 0 16px 0;">
                   We received your registration and will review the learner details you provided.
@@ -146,7 +146,7 @@ export function buildStudentAcademyRegistrationEmail(
             <!-- Footer -->
             <tr>
               <td style="padding:18px 32px;background:#f4f1ea;border-top:1px solid rgba(11,59,36,0.08);font-size:12px;color:#6b7280;">
-                Jurassic English<span style="color:#f26419;font-size:9px;vertical-align:super;">&#8482;</span> &middot; A trademark of World Wise Learning.
+                Jurassic Learning<span style="color:#f26419;font-size:9px;vertical-align:super;">&#8482;</span> &middot; A trademark of World Wise Learning.
                 <br />
                 &copy; ${new Date().getFullYear()} World Wise Learning. All rights reserved.
               </td>

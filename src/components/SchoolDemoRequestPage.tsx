@@ -129,7 +129,7 @@ export function SchoolDemoRequestPage() {
       <div className="border-b border-sb-border bg-sb-cream">
         <div className="mx-auto flex h-14 max-w-3xl items-center px-5">
           <a href="/" className="font-wordmark text-[1.05rem] text-sb-forest" dir="ltr">
-            Jurassic English<sup className="text-sb-amber-deep">™</sup>
+            Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
           </a>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function SchoolDemoRequestPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-extrabold leading-tight text-sb-forest">Request a demo for your school</h1>
           <p className="mt-3 text-base text-sb-ink">
-            Tell us about your school and we will contact you to arrange a demonstration of the Jurassic English
+            Tell us about your school and we will contact you to arrange a demonstration of the Jurassic Learning
             coursebooks and phonics books for young learners.
           </p>
 
@@ -237,7 +237,7 @@ export function SchoolDemoRequestPage() {
                 <label className={LABEL}>
                   Referrer code (optional)
                   <input className={FIELD} name="referrerCode" type="text" maxLength={16} autoCapitalize="characters" value={referrer} onChange={(event) => setReferrer(event.target.value)} />
-                  <span className="mt-1 block text-xs font-normal text-sb-slate">If someone from Jurassic English gave you a code, it is filled in for you. Leave it empty if you have none.</span>
+                  <span className="mt-1 block text-xs font-normal text-sb-slate">If someone from Jurassic Learning gave you a code, it is filled in for you. Leave it empty if you have none.</span>
                 </label>
               </fieldset>
 
@@ -246,7 +246,7 @@ export function SchoolDemoRequestPage() {
 
               <label className="flex items-start gap-3 text-sm text-sb-ink">
                 <input type="checkbox" name="consentContact" required className="mt-0.5 h-5 w-5 flex-none accent-sb-amber-deep" aria-invalid={invalid('consentContact')} />
-                <span>I agree that Jurassic English may contact me about this request. We use these details only to arrange the demo and follow up.</span>
+                <span>I agree that Jurassic Learning may contact me about this request. We use these details only to arrange the demo and follow up.</span>
               </label>
 
               {errorText ? (

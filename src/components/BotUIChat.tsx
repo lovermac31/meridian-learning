@@ -167,7 +167,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
 
     if (selectedIntent === 'school') {
       await currentBot.message.add({
-        text: 'WorldWise Learning and Jurassic English™ work with schools and training centres that need structured, standards-aligned curriculum with measurable outcomes.',
+        text: 'WorldWise Learning and Jurassic Learning™ work with schools and training centres that need structured, standards-aligned curriculum with measurable outcomes.',
       });
       await presentRouteChoices(
         currentBot,
@@ -200,7 +200,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
 
     if (selectedIntent === 'parent') {
       await currentBot.message.add({
-        text: 'Jurassic English™ uses authentic literature to develop genuine reasoning skills alongside English fluency — structured progression from pre-A1 through C1.',
+        text: 'Jurassic Learning™ uses authentic literature to develop genuine reasoning skills alongside English fluency — structured progression from pre-A1 through C1.',
       });
       await presentRouteChoices(
         currentBot,
@@ -217,7 +217,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
 
     if (selectedIntent === 'training') {
       await currentBot.message.add({
-        text: 'Teacher development is central to the framework. Jurassic English™ teachers are prepared in the Thinking Cycle, regulation-before-reasoning, and methodology fidelity — not just curriculum delivery.',
+        text: 'Teacher development is central to the framework. Jurassic Learning™ teachers are prepared in the Thinking Cycle, regulation-before-reasoning, and methodology fidelity — not just curriculum delivery.',
       });
       await presentRouteChoices(
         currentBot,
@@ -248,7 +248,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   const startConversation = async (currentBot: BotuiInterface) => {
     await currentBot.wait({ waitTime: 220 });
     await currentBot.message.add({
-      text: 'Hello. I can help you navigate Jurassic English™ and WorldWise Learning.',
+      text: 'Hello. I can help you navigate Jurassic Learning™ and WorldWise Learning.',
     });
     await currentBot.message.add({
       text: 'Select the option that best describes what brings you here.',
@@ -342,7 +342,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
                     Public Assistant
                   </div>
                   <h2 id={headingId} className="text-lg font-semibold tracking-tight text-white">
-                    Jurassic English Guide
+                    Jurassic Learning Guide
                   </h2>
                   <p id={subtitleId} className="mt-1 text-sm leading-relaxed text-white/60">
                     {panelSummary}
@@ -354,7 +354,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
                   type="button"
                   onClick={() => closePanel()}
                   className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
-                  aria-label="Close the Jurassic English assistant"
+                  aria-label="Close the Jurassic Learning assistant"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -383,7 +383,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
         aria-expanded={isOpen}
         aria-controls={CHAT_PANEL_ID}
         aria-haspopup="dialog"
-        aria-label="Open the Jurassic English assistant"
+        aria-label="Open the Jurassic Learning assistant"
         className={`pointer-events-auto ml-auto inline-flex items-center gap-3 rounded-full border border-[#8e7448]/40 bg-jurassic-dark/95 p-2 text-left ${compactLauncher ? '' : 'sm:px-4 sm:py-3'} text-white shadow-[0_18px_45px_rgba(0,0,0,0.38)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-jurassic-accent/60 hover:bg-jurassic-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
       >
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-jurassic-accent text-jurassic-dark shadow-[0_12px_24px_rgba(242,100,25,0.25)]">

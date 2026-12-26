@@ -13,14 +13,14 @@ const site = 'https://jurassiclearning.com';
 // P10c: a product whose page address now redirects to jurassicielts.com (the Live Speaking Baseline) is not listed as a live page here.
 const products = PRODUCTS.filter((product) => product.live && PRODUCT_SEO[product.id] && product.section !== IELTS_MOVED_SECTION && !isMovedToJurassicielts(`/products/${product.id}`));
 const lines = [
-  '# Jurassic English product catalogue', '',
+  '# Jurassic Learning product catalogue', '',
   '> Machine-readable index of live product pages. Names, descriptions, prices and availability are generated from the website source.', '',
   '## Purchase notes', '',
   '- Vietnam buyers: the page shows the VND price and VietQR/Zalo ordering instructions.',
   '- International buyers: products marked PayPal can be paid for in USD; digital files are delivered after payment is matched.',
   '- Services such as Baseline and one-to-one lessons use their own booking or enquiry route.',
   '- IELTS products, practice, guides and coaching are not sold here: they are on https://jurassicielts.com, a sister brand of World Wise Learning.',
-  '- Jurassic English is independent and is not affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP.', '',
+  '- Jurassic Learning is independent and is not affiliated with IELTS, Cambridge University Press & Assessment, the British Council or IDP.', '',
   '## Products', '',
 ];
 for (const product of products) {
@@ -36,7 +36,7 @@ for (const product of products) {
   if (!viHeld) lines.push(`- Vietnamese title: ${vi.title}`);
   lines.push(`- VND price: ${product.price.replace(/₫/g, ' VND')}`);
   // Paused products (audit fix 4, 11 Nov 2026) keep their page but are not for sale.
-  if (product.paused) lines.push('- Availability: paused, not for sale; being rewritten onto original Jurassic English stories (waitlist on Zalo)');
+  if (product.paused) lines.push('- Availability: paused, not for sale; being rewritten onto original Jurassic Learning stories (waitlist on Zalo)');
   lines.push(`- PayPal USD: ${product.paypal && !product.paused ? 'available on the product page' : 'not listed'}`);
   lines.push(`- Sample: ${product.sample ? 'view-only pages on the product page' : 'none listed'}`, '');
 }

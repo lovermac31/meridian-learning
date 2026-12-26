@@ -61,8 +61,8 @@ test('the three audited descriptions stay within 155 characters', () => {
 test('EducationalOrganization has the required identity and only approved sameAs profiles', () => {
   const source = JSON.parse(readFileSync('docs/SAMEAS.json', 'utf8')) as { sameAs: string[] };
   const organization = createOrganizationJsonLd() as Record<string, unknown>;
-  assert.equal(organization.name, 'Jurassic English™');
-  assert.equal(organization.alternateName, 'Jurassic English');
+  assert.equal(organization.name, 'Jurassic Learning™');
+  assert.equal(organization.alternateName, 'Jurassic Learning');
   assert.equal(organization.url, 'https://jurassiclearning.com');
   assert.equal(organization.logo, 'https://jurassiclearning.com/jurassic-english-logo-200.png');
   // Owner rule, 23 Dec 2026: only the official badge file, byte for byte.

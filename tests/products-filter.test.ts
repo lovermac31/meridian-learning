@@ -87,7 +87,7 @@ for (const locale of ['en', 'vi'] as const) {
       else assert.ok(at('</dl>') < at(`data-price="${product.id}"`) && at(`data-price="${product.id}"`) < at(firstButton), `${product.id}: text → price → buttons`);
       // One payment line under the price (the delivery line); the long PayPal note stays in the FAQ, not on every card.
       if (product.delivery) assert.ok(at(`data-price="${product.id}"`) < at(`data-delivery="${product.id}"`) && at(`data-delivery="${product.id}"`) < at(firstButton), `${product.id}: payment line between price and buttons`);
-      assert.doesNotMatch(card, /paypal\.com to Jurassic English|paypal\.com cho Jurassic English/, `${product.id}: no PayPal paragraph on the card`);
+      assert.doesNotMatch(card, /paypal\.com to Jurassic Learning|paypal\.com cho Jurassic Learning/, `${product.id}: no PayPal paragraph on the card`);
       if (product.paypal) assert.ok(card.includes(`data-paypal-link="${product.id}"`));
       // A film shows a Watch link only while its page is here; a page moved to jurassicielts.com has no film to open.
       if (product.video) assert.equal(card.includes(`data-watch="${product.id}"`), !isMovedToJurassicielts(`/products/${product.id}`), `${product.id}: Watch link`);

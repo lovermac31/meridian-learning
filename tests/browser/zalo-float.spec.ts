@@ -180,7 +180,7 @@ test('en 1440: static halo under reduced motion; hidden while the assistant pane
   const float = page.locator('[data-zalo-float]');
   const before = await rect(page.locator('[data-zalo-float-launcher]'));
   await page.mouse.wheel(0, 600);
-  const assistant = page.getByRole('button', { name: 'Open the Jurassic English assistant' });
+  const assistant = page.getByRole('button', { name: 'Open the Jurassic Learning assistant' });
   await expect(assistant).toBeVisible();
   await expect.poll(async () => (await rect(page.locator('[data-zalo-float-launcher]'))).y).toBeLessThan(before.y - 40);
   await expectClearOfBottomUi(page);
@@ -188,7 +188,7 @@ test('en 1440: static halo under reduced motion; hidden while the assistant pane
   await assistant.click();
   await expect(page.locator('#je-botui-panel')).toBeVisible();
   await expect(float).toBeHidden();
-  await page.getByRole('button', { name: 'Close the Jurassic English assistant' }).click();
+  await page.getByRole('button', { name: 'Close the Jurassic Learning assistant' }).click();
   await expect(float).toBeVisible();
 });
 

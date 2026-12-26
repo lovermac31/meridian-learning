@@ -346,7 +346,7 @@ const SAMPLE_STEMS: Record<string, string> = {
   'writing-baseline': 'writing-baseline', 'ielts-one-to-one-starter': 'ielts-one-to-one-starter', 'ielts-cue-card-bank': 'ielts-cue-card-bank',
   'ielts-essay-bank-task2': 'ielts-essay-bank-task2', 'parent-pack-l3': 'parent-pack-l3', 'holiday-reading-challenge': 'holiday-challenge',
   'thinking-cycle-posters': 'thinking-cycle-posters', 'word-fossil-flashcards-l1': 'word-fossil-flashcards-l1',
-  // Jurassic English Phonics Books 1 and 2 (15 Nov 2026): stem = id; the 14 pages of each approved free sample.
+  // Jurassic Learning Phonics Books 1 and 2 (15 Nov 2026): stem = id; the 14 pages of each approved free sample.
   'phonics-b1': 'phonics-b1', 'phonics-b2': 'phonics-b2',
   // Story Workbooks L1-L5 (Jay, 3 Nov 2026): stem = id; 3 sample pages each.
   'story-workbooks-l1': 'story-workbooks-l1-v2', 'story-workbooks-l2': 'story-workbooks-l2-v2', 'story-workbooks-l3': 'story-workbooks-l3-v2', 'story-workbooks-l4': 'story-workbooks-l4-v2', 'story-workbooks-l5': 'story-workbooks-l5-v2', 'mango-l2': 'mango-l2',
@@ -525,8 +525,8 @@ test('header button: the private lesson on parent pages, the adult Baseline on I
 test('wave 2: two new cards with their samples, US$ by PayPal, and the workbook pointer in the families section (EN + VI)', async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const [route, line] of [
-    [EN, /Doing Level 1 at home\? The <a href="#student-workbook-l1"[^>]*>Level 1 Student Workbook<\/a> has a page for every lesson: 190,000₫ a learner, built on the ten Jurassic English stories\./],
-    [VI, /Học Level 1 ở nhà\? <a href="#student-workbook-l1"[^>]*>Sách bài tập học viên Level 1<\/a> có một trang cho mỗi bài học: 190\.000₫ mỗi học viên, dựa trên mười truyện gốc của Jurassic English\./],
+    [EN, /Doing Level 1 at home\? The <a href="#student-workbook-l1"[^>]*>Level 1 Student Workbook<\/a> has a page for every lesson: 190,000₫ a learner, built on the ten Jurassic Learning stories\./],
+    [VI, /Học Level 1 ở nhà\? <a href="#student-workbook-l1"[^>]*>Sách bài tập học viên Level 1<\/a> có một trang cho mỗi bài học: 190\.000₫ mỗi học viên, dựa trên mười truyện gốc của Jurassic Learning\./],
   ] as const) {
     const html = amp(mainOf(await renderRoute(route)).replaceAll('<!-- -->', ''));
     const families = html.slice(html.indexOf('<section id="families"'), html.indexOf('</section>', html.indexOf('<section id="families"')));

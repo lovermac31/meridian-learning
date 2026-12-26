@@ -322,7 +322,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
     ecoExtension:
       'Version 3.0 adds the Ecological Reflect prompt as a fifth reflection domain. The target output is a stewardship commitment statement, logged in the Nature Journal and connected to the portfolio eco-reasoning component.',
     crossStageConnection:
-      'Reflect is not a cool-down activity. A lesson that ends before Reflect ends at comprehension; the goal of Jurassic English is transformation, not merely understanding.',
+      'Reflect is not a cool-down activity. A lesson that ends before Reflect ends at comprehension; the goal of Jurassic Learning is transformation, not merely understanding.',
     accent: 'text-emerald-500',
   },
 ];

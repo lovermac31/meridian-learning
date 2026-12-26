@@ -320,7 +320,7 @@ test('non-SC checkout fails closed without a stored memo even when email works',
   assert.equal(result.reservationCalls, 0);
 });
 
-// Paused 11 Nov 2026 (audit fix 4), back on sale 13 Nov 2026 once rewritten onto original Jurassic English stories:
+// Paused 11 Nov 2026 (audit fix 4), back on sale 13 Nov 2026 once rewritten onto original Jurassic Learning stories:
 // each now gets a payment code again (the pause mechanism itself stays for the next time).
 const RESTORED = ['teacher-pack-l2', 'teacher-pack-l3', 'teacher-pack-l4', 'teacher-pack-l5', 'teacher-bundle', 'student-workbook-l2', 'student-workbook-l3', 'student-workbook-l4', 'student-workbook-l5'];
 for (const [i, product] of RESTORED.entries()) {

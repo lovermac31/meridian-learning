@@ -153,11 +153,11 @@ export const PAYPAL_CARD_COPY: Record<Locale, { lead: string; pay: (usd: number)
   en: {
     lead: 'Outside Vietnam?',
     pay: (usd) => `Pay US$${usd} with PayPal`,
-    note: 'You pay on paypal.com to Jurassic English (WorldWiseLearning). Your files arrive by Google Drive within 24 hours, at your PayPal email.',
+    note: 'You pay on paypal.com to Jurassic Learning (WorldWiseLearning). Your files arrive by Google Drive within 24 hours, at your PayPal email.',
   },
   vi: {
     lead: 'Ở ngoài Việt Nam?',
     pay: (usd) => `Thanh toán US$${usd} qua PayPal`,
-    note: 'Bạn thanh toán trên paypal.com cho Jurassic English (WorldWiseLearning). Tài liệu được gửi qua Google Drive trong vòng 24 giờ, tới email PayPal của bạn.',
+    note: 'Bạn thanh toán trên paypal.com cho Jurassic Learning (WorldWiseLearning). Tài liệu được gửi qua Google Drive trong vòng 24 giờ, tới email PayPal của bạn.',
   },
 };

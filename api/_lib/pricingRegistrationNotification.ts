@@ -286,7 +286,7 @@ export function buildCrmIntakeEmail(
         <tr>
           <td style="padding:16px 24px;background:#F8FAFC;border-top:1px solid #E5E7EB;">
             <div style="font-size:11px;color:#9CA3AF;text-align:center;line-height:1.6;">
-              Automated intake record &middot; Jurassic English&trade; Plans &amp; Pricing<br>
+              Automated intake record &middot; Jurassic Learning&trade; Plans &amp; Pricing<br>
               Source: JE-BT-MAOI-Alignment-2026 &middot; World Wise Learning Ltd
             </div>
           </td>
@@ -312,7 +312,7 @@ export async function sendPricingRegistrationNotification(
   const fromEmail =
     process.env.PRICING_FROM_EMAIL ||
     process.env.GET_STARTED_FROM_EMAIL ||
-    'Jurassic English <onboarding@jurassiclearning.com>';
+    'Jurassic Learning <onboarding@jurassiclearning.com>';
 
   if (!resendApiKey) {
     return { status: 'skipped', reason: 'Notification transport is not configured.' };

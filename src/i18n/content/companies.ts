@@ -8,7 +8,7 @@ export const companiesPageContent = {
     backCta: 'Back to main site',
     eyebrow: 'For Companies · Tech & Export Teams',
     title: 'English readiness for your technical teams.',
-    body: 'Your engineers are technically excellent — but on US, Japanese, and European client work, communication becomes the bottleneck, not code. Jurassic English turns technical talent into confident, client-ready communicators, and measures the gain in CEFR/IELTS terms — human coaching built on the public assessment criteria, not an app alone.',
+    body: 'Your engineers are technically excellent — but on US, Japanese, and European client work, communication becomes the bottleneck, not code. Jurassic Learning turns technical talent into confident, client-ready communicators, and measures the gain in CEFR/IELTS terms — human coaching built on the public assessment criteria, not an app alone.',
     primaryCta: 'Book a scoping call',
     secondaryCta: 'See the 6-week pilot',
     badge: 'Ho Chi Minh City · Hanoi · Online',
@@ -110,9 +110,9 @@ export const companiesPageContent = {
   },
 
   proof: {
-    eyebrow: 'Why Jurassic English',
+    eyebrow: 'Why Jurassic Learning',
     title: 'A structured, criteria-based method. Not a generic app.',
-    body: 'Our credibility is the moat: a program built on the public CEFR and IELTS assessment criteria and focused on your actual work — not textbook English. We report what changed and price on results. Jurassic English is independent and not endorsed by IELTS, IDP, British Council or Cambridge.',
+    body: 'Our credibility is the moat: a program built on the public CEFR and IELTS assessment criteria and focused on your actual work — not textbook English. We report what changed and price on results. Jurassic Learning is independent and not endorsed by IELTS, IDP, British Council or Cambridge.',
     items: [
       { label: 'Criteria-based', detail: 'Curriculum and assessment built on the public IELTS Speaking and CEFR descriptors' },
       { label: 'CEFR-aligned', detail: 'Placement and progress on the public CEFR/IELTS criteria' },

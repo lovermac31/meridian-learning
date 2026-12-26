@@ -42,7 +42,7 @@ test('splitOnWorldWise links only the first mention in a string', () => {
 test('splitOnWorldWise ignores the e-mail domain and unrelated text', () => {
   // A mailbox on a different TLD is not a reference to the website.
   assert.equal(splitOnWorldWise('legal@worldwiselearning.com'), null);
-  assert.equal(splitOnWorldWise('Jurassic English™'), null);
+  assert.equal(splitOnWorldWise('Jurassic Learning™'), null);
   assert.equal(splitOnWorldWise(''), null);
 });
 
@@ -80,7 +80,7 @@ test('LinkifyWorldWise renders the mention as a safe, announced external link', 
 });
 
 test('LinkifyWorldWise leaves strings without the organisation name untouched', () => {
-  for (const text of ['Jurassic English™', 'www.jurassiclearning.com', 'March 2026']) {
+  for (const text of ['Jurassic Learning™', 'www.jurassiclearning.com', 'March 2026']) {
     assert.equal(renderToStaticMarkup(createElement(LinkifyWorldWise, { text })), text);
   }
 });

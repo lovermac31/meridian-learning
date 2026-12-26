@@ -78,7 +78,7 @@ export const syllabusData: SyllabusData[] = [
     syllabusRoutePath: '/series/level-1-foundation/syllabus',
     welcomeText: [
       'Welcome to Level 1: Foundation — the beginning of an extraordinary thinking journey.',
-      'At this level, your child will explore the world through beautifully crafted picture books and short stories. But these are not ordinary story-times. Every book in the Jurassic English™ programme has been chosen because it raises a real question — about fairness, feelings, community, or our place in the natural world.',
+      'At this level, your child will explore the world through beautifully crafted picture books and short stories. But these are not ordinary story-times. Every book in the Jurassic Learning™ programme has been chosen because it raises a real question — about fairness, feelings, community, or our place in the natural world.',
       'From the very first lesson, your child will be asked to think out loud, share their views, and use the words of the text to explain what they believe. By the end of this year, your child will not merely read stories. They will analyse them, evaluate characters\' choices, and write their first justified opinions.',
     ],
     levelAtAGlance: {
@@ -475,7 +475,7 @@ export const syllabusData: SyllabusData[] = [
     slug: 'level-4-mastery',
     syllabusRoutePath: '/series/level-4-mastery/syllabus',
     welcomeText: [
-      'Welcome to Level 4: Mastery — the heart of the Jurassic English™ programme.',
+      'Welcome to Level 4: Mastery — the heart of the Jurassic Learning™ programme.',
       'This is the year of full novels, contested interpretations, and the kind of moral reasoning that prepares students for academic life at the highest level. The B1–B2 transition — the B2 Plateau — is the most cognitively demanding stage in language development. Abstract concepts, subtext, irony, and multi-perspectival analysis all come into sharp focus here.',
       'At Level 4, students move from understanding to argumentation. They construct evidence-based cases, anticipate counterarguments, and write with the precision of academic discourse. In the eco-reasoning strand, they engage climate justice, indigenous knowledge systems, and the ethics of stewardship.',
     ],
@@ -608,7 +608,7 @@ export const syllabusData: SyllabusData[] = [
     slug: 'level-5-advanced',
     syllabusRoutePath: '/series/level-5-advanced/syllabus',
     welcomeText: [
-      'Welcome to Level 5: Advanced — the culmination of the Jurassic English™ journey.',
+      'Welcome to Level 5: Advanced — the culmination of the Jurassic Learning™ journey.',
       'This is the level of full Cognitive Academic Language Proficiency (CALP): the register of academic journals, university essays, legal argument, and intellectual debate. At Level 5, students engage in intertextual analysis — comparing how different authors, genres, and cultural traditions approach the same philosophical questions.',
       'This year prepares students directly for international examinations — IB English, Cambridge Advanced, AP Literature — and for the demands of university-level academic writing. It is also, for students who began at Level 1, the completion of an extraordinary journey from first story to full academic voice.',
     ],
@@ -683,7 +683,7 @@ export const syllabusData: SyllabusData[] = [
         units: 'Units 8–10',
         focusPoints: [
           'Extended research essay: multi-text thematic synthesis with formal citation',
-          "Final portfolio growth narrative: 'My reasoning journey across all levels of Jurassic English™'",
+          "Final portfolio growth narrative: 'My reasoning journey across all levels of Jurassic Learning™'",
           'CEFR C1 self-assessment',
           'International examination preparation — IB, Cambridge Advanced, AP Literature',
         ],
@@ -718,7 +718,7 @@ export const syllabusData: SyllabusData[] = [
         method: 'Portfolio',
         frequency: 'Per unit × 10',
         detail:
-          'Best essay excerpt + eco-reasoning reflection per unit. Year-end: final growth narrative synthesising the full Jurassic English™ journey.',
+          'Best essay excerpt + eco-reasoning reflection per unit. Year-end: final growth narrative synthesising the full Jurassic Learning™ journey.',
       },
       {
         method: 'CEFR Self-Assessment',
@@ -740,7 +740,7 @@ export const syllabusData: SyllabusData[] = [
       "Discuss ecological philosophy at home: 'Do you think forests have rights? What would Kimmerer say?'",
       'Encourage reading across international news sources in English — Level 5 reasoning requires multi-perspectival information literacy.',
       'Ask your child to share and genuinely defend a counterargument they wrote — respond as if you are the opposition in a formal debate.',
-      'If your child has been in Jurassic English™ since Level 1, take time to celebrate an extraordinary intellectual journey — from first sentences to academic essays.',
+      'If your child has been in Jurassic Learning™ since Level 1, take time to celebrate an extraordinary intellectual journey — from first sentences to academic essays.',
     ],
   },
 ];

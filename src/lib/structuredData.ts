@@ -42,16 +42,16 @@ export function createOrganizationJsonLd(locale: Locale = 'en'): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     '@id': organizationId,
-    name: 'Jurassic English™',
-    alternateName: 'Jurassic English',
+    name: 'Jurassic Learning™',
+    alternateName: 'Jurassic Learning',
     ...(sameAsSource.sameAs.length ? { sameAs: sameAsSource.sameAs } : {}),
     description:
-      'Jurassic English™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.',
+      'Jurassic Learning™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.',
     url: SITE_URL,
     inLanguage: locale,
     brand: {
       '@type': 'Brand',
-      name: 'Jurassic English™',
+      name: 'Jurassic Learning™',
     },
     // IELTS migration P10: JurassicIELTS (jurassicielts.com) is the sister brand where all IELTS products, practice and guides
     // live; it is listed here as a brand of the same parent. No IELTS Product, Offer or Course node stays on this site.
@@ -60,7 +60,7 @@ export function createOrganizationJsonLd(locale: Locale = 'en'): JsonLd {
       name: 'World Wise Learning',
       url: WORLDWISE_SITE_URL,
       brand: [
-        { '@type': 'Brand', name: 'Jurassic English™', url: SITE_URL },
+        { '@type': 'Brand', name: 'Jurassic Learning™', url: SITE_URL },
         { '@type': 'Brand', name: 'JurassicIELTS', url: JURASSICIELTS_URL },
       ],
     },
@@ -74,7 +74,7 @@ export function createWebsiteJsonLd(locale: Locale = 'en'): JsonLd {
     '@type': 'WebSite',
     '@id': websiteId,
     url: SITE_URL,
-    name: 'Jurassic English™',
+    name: 'Jurassic Learning™',
     publisher: {
       '@id': organizationId,
     },
@@ -311,7 +311,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: locale === 'vi' ? 'Sản phẩm Jurassic English' : 'Jurassic English products',
+    name: locale === 'vi' ? 'Sản phẩm Jurassic Learning' : 'Jurassic Learning products',
     url: pageUrl,
     numberOfItems: live.length,
     itemListElement: live.map((product, index) => ({
@@ -323,7 +323,7 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
         description: product[locale].inside,
         url: `${pageUrl}#${product.id}`,
         ...(product.image ? { image: `${SITE_URL}${PRODUCT_IMAGE_DIR}/${product.image}.webp` } : {}),
-        brand: { '@type': 'Brand', name: 'Jurassic English' },
+        brand: { '@type': 'Brand', name: 'Jurassic Learning' },
         offers: {
           '@type': 'Offer',
           price: vndPriceValue(product.price),
@@ -368,7 +368,7 @@ export function createHolidaySetJsonLd(set: HolidaySet, locale: Locale): JsonLd 
     url: pageUrl,
     sku: set.id,
     image: `${SITE_URL}${PRODUCT_IMAGE_DIR}/${set.image}.webp`,
-    brand: { '@type': 'Brand', name: 'Jurassic English' },
+    brand: { '@type': 'Brand', name: 'Jurassic Learning' },
     category: parts.join(' + '),
     offers: [offer(set.saleVnd, 'VND', set.listVnd), offer(set.usd, 'USD')],
   };
@@ -395,7 +395,7 @@ export function createProductJsonLd(product: Product, locale: Locale, videoId?: 
     url: pageUrl,
     sku: product.id,
     ...(product.image ? { image: `${SITE_URL}${PRODUCT_IMAGE_DIR}/${product.image}.webp` } : {}),
-    brand: { '@type': 'Brand', name: 'Jurassic English' },
+    brand: { '@type': 'Brand', name: 'Jurassic Learning' },
     // A regional-price product lists its default (highest) tier in US$; the page's picker shows the buyer's own.
     // A fixed US$ price (Phonics, US$7.99) is listed as it is charged.
     offers: [offer(vnd, 'VND'), ...(product.paypal ? [offer(String(product.usd ?? (hasRegionalPrice(product.id) ? regionalUsd(product.id) : usdFromVnd(Number(vnd)))), 'USD')] : [])],

@@ -195,7 +195,7 @@ test('Colombia test-format claim is attributed to the source it links to', () =>
 test('market search listings: titles fit, descriptions sell the real tier price, no card-checkout claim', () => {
   const pricing = JSON.parse(fs.readFileSync(new URL('../src/content/marketPricing.json', import.meta.url), 'utf8'));
   for (const page of pages) {
-    assert.ok(page.title.length <= 63 && page.title.endsWith('| Jurassic English™'), `${page.path} title ${page.title.length}`);
+    assert.ok(page.title.length <= 63 && page.title.endsWith('| Jurassic Learning™'), `${page.path} title ${page.title.length}`);
     assert.ok(page.description.length >= 110 && page.description.length <= 160, `${page.path} description ${page.description.length}`);
     assert.doesNotMatch(page.description, /card checkout|Hanoi-time|evidence-led/i, page.path);
     assert.match(page.description, /CELTA/, page.path);

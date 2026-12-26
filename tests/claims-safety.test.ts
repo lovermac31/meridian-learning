@@ -55,7 +55,7 @@ export function findClaims(text: string): string[] {
     for (let m = re.exec(text); m; m = re.exec(text)) {
       const before = text.slice(Math.max(0, m.index - 60), m.index);
       if (NEG_BEFORE.test(before)) continue;
-      // A question ("Is Jurassic English endorsed by IELTS?") asks, it does not claim.
+      // A question ("Is Jurassic Learning endorsed by IELTS?") asks, it does not claim.
       const rest = text.slice(m.index);
       const end = rest.search(/[.!?。！？]/);
       if (end >= 0 && /[?？]/.test(rest[end])) continue;
@@ -85,16 +85,16 @@ test('the guard catches known-bad phrasing and allows disclaimers (self-test)', 
     'cam kết đạt band 7', 'Cam kết đầu ra 7.0', '保证分数', '包过', '前雅思考官授课', '~73% of Vietnamese candidates never reach Band 7',
     '100% IELTS-aligned pathway', 'built by IELTS professionals', 'Money back if you fail', 'Taught by a former IELTS examiner',
     'Endorsed by the British Council', '95% of our students reach Band 7', 'Flint Academy guarantees Band 7',
-    'We are an official IELTS partner', 'Jurassic English is not endorsed by IELTS. Band 7 guaranteed!', '98% pass rate',
+    'We are an official IELTS partner', 'Jurassic Learning is not endorsed by IELTS. Band 7 guaranteed!', '98% pass rate',
     'Why wait? We are endorsed by the British Council.',
   ];
   for (const s of bad) assert.ok(findClaims(s).length > 0, `guard missed: ${s}`);
   const ok = [
     'Band goals are training targets, not score guarantees.', 'Mục tiêu band là lộ trình điển hình, không phải cam kết về điểm số.',
-    '结果不作保证。', '分数目标是训练目标，而非分数保证。', 'Jurassic English is independent and not endorsed by IELTS, IDP, British Council or Cambridge.',
+    '结果不作保证。', '分数目标是训练目标，而非分数保证。', 'Jurassic Learning is independent and not endorsed by IELTS, IDP, British Council or Cambridge.',
     'we cannot guarantee its absolute security', 'Delivered through UK-accredited providers', 'We do not claim guaranteed IELTS results.',
     'không được IELTS, IDP, British Council hay Cambridge bảo trợ',
-    'Is Jurassic English officially endorsed by IELTS, Cambridge, British Council, or IDP?',
+    'Is Jurassic Learning officially endorsed by IELTS, Cambridge, British Council, or IDP?',
   ];
   for (const s of ok) assert.deepEqual(findClaims(s), [], `false positive: ${s}`);
 });

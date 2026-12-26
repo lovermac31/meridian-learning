@@ -15,7 +15,7 @@ export const PRIVATE_LESSONS_COPY = {
     intro: 'One teacher, one child, 60 minutes live on Google Meet. Lessons can work on reading, understanding stories, explaining ideas or speaking with confidence.',
     age: 'From age 6.',
     // Jay's own wording, 23 Dec 2026. Do not reword; it promises no particular teacher and no automatic allocation.
-    teacher: 'Your child will learn with Mr. Jay or another native English-speaking teacher from the Jurassic English teaching team. Each private lesson is adapted to your child\'s age, English level and learning needs.',
+    teacher: 'Your child will learn with Mr. Jay or another native English-speaking teacher from the Jurassic Learning teaching team. Each private lesson is adapted to your child\'s age, English level and learning needs.',
     price: '800,000₫ for one lesson',
     useBy: 'Use within 5 weeks of payment.',
     privacy: 'Lessons are not recorded.',
@@ -28,7 +28,7 @@ export const PRIVATE_LESSONS_COPY = {
     intro: 'Một giáo viên, một học viên, 60 phút trực tuyến qua Google Meet. Buổi học có thể tập trung vào đọc, hiểu truyện, giải thích ý kiến hoặc tự tin nói tiếng Anh.',
     age: 'Từ 6 tuổi.',
     // AI-written draft: needs a native reading before publication.
-    teacher: 'Con sẽ học cùng thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic English. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
+    teacher: 'Con sẽ học cùng thầy Jay hoặc một giáo viên bản ngữ tiếng Anh khác trong đội ngũ giáo viên của Jurassic Learning. Mỗi buổi học 1 kèm 1 được điều chỉnh theo độ tuổi, trình độ tiếng Anh và nhu cầu học tập của con.',
     price: '800.000₫ một buổi học',
     useBy: 'Dùng trong 5 tuần kể từ khi thanh toán.',
     privacy: 'Buổi học không được ghi âm, ghi hình.',

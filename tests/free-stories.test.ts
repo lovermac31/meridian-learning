@@ -46,13 +46,13 @@ test('preview copy identifies pending PDFs and labels the paid workbook destinat
     {
       route: '/free-stories',
       lead: 'Browse the free story samples below. Each card shows whether its PDF is available.',
-      description: 'Preview free Jurassic English story samples and check PDF availability.',
+      description: 'Preview free Jurassic Learning story samples and check PDF availability.',
       paidLabel: 'View paid workbook',
     },
     {
       route: '/vi/free-stories',
       lead: 'Xem các bản đọc thử miễn phí bên dưới. Mỗi mục cho biết bản PDF đã có hay chưa.',
-      description: 'Xem trước các bản đọc thử miễn phí của Jurassic English và kiểm tra bản PDF đã có hay chưa.',
+      description: 'Xem trước các bản đọc thử miễn phí của Jurassic Learning và kiểm tra bản PDF đã có hay chưa.',
       paidLabel: 'Xem sách bài tập trả phí',
     },
   ];

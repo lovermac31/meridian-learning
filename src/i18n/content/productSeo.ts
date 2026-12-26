@@ -83,12 +83,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'printable english storybooks for kids',
       title: 'Printable English Storybooks for Kids 4–8 (PDF)',
-      description: 'Print-ready PDFs of 3 original Jurassic English Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149,000₫.',
+      description: 'Print-ready PDFs of 3 original Jurassic Learning Level 1 storybooks for ages 4–8. One-family licence, print as many copies as you like. 149,000₫.',
     },
     vi: {
       keyword: 'truyện tiếng anh cho bé pdf',
       title: 'Truyện tiếng Anh cho bé 4–8 tuổi bản in PDF',
-      description: 'Bản PDF in sẵn 3 truyện tiếng Anh gốc Level 1 của Jurassic English cho bé 4–8 tuổi. Giấy phép một gia đình, in bao nhiêu bản tùy ý. 149.000₫.',
+      description: 'Bản PDF in sẵn 3 truyện tiếng Anh gốc Level 1 của Jurassic Learning cho bé 4–8 tuổi. Giấy phép một gia đình, in bao nhiêu bản tùy ý. 149.000₫.',
     },
   },
   'parent-pack-l1': {
@@ -179,15 +179,15 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic English Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
+      description: 'All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
       title: 'Trọn bộ 200 giáo án tiếng Anh Level 1–5',
-      description: 'Cả năm bộ tài liệu giáo viên Jurassic English: khung chương trình, sổ tay triển khai và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
+      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: khung chương trình, sổ tay triển khai và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
     },
   },
-  // Jurassic English Phonics (15 Nov 2026, blueprint 6.1): titles from the blueprint; descriptions from the listing pack line.
+  // Jurassic Learning Phonics (15 Nov 2026, blueprint 6.1): titles from the blueprint; descriptions from the listing pack line.
   'phonics-b1': {
     en: {
       keyword: 'phonics book for kids with audio',
@@ -480,12 +480,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english teacher training course for centres',
       title: 'English Teacher Training Course for Centres (Trainer Kit)',
-      description: 'Train your own teachers in the Jurassic English method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1,490,000₫.',
+      description: 'Train your own teachers in the Jurassic Learning method: Train-the-Trainer manual, rubric calibration session, observation checklist. One centre. 1,490,000₫.',
     },
     vi: {
       keyword: 'khóa đào tạo giáo viên tiếng anh',
       title: 'Khóa đào tạo giáo viên tiếng Anh cho trung tâm',
-      description: 'Tự đào tạo giáo viên theo phương pháp Jurassic English: sổ tay đào tạo người đào tạo, buổi thống nhất tiêu chí chấm, phiếu dự giờ. Một trung tâm. 1.490.000₫.',
+      description: 'Tự đào tạo giáo viên theo phương pháp Jurassic Learning: sổ tay đào tạo người đào tạo, buổi thống nhất tiêu chí chấm, phiếu dự giờ. Một trung tâm. 1.490.000₫.',
     },
   },
   'pilot-class-kit': {

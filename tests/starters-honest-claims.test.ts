@@ -102,7 +102,7 @@ for (const id of STARTERS_IDS) {
 }
 
 test('the approved lines carry no exam-board name and the independence sentence is the decided one', () => {
-  assert.equal(STARTERS_INDEPENDENCE.en, 'Original practice material written and designed by Jurassic English for ages 6 to 8, at the Pre A1 level. It is a practice test, not an official exam.');
+  assert.equal(STARTERS_INDEPENDENCE.en, 'Original practice material written and designed by Jurassic Learning for ages 6 to 8, at the Pre A1 level. It is a practice test, not an official exam.');
   for (const line of [STARTERS_LICENCE, STARTERS_CREDIT, STARTERS_DELIVERY, STARTERS_SET_DELIVERY, STARTERS_INDEPENDENCE]) for (const text of Object.values(line)) assert.doesNotMatch(text, /Cambridge|authentic/i);
   assert.match(STARTERS_LICENCE.en, /one learner or one classroom/);
 });

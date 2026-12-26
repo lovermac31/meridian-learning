@@ -182,7 +182,7 @@ const enFrameworkPageContent = {
   hero: {
     backCta: 'Back to homepage',
     eyebrow: 'Framework Deep Dive',
-    title: 'The deeper architecture behind Jurassic English™',
+    title: 'The deeper architecture behind Jurassic Learning™',
     body:
       'This is the detailed view for curriculum leaders, academic reviewers, and institutional decision-makers who need to understand the framework’s research base, instructional standards, ecological extension, governance, and implementation logic.',
     highlights: [
@@ -196,7 +196,7 @@ const enFrameworkPageContent = {
       eyebrow: 'Core Model',
       title: 'Three levels hold the framework together.',
       body:
-        'The guidebook frames Jurassic English™ at three linked levels: what counts as sound judgment, how reasoning is taught, and what teachers and students actually do in the lesson.',
+        'The guidebook frames Jurassic Learning™ at three linked levels: what counts as sound judgment, how reasoning is taught, and what teachers and students actually do in the lesson.',
     },
     researchBase: {
       eyebrow: 'Research Base',
@@ -234,7 +234,7 @@ const enFrameworkPageContent = {
       eyebrow: 'Next Step',
       title: 'Explore implementation with the full framework in view.',
       body:
-        'If you are reviewing Jurassic English™ for school adoption, training, licensing, or curriculum design, the next conversation should begin from both pedagogy and implementation.',
+        'If you are reviewing Jurassic Learning™ for school adoption, training, licensing, or curriculum design, the next conversation should begin from both pedagogy and implementation.',
       primaryCta: 'Get Started',
       secondaryCta: 'Return to homepage',
     },
@@ -245,7 +245,7 @@ const viFrameworkPageContent = {
   hero: {
     backCta: 'Quay lại trang chủ',
     eyebrow: 'Khám phá sâu khung học thuật',
-    title: 'Kiến trúc sâu hơn phía sau Jurassic English™',
+    title: 'Kiến trúc sâu hơn phía sau Jurassic Learning™',
     body:
       'Đây là góc nhìn chi tiết dành cho lãnh đạo chương trình, người rà soát học thuật và người ra quyết định trong tổ chức cần hiểu rõ nền tảng nghiên cứu, chuẩn thiết kế giảng dạy, mở rộng sinh thái, cơ chế quản trị và logic triển khai của khung học thuật.',
     highlights: [
@@ -259,7 +259,7 @@ const viFrameworkPageContent = {
       eyebrow: 'Mô hình cốt lõi',
       title: 'Ba tầng gắn kết toàn bộ khung học thuật.',
       body:
-        'Sổ tay hướng dẫn đặt Jurassic English™ trên ba tầng liên kết: điều gì được xem là phán đoán đúng đắn, cách lập luận được giảng dạy, và giáo viên cùng học sinh thực sự làm gì trong bài học.',
+        'Sổ tay hướng dẫn đặt Jurassic Learning™ trên ba tầng liên kết: điều gì được xem là phán đoán đúng đắn, cách lập luận được giảng dạy, và giáo viên cùng học sinh thực sự làm gì trong bài học.',
     },
     researchBase: {
       eyebrow: 'Nền tảng nghiên cứu',
@@ -297,7 +297,7 @@ const viFrameworkPageContent = {
       eyebrow: 'Bước tiếp theo',
       title: 'Khám phá triển khai với cái nhìn đầy đủ về toàn bộ khung học thuật.',
       body:
-        'Nếu bạn đang rà soát Jurassic English™ cho việc áp dụng trong nhà trường, đào tạo, cấp phép hoặc thiết kế chương trình, cuộc trao đổi tiếp theo nên bắt đầu từ cả phương diện sư phạm lẫn triển khai.',
+        'Nếu bạn đang rà soát Jurassic Learning™ cho việc áp dụng trong nhà trường, đào tạo, cấp phép hoặc thiết kế chương trình, cuộc trao đổi tiếp theo nên bắt đầu từ cả phương diện sư phạm lẫn triển khai.',
       primaryCta: 'Bắt đầu',
       secondaryCta: 'Quay lại trang chủ',
     },

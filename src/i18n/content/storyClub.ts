@@ -41,7 +41,7 @@ const en: StoryClubCopy = {
   eyebrow: 'Ages 5–8 · Small group · Online',
   title: 'Story Club with Mr. Jay',
   lead:
-    'A small group of children meets Mr. Jay once a week for an original Jurassic English story, and Mr. Jay replies personally to one small piece of work from your child. The next dates are not set yet, so you can join the waiting list.',
+    'A small group of children meets Mr. Jay once a week for an original Jurassic Learning story, and Mr. Jay replies personally to one small piece of work from your child. The next dates are not set yet, so you can join the waiting list.',
   price: {
     heading: 'Price and next dates',
     amount: '590,000₫',
@@ -56,7 +56,7 @@ const en: StoryClubCopy = {
   week: {
     heading: 'How one week works',
     steps: [
-      { title: '1. Live story time (30 minutes)', body: 'Mr. Jay reads an original Jurassic English story on screen, with pictures, and the children answer questions about what happens and why.' },
+      { title: '1. Live story time (30 minutes)', body: 'Mr. Jay reads an original Jurassic Learning story on screen, with pictures, and the children answer questions about what happens and why.' },
       { title: '2. One small task at home', body: 'A drawing, one or two sentences, or a short voice note about the story. Ten minutes is enough.' },
       { title: '3. Personal reply from Mr. Jay', body: 'Your child gets a short written or voice reply on Zalo: one thing they did well and one thing to try next time.' },
     ],
@@ -127,7 +127,7 @@ const vi: StoryClubCopy = {
   eyebrow: '5–8 tuổi · Nhóm nhỏ · Trực tuyến',
   title: 'Câu lạc bộ Truyện cùng thầy Jay',
   lead:
-    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic English sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Lịch học tiếp theo chưa được ấn định, bạn có thể đăng ký danh sách chờ.',
+    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic Learning sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Lịch học tiếp theo chưa được ấn định, bạn có thể đăng ký danh sách chờ.',
   price: {
     heading: 'Học phí và lịch học tiếp theo',
     amount: '590.000₫',
@@ -141,7 +141,7 @@ const vi: StoryClubCopy = {
   week: {
     heading: 'Một tuần diễn ra như thế nào',
     steps: [
-      { title: '1. Giờ kể chuyện trực tiếp (30 phút)', body: 'Thầy Jay đọc một câu chuyện của Jurassic English trên màn hình, có tranh minh hoạ, và các con trả lời câu hỏi về điều gì xảy ra và vì sao.' },
+      { title: '1. Giờ kể chuyện trực tiếp (30 phút)', body: 'Thầy Jay đọc một câu chuyện của Jurassic Learning trên màn hình, có tranh minh hoạ, và các con trả lời câu hỏi về điều gì xảy ra và vì sao.' },
       { title: '2. Một bài nhỏ ở nhà', body: 'Một bức tranh, một hai câu văn, hoặc một đoạn ghi âm ngắn về câu chuyện. Chỉ cần khoảng mười phút.' },
       { title: '3. Phản hồi riêng từ thầy Jay', body: 'Con nhận phản hồi ngắn bằng chữ hoặc giọng nói qua Zalo: một điều con làm tốt và một điều nên thử ở lần sau.' },
     ],

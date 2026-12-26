@@ -95,7 +95,7 @@ const en = {
     institutionalLead: 'Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic English™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
+      'Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
   },
   home: {
     hero: {
@@ -117,7 +117,7 @@ const en = {
       secondary: 'See all products',
       imageAlt: 'Storybook illustration: Professor Rex and young explorers gathered around an illustrated map of story worlds',
       artLabel: 'Illustration',
-      rexAlt: 'Illustration of Professor Rex, the Jurassic English storybook guide',
+      rexAlt: 'Illustration of Professor Rex, the Jurassic Learning storybook guide',
     },
     // IELTS app feature (Jay + CEO, 2 Nov 2026): one strip directly under the hero for https://app.jurassicielts.com.
     // Wording as given by Jay; practice only, no score or band promise. The image is the app's Practice screen (QA capture, 2 Nov).
@@ -200,7 +200,7 @@ const en = {
     jay: {
       eyebrow: 'Meet your teacher',
       title: 'Mr. Jay Adams — Founder & Lead Teacher',
-      portraitAlt: 'Mr. Jay Adams, founder and lead teacher of Jurassic English (photo)',
+      portraitAlt: 'Mr. Jay Adams, founder and lead teacher of Jurassic Learning (photo)',
       credentials: 'M.S. in IT Management, WGU · International PGCE, University of Warwick (completing 2026) · Advanced TEFL',
       intro:
         'Hi, I’m Mr. Jay. Over the past decade teaching in international classrooms in Asia and here in Hanoi, I kept meeting students who could pass grammar worksheets on paper, yet froze when asked to explain an opinion out loud or write a clear paragraph from scratch.',
@@ -251,7 +251,7 @@ const en = {
       heading: 'Questions families and learners ask',
       items: [
         { q: 'Are live sessions with children recorded?', a: 'No. Sessions with children are never recorded.' },
-        { q: 'Where do I find IELTS practice?', a: 'On JurassicIELTS.com, a sister brand of World Wise Learning. Jurassic English focuses on children and schools.' },
+        { q: 'Where do I find IELTS practice?', a: 'On JurassicIELTS.com, a sister brand of World Wise Learning. Jurassic Learning focuses on children and schools.' },
         { q: 'Which currency do I pay in?', a: 'VietQR and online checkout are billed in Vietnamese Đồng (VND ₫). Approximate USD figures are listed for reference; families outside Vietnam can pay set US$ amounts by PayPal for 1-to-1 lessons.' },
       ],
     },
@@ -303,7 +303,7 @@ const vi: OverhaulContent = {
     institutionalLead: 'Bạn đang tìm giải pháp quản trị AI cho trường đại học, chuẩn bị theo Thông tư 54 hay cấp phép chương trình cho trường học? Mời bạn ghé',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic English™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam (info@jurassiclearning.com, Zalo/Điện thoại +84 396 085 076), không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
+      'Jurassic Learning™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam (info@jurassiclearning.com, Zalo/Điện thoại +84 396 085 076), không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
   },
   home: {
     hero: {
@@ -321,7 +321,7 @@ const vi: OverhaulContent = {
       secondary: 'Xem tất cả sản phẩm',
       imageAlt: 'Tranh minh hoạ truyện: Giáo sư Rex và các nhà thám hiểm nhỏ quây quanh tấm bản đồ các thế giới truyện',
       artLabel: 'Tranh minh hoạ',
-      rexAlt: 'Tranh minh hoạ Giáo sư Rex, người dẫn đường trong truyện của Jurassic English',
+      rexAlt: 'Tranh minh hoạ Giáo sư Rex, người dẫn đường trong truyện của Jurassic Learning',
     },
     // Machine-drafted VI (2 Nov 2026); needs a native read.
     ieltsApp: {
@@ -400,7 +400,7 @@ const vi: OverhaulContent = {
     jay: {
       eyebrow: 'Gặp giáo viên của bạn',
       title: 'Thầy Jay Adams — Người sáng lập & Giáo viên chính',
-      portraitAlt: 'Ảnh thầy Jay Adams, người sáng lập và giáo viên chính của Jurassic English',
+      portraitAlt: 'Ảnh thầy Jay Adams, người sáng lập và giáo viên chính của Jurassic Learning',
       credentials: 'Thạc sĩ Quản lý CNTT, WGU · International PGCE, University of Warwick (hoàn thành năm 2026) · Advanced TEFL',
       intro:
         'Chào bạn, tôi là thầy Jay. Hơn mười năm dạy học trong các lớp học quốc tế ở châu Á và tại Hà Nội, tôi gặp rất nhiều học sinh làm tốt bài ngữ pháp trên giấy, nhưng lại lúng túng khi phải nói ra một ý kiến hoặc tự viết một đoạn văn rõ ràng.',
@@ -451,7 +451,7 @@ const vi: OverhaulContent = {
       heading: 'Câu hỏi phụ huynh và người học thường hỏi',
       items: [
         { q: 'Các buổi học trực tiếp với trẻ có được ghi âm không?', a: 'Không. Các buổi học với trẻ em không bao giờ được ghi âm, ghi hình.' },
-        { q: 'Tôi tìm phần luyện IELTS ở đâu?', a: 'Tại JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning. Jurassic English tập trung vào trẻ em và trường học.' },
+        { q: 'Tôi tìm phần luyện IELTS ở đâu?', a: 'Tại JurassicIELTS.com, một thương hiệu chị em thuộc World Wise Learning. Jurassic Learning tập trung vào trẻ em và trường học.' },
         { q: 'Tôi thanh toán bằng loại tiền nào?', a: 'VietQR và thanh toán trực tuyến tính bằng Việt Nam Đồng (VND ₫). Giá USD chỉ để tham khảo; gia đình ở nước ngoài có thể trả các khoản USD cố định qua PayPal cho các buổi 1 kèm 1.' },
       ],
     },

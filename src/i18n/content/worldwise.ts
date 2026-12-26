@@ -89,9 +89,9 @@ export const worldwisePageContent = {
     ],
   },
   methodology: {
-    eyebrow: 'Powered by Jurassic English™',
+    eyebrow: 'Powered by Jurassic Learning™',
     title: 'Built on the Jurassic Thinking Cycle™.',
-    body: 'Every WorldWise Learning programme is anchored in the Jurassic English™ methodology — the Thinking Cycle, authentic unabridged literature, and the four non-negotiables of classroom instruction. Methodology is the product. Everything else follows from it.',
+    body: 'Every WorldWise Learning programme is anchored in the Jurassic Learning™ methodology — the Thinking Cycle, authentic unabridged literature, and the four non-negotiables of classroom instruction. Methodology is the product. Everything else follows from it.',
     frameworkCta: 'View the full framework',
     thinkingCycleCta: 'Explore the Thinking Cycle',
   },

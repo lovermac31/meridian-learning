@@ -32,7 +32,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <span className="font-wordmark text-[1.2rem] text-sb-forest" dir="ltr">
-            Jurassic English<sup className="text-sb-amber-deep">™</sup>
+            Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
           </span>
           <a className="text-sm font-semibold underline" href={locale === 'vi' ? '/vi/so-do-trang' : '/site-map'}>{locale === 'vi' ? 'Sơ đồ trang' : 'Site map'}</a>
           <nav aria-label={footer.navLabel}>

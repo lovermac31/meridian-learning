@@ -9,7 +9,7 @@ export function GscEditorial() {
       '@context': 'https://schema.org', '@type': 'Article', headline: entry.title,
       articleBody: entry.paragraphs.join('\n\n'), inLanguage: pathname.startsWith('/vi/') ? 'vi' : 'en',
       mainEntityOfPage: `https://jurassiclearning.com${pathname}`,
-      author: { '@type': 'Organization', name: 'Jurassic English' },
+      author: { '@type': 'Organization', name: 'Jurassic Learning' },
     }).replace(/</g, '\\u003c') }} /> : null}
     <h2 className="mb-5 text-2xl font-bold">{entry.title}</h2>
     {entry.paragraphs.map(paragraph => <p key={paragraph} className="my-4 leading-relaxed">{paragraph}</p>)}
