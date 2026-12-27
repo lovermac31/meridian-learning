@@ -47,12 +47,12 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   const releasedLegalMetadata = resolveRouteMetadata('/vi/legal/privacy');
   const scaffoldedRoutes = getScaffoldedLocalizedRoutes();
 
-  assert.equal(releasedHomeMetadata.robots, 'index, follow');
+  assert.equal(releasedHomeMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(releasedHomeMetadata.canonical, 'https://jurassiclearning.com/vi');
   assert.equal(releasedHomeMetadata.og.url, 'https://jurassiclearning.com/vi');
   assert.equal(releasedHomeMetadata.og.locale, 'vi_VN');
   assert.ok((releasedHomeMetadata.jsonLd?.length ?? 0) >= 1);
-  assert.equal(releasedFrameworkMetadata.robots, 'index, follow');
+  assert.equal(releasedFrameworkMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(
     releasedFrameworkMetadata.canonical,
     'https://jurassiclearning.com/vi/framework',
@@ -61,7 +61,7 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   assert.equal(releasedFrameworkMetadata.og.locale, 'vi_VN');
   assert.ok((releasedFrameworkMetadata.jsonLd?.length ?? 0) >= 1);
 
-  assert.equal(releasedMetadata.robots, 'index, follow');
+  assert.equal(releasedMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(
     releasedMetadata.canonical,
     'https://jurassiclearning.com/vi/series/level-3-expansion',
@@ -69,23 +69,23 @@ test('released and scaffolded Vietnamese routes are separated correctly in metad
   assert.equal(releasedMetadata.og.url, releasedMetadata.canonical);
   assert.equal(releasedMetadata.og.locale, 'vi_VN');
   assert.ok((releasedMetadata.jsonLd?.length ?? 0) >= 1);
-  assert.equal(releasedSyllabusMetadata.robots, 'index, follow');
+  assert.equal(releasedSyllabusMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(
     releasedSyllabusMetadata.canonical,
     'https://jurassiclearning.com/vi/series/level-3-expansion/syllabus',
   );
   assert.equal(releasedSyllabusMetadata.og.locale, 'vi_VN');
-  assert.equal(releasedThinkingCycleCompareMetadata.robots, 'index, follow');
+  assert.equal(releasedThinkingCycleCompareMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(
     releasedThinkingCycleCompareMetadata.canonical,
     'https://jurassiclearning.com/vi/thinking-cycle/compare',
   );
-  assert.equal(releasedThinkingCycleStageMetadata.robots, 'index, follow');
+  assert.equal(releasedThinkingCycleStageMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(
     releasedThinkingCycleStageMetadata.canonical,
     'https://jurassiclearning.com/vi/thinking-cycle/justify',
   );
-  assert.equal(releasedLegalMetadata.robots, 'index, follow');
+  assert.equal(releasedLegalMetadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(releasedLegalMetadata.canonical, 'https://jurassiclearning.com/vi/legal/privacy');
   assert.equal(releasedLegalMetadata.og.locale, 'vi_VN');
 

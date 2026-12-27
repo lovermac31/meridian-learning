@@ -36,6 +36,9 @@ import {
   type JsonLd,
 } from './structuredData';
 
+// Indexable pages also allow full snippets and large image and video previews (search and AI answer features).
+const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
 const SITE_URL = 'https://jurassiclearning.com';
 
 // Google documents ProfilePage.dateModified as a DateTime. Our content
@@ -839,7 +842,7 @@ function resolveStaticRoute(pathname: string, locale: Locale): RouteMetadata | n
   const canonical = shouldIndex
     ? toAbsoluteUrl(getCanonicalPath(route.canonicalPath, locale))
     : undefined;
-  const robots = shouldIndex ? 'index, follow' : 'noindex, nofollow';
+  const robots = shouldIndex ? INDEX_ROBOTS : 'noindex, nofollow';
   // Phase 14 — when a route declares its own `jsonLd` (e.g. Service
   // schema for /audit-sprint, /discovery), merge with the auto-generated
   // BreadcrumbList rather than replacing it. The home route ('/') passes
@@ -945,7 +948,7 @@ function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | n
     title,
     description,
     canonical: canonicalUrl,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(level.path, locale),
     jsonLd: isReleasedLocale ? [...(breadcrumb ?? []), course] : undefined,
     ogUrl: toAbsoluteUrl(getCanonicalPath(level.path, locale)),
@@ -975,7 +978,7 @@ function resolveThinkingCycleRoute(pathname: string, locale: Locale): RouteMetad
     title,
     description,
     canonical: isReleasedLocale ? toAbsoluteUrl(getCanonicalPath(stage.path, locale)) : undefined,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(stage.path, locale),
     jsonLd: isReleasedLocale ? createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -1019,7 +1022,7 @@ function resolveSyllabusRoute(pathname: string, locale: Locale): RouteMetadata |
     title,
     description,
     canonical: canonicalUrl,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(pathname, locale),
     jsonLd: isReleasedLocale ? [...(createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -1089,7 +1092,7 @@ function resolveLegalRoute(pathname: string, locale: Locale): RouteMetadata | nu
     title: `${document.title} | Jurassic Learning™`,
     description,
     canonical: isReleasedLocale ? toAbsoluteUrl(getCanonicalPath(pathname, locale)) : undefined,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(pathname, locale),
     jsonLd: isReleasedLocale ? createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -1201,7 +1204,7 @@ function resolveRouteMetadataBase(pathname: string): RouteMetadata {
         createBreadcrumbJsonLd(isHub ? [{ name: 'Home', path: '/' }, { name: seoPage.h1, path: seoPage.path }] : [{ name: 'Home', path: '/' }, { name: 'IELTS Speaking online', path: hubPath }, { name: seoPage.h1, path: seoPage.path }]),
       ];
       const alternates = getInternationalAlternates(seoPage.path);
-      return createMetadata({ title: seoPage.title, description: seoPage.description, canonical, robots: 'index, follow', locale: seoPage.locale as Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn', alternates, jsonLd, ogUrl: canonical });
+      return createMetadata({ title: seoPage.title, description: seoPage.description, canonical, robots: INDEX_ROBOTS, locale: seoPage.locale as Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn', alternates, jsonLd, ogUrl: canonical });
     }
     const enPath = seoPage.locale === 'en' ? seoPage.path : seoPage.alternatePath;
     const viPath = seoPage.locale === 'vi' ? seoPage.path : seoPage.alternatePath;
@@ -1244,7 +1247,7 @@ function resolveRouteMetadataBase(pathname: string): RouteMetadata {
       { name: seoPage.h1, path: seoPage.path },
     ]));
     return createMetadata({ title: seoPage.title, description: seoPage.description, canonical,
-      robots: 'index, follow', locale: seoPage.locale as Locale, jsonLd, ogUrl: canonical,
+      robots: INDEX_ROBOTS, locale: seoPage.locale as Locale, jsonLd, ogUrl: canonical,
       // A real translation gets the full pair. An English-only page (alternatePath === path) declares only its
       // own address plus x-default, the same as every other English-only page (e.g. /methodology): a true
       // self-reference, never a link to a page that does not exist.
