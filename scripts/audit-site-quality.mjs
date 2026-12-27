@@ -23,7 +23,9 @@ server.requestTimeout = 15000;
 server.headersTimeout = 10000;
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const routes = inventory.pages.filter(p => !process.env.QUALITY_ONLY_ACADEMY || p.source === 'academy').map(p => p.route).sort();
+// Google's ownership file is one fixed line of text, not a page: it has no heading and must not be edited.
+const isOwnershipFile = (route) => /^\/google[0-9a-f]{16}\.html$/.test(route);
+const routes = inventory.pages.filter(p => !isOwnershipFile(p.route)).filter(p => !process.env.QUALITY_ONLY_ACADEMY || p.source === 'academy').map(p => p.route).sort();
 const browser = await chromium.launch({ args: ['--mute-audio'] });
 const rows = [];
 try {
