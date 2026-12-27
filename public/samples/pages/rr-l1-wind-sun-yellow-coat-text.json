@@ -5,31 +5,31 @@
   "pageCount": 3,
   "source": {
     "file": "rr-l1-wind-sun-yellow-coat-sample.pdf",
-    "sha256": "121dfbe295da26ec65ffd97e721c62fc132b5e75983125ce31622f40f2223d61"
+    "sha256": "567cd88a45575c59eab6d93d758b7cb59b30123ec1831cf826ca528cfac5ddb5"
   },
   "pages": [
     {
       "page": 1,
       "image": "rr-l1-wind-sun-yellow-coat-pg01.webp",
-      "imageSha256": "9197f48cc046913cbdfb6b7b42b2e0a5b08d307ea207afe7af77a4e784e53fa2",
-      "text": "RETOLD FROM AESOP'S FABLE\nThe Wind, the Sun and the Yellow Coat\nLevel 1 · Foundation Ages 4-8 Workbook\nJurassicLearning.com · Storybook workbook edition",
-      "textSha256": "ec27a2989a848faa11c0a93887a24166d5390928768d49f2f53efbb86ab88de5",
+      "imageSha256": "f76060fe443557777b15cd1776f8957a8eb64e0477538664cd769a838ea1563f",
+      "text": "RETOLD FROM AESOP'S FABLE\nThe Wind, the Sun and the Yellow Coat\nLevel 1 · Foundation Ages 4-8 Story + Workbook\nSample only. Not for resale.",
+      "textSha256": "af04b4a8abc657c9521fb6ff4675841556bd149de72d1413a01abf582f848911",
       "method": "pdf-text"
     },
     {
       "page": 2,
       "image": "rr-l1-wind-sun-yellow-coat-pg02.webp",
-      "imageSha256": "c4f4e7829c594fd09e12b5e42a202a64a07695f7de23555ca10a3ebc27d2c48f",
-      "text": "6\nStory page 1: Who is stronger?\nHigh in the sky, the Wind and the Sun talk.\n‘I am stronger than you,’ says the Wind.\n‘Let’s see,’ says the Sun. ‘Look at that girl on the bike.’",
-      "textSha256": "046aa2a2a68d809345a9fb5a077e4eb00e6f7218be158b70f5e1055421016f26",
+      "imageSha256": "670f7373c0e8f6dcbb8ca4873a540bf246b62978e0c3b04c80bae833ea5396ca",
+      "text": "Story page 1: Who is stronger?\nHigh in the sky, the Wind and the Sun talk.\n‘I am stronger than you,’ says the Wind.\n‘Let’s see,’ says the Sun. ‘Look at that girl on the bike.’\nSample only. Not for resale.",
+      "textSha256": "2e73ac1c090fe9231b4357967ea42b027f36ba3820f14e8564feaab1d8d02039",
       "method": "pdf-text"
     },
     {
       "page": 3,
       "image": "rr-l1-wind-sun-yellow-coat-pg03.webp",
-      "imageSha256": "7ee5277d24fc45748dfb035c4943386a46c4004dc236fc7d297760b0ab6b59dc",
-      "text": "7\nStory page 1: Who is stronger?\nHigh in the sky, the Wind and the Sun talk.\n‘I am stronger than you,’ says the Wind.\n‘Let’s see,’ says the Sun. ‘Look at that girl on the bike.’\nQ1 · finding evidence\nWho talks in the sky?\nTwo birds\nThe Wind and the Sun\nThe Moon and a star\nQ2 · inference\nWhat does the Wind think?\nHe is stronger than the Sun.\nThe Sun is much stronger.\nThe girl is very strong.\nQ3 · word meaning\nWord: stronger\nWhat does it mean? Say it, act it or draw it.",
-      "textSha256": "00396b779e8384271e6484614ebbd8332f55fe2a13d581e339ccbada3b612edb",
+      "imageSha256": "b21173c5b995a8ba8767a646c21afd95a34bdf7f4b7d714d348c6c143a547dbe",
+      "text": "Story page 1: Who is stronger?\nHigh in the sky, the Wind and the Sun talk.\n‘I am stronger than you,’ says the Wind.\n‘Let’s see,’ says the Sun. ‘Look at that girl on the bike.’\nQ1 · finding evidence\nWho talks in the sky?\nTwo birds\nThe Wind and the Sun\nThe Moon and a star\nQ2 · inference\nWhat does the Wind think?\nHe is stronger than the Sun.\nThe Sun is much stronger.\nThe girl is very strong.\nQ3 · word meaning\nWord: stronger\nWhat does it mean? Say it, act it or draw it.\nSample only. Not for resale.",
+      "textSha256": "5414509005a7f55f5390dc81f36ffc82b412681429f390358c409b15f0712651",
       "method": "pdf-text"
     }
   ]
