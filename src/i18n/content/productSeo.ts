@@ -274,26 +274,26 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   },
   'story-workbooks-l4': {
     en: {
-      keyword: 'english reading comprehension workbook 12-14',
-      title: 'English Reading Comprehension Workbooks 12–14 | Level 4',
-      description: '10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
+      keyword: 'english reading comprehension workbook 13-15',
+      title: 'English Reading Comprehension Workbooks 13–15 | Level 4',
+      description: '10 original storybooks as printable A4 workbooks for ages 13–15 (CEFR B1+ → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
     },
     vi: {
-      keyword: 'sách bài tập đọc hiểu tiếng anh 12-14 tuổi',
-      title: 'Sách bài tập đọc hiểu tiếng Anh 12–14 tuổi | Level 4',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
+      keyword: 'sách bài tập đọc hiểu tiếng anh 13-15 tuổi',
+      title: 'Sách bài tập đọc hiểu tiếng Anh 13–15 tuổi | Level 4',
+      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh 13–15 tuổi (CEFR B1+ → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
     },
   },
   'story-workbooks-l5': {
     en: {
       keyword: 'advanced english reading workbook for teens',
-      title: 'Advanced English Reading Workbooks for Teens 14+ | L5',
-      description: '10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
+      title: 'Advanced English Reading Workbooks for Teens 15+ | L5',
+      description: '10 original storybooks as printable A4 workbooks for learners 15+ (CEFR B2+ → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh nâng cao',
-      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 14+ | Level 5',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
+      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 15+ | Level 5',
+      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh từ 15 tuổi (CEFR B2+ → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
     },
   },
   'student-workbook-l1': {
@@ -334,26 +334,26 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   },
   'student-workbook-l4': {
     en: {
-      keyword: 'english workbook for ages 12–14',
-      title: 'Printable English Workbook for Ages 12–14 | Level 4',
-      description: '62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      keyword: 'english workbook for ages 13–15',
+      title: 'Printable English Workbook for Ages 13–15 | Level 4',
+      description: '62 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh thcs',
-      title: 'Sách bài tập tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: '62 trang A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: '62 trang A4 in sẵn cho học sinh 13–15 tuổi (CEFR B1+ → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l5': {
     en: {
       keyword: 'advanced english workbook for teens',
-      title: 'Advanced English Workbook for Teens 14+ | Level 5',
-      description: '62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      title: 'Advanced English Workbook for Teens 15+ | Level 5',
+      description: '62 printable A4 pages for learners aged 15+ (CEFR B2+ → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh nâng cao',
-      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: '62 trang A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: '62 trang A4 in sẵn cho học sinh từ 15 tuổi (CEFR B2+ → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'thinking-cycle-set': {

@@ -176,8 +176,8 @@
 - ID: `story-workbooks-l4`
 - English: https://jurassiclearning.com/products/story-workbooks-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/story-workbooks-l4
-- English description: 10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.
-- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh 12–14 tuổi | Level 4
+- English description: 10 original storybooks as printable A4 workbooks for ages 13–15 (CEFR B1+ → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.
+- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh 13–15 tuổi | Level 4
 - VND price: 290.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -186,8 +186,8 @@
 - ID: `story-workbooks-l5`
 - English: https://jurassiclearning.com/products/story-workbooks-l5
 - Vietnamese: https://jurassiclearning.com/vi/products/story-workbooks-l5
-- English description: 10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.
-- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh nâng cao 14+ | Level 5
+- English description: 10 original storybooks as printable A4 workbooks for learners 15+ (CEFR B2+ → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.
+- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh nâng cao 15+ | Level 5
 - VND price: 290.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -326,8 +326,8 @@
 - ID: `student-workbook-l4`
 - English: https://jurassiclearning.com/products/student-workbook-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l4
-- English description: 62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
-- Vietnamese title: Sách bài tập tiếng Anh cho học sinh 12–14 tuổi | Level 4
+- English description: 62 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- Vietnamese title: Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -336,8 +336,8 @@
 - ID: `student-workbook-l5`
 - English: https://jurassiclearning.com/products/student-workbook-l5
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l5
-- English description: 62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
-- Vietnamese title: Sách bài tập tiếng Anh nâng cao cho học sinh 14+ | Level 5
+- English description: 62 printable A4 pages for learners aged 15+ (CEFR B2+ → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- Vietnamese title: Sách bài tập tiếng Anh nâng cao cho học sinh 15+ | Level 5
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page

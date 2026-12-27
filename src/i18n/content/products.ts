@@ -295,7 +295,7 @@ export const PHONICS_BOOKS: Product[] = [
 
 /** The age range each level's card states in "Who it's for" (a test keeps the two in step); shown on the level picker. */
 export const WORKBOOK_AGES: Record<string, string> = {
-  'story-workbooks-l1': '4–8', 'rr-l1-wind-sun-yellow-coat': '4–8', 'story-workbooks-l2': '8–10', 'mango-l2': '8–10', 'story-workbooks-l3': '10–12', 'story-workbooks-l4': '12–14', 'story-workbooks-l5': '14+',
+  'story-workbooks-l1': '4–8', 'rr-l1-wind-sun-yellow-coat': '4–8', 'story-workbooks-l2': '8–10', 'mango-l2': '8–10', 'story-workbooks-l3': '10–12', 'story-workbooks-l4': '13–15', 'story-workbooks-l5': '15+',
 };
 
 export const MANGO_ID = 'mango-l2';
@@ -407,23 +407,23 @@ const STORY_WORKBOOKS: Product[] = [
     title: 'Level 4 Story Workbooks',
     problem: 'Your teenager reads fluently, but their answers about a text stay vague: no evidence, no weighing of two readings.',
     inside: '10 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: longer chapters, questions that ask for a quoted clue, a Thinking Cycle page that asks for a claim with evidence, a teacher guide, a rubric and an answer key.',
-    forWho: 'Learners aged 12–14 (CEFR B1 → B2). One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
+    forWho: 'Learners aged 13–15 (CEFR B1+ → B2). One-learner licence: print for your own child. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 4',
     problem: 'Con đọc trôi chảy, nhưng câu trả lời về văn bản vẫn chung chung: thiếu dẫn chứng, chưa biết cân nhắc hai cách hiểu.',
     inside: '10 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: chương dài hơn, câu hỏi yêu cầu trích dẫn chi tiết, trang Chu trình Tư duy yêu cầu nêu nhận định kèm dẫn chứng, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
-    forWho: 'Học sinh 12–14 tuổi (CEFR B1 → B2). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
+    forWho: 'Học sinh 13–15 tuổi (CEFR B1+ → B2). Bản quyền cho một học viên: in cho con bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
   storyWorkbook(5, '290.000₫', 10, {
     title: 'Level 5 Story Workbooks',
     problem: 'Your older learner can summarise a text, but not yet argue a position from it, answer a counterargument or weigh a consequence.',
     inside: '10 original Jurassic Learning storybooks as print-ready workbooks, 30 A4 pages each: chapter stories on real-world decisions, evidence questions, a Thinking Cycle page with claim, evidence, interpretation and counterargument, a teacher guide, a rubric and an answer key.',
-    forWho: 'Learners aged 14+ (CEFR B2 → C1). One-learner licence: print for your own use. Teachers and tutors can ask on Zalo about using them with a class.',
+    forWho: 'Learners aged 15+ (CEFR B2+ → C1). One-learner licence: print for your own use. Teachers and tutors can ask on Zalo about using them with a class.',
   }, {
     title: 'Sách truyện bài tập Level 5',
     problem: 'Học sinh lớn đã tóm tắt được văn bản, nhưng chưa biết bảo vệ một quan điểm từ văn bản, đáp lại phản biện hay cân nhắc hệ quả.',
     inside: '10 truyện gốc của Jurassic Learning thành sách bài tập in sẵn, mỗi cuốn 30 trang A4: truyện chia chương về những quyết định thực tế, câu hỏi dẫn chứng, trang Chu trình Tư duy với nhận định, dẫn chứng, diễn giải và phản biện, hướng dẫn cho giáo viên, thang đánh giá và đáp án.',
-    forWho: 'Học sinh từ 14 tuổi (CEFR B2 → C1). Bản quyền cho một học viên: in cho riêng bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
+    forWho: 'Học sinh từ 15 tuổi (CEFR B2+ → C1). Bản quyền cho một học viên: in cho riêng bạn. Giáo viên và gia sư muốn dùng cho lớp xin nhắn Zalo.',
   }),
 ];
 
@@ -1118,7 +1118,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 4 Student Workbook',
       problem: 'Your Level 4 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '58 printable A4 pages: 40 lesson pages in the order of the Level 4 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 12–14, CEFR B1 → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 13–15, CEFR B1+ → B2) doing Level 4 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 4 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1127,7 +1127,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 4',
       problem: 'Học viên Level 4 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '58 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 4, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (12–14 tuổi, CEFR B1 → B2) học Level 4 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 4; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (13–15 tuổi, CEFR B1+ → B2) học Level 4 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 4; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
@@ -1148,7 +1148,7 @@ export const PRODUCTS: Product[] = [
       title: 'Level 5 Student Workbook',
       problem: 'Your Level 5 learners need their own organiser for every lesson, and building those pages each week takes hours.',
       inside: '62 printable A4 pages: 40 lesson pages in the order of the Level 5 Teacher Pack, 10 story opener pages and 4 keepsake pages (Thinking Tools, Thinking Passport and a certificate). One PDF.',
-      forWho: 'Learners (ages 14+, CEFR B2 → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
+      forWho: 'Learners (ages 15+, CEFR B2+ → C1) doing Level 5 with a teacher, tutor or parent. The ten stories are original Jurassic Learning storybooks, sold as the Level 5 Story Workbooks; no published book is needed. One learner per licence; a class set for 10 learners is 1,490,000₫ on Zalo.',
       unit: 'per learner · class set of 10: 1,490,000₫',
       cta: 'Order on Zalo',
     },
@@ -1157,7 +1157,7 @@ export const PRODUCTS: Product[] = [
       title: 'Sách bài tập học viên Level 5',
       problem: 'Học viên Level 5 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
       inside: '62 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 5, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
-      forWho: 'Học viên (từ 14 tuổi, CEFR B2 → C1) học Level 5 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 5; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
+      forWho: 'Học viên (từ 15 tuổi, CEFR B2+ → C1) học Level 5 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 5; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
       cta: 'Đặt mua qua Zalo',
     },
