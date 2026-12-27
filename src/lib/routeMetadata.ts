@@ -640,6 +640,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250,000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
+  '/official-announcement': {
+    title: "We've moved to Jurassic Learning | Official announcement",
+    description: 'Our educational platform has transitioned to Jurassic Learning. Our courses, learning resources and educational services continue under our new official website.',
+    canonicalPath: '/official-announcement',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Official announcement', path: '/official-announcement' }],
+  },
   '/mock-report-pass': {
     title: 'Payment step | Jurassic Learning™',
     description: 'Payment step for a jurassicielts.com purchase. This page is not intended for search indexing.',
@@ -1397,6 +1403,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
       )),
     ),
     // English-only resources until translated copy receives its own review.
+    '/official-announcement',
     ...[INSIGHTS_BASE_PATH, '/vi/insights', ...getPublishedInsightArticles().map((article) => `${INSIGHTS_BASE_PATH}/${article.slug}`)],
     ...seoPagePaths,
     // Rewrite-served routes are listed AFTER the locale fanout because

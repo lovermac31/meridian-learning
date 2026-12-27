@@ -96,6 +96,9 @@ const MyOrderPage = lazy(() => import('./components/MyOrderPage').then(m => ({ d
 const SchoolDemoRequestPage = lazy(() =>
   import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
 );
+const OfficialAnnouncementPage = lazy(() =>
+  import('./components/OfficialAnnouncementPage').then(m => ({ default: m.OfficialAnnouncementPage }))
+);
 const MockReportPassPage = lazy(() =>
   import('./components/MockReportPassPage').then(m => ({ default: m.MockReportPassPage }))
 );
@@ -239,6 +242,7 @@ function App() {
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
   const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
   const isMockReportPassView = routePathname === '/mock-report-pass';
+  const isOfficialAnnouncementView = routePathname === '/official-announcement';
   const isMyOrderView = routePathname === '/my-order';
   const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
@@ -299,6 +303,7 @@ function App() {
     isPlansPricingAccessView ||
     isLiveSpeakingCheckView ||
     isMockReportPassView ||
+    isOfficialAnnouncementView ||
     isSchoolDemoRequestView ||
     isMyOrderView ||
     isExternalPilotPortalView ||
@@ -635,6 +640,8 @@ function App() {
         <SchoolDemoRequestPage />
       ) : isLiveSpeakingCheckView ? (
         <LiveSpeakingCheckPage />
+      ) : isOfficialAnnouncementView ? (
+        <OfficialAnnouncementPage />
       ) : isMockReportPassView ? (
         <MockReportPassPage />
       ) : isExternalPilotPortalView ? (
