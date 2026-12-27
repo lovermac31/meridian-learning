@@ -122,7 +122,7 @@ function localiseToolLinks(html) {
     // Header Story Club door (Option A, 15 Nov 2026): the Vietnamese Story Club page.
     .replaceAll('href="/story-club"', 'href="/vi/story-club"')
     // Header IELTS door (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"): the Vietnamese JurassicIELTS home page.
-    .replaceAll('href="https://jurassicielts.com/?utm_source=jurassicenglish&amp;utm_medium=header', 'href="https://jurassicielts.com/vi/?utm_source=jurassicenglish&amp;utm_medium=header');
+    .replaceAll('href="https://jurassicielts.com/?utm_source=jurassiclearning&amp;utm_medium=header', 'href="https://jurassicielts.com/vi/?utm_source=jurassiclearning&amp;utm_medium=header');
 }
 
 function localiseLessonLinks(html) {

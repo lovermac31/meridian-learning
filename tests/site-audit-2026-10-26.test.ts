@@ -17,8 +17,8 @@ const render = (path: string, component: ComponentType<{ onNavigate: (path: stri
 
 test('the footer has one IELTS door to JurassicIELTS, in the page language, and no IELTS tool or country link', async () => {
   // IELTS migration P10: the calculator and every other IELTS page live on jurassicielts.com; the footer keeps a single tagged door.
-  assert.match(render('/', Footer), /href="https:\/\/jurassicielts\.com\/\?utm_source=jurassicenglish&amp;utm_medium=footer&amp;utm_campaign=ielts-move"[^>]*>Preparing for IELTS\? Visit JurassicIELTS\.</);
-  assert.match(render('/vi', Footer), /href="https:\/\/jurassicielts\.com\/vi\/\?utm_source=jurassicenglish&amp;utm_medium=footer&amp;utm_campaign=ielts-move"[^>]*>Đang luyện thi IELTS\? Xem JurassicIELTS\.</);
+  assert.match(render('/', Footer), /href="https:\/\/jurassicielts\.com\/\?utm_source=jurassiclearning&amp;utm_medium=footer&amp;utm_campaign=ielts-move"[^>]*>Preparing for IELTS\? Visit JurassicIELTS\.</);
+  assert.match(render('/vi', Footer), /href="https:\/\/jurassicielts\.com\/vi\/\?utm_source=jurassiclearning&amp;utm_medium=footer&amp;utm_campaign=ielts-move"[^>]*>Đang luyện thi IELTS\? Xem JurassicIELTS\.</);
   // The country pages share the same footer.
   const india = (await renderRoute('/ielts-speaking-online/india')).match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
   assert.match(india, /utm_medium=footer&amp;utm_campaign=ielts-move"[^>]*>Preparing for IELTS\? Visit JurassicIELTS\.</);

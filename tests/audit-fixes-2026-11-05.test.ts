@@ -43,12 +43,12 @@ test('ecosystem header renders Products in the bar and in the menu, and the Viet
   // The CTA wraps below 640px so Products keeps its place.
   assert.match(header, /max-\[639px\]:max-w-\[6\.5rem\]/);
   // Nothing else changed: the doors, the Baseline CTA and the language switch are still there.
-  for (const href of ['/student-academy', 'https://jurassicielts.com/young-learners-speaking/', '/story-club', '/vi', 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move', 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move']) assert.ok(header.includes(`"${href}"`), href);
+  for (const href of ['/student-academy', 'https://jurassicielts.com/young-learners-speaking/', '/story-club', '/vi', 'https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move', 'https://jurassicielts.com/vi/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move']) assert.ok(header.includes(`"${href}"`), href);
   assert.match(header, /IELTS · JurassicIELTS\.com/, 'IELTS accessible name');
   assert.ok(!header.includes('"/#pricing-options"'), 'Option A: no Pricing door');
   assert.doesNotMatch(header, /AI Speaking Mocks|Ages 9–18|label: "Pricing"/, 'Option A: old labels gone');
-  assert.ok(header.includes('en: "https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move"'));
-  assert.ok(header.includes('vi: "https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move"'));
+  assert.ok(header.includes('en: "https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move"'));
+  assert.ok(header.includes('vi: "https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move"'));
   const shell = read('docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src/components/RootShell.tsx');
   assert.match(shell, /<ProductionStyleHeader lang=\{lang\} \/>/);
   assert.match(read('docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src/app/(vi)/layout.tsx'), /<RootShell lang="vi">/);
@@ -63,7 +63,7 @@ test('Young Learners page header: Products beside the CTA, in the link row and i
   assert.match(html, /@media\(max-width:767px\)\{\.yl2-hdr-products \.yl2-hdr-long\{display:none\}\}/);
   assert.match(html, /@media\(min-width:768px\)\{\.yl2-hdr-products \.yl2-hdr-short\{display:none\}\}/);
   // Option A doors: IELTS on JurassicIELTS.com, Story Club; no Pricing, no old labels.
-  assert.equal(anchors(nav, 'https://jurassicielts\\.com/\\?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move').length, 2, 'IELTS: link row + menu panel');
+  assert.equal(anchors(nav, 'https://jurassicielts\\.com/\\?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move').length, 2, 'IELTS: link row + menu panel');
   assert.equal(anchors(nav, '/story-club').length, 2, 'link row + menu panel');
   assert.doesNotMatch(nav, /#pricing-options|AI Speaking Mocks|Ages 9–18|>Pricing</);
   assert.match(html, /\.yl2-hdr-products\{display:inline-flex;[^}]*min-height:44px;min-width:44px/);
@@ -80,7 +80,7 @@ test('Vietnamese Young Learners page (/vi/luyen-noi-ielts/): Sản phẩm links 
   assert.match(nav, /aria-label="Sách &amp; Bảng giá Mới"/);
   assert.equal(anchors(nav, '/vi/story-club').length, 2, 'Story Club opens the Vietnamese page');
   assert.match(nav, />Luyện nói</);
-  assert.equal(anchors(nav, 'https://jurassicielts\\.com/vi/\\?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move').length, 2, 'IELTS opens the Vietnamese JurassicIELTS page');
+  assert.equal(anchors(nav, 'https://jurassicielts\\.com/vi/\\?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move').length, 2, 'IELTS opens the Vietnamese JurassicIELTS page');
   assert.match(nav, />IELTS Writing và Speaking trên JurassicIELTS\.com</);
   assert.equal(anchors(vi, '/products').length, 0);
 });

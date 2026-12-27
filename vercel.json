@@ -20,6 +20,26 @@
   ],
   "redirects": [
     {
+      "source": "/thinking-cycle/JE-Stage1-ANALYZE-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/analyze",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage2-EVALUATE-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/evaluate",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage3-JUSTIFY-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/justify",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage4-REFLECT-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/reflect",
+      "permanent": true
+    },
+    {
       "source": "/contact",
       "destination": "/get-started",
       "permanent": false
