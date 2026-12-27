@@ -61,7 +61,7 @@ test('regional US$ prices: four tiers per product, rising with the approved 35:4
 test('PayPal link: the chosen market sets the amount and is named in the item and custom fields for matching', () => {
   const url = new URL(productPaypalHref('story-workbooks-l3', 'fb', 'en', 'indonesia'));
   assert.equal(url.searchParams.get('amount'), '7.00');
-  assert.match(url.searchParams.get('item_name')!, / region indonesia \(Jurassic English\)$/);
+  assert.match(url.searchParams.get('item_name')!, / region indonesia \(Jurassic Learning\)$/);
   assert.match(url.searchParams.get('custom')!, /^story-workbooks-l3\|FB\|indonesia$/);
   const none = new URL(productPaypalHref('story-workbooks-l3', null));
   assert.equal(none.searchParams.get('amount'), '10.00');

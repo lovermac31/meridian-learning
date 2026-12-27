@@ -117,7 +117,9 @@ test('S1: the 13 digital cards take PayPal at the approved US$ prices; the Centr
     assert.equal(q.business, 'XW7RP68VVPZP2');
     assert.equal(q.currency_code, 'USD');
     assert.equal(q.amount, USD[p.id].toFixed(2), `${p.id}: US$${USD[p.id]} (ceil(${p.price} ÷ 25,897), or a fixed approved price)`);
-    assert.equal(q.item_name, `${p.en.title} - /products ${p.id} code ${p.id.toUpperCase()} (Jurassic English)`);
+    assert.equal(q.item_name, `${p.en.title.replace(' (train-the-trainer)', '')} - /products ${p.id} code ${p.id.toUpperCase()} (Jurassic Learning)`);
+    // Sold on jurassicielts.com (its page here redirects there); its long name predates the rename.
+    if (p.id !== 'ielts-writing-task1-method') assert.ok(q.item_name.length <= 127, `${p.id}: PayPal item name limit`);
     assert.equal(q.custom, `${p.id}|${p.id.toUpperCase()}`, `${p.id}: card id and code for matching`);
     assert.equal(q.return, `https://jurassiclearning.com/products#${p.id}`);
     assert.equal(q.cancel_return, q.return);
@@ -127,7 +129,7 @@ test('S1: the 13 digital cards take PayPal at the approved US$ prices; the Centr
   }
   const fb = Object.fromEntries(new URL(productPaypalHref('teacher-pack-l1', 'fb-teachers')).searchParams);
   assert.equal(fb.custom, 'teacher-pack-l1|FBT');
-  assert.match(fb.item_name, / code FBT \(Jurassic English\)$/);
+  assert.match(fb.item_name, / code FBT \(Jurassic Learning\)$/);
 });
 
 test('S1: each PayPal card shows the US$ option after the VND order button, with Drive delivery within 24 hours (EN + VI)', async () => {
