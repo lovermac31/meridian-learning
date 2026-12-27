@@ -82,7 +82,7 @@ export const syllabusData: SyllabusData[] = [
       'From the very first lesson, your child will be asked to think out loud, share their views, and use the words of the text to explain what they believe. By the end of this year, your child will not merely read stories. They will analyse them, evaluate characters\' choices, and write their first justified opinions.',
     ],
     levelAtAGlance: {
-      ageRange: '6–8 years',
+      ageRange: '4–8 years',
       cefrRange: 'Pre-A1 → A1',
       cefrProgression: 'Pre-A1 → A1 (approx. 90–100 instructional hours)',
       cognitiveFocus: 'BICS — phonics, high-frequency vocabulary, context-embedded language',

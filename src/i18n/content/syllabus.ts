@@ -211,7 +211,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       'Ngay từ những buổi học đầu tiên, con sẽ được mời suy nghĩ thành lời, chia sẻ quan điểm, và dùng chính ngôn ngữ của văn bản để giải thích điều mình tin là đúng. Đến cuối năm, con không chỉ đọc truyện. Con sẽ phân tích, đánh giá lựa chọn của nhân vật, và viết những ý kiến có lý lẽ đầu tiên của mình.',
     ],
     levelAtAGlance: {
-      ageRange: '6–8 tuổi',
+      ageRange: '4–8 tuổi',
       cefrRange: 'Pre-A1 → A1',
       cefrProgression: 'Pre-A1 → A1 (khoảng 90–100 giờ học có hướng dẫn)',
       cognitiveFocus: 'BICS — ngữ âm, từ vựng tần suất cao, ngôn ngữ gắn với ngữ cảnh',
