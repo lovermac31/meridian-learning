@@ -5,12 +5,12 @@
 
 ## 1. Overview
 
-When a visitor submits the Plans & Pricing registration form at `jurassicenglish.com`, the system:
+When a visitor submits the Plans & Pricing registration form at `jurassiclearning.com`, the system:
 
 1. Validates the submission (required fields, spam checks)
 2. Generates a JE-format registration ID
 3. Classifies the lead using the CRM Mapping Engine (buyer type × MAOI alignment)
-4. Emails an 8-section CRM intake brief to `info@jurassicenglish.com`
+4. Emails an 8-section CRM intake brief to `info@jurassiclearning.com`
 
 This SOP covers what to do when that email arrives.
 
@@ -89,7 +89,7 @@ Decision:
 1. Generate the access link using the API:
 
 ```bash
-curl -X POST https://jurassicenglish.com/api/generate-pricing-access-link \
+curl -X POST https://jurassiclearning.com/api/generate-pricing-access-link \
   -H "Authorization: Bearer $PRICING_ACCESS_LINK_OPERATOR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"email": "lead@school.edu", "ref": "JE-SCH-SLI-XXXXXXXX"}'
@@ -104,7 +104,7 @@ Do not use the legacy shared operator key for new client setup.
 ```json
 {
   "ok": true,
-  "accessUrl": "https://jurassicenglish.com/plans-pricing-access?token=...",
+  "accessUrl": "https://jurassiclearning.com/plans-pricing-access?token=...",
   "expiresAt": "2026-04-02T11:00:00.000Z"
 }
 ```

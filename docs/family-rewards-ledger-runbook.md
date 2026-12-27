@@ -63,7 +63,7 @@ BASE=http://localhost:3418 LOG=<server log> node scripts/family-rewards-e2e.mjs
 3. **Owner credentials set in Vercel (je-ecosystem-landing-preview, Production)** by the owner:
    - `FR_DATABASE_URL`: session-mode pooler URI for role `fr_app`;
    - `RESEND_API_KEY` and `FR_FROM_EMAIL`: the verified sender already used by AI Speaking;
-   - `FR_PUBLIC_ORIGIN=https://jurassicenglish.com`;
+   - `FR_PUBLIC_ORIGIN=https://jurassiclearning.com`;
    - `FR_ACCOUNTS_ENABLED=1` last.
 
 ## Production migration: steps
@@ -84,12 +84,12 @@ BASE=http://localhost:3418 LOG=<server log> node scripts/family-rewards-e2e.mjs
    ```
    It must be `false`.
 6. Set the Vercel variables from prerequisite 3, then merge via the normal Git release (`gh pr merge … --match-head-commit …`); Vercel deploys from Git.
-7. On `https://jurassicenglish.com`:
+7. On `https://jurassiclearning.com`:
    1. Request a sign-in link to the owner email. It arrives, and the confirm page signs in.
    2. In admin: Set funded allocation, then Programme switches (enrolment on).
-   3. Check `curl -sI https://jurassicenglish.com/student-academy/referrals/account` shows `private, no-store`, not `s-maxage`.
+   3. Check `curl -sI https://jurassiclearning.com/student-academy/referrals/account` shows `private, no-store`, not `s-maxage`.
    4. Prove that no personalised response is shared: `x-vercel-cache` on account requests must be `MISS` or `BYPASS`, never `HIT`. A signed-out request from another client, made immediately after a signed-in one, must return the sign-in form, not dashboard content. This can only be proven after release; the header rules alone do not settle it.
-   5. Run `node scripts/verify-overhaul.mjs --live --main https://jurassicenglish.com`.
+   5. Run `node scripts/verify-overhaul.mjs --live --main https://jurassiclearning.com`.
 8. First real member: approve them in admin after checking they are a current or former academy family. Then confirm they can sign in and see their code.
 
 ## Importing registrations

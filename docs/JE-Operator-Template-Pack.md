@@ -45,7 +45,7 @@ It only takes a moment to reply.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -85,7 +85,7 @@ arrange a short Discovery Call — no obligation.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -125,7 +125,7 @@ find a time that suits.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -163,7 +163,7 @@ In the meantime, please don't hesitate to reply with any questions.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -204,7 +204,7 @@ Please feel free to reply with any questions.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -244,7 +244,7 @@ Or just reply with your availability and I'll arrange something.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 ---
@@ -267,7 +267,7 @@ Happy to work around your schedule.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 ---
@@ -287,7 +287,7 @@ If there's anything I can answer by email in the meantime, I'm happy to help.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes after Attempt 3**: Move to `On Hold`; log "No-show x3"; set 30-day re-engagement check.
@@ -320,7 +320,7 @@ changes or if you have questions.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Usage notes**:
@@ -353,7 +353,7 @@ a good moment to revisit, please feel free to get in touch.
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 **Variant — when it is clear the lead did not want to engage:**

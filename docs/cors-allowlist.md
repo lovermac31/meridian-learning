@@ -16,8 +16,8 @@ The marketing site has three surfaces with different CORS expectations:
 
 Hardcoded in `api/_lib/corsSecurity.ts`:
 
-- `https://jurassicenglish.com`
-- `https://www.jurassicenglish.com`
+- `https://jurassiclearning.com`
+- `https://www.jurassiclearning.com`
 
 Origin matching is exact: scheme + host. `http://`, subdomains, and path
 variants are denied.
@@ -105,10 +105,10 @@ curl -i -X POST https://<preview>.vercel.app/api/get-started \
 
 # 2. Allowed cross-origin POST — ACAO + Vary set
 curl -i -X POST https://<preview>.vercel.app/api/get-started \
-  -H 'Origin: https://jurassicenglish.com' \
+  -H 'Origin: https://jurassiclearning.com' \
   -H 'Content-Type: application/json' \
   --data '{...}'
-# Expected: Access-Control-Allow-Origin: https://jurassicenglish.com
+# Expected: Access-Control-Allow-Origin: https://jurassiclearning.com
 #           Vary: Origin
 
 # 3. Disallowed cross-origin POST — no ACAO, server logs denial
@@ -121,10 +121,10 @@ curl -i -X POST https://<preview>.vercel.app/api/get-started \
 
 # 4. Allowed preflight — 204 with method/header/max-age
 curl -i -X OPTIONS https://<preview>.vercel.app/api/get-started \
-  -H 'Origin: https://jurassicenglish.com' \
+  -H 'Origin: https://jurassiclearning.com' \
   -H 'Access-Control-Request-Method: POST' \
   -H 'Access-Control-Request-Headers: content-type'
-# Expected: 204, Access-Control-Allow-Origin: https://jurassicenglish.com,
+# Expected: 204, Access-Control-Allow-Origin: https://jurassiclearning.com,
 #           Access-Control-Allow-Methods, Access-Control-Allow-Headers,
 #           Access-Control-Max-Age.
 
