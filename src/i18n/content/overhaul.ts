@@ -15,6 +15,7 @@
  * Vietnamese: machine-assisted translation, pending native-speaker review.
  */
 import type { Locale } from '../locales';
+import { PHONICS_SHOWN } from '../../config/phonicsHold';
 
 // Served from Jay's own server (Oct 2026), never a vercel.app address: tests/no-vercel-app-links.test.ts.
 export const STORY_QUEST_URL = 'https://story-quest.jurassiclearning.com/#home';
@@ -28,7 +29,7 @@ export const IMG = '/images/overhaul';
  * and the header Products link to /products?utm_source=header-new#phonics. Setting this to false removes all of them and
  * puts the badge back on IELTS Writing.
  */
-export const PRODUCTS_NEW_HIGHLIGHT = true;
+export const PRODUCTS_NEW_HIGHLIGHT: boolean = PHONICS_SHOWN;
 export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
 /**
  * Which home main-button option is live (audit fix 2, 11 Nov 2026). Jay picks; swapping is this one line.

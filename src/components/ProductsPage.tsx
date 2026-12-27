@@ -34,6 +34,7 @@ import { fetchSampleText, type SampleTextDocument } from '../lib/sampleText';
 import { SamplePackForm } from './SamplePackForm';
 import { PAUSED_COPY, PRODUCT_FORMER_IDS, pausedWaitlistHref } from '../i18n/content/products';
 import { FAQ_QUESTIONS, productPath } from '../i18n/content/productSeo';
+import { PHONICS_SHOWN, withoutHeldPhonics } from '../config/phonicsHold';
 import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT as PHONICS_NEW } from '../i18n/content/overhaul';
 import { ieltsAppHref } from '../lib/ieltsApp';
 import { PRODUCT_VIDEO_ANCHOR, VIDEO_COPY } from '../i18n/content/productVideos';
@@ -617,11 +618,11 @@ export function firstSentence(text: string): string {
 export function productAnchor(hash: string, locale: Locale) {
   let anchor: string;
   try { anchor = decodeURIComponent(hash.replace(/^#/, '')); } catch { return null; }
-  const sections = productsPage(locale).sections;
+  const sections = withoutHeldPhonics(productsPage(locale).sections);
   // #story-workbooks is the Story Workbooks tile and level picker; its five cards (Families data) belong to that segment.
   if (anchor === WORKBOOKS_SEGMENT) return { section: WORKBOOKS_SEGMENT as ProductSegmentId, product: null, sample: false, target: anchor };
   // #phonics is the Phonics tile and book picker (15 Nov 2026); its cards are Families data, like Story Workbooks.
-  if (anchor === PHONICS_SEGMENT) return { section: PHONICS_SEGMENT as ProductSegmentId, product: null, sample: false, target: anchor };
+  if (PHONICS_SHOWN && anchor === PHONICS_SEGMENT) return { section: PHONICS_SEGMENT as ProductSegmentId, product: null, sample: false, target: anchor };
   // #practice-tests is the Practice tests tile (27 Nov 2026); its cards are Families data, like Story Workbooks and Phonics.
   if (anchor === PRACTICE_TESTS_SEGMENT) return { section: PRACTICE_TESTS_SEGMENT as ProductSegmentId, product: null, sample: false, target: anchor };
   if (anchor === LIBRARY_ANCHOR || /^rl-[a-z0-9-]+$/.test(anchor)) return { section: null as ProductSegmentId | null, product: null, sample: false, target: anchor };
@@ -720,7 +721,8 @@ function Card({ card, locale, delivery, leadIns, sample, source, onOpenSample, i
 }
 
 export function ProductsPage({ locale }: { locale: Locale }) {
-  const c = productsPage(locale);
+  const page = productsPage(locale);
+  const c = { ...page, sections: withoutHeldPhonics(page.sections) };
   const hub = HUB_COPY[locale];
   const { jay: why, ieltsApp } = getOverhaulContent(locale).home;
   const source = useVisitorSource();

@@ -11,6 +11,7 @@ import { StoryClubLiveLine } from './StoryClubLiveLine';
 import { STORY_CLUB_VIDEOS, VIDEO_COPY } from '../i18n/content/productVideos';
 import { useFirstTouch, withFirstTouch, type FirstTouch } from '../lib/utmFirstTouch';
 import { storyClubTryItContent, STORY_CLUB_WAITING_HREF } from '../i18n/content/storyClubTryIt';
+import { PHONICS_SHOWN } from '../config/phonicsHold';
 import { StoryClubRefund, StoryClubTryIt } from './StoryClubSummary';
 
 export const STORY_CLUB_PATH = '/story-club';
@@ -125,7 +126,7 @@ export function StoryClubPage({ locale }: { locale: Locale }) {
               ))}
             </ul>
             {/* Phonics (15 Nov 2026): the step before Story Club for a child who is not reading yet; utm before the anchor. */}
-            <a className="mt-4 inline-block font-semibold" href={`${locale === 'vi' ? '/vi' : ''}/products?utm_source=storyclub#phonics-b1`} data-link="storyclub-phonics">{c.forWho.phonics}</a>
+            {PHONICS_SHOWN ? <a className="mt-4 inline-block font-semibold" href={`${locale === 'vi' ? '/vi' : ''}/products?utm_source=storyclub#phonics-b1`} data-link="storyclub-phonics">{c.forWho.phonics}</a> : null}
           </div>
           <div className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm">
             <h3 className="text-lg font-bold">{c.forWho.noLabel}</h3>

@@ -1,3 +1,4 @@
+import { PHONICS_SHOWN, withoutHeldPhonics } from '../src/config/phonicsHold';
 import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import test from 'node:test';
@@ -23,15 +24,15 @@ for (const locale of ['en', 'vi'] as const) {
   test(`filter ${locale}: five segment tiles (Story Workbooks included) with real counts and lowest prices; six featured cards show, the rest wait behind the filters`, () => {
     const html = renderToStaticMarkup(createElement(ProductsPage, { locale }));
     const tiles = [...html.matchAll(/aria-pressed="(true|false)" aria-controls="([^"]+)" data-category-tile="([^"]+)"/g)];
-    assert.deepEqual(tiles.map((m) => [m[3], m[1], m[2]]), PRODUCT_SEGMENTS.filter((id) => id !== IELTS_MOVED_SECTION).map((id) => [id, 'false', id]), 'the Practice tests tile follows Story Workbooks in both languages (the Starters Vietnamese is published since the native read, 27 Nov 2026)');
+    assert.deepEqual(tiles.map((m) => [m[3], m[1], m[2]]), PRODUCT_SEGMENTS.filter((id) => id !== IELTS_MOVED_SECTION && (PHONICS_SHOWN || id !== 'phonics')).map((id) => [id, 'false', id]), 'the Practice tests tile follows Story Workbooks in both languages (the Starters Vietnamese is published since the native read, 27 Nov 2026)');
     assert.doesNotMatch(html, /data-category-tile="ielts"/, 'no IELTS tile (its section has no cards)');
     assert.deepEqual(PRODUCT_SEGMENTS, ['families', 'phonics', 'story-workbooks', 'practice-tests', 'teachers', 'centres', 'ielts'], 'Phonics, then Story Workbooks, right after Families (15 Nov 2026); Practice tests after Story Workbooks (27 Nov 2026)');
-    const total = productsPage(locale).sections.reduce((sum, section) => sum + section.cards.length, 0);
+    const total = withoutHeldPhonics(productsPage(locale).sections).reduce((sum, section) => sum + section.cards.length, 0);
     assert.equal(total, ON_PRODUCTS.length);
     assert.equal(total, PRODUCTS.filter((p) => p.live && p.section !== 'ielts' && expectedInLocale(p.id, locale)).length, 'one card per live non-IELTS product (English; the held Starters Vietnamese cards are not listed), read from the data (38 on 17 Nov 2026 with Thinking Expeditions Level 2; the Reading & Reasoning single story, 16 Nov 2026; Thinking Expeditions Level 1, 17 Nov 2026): the 14 IELTS cards moved to jurassicielts.com');
-    assert.ok(!productsPage(locale).sections.some((section) => section.id === IELTS_MOVED_SECTION), 'no IELTS section in the catalogue data');
+    assert.ok(!withoutHeldPhonics(productsPage(locale).sections).some((section) => section.id === IELTS_MOVED_SECTION), 'no IELTS section in the catalogue data');
     assert.match(html, /<section id="ielts" aria-labelledby="ielts-h" class="[^"]*products-category[^"]*" data-ielts-moved="">/, 'the one moved IELTS card');
-    for (const section of productsPage(locale).sections) {
+    for (const section of withoutHeldPhonics(productsPage(locale).sections)) {
       const featuredHere = section.cards.some((card) => (FEATURED_PRODUCTS as readonly string[]).includes(card.id));
       assert.match(html, new RegExp(`<section id="${section.id}" aria-labelledby="${section.id}-h" class="[^"]*products-category[^"]*"${''} data-category-panel="${section.id}">`), `${section.id}: ${featuredHere ? 'shown' : 'hidden'} until its tile is pressed`);
       const count = section.cards.length;
@@ -111,7 +112,7 @@ for (const locale of ['en', 'vi'] as const) {
     // #ielts is no filter segment now: the browser lands on the moved card's own id="ielts".
     assert.equal(productAnchor(`#${IELTS_MOVED_SECTION}`, locale), null);
     assert.deepEqual(productAnchor('#story-workbooks', locale), { section: 'story-workbooks', product: null, sample: false, target: 'story-workbooks' });
-    assert.deepEqual(productAnchor('#phonics', locale), { section: 'phonics', product: null, sample: false, target: 'phonics' });
+    assert.deepEqual(productAnchor('#phonics', locale), PHONICS_SHOWN ? { section: 'phonics', product: null, sample: false, target: 'phonics' } : null);
     assert.deepEqual(productAnchor('#practice-tests', locale), { section: 'practice-tests', product: null, sample: false, target: 'practice-tests' });
     assert.equal(productAnchor('#ielts-speaking', locale), null, 'the IELTS group headings are gone');
     assert.equal(productAnchor('#ielts-writing', locale), null, 'the IELTS group headings are gone');
@@ -144,7 +145,7 @@ for (const locale of ['en', 'vi'] as const) {
     assert.match(band.match(/data-workbooks-level="mango-l2"[^>]*>[\s\S]*?<\/a>/)![0], /<strong>Mango, the Market Cat<\/strong>/, 'the single book is named');
     assert.match(band.match(/data-workbooks-level="rr-l1-wind-sun-yellow-coat"[^>]*>[\s\S]*?<\/a>/)![0], /<strong>The Wind, the Sun and the Yellow Coat<\/strong><span>Level 1 · /, 'the single story is named, with its level');
     for (const id of ids) {
-      const card = productsPage(locale).sections.flatMap((s) => s.cards).find((c) => c.id === id)!;
+      const card = withoutHeldPhonics(productsPage(locale).sections).flatMap((s) => s.cards).find((c) => c.id === id)!;
       const link = band.match(new RegExp(`data-workbooks-level="${id}"[^>]*>[\\s\\S]*?</a>`))![0];
       assert.ok(link.includes(shownPrice(card.price, locale)), `${id}: price on the level link`);
       assert.ok(link.includes(WORKBOOK_AGES[id].replace('+', '')), `${id}: age range on the level link`);

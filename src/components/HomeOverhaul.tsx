@@ -1,4 +1,5 @@
 import { shownPrice } from '../lib/shownPrice';
+import { PHONICS_SHOWN } from '../config/phonicsHold';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { CONTACT_EMAIL, getOverhaulContent, HOME_PRIMARY_OPTION, IMG, PRODUCTS_NEW_HIGHLIGHT } from '../i18n/content/overhaul';
 
@@ -76,6 +77,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
   const locale = getCurrentLocale();
   const { home, nav } = getOverhaulContent(locale);
   const { hero, find, paths, lesson, jay, pricing, faq } = home;
+  const findTiles = find.tiles.filter((tile) => PHONICS_SHOWN || tile.anchor !== 'phonics');
   const heroPrimary = hero.primaryOptions[HOME_PRIMARY_OPTION];
 
   return (
@@ -104,7 +106,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
           </a>
         </div>
         <ul className="mt-1 grid grid-cols-2 gap-2">
-          {find.tiles.map((tile) => (
+          {findTiles.map((tile) => (
             <li key={tile.anchor}>
               <a
                 href={`${getLocalizedHref('/products', locale)}?utm_source=home-top#${tile.anchor}`}
@@ -203,7 +205,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
         <div className="mx-auto max-w-7xl">
           <h2 id="find-heading" className="text-xl font-extrabold text-sb-forest">{find.heading}</h2>
           <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {find.tiles.map((tile) => (
+            {findTiles.map((tile) => (
               <li key={tile.anchor}>
                 <a
                   href={`${getLocalizedHref('/products', locale)}?utm_source=home-tiles#${tile.anchor}`}

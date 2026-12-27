@@ -8,3 +8,13 @@ export const isPhonicsHoldHost = (hostname: string) => (PHONICS_HELD_HOSTS as re
 
 /** The pages of the held series (they stay out of the sitemap). */
 export const isHeldPhonicsPage = (pathname: string) => /^(?:\/vi)?\/products\/phonics-/.test(pathname);
+
+/**
+ * While the series is held, no page shows a phonics card, tile, picker or link: their pictures and samples redirect to
+ * the unavailable page and drew as broken images (audit, 27 Dec 2026). Set to true, with the redirects, to bring it back.
+ */
+export const PHONICS_SHOWN: boolean = false;
+
+/** The catalogue sections without the held series. */
+export const withoutHeldPhonics = <S extends { cards: readonly { category?: string }[] }>(sections: readonly S[]): S[] =>
+  PHONICS_SHOWN ? [...sections] : sections.map((section) => ({ ...section, cards: section.cards.filter((card) => card.category !== 'phonics') }));

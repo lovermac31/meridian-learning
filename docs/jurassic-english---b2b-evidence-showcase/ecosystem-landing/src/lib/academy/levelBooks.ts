@@ -144,6 +144,9 @@ export function teacherPackHref(level: number, locale: Locale = "en"): string {
   return `${locale === "vi" ? "/vi" : ""}/products?utm_source=academy#teacher-pack-l${level}`;
 }
 
+/** Phonics is held on the main site (its src/config/phonicsHold.ts), so the hub does not link to it. Turn both on together. */
+export const PHONICS_SHOWN: boolean = false;
+
 /**
  * "Before Level 1: Jurassic Learning Phonics" (Phonics blueprint section 5, Jay 15 Nov 2026): the Phonics tile on the main
  * site's /products, tagged utm_source=academy before the #anchor like the hub's other links.

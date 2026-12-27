@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   title: "Truyện theo cấp độ | Học viện Jurassic Learning™",
   description: "Hai truyện tranh gốc của Jurassic Learning cho mỗi cấp độ của Học viện, và bước tiếp theo cùng thầy Jay.",
   alternates: { canonical: STORIES_VI_PATH, languages: { en: STORIES_PATH, vi: STORIES_VI_PATH } },
+  openGraph: {
+    title: "Truyện theo cấp độ | Học viện Jurassic Learning™",
+    description: "Hai truyện tranh gốc của Jurassic Learning cho mỗi cấp độ của Học viện, và bước tiếp theo cùng thầy Jay.",
+    type: "website",
+    siteName: "Jurassic Learning™",
+    locale: "vi_VN",
+    url: STORIES_VI_PATH,
+    images: [{ url: "/images/overhaul/hero-story-expedition.webp", width: 1200, height: 630, alt: "Học viện Jurassic Learning™" }],
+  },
 };
 
 export default function LevelStoriesViPage() {
