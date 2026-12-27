@@ -34,7 +34,7 @@ POST /api/pricing-registration
               ├── Notion write ──► JE Leads database   (MIRROR — best-effort)
               │   NOTION_TOKEN · 4s timeout cap · never throws
               │
-              └── Email ──► info@jurassicenglish.com   (ALERT — gates HTTP response)
+              └── Email ──► info@jurassiclearning.com   (ALERT — gates HTTP response)
                   RESEND_API_KEY · result determines 200 / 502 / 503
 ```
 
@@ -51,7 +51,7 @@ POST /api/get-started
               ├── Supabase write ──► je_get_started_submissions  (PRIMARY)
               │   SUPABASE_WRITE_KEY · 4s timeout cap
               │
-              └── Email ──► info@jurassicenglish.com             (ALERT)
+              └── Email ──► info@jurassiclearning.com             (ALERT)
                   RESEND_API_KEY · result determines HTTP response
 ```
 
@@ -573,7 +573,7 @@ After any credential rotation or environment change:
 2. **Supabase:** Check `je_leads` for a new row matching the `submissionId` returned by the API
 3. **Notion:** Check the JE Leads database for a new page with the matching `Registration ID`
 4. **Vercel logs:** Filter for `[supabase]` and `[notion]` — confirm `created` status for both
-5. **Email:** Confirm intake email arrived at `info@jurassicenglish.com`
+5. **Email:** Confirm intake email arrived at `info@jurassiclearning.com`
 6. Delete the test row from Supabase and the test page from Notion
 
 ---

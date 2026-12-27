@@ -97,4 +97,4 @@ Use a professional response that includes:
 - expiry date.
 - reminder not to forward the link.
 - next step: review materials or book consultation.
-- support contact: `info@jurassicenglish.com`.
+- support contact: `info@jurassiclearning.com`.

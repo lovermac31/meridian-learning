@@ -23,7 +23,7 @@ If you would like to discuss the most appropriate implementation pathway for you
 Kind regards,
 
 Jurassic English / World Wise Learning  
-info@jurassicenglish.com
+info@jurassiclearning.com
 
 Plain-text version:
 
@@ -42,5 +42,5 @@ If you would like to discuss the most appropriate implementation pathway for you
 
 Kind regards,
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```

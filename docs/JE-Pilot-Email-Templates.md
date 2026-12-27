@@ -31,7 +31,7 @@ Kind regards,
 
 [Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 
 ---
 
@@ -73,7 +73,7 @@ Kind regards,
 
 [Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 
 ---
 
@@ -120,7 +120,7 @@ Kind regards,
 
 [Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 
 ---
 
@@ -148,13 +148,13 @@ Thank you for your interest in the Jurassic English Pilot Programme.
 
 At this stage, we are not able to provide gated pilot access for this request. The current pilot materials are intended for qualified institutional review by schools, academies, school groups, and aligned programme partners.
 
-You are welcome to review the public information on jurassicenglish.com, and you may submit a new enquiry in future if your institutional context changes.
+You are welcome to review the public information on jurassiclearning.com, and you may submit a new enquiry in future if your institutional context changes.
 
 Kind regards,
 
 [Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 
 ---
 
