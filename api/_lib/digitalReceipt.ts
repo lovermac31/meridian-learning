@@ -47,7 +47,7 @@ function layout(title: string, preview: string, rows: string): string {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${preview}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4efe6;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e4d9c5;">
-<tr><td align="center" style="background:#1f1a12;padding:28px 20px 20px;border-bottom:4px solid #c89b4a;"><img src="${SITE}/jurassic-english-logo-200.png" width="150" alt="Jurassic English" style="display:block;border:0;width:150px;height:auto;color:#ffffff;"></td></tr>
+<tr><td align="center" style="background:#1f1a12;padding:28px 20px 20px;border-bottom:4px solid #c89b4a;"><img src="${SITE}/jurassic-english-logo-200.png" width="150" alt="Jurassic Learning" style="display:block;border:0;width:150px;height:auto;color:#ffffff;"></td></tr>
 ${rows}
 <tr><td align="center" style="background:#1f1a12;padding:18px;color:#cfc3ab;font-size:12px;line-height:1.6;">Jurassic Learning · <a href="${SITE}" style="color:#e2b866;text-decoration:none;">jurassiclearning.com</a></td></tr>
 </table></td></tr></table></body></html>`;
