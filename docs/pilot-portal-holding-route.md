@@ -11,7 +11,7 @@ existed, clicking that link produced a broken/unknown-route experience. Now it
 renders a clean holding page:
 
 - Heading: *"This inquiry is awaiting internal review."*
-- Body: *"This pilot portal link will become available after approval by the Jurassic English™ team."*
+- Body: *"This pilot portal link will become available after approval by the Jurassic Learning™ team."*
 - Contact: `info@jurassiclearning.com`
 
 ## What it is NOT
@@ -47,6 +47,10 @@ unmatched paths, so a direct load of `/pilot/<id>` boots the SPA, which then
 matches `isPilotHoldingView` in `src/App.tsx` and renders `PilotHoldingPage`.
 
 ## ⚠ DNS / domain assignment is a separate, code-external step
+
+> **27 December 2026: use Option A.** The site has moved to `jurassiclearning.com` and the
+> old domain no longer resolves, so Option B below is kept only as history. Links must use
+> `https://jurassiclearning.com/pilot/<id>`.
 
 The automation emails reference the host **`portal.jurassicenglish.com`**, but
 this route lives on the **apex** app (`jurassiclearning.com`). Two independent
