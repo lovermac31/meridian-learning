@@ -3,7 +3,7 @@
 // /student-academy and /interactive-demo each carry their own inline copy
 // of these CSS variables (see `sa-theme` and `id-theme` style blocks in
 // their respective page.tsx files). Sprint 2 extracts the canonical
-// definitions here so /digital-reasoning-engine, /evidence, and
+// definitions here so /evidence and
 // /school-framework can share the same token system without copy-paste
 // drift.
 //

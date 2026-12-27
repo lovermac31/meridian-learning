@@ -48,7 +48,7 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold text-primary mb-4">See the Thinking Cycle in Action</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Experience how the Digital Reasoning Engine guides students from reading to evidence-based argument. Try our vertical-slice demo for Levels 1 through 5.
+            See how students move from reading to evidence-based argument. Try the demo for Levels 1 through 5.
           </p>
           <Link href="/interactive-demo" className={buttonVariants({ size: "lg", className: "bg-primary text-primary-foreground hover:bg-primary/90" })}>
             Launch Interactive Demo <BookOpen className="w-5 h-5 ml-2" />

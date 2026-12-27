@@ -20,16 +20,6 @@ export const brandPathways = [
     route: "/school-framework"
   },
   {
-    id: "dre",
-    name: "Jurassic Learning™ Digital Reasoning Engine",
-    audience: "Teachers, Centers & Schools",
-    headline: "Make Student Thinking Visible.",
-    promise: "A digital scaffold for claims, evidence, interpretation, warrants, and portfolio proof.",
-    primaryCta: "Request a DRE Demo",
-    secondaryCta: "See How Reasoning Is Captured",
-    route: "/digital-reasoning-engine"
-  },
-  {
     id: "academic-thinker",
     name: "Jurassic Learning™ Academic Thinker Program",
     audience: "Advanced Learners",

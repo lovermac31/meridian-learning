@@ -118,7 +118,6 @@ export function getSaBotIntentResponse(intent: SaBotIntent): {
         prompt: "Choose where to go next.",
         destinations: [
           dest("ceiw"),
-          dest("dre"),
           dest("finalCta"),
         ],
       },

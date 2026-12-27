@@ -82,7 +82,7 @@ export const viUi = {
     responseTime: 'Chúng tôi thường phản hồi trong vòng 2 ngày làm việc.',
     copyright: '© 2026 World Wise Learning. Bảo lưu mọi quyền.',
     trademark: 'Jurassic Learning™ là nhãn hiệu của World Wise Learning.',
-    // Kids Academy shows as Học viện Thiếu nhi, its Vietnamese header label (Option A, 15 Nov 2026); Digital Reasoning Engine stays in English.
+    // Kids Academy shows as Học viện Thiếu nhi, its Vietnamese header label (Option A, 15 Nov 2026).
     ecosystem: {
       heading: 'Hệ sinh thái',
       navLabel: 'Các trang trong hệ sinh thái',
@@ -94,7 +94,6 @@ export const viUi = {
       bookDiagnostic: 'Đặt lịch Đánh giá Tư duy Học sinh',
       schoolFramework: 'Khung Nhà trường',
       evidencePolicy: 'Chính sách bằng chứng',
-      reasoningEngine: 'Digital Reasoning Engine',
     },
   },
   hero: {

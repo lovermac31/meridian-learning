@@ -64,8 +64,8 @@ export function EvidenceSafeClaimBox({
 export function ThisIsForBlock({ isFor, isNotFor }: { isFor: string; isNotFor: string }) {
   // Sprint 3C — promoted from <h4> to <h3>. The component sits inside
   // sections whose headings are <h2>; the previous <h4> caused a
-  // heading-order skip flagged by Lighthouse on /digital-reasoning-engine
-  // and /school-framework. <h3> is the correct next level.
+  // heading-order skip flagged by Lighthouse on
+  // /school-framework. <h3> is the correct next level.
   return (
     <div className="grid md:grid-cols-2 gap-4 my-8">
       <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
@@ -309,7 +309,6 @@ export function BuyerRouter() {
     if (!audience || !need) return null;
     if (audience === "parent" && need === "progress") return "/student-academy";
     if (audience === "school" && need === "framework") return "/school-framework";
-    if (audience === "teacher" && need === "tools") return "/digital-reasoning-engine";
     if (audience === "advanced" && need === "writing") return "/academic-thinker";
     if (audience === "ielts" && need === "ielts") return "/ielts-reasoning-lab";
     return "/student-academy"; // Fallback
@@ -352,7 +351,6 @@ export function BuyerRouter() {
             {[
               { id: "progress", label: "Student progress" },
               { id: "framework", label: "Curriculum framework" },
-              { id: "tools", label: "Digital reasoning tools" },
               { id: "writing", label: "Academic writing" },
               { id: "ielts", label: "IELTS preparation" },
             ].map(opt => (

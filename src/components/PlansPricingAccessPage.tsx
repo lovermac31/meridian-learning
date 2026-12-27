@@ -309,15 +309,6 @@ function UnlockedPricingContent({
 
               <div className="space-y-4">
                 <InfoPanel
-                  title="Digital Reasoning Engine"
-                  items={[
-                    'DRE Free: included with all licences.',
-                    'DRE Standard: $18 per student per year.',
-                    'DRE Advanced: $32 per student per year.',
-                    'DRE Institutional: $45 per student per year.',
-                  ]}
-                />
-                <InfoPanel
                   title="Consulting and review ranges"
                   items={[
                     'CEFR Alignment Audit: $2,500-$5,000.',
