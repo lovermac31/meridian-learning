@@ -131,7 +131,7 @@ const PRODUCT_PAGE_SOURCES = [component('ProductPage'), component('ProductsPage'
  * this checkout's history does not describe what is deployed there.
  */
 const UNMAPPED_URL_PATTERNS = [
-  /^\/(student-academy|school-framework|digital-reasoning-engine|interactive-demo|evidence|book-diagnostic)(\/|$)/,
+  /^\/(student-academy|school-framework|interactive-demo|evidence|book-diagnostic)(\/|$)/,
   /^\/ai-speaking(\/|$)/,
 ];
 

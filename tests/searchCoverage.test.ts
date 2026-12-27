@@ -51,7 +51,7 @@ test('every forwarded section redirects its trailing-slash addresses to the slas
     .filter((name): name is string => Boolean(name));
 
   assert.deepEqual([...sections].sort(), [
-    'ai-speaking', 'book-diagnostic', 'digital-reasoning-engine', 'evidence',
+    'ai-speaking', 'book-diagnostic', 'evidence',
     'interactive-demo', 'pilot', 'school-framework', 'student-academy',
   ]);
   for (const section of sections) {

@@ -23,7 +23,6 @@ type NavItem = { label: string; href: string };
 const NAV_ITEMS: NavItem[] = [
   { label: "Academy", href: "/student-academy" },
   { label: "Framework", href: "/school-framework" },
-  { label: "DRE", href: "/digital-reasoning-engine" },
   { label: "Interactive Demo", href: "/interactive-demo" },
   { label: "Evidence Policy", href: "/evidence" },
 ];

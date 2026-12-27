@@ -472,7 +472,7 @@ function App() {
   const navigateTo = (nextPath: string) => {
     const normalizedTarget = localizeRouteTarget(normalizeNavigationTarget(nextPath), locale);
     // Phase 20 — ecosystem routes (/student-academy, /interactive-demo,
-    // /book-diagnostic, /digital-reasoning-engine, /evidence,
+    // /book-diagnostic, /evidence,
     // /school-framework) are served by Vercel rewrites to a separate
     // Next.js app, not by this Vite SPA. Use a full document navigation
     // so the rewrite fires; pushState would only update the URL and leave

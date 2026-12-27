@@ -60,9 +60,9 @@ export const Footer = ({ onNavigate }: FooterProps) => {
         </div>
 
         {/* "For schools" — crawlable links into the school & curriculum pages.
-            SPA routes navigate in place; /school-framework and
-            /digital-reasoning-engine are rewrite-served, so handleRouteClick
-            leaves them as native document navigations. */}
+            SPA routes navigate in place; /school-framework is
+            rewrite-served, so handleRouteClick leaves it as a native
+            document navigation. */}
         <nav aria-label={footer.schools.label} className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2">
           <span className="text-xs font-bold uppercase tracking-widest text-sb-slate">{footer.schools.label}</span>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">

@@ -119,7 +119,6 @@ export function getSaBotIntentResponse(intent: SaBotIntent): {
         destinations: [
           dest("ceiw"),
           dest("dre"),
-          dest("dreOverview"),
           dest("finalCta"),
         ],
       },
