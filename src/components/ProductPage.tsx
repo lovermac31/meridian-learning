@@ -1,6 +1,7 @@
 import { shownPrice } from '../lib/shownPrice';
 import { StoryClubReservePage } from './StoryClubReservePage';
 import { buyCta, paymentHref } from '../config/payment';
+import { PHONICS_SHOWN } from '../config/phonicsHold';
 import { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { Locale } from '../i18n/locales';
@@ -215,7 +216,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
                 <li aria-hidden="true">›</li>
               </>
             ) : null}
-            {card.category === 'phonics' ? (
+            {PHONICS_SHOWN && card.category === 'phonics' ? (
               <>
                 <li><a href={productHref(`${PRODUCTS_PATH}#phonics`, locale)} className="underline underline-offset-4" data-crumb-phonics="">{c.phonicsBand.heading}</a></li>
                 <li aria-hidden="true">›</li>

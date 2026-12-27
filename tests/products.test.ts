@@ -1,3 +1,4 @@
+import { PHONICS_SHOWN, withoutHeldPhonics } from '../src/config/phonicsHold';
 import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import { DRAFT_HIDDEN_PRODUCT_IDS, isDraftHiddenSampleAsset } from './helpers/draft-hidden-products';
@@ -148,7 +149,7 @@ test('digital products state payment and delivery; the Teacher Pack names no pub
     const main = mainOf(await renderRoute(route));
     const delivered = [...main.matchAll(/data-delivery="([^"]+)">([^<]+)</g)];
     // The Writing Baseline is a service (an essay read by hand), not a download: no Drive delivery line.
-    assert.deepEqual(delivered.map((m) => m[1]), ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge', 'thinking-expeditions-l1', 'thinking-expeditions-l2', 'phonics-b1', 'phonics-b2', 'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', ...SHOWN.teachers.map(([id]) => id).filter((id) => !PAUSED.has(id)), ...SHOWN.centres.map(([id]) => id)], route);
+    assert.deepEqual(delivered.map((m) => m[1]), ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge', 'thinking-expeditions-l1', 'thinking-expeditions-l2', ...(PHONICS_SHOWN ? ['phonics-b1', 'phonics-b2'] : []), 'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', ...SHOWN.teachers.map(([id]) => id).filter((id) => !PAUSED.has(id)), ...SHOWN.centres.map(([id]) => id)], route);
     // IELTS migration P6: the IELTS cards (and their delivery lines) left /products.
     for (const [id] of SHOWN[IELTS_MOVED_SECTION]) assert.ok(!main.includes(`data-delivery="${id}"`), `${route} ${id}: no IELTS delivery line`);
     // Sent by hand after an order on Zalo (24 Dec 2026): Phonics, Starters and the centre licence keep their own line.
@@ -221,7 +222,7 @@ test('cards are data-driven from PRODUCTS; a product image shows as a square whe
   const { PRODUCTS, productsPage, IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const { ProductsPage } = await import('../src/components/ProductsPage');
   for (const locale of ['en', 'vi'] as const) {
-    const ids = productsPage(locale).sections.flatMap((s) => s.cards.map((c) => c.id));
+    const ids = withoutHeldPhonics(productsPage(locale).sections).flatMap((s) => s.cards.map((c) => c.id));
     // IELTS migration P6: live IELTS entries stay in PRODUCTS (their pages still build) but are no card on /products.
     assert.deepEqual(ids, PRODUCTS.filter((p) => p.live && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, locale)).map((p) => p.id), `${locale}: every live entry is a card, in list order (a held Starters entry has no /vi card)`);
     for (const p of PRODUCTS.filter((entry) => entry.live && entry.section === IELTS_MOVED_SECTION)) assert.ok(!ids.includes(p.id), `${locale}: ${p.id} is no card`);
@@ -282,7 +283,7 @@ test('the ChatGPT product images are on their cards, square and light', async ()
   const moved = new Set(PRODUCTS.filter((p) => p.section === IELTS_MOVED_SECTION).map((p) => p.id));
   for (const locale of ['en', 'vi'] as const) {
     setServerLocation(locale === 'en' ? EN : VI);
-    const cards = productsContent[locale].sections.flatMap((s) => s.cards);
+    const cards = withoutHeldPhonics(productsContent[locale].sections).flatMap((s) => s.cards);
     assert.deepEqual(Object.fromEntries(cards.filter((c) => c.image).map((c) => [c.id, c.image])), Object.fromEntries(Object.entries(expected).filter(([id]) => !moved.has(id) && expectedInLocale(id, locale))), locale);
     assert.ok(!cards.some((c) => moved.has(c.id)), `${locale}: no IELTS card`);
   }

@@ -15,6 +15,7 @@ import {
   coverSrc,
   coverSrcSet,
   levelAnchor,
+  PHONICS_SHOWN,
   phonicsHref,
   type AcademyLevel,
   type Book,
@@ -299,7 +300,7 @@ export function LevelStories({ locale }: { locale: Locale }) {
               <p className="inline-flex rounded-full bg-[#E6F4EA] px-2.5 py-1 text-xs font-bold text-[#137333]">{level.cefr}</p>
             </div>
             {!level.accepted ? <p className="mt-1 text-sm font-bold text-[#B45309]">{c.inPreparation}</p> : null}
-            {level.level === 1 ? (
+            {PHONICS_SHOWN && level.level === 1 ? (
               <a href={phonicsHref(locale)} className={`mt-4 flex items-center justify-between gap-3 rounded-[1.25rem] border border-[#E6DEC8] bg-[#FAF7F2] p-4 hover:border-[#1E4D3B] ${FOCUS}`} data-link="story-hub-phonics">
                 <span className="min-w-0">
                   <span className={`${EYEBROW} block`}>{c.phonicsKicker}</span>

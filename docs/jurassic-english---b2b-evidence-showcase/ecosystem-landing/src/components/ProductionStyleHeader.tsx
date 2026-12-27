@@ -23,7 +23,8 @@ const IELTS = {
 };
 const STORY_CLUB = { label: "Story Club", desc: "Online story groups for children aged 5–8", href: "/story-club" };
 // Books & Prices goes straight to the Phonics tile while the main site's launch highlight runs (until 13 Dec 2026).
-const PRODUCTS_NEW = true;
+// Off with the main site's flag: phonics is held there (src/config/phonicsHold.ts), so /products has no Phonics tile.
+const PRODUCTS_NEW: boolean = false;
 // Products is one tap away on every page at every width (owner, 4 Nov 2026), exactly as in the main header
 // (src/components/Navbar.tsx): a standalone link beside the Baseline CTA, plus a row in the menu. Vietnamese pages
 // (/vi/...) link to the Vietnamese catalogue. With Products in the bar, the full link row needs the main header's

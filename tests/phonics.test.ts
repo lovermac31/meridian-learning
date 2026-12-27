@@ -1,3 +1,4 @@
+import { PHONICS_SHOWN } from '../src/config/phonicsHold';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -22,7 +23,7 @@ test('AC2: only the cleared books (1 and 2) are live; no Book 3–5 or Series ca
   assert.equal(PRODUCT_SEGMENTS[1], 'phonics');
 });
 
-test('AC2: /products#phonics and /vi/products#phonics show exactly the two book cards in the Phonics band', async () => {
+test('AC2: /products#phonics and /vi/products#phonics show exactly the two book cards in the Phonics band', { skip: !PHONICS_SHOWN && 'Phonics held 27 Dec 2026: restore with PHONICS_SHOWN' }, async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const route of ['/products', '/vi/products']) {
     const html = amp(await renderRoute(route));
@@ -137,5 +138,15 @@ test('phonics paused: search markup says OutOfStock for phonics only', async () 
       assert.doesNotMatch(markup(id, locale), /InStock/);
     }
     assert.match(markup('printable-pack', locale), /InStock/);
+  }
+});
+
+test('held series: /products and /vi/products carry no phonics picture, card, tile, link or product data', { skip: PHONICS_SHOWN && 'the series is shown' }, async () => {
+  const { renderRoute } = await import('../src/entry-server');
+  const { resolveRouteMetadata } = await import('../src/lib/routeMetadata');
+  for (const route of ['/products', '/vi/products']) {
+    const html = await renderRoute(route);
+    assert.doesNotMatch(html, /phonics-b[12]|\/phonics\/|#phonics|data-phonics-band|="phonics"/, route);
+    assert.doesNotMatch(JSON.stringify(resolveRouteMetadata(route).jsonLd ?? []), /phonics-b[12]/, `${route}: product data`);
   }
 });

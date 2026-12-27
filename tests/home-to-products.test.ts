@@ -1,3 +1,4 @@
+import { PHONICS_SHOWN } from '../src/config/phonicsHold';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -49,7 +50,7 @@ test('home: one "Find what you need" strip right under the hero, a tile per /pro
   for (const [path, base, from] of [['/', '/products', 'from'], ['/vi', '/vi/products', 'từ']] as const) {
     const html = render(path);
     const tiles = [...html.matchAll(/<a href="([^"]+)"[^>]*data-home-tile="([^"]+)">[\s\S]*?<\/a>/g)];
-    assert.deepEqual(tiles.map((m) => m[2]), ['families', 'phonics', 'story-workbooks', 'teachers', 'centres'], path);
+    assert.deepEqual(tiles.map((m) => m[2]), ['families', ...(PHONICS_SHOWN ? ['phonics'] : []), 'story-workbooks', 'teachers', 'centres'], path);
     for (const [, href, section] of tiles.map((m) => [m[0], m[1], m[2]])) {
       assert.equal(href, `${base}?utm_source=home-tiles#${section}`, path);
       // The Story Workbooks tile is a cross-section view of the five workbook cards (Jay, 3 Nov 2026).
@@ -65,12 +66,12 @@ test('home: one "Find what you need" strip right under the hero, a tile per /pro
 test('/products: segment filter row (Families · Story Workbooks · Teachers · Centres · IELTS) names its section; reduced-motion-safe scrolling', async () => {
   const { renderRoute } = await import('../src/entry-server');
   // IELTS migration P6: the IELTS section has no cards on /products, so it has no tile; one moved card stands in its place.
-  for (const [route, labels, solutions] of [['/products', ['Families', 'Phonics', 'Story Workbooks', 'Practice tests', 'Teachers', 'Centres'], 'https://jurassicielts.com/solutions/'], ['/vi/products', ['Gia đình', 'Phonics', 'Sách truyện bài tập', 'Bài luyện tập', 'Giáo viên', 'Trung tâm'], 'https://jurassicielts.com/vi/solutions/']] as const) {
+  for (const [route, labels, solutions] of [['/products', ['Families', ...(PHONICS_SHOWN ? ['Phonics'] : []), 'Story Workbooks', 'Practice tests', 'Teachers', 'Centres'], 'https://jurassicielts.com/solutions/'], ['/vi/products', ['Gia đình', ...(PHONICS_SHOWN ? ['Phonics'] : []), 'Sách truyện bài tập', 'Bài luyện tập', 'Giáo viên', 'Trung tâm'], 'https://jurassicielts.com/vi/solutions/']] as const) {
     const html = await renderRoute(route);
     const nav = html.match(/<nav aria-label="[^"]+" class="products-overview" data-products-mini-nav="">[\s\S]*?<\/nav>/)?.[0] ?? '';
     const tiles = [...nav.matchAll(/<button type="button" aria-pressed="(?:true|false)" aria-controls="([^"]+)" data-category-tile="([^"]+)">([\s\S]*?)<\/button>/g)];
     // Practice tests (27 Nov 2026) sits after Story Workbooks in both languages (the Vietnamese was read by a native speaker the same day).
-    assert.deepEqual(tiles.map((m) => m[2]), ['families', 'phonics', 'story-workbooks', 'practice-tests', 'teachers', 'centres'], route);
+    assert.deepEqual(tiles.map((m) => m[2]), ['families', ...(PHONICS_SHOWN ? ['phonics'] : []), 'story-workbooks', 'practice-tests', 'teachers', 'centres'], route);
     for (let i = 0; i < tiles.length; i++) {
       assert.ok(tiles[i][3].includes(labels[i]), `${route}: translated category name`);
       assert.ok(html.includes(`id="${tiles[i][1]}"`), `${route}: tile controls a real panel`);
@@ -89,4 +90,8 @@ test('home sources keep the product\'s own order code (the home page is the site
   assert.equal(orderCode('home-tiles', 'teacher-pack-l1'), 'TEACHER-PACK-L1');
   assert.equal(orderCode('home-hero', 'printable-pack'), 'PRINTABLE-PACK');
   assert.equal(orderCode('fb-teachers', 'teacher-pack-l1'), 'FBT');
+});
+
+test('home: the held phonics series has no picture, tile or link on / and /vi', { skip: PHONICS_SHOWN && 'the series is shown' }, () => {
+  for (const path of ['/', '/vi']) assert.doesNotMatch(render(path), /phonics-b[12]|\/phonics\/|#phonics|="phonics"/, path);
 });
