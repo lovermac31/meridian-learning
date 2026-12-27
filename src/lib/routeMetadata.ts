@@ -640,6 +640,14 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250,000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
+  '/official-announcement': {
+    title: "We've moved to Jurassic Learning | Official announcement",
+    description: 'Our educational platform has transitioned to Jurassic Learning. Our courses, learning resources and educational services continue under our new official website.',
+    canonicalPath: '/official-announcement',
+    // The approved notice is 40 words; sitemap pages need 150 (scripts/validate-prerender-routes.mjs).
+    shouldIndex: false,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Official announcement', path: '/official-announcement' }],
+  },
   '/mock-report-pass': {
     title: 'Payment step | Jurassic Learning™',
     description: 'Payment step for a jurassicielts.com purchase. This page is not intended for search indexing.',

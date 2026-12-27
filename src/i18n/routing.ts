@@ -52,6 +52,7 @@ const NON_LOCALIZED_PATHS = new Set([
   '/schools/demo-request',
   '/my-order',
   '/live-speaking-check',
+  '/official-announcement',
   '/mock-report-pass',
   '/external/pilot',
   '/internal/pilot-requests',
