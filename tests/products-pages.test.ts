@@ -150,7 +150,7 @@ test('#ielts: Speaking and Writing groups, no IELTS card under Teachers, each ca
   };
   // IELTS migration P6 (15 Nov 2026): the Speaking and Writing groups and their cards left /products for jurassicielts.com.
   // #ielts is now the one moved card, linking JurassicIELTS /solutions/ in the page language.
-  const solutions = { en: 'https://jurassicielts.com/solutions/?utm_source=jurassicenglish&amp;utm_medium=moved', vi: 'https://jurassicielts.com/vi/solutions/?utm_source=jurassicenglish&amp;utm_medium=moved' };
+  const solutions = { en: 'https://jurassicielts.com/solutions/?utm_source=jurassiclearning&amp;utm_medium=moved', vi: 'https://jurassicielts.com/vi/solutions/?utm_source=jurassiclearning&amp;utm_medium=moved' };
   for (const locale of ['en', 'vi'] as const) {
     const html = renderToStaticMarkup(createElement(ProductsPage, { locale }));
     const section = (id: string) => html.slice(html.indexOf(`<section id="${id}"`), html.indexOf('</section>', html.indexOf(`<section id="${id}"`)));

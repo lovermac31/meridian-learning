@@ -2,7 +2,7 @@
 
 ## 1. Objective
 
-Cut over the operator endpoints on `jurassicenglish.com` from the current legacy shared bearer-token model to endpoint-scoped operator secrets, with optional IP allowlisting and explicit audit-log verification.
+Cut over the operator endpoints on `jurassiclearning.com` from the current legacy shared bearer-token model to endpoint-scoped operator secrets, with optional IP allowlisting and explicit audit-log verification.
 
 This checklist is operational only.
 

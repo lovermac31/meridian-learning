@@ -1,5 +1,5 @@
-# Jurassic English — Notion Operator Views
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Notion Operator Views
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 

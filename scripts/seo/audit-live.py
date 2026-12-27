@@ -26,7 +26,7 @@ def fetch(url):
    return super().redirect_request(req,fp,code,msg,headers,newurl)
  try:
   op=urllib.request.build_opener(Redirect())
-  try: r=op.open(urllib.request.Request(url,headers={'User-Agent':'JurassicEnglish-IndexingAudit/1.0'}),timeout=25)
+  try: r=op.open(urllib.request.Request(url,headers={'User-Agent':'JurassicLearning-IndexingAudit/1.0'}),timeout=25)
   except urllib.error.HTTPError as e: r=e
   raw=r.read(5_000_000).decode('utf-8','replace'); p=Parser(); p.feed(raw)
   links=[a for t,a in p.tags if t=='link']; metas=[a for t,a in p.tags if t=='meta']

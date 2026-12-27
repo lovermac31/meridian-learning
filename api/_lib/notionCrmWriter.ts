@@ -1,7 +1,7 @@
 /**
  * Notion CRM Writer
  * ─────────────────────────────────────────────────────────────────────────────
- * Writes a JE lead record to the Notion "Leads" database (Jurassic English B2C RevOps Hub) on every successful
+ * Writes a JE lead record to the Notion "Leads" database (Jurassic Learning B2C RevOps Hub) on every successful
  * Plans & Pricing intake submission. The older "JE Leads" database was retired on 7 Oct 2026 (no rows since 12 Aug);
  * registrations now go to "Leads", mapped field by field to its own properties (27 Oct 2026).
  *
@@ -40,7 +40,7 @@ const ALIGNMENT_NOTION_LABELS: Record<AlignmentStatus, string> = {
   manual_review:     'Manual review',
 };
 
-/** The "Leads" database in the Jurassic English B2C RevOps Hub (NOTION_LEADS_DB_ID overrides it). */
+/** The "Leads" database in the Jurassic Learning B2C RevOps Hub (NOTION_LEADS_DB_ID overrides it). */
 /** A product order's ID ends in the buyer's private order key, which opens the download: logs get its first eight characters only. */
 export const logId = (id: string) => id.replace(/^(JE-PR[A-Z0-9]{2}-[0-9a-f]{8})-[0-9a-f-]{27}$/, '$1');
 
@@ -408,7 +408,7 @@ export type SampleLead = {
 };
 
 /**
- * The B2C "Leads" database in the Jurassic English B2C RevOps Hub. The older "JE Leads" database (the pricing
+ * The B2C "Leads" database in the Jurassic Learning B2C RevOps Hub. The older "JE Leads" database (the pricing
  * registrations' NOTION_JE_LEADS_DB_ID) was retired on 7 Oct 2026 and has no rows since 12 Aug; "Leads" is the live
  * one (47 rows since 7 Oct). NOTION_LEADS_DB_ID overrides it.
  */

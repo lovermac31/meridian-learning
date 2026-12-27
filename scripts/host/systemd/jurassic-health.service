@@ -1,6 +1,6 @@
-# Jurassic English host: daily /api/health (replaces the Vercel cron). Installed to /etc/systemd/system/.
+# Jurassic Learning host: daily /api/health (replaces the Vercel cron). Installed to /etc/systemd/system/.
 [Unit]
-Description=Jurassic English daily health check (Vercel cron replacement)
+Description=Jurassic Learning daily health check (Vercel cron replacement)
 After=jurassic-staging.service
 Wants=jurassic-staging.service
 OnFailure=jurassic-health-alert.service

@@ -1,5 +1,5 @@
-# Jurassic English — Pilot Tracking Fields and Automation Recommendation
-**Internal use only · Jurassic English / World Wise Learning · April 2026**
+# Jurassic Learning — Pilot Tracking Fields and Automation Recommendation
+**Internal use only · Jurassic Learning / World Wise Learning · April 2026**
 
 ---
 

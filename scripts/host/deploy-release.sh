@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jurassic English staging host: build an immutable release from an exact commit, check it beside the live release,
+# Jurassic Learning staging host: build an immutable release from an exact commit, check it beside the live release,
 # and switch to it only when asked. Run from a clone of lovermac31/meridian-learning on the operator's Mac.
 #
 #   scripts/host/deploy-release.sh build    <full-40-char-sha> <release-name>   # extract, npm ci, lint, test, build

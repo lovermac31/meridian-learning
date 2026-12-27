@@ -4,7 +4,7 @@
  * INCIDENT this prevents from recurring (2026-07-13, fixed in PR #60):
  * commit ea61a05 switched the YL header wordmark (.brand strong) to "Aptos" —
  * a Microsoft Office font that no @font-face loads and that web visitors do
- * not have installed — so "JURASSIC ENGLISH™" silently rendered in a generic
+ * not have installed — so "JURASSIC LEARNING™" silently rendered in a generic
  * system sans on production until a human noticed.
  *
  * The rule these tests enforce: a BRAND-CRITICAL element's first font-family

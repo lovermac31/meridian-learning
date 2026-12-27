@@ -1,4 +1,4 @@
-# Jurassic English logo and site icons
+# Jurassic Learning logo and site icons
 
 **Owner rule, 23 Dec 2026: use only the official badge.** Never redraw, generate or enlarge it.
 
@@ -19,7 +19,7 @@ The lettering cannot be read at 16 and 32 px. That is a limit of the full badge 
 
 `jurassic-english-logo-1024.png`, `jurassic-english-mark-512.png` and the three Python scripts made the flat badge used from 11 Nov to 23 Dec 2026. The original notes follow.
 
-Source: the Jurassic English badge Jay supplied on 11 Nov 2026 (a JPEG with a checkerboard background baked in).
+Source: the Jurassic Learning badge Jay supplied on 11 Nov 2026 (a JPEG with a checkerboard background baked in).
 
 | File | Use |
 |---|---|

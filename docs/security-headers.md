@@ -15,7 +15,7 @@ enforced by the browser.
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` | The site does not use any of these device APIs. Lock them off. |
 
 `Strict-Transport-Security: max-age=63072000` is **already set by the Vercel
-platform** for jurassicenglish.com — verified on prod with `curl -sI`. Not
+platform** for jurassiclearning.com — verified on prod with `curl -sI`. Not
 duplicated here.
 
 ## Content-Security-Policy-Report-Only

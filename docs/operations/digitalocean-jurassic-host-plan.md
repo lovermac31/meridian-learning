@@ -1,11 +1,11 @@
-# Jurassic English DigitalOcean host plan
+# Jurassic Learning DigitalOcean host plan
 
-Status: staging release `20261016-r2` (commit `32d646b`, production commit `5a4595e` + host adapter) is live at https://staging.jurassicenglish.com and matches production on 207/207 checked paths; production remains on Vercel. Cutover is a separate owner decision (see "Before any production cutover").
+Status: staging release `20261016-r2` (commit `32d646b`, production commit `5a4595e` + host adapter) is live at https://staging.jurassiclearning.com and matches production on 207/207 checked paths; production remains on Vercel. Cutover is a separate owner decision (see "Before any production cutover").
 Date: 2026-10-16 (Asia/Ho_Chi_Minh)
 
 ## Decision
 
-Keep `jurassicenglish.com` on the current Vercel production project while a separate DigitalOcean host is built and tested as staging. Do not point production DNS at a Droplet until the acceptance gate below passes. The current public site depends on Vercel behavior which the repository's `server.ts` does not implement.
+Keep `jurassiclearning.com` on the current Vercel production project while a separate DigitalOcean host is built and tested as staging. Do not point production DNS at a Droplet until the acceptance gate below passes. The current public site depends on Vercel behavior which the repository's `server.ts` does not implement.
 
 The Droplet is Singapore, Ubuntu 24.04 x64, Basic 2 vCPU / 4 GiB / 80 GB, estimated $24/month before tax ($0.036/hour), no block volume, no paid backups, and free metrics enabled. It is active at public IPv4 `152.42.198.173` and private VPC address `10.104.0.3`. This is a test-host size, not a capacity guarantee.
 
@@ -54,7 +54,7 @@ For staging failure, stop the service, retain sanitized diagnostics, and delete 
 
 At the inspected production commit, `npm ci` succeeded, `npm test` passed 265/265, and `npm run build` succeeded. The build emitted the existing Rollup chunk-size warning and omitted sitemap `lastmod` values because the checkout was shallow. These checks validate the Vercel source baseline only; they do not prove a self-hosted deployment works.
 
-Live read-only checks returned 200 for `/`, `/api/health`, `/ai-speaking`, and `/student-academy`; `www.jurassicenglish.com` returned the expected 308 canonical redirect. No production secrets were read or copied.
+Live read-only checks returned 200 for `/`, `/api/health`, `/ai-speaking`, and `/student-academy`; `www.jurassiclearning.com` returned the expected 308 canonical redirect. No production secrets were read or copied.
 
 ## Host access verification (2026-10-16)
 

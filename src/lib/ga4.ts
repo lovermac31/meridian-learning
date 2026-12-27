@@ -3,7 +3,6 @@ import { analyticsAllowed } from './analyticsConsent';
 export const GA4_MEASUREMENT_ID = 'G-H334PZMDYW';
 const PRODUCTION_HOSTS = new Set([
   'jurassiclearning.com', 'www.jurassiclearning.com',
-  'jurassicenglish.com', 'www.jurassicenglish.com',
 ]);
 type Gtag = (...args: unknown[]) => void;
 declare global {
@@ -56,7 +55,7 @@ export function stopGa4(): void {
   for (const cookie of document.cookie.split(';')) {
     const name = cookie.trim().split('=')[0];
     if (!/^_ga(?:_|$)/.test(name)) continue;
-    const domains = ['', window.location.hostname, `.${window.location.hostname}`, '.jurassiclearning.com', '.jurassicenglish.com'];
+    const domains = ['', window.location.hostname, `.${window.location.hostname}`, '.jurassiclearning.com'];
     for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax${domain ? `; domain=${domain}` : ''}`;
   }
 }

@@ -10,7 +10,7 @@ This extends the Family Rewards pilot (`docs/family-rewards-pilot.md`, PR #171) 
 
 | Layer | What | Where |
 |---|---|---|
-| Database | Schema `family_rewards` in the Jurassic English Supabase project. Members, private contacts, referrals (with snapshotted terms and reward), packages, invoices, redemptions, the append-only ledger, idempotency, audit, login tokens and sessions | `supabase/migrations/20261021000001_family_rewards_ledger.sql` (down: `…_down.sql`) |
+| Database | Schema `family_rewards` in the Jurassic Learning Supabase project. Members, private contacts, referrals (with snapshotted terms and reward), packages, invoices, redemptions, the append-only ledger, idempotency, audit, login tokens and sessions | `supabase/migrations/20261021000001_family_rewards_ledger.sql` (down: `…_down.sql`) |
 | Money rules | One `SECURITY DEFINER` function per operation, each running in one transaction with row locks, unique indexes and CHECK constraints. Owner approval of a qualification re-checks the evidence and credits the reward in the same transaction (automatic credit accounting); redemption is hold → confirm on a verified invoice | same file |
 | Database boundary | Role `fr_app` has `EXECUTE` on the `fr_*` functions only and no table privileges. Every function resolves the caller from a hashed session token, so the app cannot act as a member or as the owner without that person's session | same file |
 | App path | `src/lib/familyRewards/server/rpc.ts` (the only path to the ledger) and `server/env.ts` (pool, session cookie, mailer, origin check) | ecosystem-landing |
@@ -63,7 +63,7 @@ BASE=http://localhost:3418 LOG=<server log> node scripts/family-rewards-e2e.mjs
 3. **Owner credentials set in Vercel (je-ecosystem-landing-preview, Production)** by the owner:
    - `FR_DATABASE_URL`: session-mode pooler URI for role `fr_app`;
    - `RESEND_API_KEY` and `FR_FROM_EMAIL`: the verified sender already used by AI Speaking;
-   - `FR_PUBLIC_ORIGIN=https://jurassicenglish.com`;
+   - `FR_PUBLIC_ORIGIN=https://jurassiclearning.com`;
    - `FR_ACCOUNTS_ENABLED=1` last.
 
 ## Production migration: steps
@@ -84,12 +84,12 @@ BASE=http://localhost:3418 LOG=<server log> node scripts/family-rewards-e2e.mjs
    ```
    It must be `false`.
 6. Set the Vercel variables from prerequisite 3, then merge via the normal Git release (`gh pr merge … --match-head-commit …`); Vercel deploys from Git.
-7. On `https://jurassicenglish.com`:
+7. On `https://jurassiclearning.com`:
    1. Request a sign-in link to the owner email. It arrives, and the confirm page signs in.
    2. In admin: Set funded allocation, then Programme switches (enrolment on).
-   3. Check `curl -sI https://jurassicenglish.com/student-academy/referrals/account` shows `private, no-store`, not `s-maxage`.
+   3. Check `curl -sI https://jurassiclearning.com/student-academy/referrals/account` shows `private, no-store`, not `s-maxage`.
    4. Prove that no personalised response is shared: `x-vercel-cache` on account requests must be `MISS` or `BYPASS`, never `HIT`. A signed-out request from another client, made immediately after a signed-in one, must return the sign-in form, not dashboard content. This can only be proven after release; the header rules alone do not settle it.
-   5. Run `node scripts/verify-overhaul.mjs --live --main https://jurassicenglish.com`.
+   5. Run `node scripts/verify-overhaul.mjs --live --main https://jurassiclearning.com`.
 8. First real member: approve them in admin after checking they are a current or former academy family. Then confirm they can sign in and see their code.
 
 ## Importing registrations

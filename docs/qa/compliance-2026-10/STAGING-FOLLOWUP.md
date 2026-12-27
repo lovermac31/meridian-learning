@@ -2,7 +2,7 @@
 
 ## A. Plan and authorization
 
-Jay approved `https://staging.jurassicenglish.com/portal`, its separate Supabase project named “je-portal-staging,” simulated SePay purchases using its existing HMAC configuration, and load up to 50 virtual users for less than two minutes. Main-site checks must use Vercel previews; no new traffic/webhooks may go to `my.jurassicenglish.com` or main production.
+Jay approved `https://staging.jurassiclearning.com/portal`, its separate Supabase project named “je-portal-staging,” simulated SePay purchases using its existing HMAC configuration, and load up to 50 virtual users for less than two minutes. Main-site checks must use Vercel previews; no new traffic/webhooks may go to `my.jurassiclearning.com` or main production.
 
 This follow-up closes the staging evidence gaps in the initial scorecard. It does not deploy code or certify legal, PCI, WCAG or production readiness. The initial specialist reports remain historical snapshots; their authenticated-portal coverage gap is superseded by the results below.
 

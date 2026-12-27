@@ -21,7 +21,7 @@ at.convert("RGB").save(f"{pub}/apple-touch-icon.png", optimize=True)
 buf = io.BytesIO(); scaled(emblem, 128).save(buf, format="PNG", optimize=True)
 b64 = base64.b64encode(buf.getvalue()).decode()
 open(f"{pub}/favicon.svg", "w").write(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Jurassic English">\n'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Jurassic Learning">\n'
     f'  <image width="128" height="128" href="data:image/png;base64,{b64}"/>\n</svg>\n')
 scaled(badge, 1024).save(f"{brand}/jurassic-english-logo-1024.png", optimize=True)
 scaled(emblem, 512).save(f"{brand}/jurassic-english-mark-512.png", optimize=True)

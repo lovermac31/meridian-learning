@@ -1,14 +1,14 @@
-# BotUI Public Pilot Design for jurassicenglish.com
+# BotUI Public Pilot Design for jurassiclearning.com
 
 ## Summary
 
-This design introduces a contained BotUI pilot to jurassicenglish.com using an English-only floating launcher and slide-up panel. The pilot will appear on English public routes only, remain hidden on all Vietnamese routes and private/gated paths, and provide quick guided navigation to existing public content without connecting to CRM, Notion, pricing internals, or other operator workflows.
+This design introduces a contained BotUI pilot to jurassiclearning.com using an English-only floating launcher and slide-up panel. The pilot will appear on English public routes only, remain hidden on all Vietnamese routes and private/gated paths, and provide quick guided navigation to existing public content without connecting to CRM, Notion, pricing internals, or other operator workflows.
 
 The implementation is intentionally narrow. If BotUI shows React/runtime instability under the current React 19 app, the rollout stops and the site remains unchanged.
 
 ## Goals
 
-- Add a professional conversational assistant surface to jurassicenglish.com
+- Add a professional conversational assistant surface to jurassiclearning.com
 - Limit the first release to English public routes
 - Keep the assistant off `/vi/...` routes and off private/gated paths such as `/plans-pricing-access`
 - Offer useful, accurate public guidance without making unsupported promises
@@ -44,7 +44,7 @@ BotUI React is structurally compatible with the app shape because the site alrea
 
 Known risk:
 
-- `@botui/react` currently declares React 18 peer dependencies, while jurassicenglish.com uses React 19
+- `@botui/react` currently declares React 18 peer dependencies, while jurassiclearning.com uses React 19
 
 Mitigation:
 
@@ -107,7 +107,7 @@ The app-level shell in `src/App.tsx` will query this policy and only mount the c
 
 ### Visual direction
 
-The assistant should feel native to jurassicenglish.com rather than generic.
+The assistant should feel native to jurassiclearning.com rather than generic.
 
 Characteristics:
 
@@ -183,7 +183,7 @@ The first public assistant flow is navigation-oriented, not transactional.
 
 Initial intents:
 
-- What is Jurassic English?
+- What is Jurassic Learning?
 - Explore the Series
 - Compare Levels
 - View Syllabus
@@ -235,7 +235,7 @@ Decision:
 - launcher opens and closes cleanly
 - panel works on desktop, tablet, mobile
 - panel does not obstruct major CTAs
-- styling is visually consistent with jurassicenglish.com
+- styling is visually consistent with jurassiclearning.com
 
 ### Phase 4 gate
 

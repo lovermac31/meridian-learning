@@ -1,6 +1,6 @@
 # Internal Portal Operator SOP
 
-Internal use only. This SOP describes the manual pilot access workflow for requests submitted through Jurassic English Get Started.
+Internal use only. This SOP describes the manual pilot access workflow for requests submitted through Jurassic Learning Get Started.
 
 ## 1. Overview
 
@@ -30,7 +30,7 @@ Supported access request values:
 
 The Get Started API sends the operator alert to `GET_STARTED_NOTIFY_EMAIL`. Production should resolve this to:
 
-`info@jurassicenglish.com`
+`info@jurassiclearning.com`
 
 Inbox receipt must be confirmed manually unless the operator has direct inbox access.
 

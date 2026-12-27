@@ -37,10 +37,10 @@ Both pages, in both languages, are `noindex, nofollow` (meta robots and an `X-Ro
 The pages read `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` on arrival and keep the first touch for the visit (the Zalo link, the checkout lead and the PayPal order code carry it). `utm_source` also becomes the order code to quote (upper-cased). Use lower case letters, digits and dashes only.
 
 ```
-https://jurassicenglish.com/products/holiday-reading-set-l1?utm_source=zalo-parent&utm_medium=zalo&utm_campaign=holiday-sets-2026&utm_content=reading-set-vi
-https://jurassicenglish.com/vi/products/holiday-reading-set-l1?utm_source=zalo-parent&utm_medium=zalo&utm_campaign=holiday-sets-2026&utm_content=reading-set-vi
-https://jurassicenglish.com/products/teacher-starter-set?utm_source=fb-teachers&utm_medium=social&utm_campaign=holiday-sets-2026&utm_content=starter-set-d1
-https://jurassicenglish.com/vi/products/teacher-starter-set?utm_source=fb-teachers&utm_medium=social&utm_campaign=holiday-sets-2026&utm_content=starter-set-d1
+https://jurassiclearning.com/products/holiday-reading-set-l1?utm_source=zalo-parent&utm_medium=zalo&utm_campaign=holiday-sets-2026&utm_content=reading-set-vi
+https://jurassiclearning.com/vi/products/holiday-reading-set-l1?utm_source=zalo-parent&utm_medium=zalo&utm_campaign=holiday-sets-2026&utm_content=reading-set-vi
+https://jurassiclearning.com/products/teacher-starter-set?utm_source=fb-teachers&utm_medium=social&utm_campaign=holiday-sets-2026&utm_content=starter-set-d1
+https://jurassiclearning.com/vi/products/teacher-starter-set?utm_source=fb-teachers&utm_medium=social&utm_campaign=holiday-sets-2026&utm_content=starter-set-d1
 ```
 
 ## Money-path probe (local only)

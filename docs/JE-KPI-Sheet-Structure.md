@@ -1,5 +1,5 @@
-# Jurassic English — KPI Sheet Structure
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — KPI Sheet Structure
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 

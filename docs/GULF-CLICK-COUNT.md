@@ -2,8 +2,8 @@
 
 Links to share (site domain):
 
-- `https://jurassicenglish.com/go/gulf-ielts-test-1?src=linkedin` (Ko-fi, the default destination)
-- `https://jurassicenglish.com/go/gulf-ielts-test-1?src=dm&dest=calendly` (paid baseline booking)
+- `https://jurassiclearning.com/go/gulf-ielts-test-1?src=linkedin` (Ko-fi, the default destination)
+- `https://jurassiclearning.com/go/gulf-ielts-test-1?src=dm&dest=calendly` (paid baseline booking)
 
 `src` says where the link was shared: `linkedin`, `facebook`, `wechat`, `dm`, `email`, `poster`, or `test`
 (our own checks, excluded from counts). Any other value is stored as `direct`. Only `gulf-ielts-test-1` and the two

@@ -67,7 +67,7 @@
 
 **Removed from the homepage default path** (still reachable, relocated per audit): InstitutionalDecisionSnapshot, Services, full SeriesSection table, Contact section, AboutSection, FrameworkFoundations, ThinkingCycle, StudentAcademyMural inline, NeuroinclusiveLayer.
 
-**SEO preservation for the homepage:** keep `staticRoutes['/']` metadata (title, canonical `https://jurassicenglish.com`, Org+WebSite JSON-LD) **unchanged**. The prerendered SSR fallback still renders the new (shorter) content. Keyword depth that left the homepage survives on `/school-framework`, `/series`, and (after P1) `/knowledge`. Flag: a leaner homepage has less on-page text — acceptable and intended; the meta description + JSON-LD carry the core terms.
+**SEO preservation for the homepage:** keep `staticRoutes['/']` metadata (title, canonical `https://jurassiclearning.com`, Org+WebSite JSON-LD) **unchanged**. The prerendered SSR fallback still renders the new (shorter) content. Keyword depth that left the homepage survives on `/school-framework`, `/series`, and (after P1) `/knowledge`. Flag: a leaner homepage has less on-page text — acceptable and intended; the meta description + JSON-LD carry the core terms.
 
 ---
 
@@ -130,7 +130,7 @@ Redirect rules will sit in the `vercel.json` `redirects` array (note: query/hash
 
 ## 7. Verification the build must keep green (each run before review)
 - `npm run lint` (tsc) — clean
-- `npm run test:metadata` — add a case asserting `/knowledge` is `index, follow` with canonical `https://jurassicenglish.com/knowledge`; homepage metadata unchanged
+- `npm run test:metadata` — add a case asserting `/knowledge` is `index, follow` with canonical `https://jurassiclearning.com/knowledge`; homepage metadata unchanged
 - `npm run build` — clean; prerender emits `/knowledge` HTML; sitemap includes `/knowledge`
 - `npm run validate:prerender` — `/knowledge` has prerender coverage; count increments cleanly
 
@@ -157,8 +157,8 @@ Redirect rules will sit in the `vercel.json` `redirects` array (note: query/hash
 - [ ] Fork links resolve 200
 
 **SEO / metadata:**
-- [ ] `/` title, canonical (`https://jurassicenglish.com`), Org+WebSite JSON-LD unchanged
-- [ ] `/knowledge` has title, `index, follow`, canonical `https://jurassicenglish.com/knowledge`
+- [ ] `/` title, canonical (`https://jurassiclearning.com`), Org+WebSite JSON-LD unchanged
+- [ ] `/knowledge` has title, `index, follow`, canonical `https://jurassiclearning.com/knowledge`
 - [ ] `dist/sitemap.xml` includes `/knowledge`; excludes nothing previously present
 - [ ] No public route accidentally `noindex`
 

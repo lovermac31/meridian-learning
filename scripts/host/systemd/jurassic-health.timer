@@ -1,6 +1,6 @@
 # Same schedule as vercel.json "crons": "0 12 * * *" (12:00 UTC daily).
 [Unit]
-Description=Jurassic English daily health check at 12:00 UTC
+Description=Jurassic Learning daily health check at 12:00 UTC
 
 [Timer]
 OnCalendar=*-*-* 12:00:00 UTC

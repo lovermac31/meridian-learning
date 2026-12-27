@@ -1,6 +1,6 @@
 # SEO Prerender Maintenance Checklist
 
-Use this checklist whenever a new public route is added to Jurassic English™.
+Use this checklist whenever a new public route is added to Jurassic Learning™.
 
 ## Required Rule
 - Public and indexable routes must have prerender coverage.
@@ -164,9 +164,9 @@ mapped file that no longer exists.
 
 ## `/llms.txt`
 
-`public/llms.txt` (served at https://jurassicenglish.com/llms.txt) is a short
+`public/llms.txt` (served at https://jurassiclearning.com/llms.txt) is a short
 plain-text map of the site for LLM crawlers, in the llmstxt.org shape: what
-Jurassic English is, the main offers, curriculum/method pages, school pages,
+Jurassic Learning is, the main offers, curriculum/method pages, school pages,
 key Vietnamese URLs and the contact route. Rules:
 
 - Copy comes only from existing page copy and meta descriptions — no new
@@ -185,7 +185,7 @@ for Google use Search Console (sitemap + URL Inspection → Request indexing).
 
 - Key: `474778a35f518368eaaf77d2571e95b3`, served from
   `public/474778a35f518368eaaf77d2571e95b3.txt` at
-  https://jurassicenglish.com/474778a35f518368eaaf77d2571e95b3.txt. The key is
+  https://jurassiclearning.com/474778a35f518368eaaf77d2571e95b3.txt. The key is
   public by design (engines fetch the file to verify ownership). Do not rename
   or delete the file; to rotate, add a new key file, update `INDEXNOW_KEY` in
   `scripts/lib/indexnow.mjs`, deploy, then remove the old file.
@@ -207,6 +207,6 @@ node scripts/indexnow-submit.mjs --submit /methodology /vi/framework
 
 Responses: `200` received · `202` received, key validation pending (normal on
 the first submission) · `400` bad format · `403` key file missing/mismatched ·
-`422` URL not on jurassicenglish.com · `429` rate limited (retry later).
+`422` URL not on jurassiclearning.com · `429` rate limited (retry later).
 Submit only URLs that actually changed; repeated full-sitemap submissions can
 be treated as spam (429).

@@ -34,14 +34,14 @@ Browser versions: Chromium **153.0.8010.12**, Playwright WebKit **26.6**, Firefo
 
 Exact audited URLs (discovered from source or portal tests):
 
-- `https://jurassicenglish.com/`
-- `https://jurassicenglish.com/products`
-- `https://jurassicenglish.com/products/story-club`
-- `https://jurassicenglish.com/story-club`
-- `https://jurassicenglish.com/ai-speaking`
-- `https://books.jurassicenglish.com/`
-- `https://books.jurassicenglish.com/book.html#mina-and-the-midnight-drum`
-- `https://my.jurassicenglish.com/buy/printable-pack` → `/login?next=%2Fbuy%2Fprintable-pack`
+- `https://jurassiclearning.com/`
+- `https://jurassiclearning.com/products`
+- `https://jurassiclearning.com/products/story-club`
+- `https://jurassiclearning.com/story-club`
+- `https://jurassiclearning.com/ai-speaking`
+- `https://books.jurassiclearning.com/`
+- `https://books.jurassiclearning.com/book.html#mina-and-the-midnight-drum`
+- `https://my.jurassiclearning.com/buy/printable-pack` → `/login?next=%2Fbuy%2Fprintable-pack`
 - `https://worldwise-story-quest.vercel.app/#home`
 
 Route provenance: `src/i18n/content/overhaul.ts`, `src/components/Hero.tsx`; books `docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src/lib/academy/levelBooks.ts`; portal read-only checkout `tests/e2e/simulation.spec.ts` and `app/buy/[product]/page.tsx`.

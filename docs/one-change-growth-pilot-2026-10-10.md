@@ -1,10 +1,10 @@
 # One Change: customer-acquisition pilot
 
-Owner: Mr. Jay / Jurassic English. Implemented 10 October 2026.
+Owner: Mr. Jay / Jurassic Learning. Implemented 10 October 2026.
 
 ## Commercial decision
 
-Host the free sample on Jurassic English; use social and consented email to distribute an interesting question and bring learners to the sample. The sample demonstrates a small part of the teaching approach. It is not a free personalised assessment, a listening product or an IELTS score predictor.
+Host the free sample on Jurassic Learning; use social and consented email to distribute an interesting question and bring learners to the sample. The sample demonstrates a small part of the teaching approach. It is not a free personalised assessment, a listening product or an IELTS score predictor.
 
 Audience: adults 18+, initially English/Vietnamese learners. Search intent hypothesis: learners looking for IELTS Speaking practice and help developing vague answers. Search demand and keyword volumes are unknown; do not treat this as a validated keyword opportunity.
 
@@ -78,10 +78,10 @@ C. Nhắc lại ý kiến để câu trả lời dài hơn.
 
 Thử một bài luyện tập miễn phí cùng Mr. Jay: chọn ưu tiên, xem lý do, rồi áp dụng vào chủ đề mới bằng lời của bạn. Không cần tài khoản.
 
-https://jurassicenglish.com/challenges/one-change?case=specific-reason&lang=vi&utm_source=facebook&utm_medium=social&utm_campaign=one_change_pilot
+https://jurassiclearning.com/challenges/one-change?case=specific-reason&lang=vi&utm_source=facebook&utm_medium=social&utm_campaign=one_change_pilot
 
 Đây là bài luyện tập minh họa, không phải chấm điểm IELTS.
-#IELTSSpeaking #HocTiengAnh #JurassicEnglish
+#IELTSSpeaking #HocTiengAnh #jurassiclearning
 
 Image: /challenges/one-change/specific-reason-vi.png
 
@@ -93,12 +93,12 @@ Consider: “I like my neighbourhood because it is good.”
 
 Would you replace “good”—or help the learner explain one concrete feature and why it matters?
 
-Our free One Change Challenge lets you choose a coaching priority, inspect the reasoning and apply it independently to another topic. It is a small sample of Jurassic English's practice approach, not a personalised assessment or an IELTS score.
+Our free One Change Challenge lets you choose a coaching priority, inspect the reasoning and apply it independently to another topic. It is a small sample of Jurassic Learning's practice approach, not a personalised assessment or an IELTS score.
 
 Try it:
-https://jurassicenglish.com/challenges/one-change?case=specific-reason&lang=en&utm_source=linkedin&utm_medium=social&utm_campaign=one_change_pilot
+https://jurassiclearning.com/challenges/one-change?case=specific-reason&lang=en&utm_source=linkedin&utm_medium=social&utm_campaign=one_change_pilot
 
-#IELTSSpeaking #EnglishLearning #JurassicEnglish
+#IELTSSpeaking #EnglishLearning #jurassiclearning
 
 Image: /challenges/one-change/specific-reason-en.png
 
@@ -108,7 +108,7 @@ Subject: One answer. What would you improve first?
 
 If you practise Speaking but struggle to choose a useful next step, try this free example challenge. Choose one change, inspect the evidence, then practise on a fresh topic in your own words.
 
-https://jurassicenglish.com/challenges/one-change?lang=en&utm_source=email&utm_medium=email&utm_campaign=one_change_pilot
+https://jurassiclearning.com/challenges/one-change?lang=en&utm_source=email&utm_medium=email&utm_campaign=one_change_pilot
 
 Want help applying that approach to your own spoken answer? The exercise links to current lesson options with Mr. Jay & the teaching team.
 

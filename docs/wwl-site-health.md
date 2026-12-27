@@ -18,7 +18,7 @@ routine cannot silently monitor the wrong site if domains change.
 3. Switch to the **Variables** tab (not Secrets — this is a variable, not a secret)
 4. Click **New repository variable**
 5. Name: `SITE_URL`
-6. Value: the canonical production URL — today that's `https://jurassicenglish.com` (the live WWL web property; `worldwiselearning.com` does not currently resolve)
+6. Value: the canonical production URL — today that's `https://jurassiclearning.com` (the live WWL web property; `worldwiselearning.com` does not currently resolve)
 7. **Save**
 
 Verify by triggering the workflow manually:
@@ -152,7 +152,7 @@ report shape stabilises over 1–2 weeks of real signal.
 ```bash
 cd "jurassic-english™"
 node scripts/audit-site-health.mjs \
-  --site https://jurassicenglish.com \
+  --site https://jurassiclearning.com \
   --output ./prod-report
 # → prod-report.json  +  prod-report.md
 # Exit code 0 (healthy) or 1 (P0/P1 fail).
@@ -162,7 +162,7 @@ CLI flags:
 
 | Flag | Default | Notes |
 |---|---|---|
-| `--site` | `$SITE_URL` or `https://jurassicenglish.com` | Trailing slash stripped. |
+| `--site` | `$SITE_URL` or `https://jurassiclearning.com` | Trailing slash stripped. |
 | `--output` | `site-health-report` | Base name for `.json` + `.md`. |
 | `--routes` | `/`, `/framework`, `/get-started`, `/methodology`, `/student-academy`, `/interactive-demo`, `/book-diagnostic`, `/school-framework` | Comma-separated. |
 | `--api-routes` | `/api/health,/api/verify-pricing-access?token=bad-token,/api/verify-external-portal-access?token=bad-token` | Comma-separated. Pass `""` to skip API checks (used for local dry-run against `vite preview`). |
@@ -179,7 +179,7 @@ The workflow does, in order:
 2. `npm run lint`
 3. `npm run build`
 4. `vite preview` on port 4173 → local audit (no API)
-5. Production audit against `inputs.site_url` (or `https://jurassicenglish.com`)
+5. Production audit against `inputs.site_url` (or `https://jurassiclearning.com`)
 6. Optional Lighthouse against 4 routes
 7. Combine into `wwl-site-health-report.md`
 8. Upload all artifacts (kept 30 days)

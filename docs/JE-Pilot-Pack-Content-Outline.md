@@ -1,5 +1,5 @@
-# Jurassic English — Pilot Pack: Content Outline and Delivery Structure
-**Internal use only · Jurassic English / World Wise Learning · April 2026**
+# Jurassic Learning — Pilot Pack: Content Outline and Delivery Structure
+**Internal use only · Jurassic Learning / World Wise Learning · April 2026**
 
 ---
 
@@ -53,7 +53,7 @@ Helps an institution understand what they need to commit before the pilot can be
 | # | Section | Purpose |
 |---|---------|---------|
 | 1 | What the Institution Provides | Named roles (Sponsor, Academic Lead, Implementation Lead, Teacher Champion), protected timetable window, access to selected learner group, materials access agreement. |
-| 2 | What Jurassic English Provides | Teacher orientation, delivery protocol, evidence capture framework, review cadence, final report. |
+| 2 | What Jurassic Learning Provides | Teacher orientation, delivery protocol, evidence capture framework, review cadence, final report. |
 | 3 | Scope Variables | Minimum and maximum cohort size, class level options, programme segment choices, timeline constraints. |
 | 4 | Resource Commitment | Estimated teacher prep time per week, administrator time per week, materials cost if applicable. |
 | 5 | Risk Factors | What causes a pilot to produce unreliable evidence: incomplete teacher team, protected window broken, insufficient learner group, no named sponsor. |
@@ -122,7 +122,7 @@ Helps institutions self-assess before committing to a pilot conversation. Also u
 - [ ] Materials can be sourced or printed within the pilot budget
 - [ ] Weekly review meetings (30–45 minutes) can be protected across the 6–8 week window
 - [ ] Student work can be collected and held securely for review
-- [ ] The institution can commit to a final debrief meeting with a Jurassic English representative
+- [ ] The institution can commit to a final debrief meeting with a Jurassic Learning representative
 
 **Scoring Guide (for internal use)**
 - 18–20 checked: High readiness — proceed to scope call

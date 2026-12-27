@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jurassic English host: replacement for the Vercel cron in vercel.json ("/api/health" daily at 12:00 UTC).
+# Jurassic Learning host: replacement for the Vercel cron in vercel.json ("/api/health" daily at 12:00 UTC).
 # Installed as /usr/local/lib/jurassic/health-check.sh and run by jurassic-health.service (timer at 12:00 UTC).
 # CRON_SECRET comes from the systemd EnvironmentFile (/etc/jurassic-staging/app.env, root-only); it is sent only in the
 # Authorization header to the loopback app and is never printed. One retry after 30 s. Exit 1 = failure (OnFailure alert).

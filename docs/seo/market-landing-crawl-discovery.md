@@ -2,7 +2,7 @@
 
 ## Evidence and objective
 
-Google Search Console for `sc-domain:jurassicenglish.com` showed 31 clicks and 484 impressions over the selected three-month period (16 July–15 October 2026). Filtering Pages for `ielts-speaking-online` returned zero clicks and impressions. URL Inspection showed the India, Bahasa Melayu Malaysia, and Arabic UAE URLs as **Discovered — currently not indexed**; each was present in the public sitemap and had no referring page detected. Live URL tests for the India page and the `/ielts-speaking-online` hub reported **URL is available to Google** / **Page can be indexed**. The hub’s stored index record said URL unknown to Google, despite its presence in the public sitemap.
+Google Search Console for `sc-domain:jurassiclearning.com` showed 31 clicks and 484 impressions over the selected three-month period (16 July–15 October 2026). Filtering Pages for `ielts-speaking-online` returned zero clicks and impressions. URL Inspection showed the India, Bahasa Melayu Malaysia, and Arabic UAE URLs as **Discovered — currently not indexed**; each was present in the public sitemap and had no referring page detected. Live URL tests for the India page and the `/ielts-speaking-online` hub reported **URL is available to Google** / **Page can be indexed**. The hub’s stored index record said URL unknown to Google, despite its presence in the public sitemap.
 
 This change creates a crawlable, sitewide footer link to the existing international IELTS hub, which already links to the priority country routes and their language variants. It does not add translations, make an indexation request, or claim that impressions or rankings will increase.
 

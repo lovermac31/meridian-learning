@@ -166,7 +166,7 @@ function CtaNote({ locale, paypal, hub }: { locale: string; paypal?: boolean; hu
   return <p className="insights-cta-note">{locale === 'ar' || locale === 'ur' ? <span dangerouslySetInnerHTML={{ __html: rtlNote }} /> : note}</p>;
 }
 
-// PayPal (the Jurassic English business account, shown on PayPal as WorldWiseLearning) takes USD from
+// PayPal (the Jurassic Learning business account, shown on PayPal as WorldWiseLearning) takes USD from
 // the market countries. PayPal is not available to residents of Pakistan or Bangladesh, so those pages
 // keep the email request only.
 const payCopy: Record<string, { title: string; baseline: string; lesson: string; pack: string; note: string; hero: string; link: string }> = {

@@ -107,8 +107,8 @@ load();progress();
 const nav = [...sittings.map((s, i) => `<a href="#s-${s.id}" data-go="${s.id}" title="${esc(s.title)}">${i + 1}</a>`), `<a href="#s-H" data-go="H" title="Send">Send</a>`].join('');
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>${esc(meta.title)} | Jurassic English</title><style>${css}</style></head>
-<body><header><div class="brand">JURASSIC ENGLISH</div><h1>${esc(meta.title)}</h1></header>
+<title>${esc(meta.title)} | Jurassic Learning</title><style>${css}</style></head>
+<body><header><div class="brand">JURASSIC LEARNING</div><h1>${esc(meta.title)}</h1></header>
 <main>
 <div class="card"><b>What this is.</b> Jay needs your answers to build the right kit and write fair terms before you travel. It takes ${esc(meta.minutes)}.
 <ul>

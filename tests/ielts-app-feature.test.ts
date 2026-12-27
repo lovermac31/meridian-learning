@@ -34,7 +34,7 @@ test('home: no IELTS banner, strip, card or Baseline; only the FAQ points IELTS 
 test('/products: IELTS is one moved card, no banner; prices and cards unchanged', () => {
   // IELTS migration P6: the IELTS group (with its free app card) left /products. #ielts is now the one moved card,
   // with no app card, no IELTS groups and no priced card; no IELTS banner either.
-  for (const [locale, title, solutions] of [['en', 'Free: IELTS Speaking practice, 2 attempts', 'https://jurassicielts.com/solutions/?utm_source=jurassicenglish&utm_medium=moved'], ['vi', 'Miễn phí: luyện IELTS Speaking, 2 lượt thử', 'https://jurassicielts.com/vi/solutions/?utm_source=jurassicenglish&utm_medium=moved']] as const) {
+  for (const [locale, title, solutions] of [['en', 'Free: IELTS Speaking practice, 2 attempts', 'https://jurassicielts.com/solutions/?utm_source=jurassiclearning&utm_medium=moved'], ['vi', 'Miễn phí: luyện IELTS Speaking, 2 lượt thử', 'https://jurassicielts.com/vi/solutions/?utm_source=jurassiclearning&utm_medium=moved']] as const) {
     setServerLocation(locale === 'vi' ? '/vi/products' : '/products');
     const html = amp(renderToStaticMarkup(createElement(ProductsPage, { locale })));
     const section = html.slice(html.indexOf('<section id="ielts"'), html.indexOf('</section>', html.indexOf('<section id="ielts"')));

@@ -1,7 +1,7 @@
 # Runs when jurassic-health.service fails: an error-priority journal entry plus a marker file that the operator's
 # check (and any future alert channel) can read. No external alert channel is configured on this host yet.
 [Unit]
-Description=Jurassic English health check failure alert
+Description=Jurassic Learning health check failure alert
 
 [Service]
 Type=oneshot

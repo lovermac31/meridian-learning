@@ -1,5 +1,5 @@
-# Jurassic English — Sales Workflow
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Sales Workflow
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 
@@ -8,11 +8,11 @@
 Every inbound Plans & Pricing lead moves through a defined nine-stage pipeline. The pipeline is sequential by default. Lateral moves to **On Hold** are permitted from any active stage. Terminal stages (**Closed Won**, **Closed Lost**) are final.
 
 ```
-[Form submitted at jurassicenglish.com]
+[Form submitted at jurassiclearning.com]
              │
              ▼
         ┌─────────┐
-        │   New   │  ← Intake email arrives at info@jurassicenglish.com
+        │   New   │  ← Intake email arrives at info@jurassiclearning.com
         └────┬────┘
              │  Triage complete
              ▼
@@ -72,12 +72,12 @@ Every inbound Plans & Pricing lead moves through a defined nine-stage pipeline. 
 
 ### New
 
-**Description**: Lead has submitted the Plans & Pricing registration form. The 8-section CRM intake email has been delivered to `info@jurassicenglish.com`.
+**Description**: Lead has submitted the Plans & Pricing registration form. The 8-section CRM intake email has been delivered to `info@jurassiclearning.com`.
 
 **Entry criteria**:
-- Form submitted successfully at `jurassicenglish.com`
+- Form submitted successfully at `jurassiclearning.com`
 - API returned `ok: true` with a `JE-[BT]-[MAOI]-[base36]` registration ID
-- Intake email delivered to `info@jurassicenglish.com`
+- Intake email delivered to `info@jurassiclearning.com`
 
 **Exit criteria (→ Reviewed)**:
 - Operator has opened the intake email
@@ -311,7 +311,7 @@ The alignment classification from §7 of the intake email determines how quickly
 
 ### The Daily Operational Pattern
 
-When a new intake email arrives at `info@jurassicenglish.com`:
+When a new intake email arrives at `info@jurassiclearning.com`:
 
 ```
 Step 1 — Open the email
@@ -463,7 +463,7 @@ Do **not** send when:
 Per SOP §6:
 
 ```bash
-curl -X POST https://jurassicenglish.com/api/generate-pricing-access-link \
+curl -X POST https://jurassiclearning.com/api/generate-pricing-access-link \
   -H "Authorization: Bearer $PRICING_ACCESS_LINK_OPERATOR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"email": "lead@school.edu", "ref": "JE-SCH-SLI-XXXXXXXX"}'
@@ -523,7 +523,7 @@ The pre-call prep is built entirely from the §8 Structured Record. Before the c
 
 - Offer 2–3 specific date/time options in the outbound email (do not just say "let me know when you're free")
 - Confirm time zone explicitly
-- Send a calendar invite with a clear subject line: `Jurassic English — Discovery Call with [Name], [Organisation]`
+- Send a calendar invite with a clear subject line: `Jurassic Learning — Discovery Call with [Name], [Organisation]`
 - Include a one-sentence agenda in the invite body
 
 ### Completed Handoff

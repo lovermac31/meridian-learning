@@ -15,7 +15,7 @@ This branch introduces:
 - GA4 stays production-host-only and deferred until idle after consent. Withdrawal invalidates pending injection jobs, sets Google's per-property disable flag, clears queued events, removes the injected script and attempts removal of first-party `_ga` cookies. Already sent data cannot be recalled.
 - Vercel components mount only when accepted. Their SDK `beforeSend` callbacks independently check the current consent at send time, including after unmount/withdrawal. CTA, BotUI and video event wrappers also check consent. No vendor dashboard changes.
 - Standalone `/challenges/one-change` previously had its own unconditional Vercel loader. Its optional network telemetry is disabled entirely until it shares the consent UI; local learning events remain available. No exercise, URL, campaign or price changes.
-- Explicit English/Vietnamese **request deletion by email** links on each privacy page, using existing `info@jurassicenglish.com` and a subject only. Clicking opens the visitor's email client; it does not send automatically, collect more data, promise deletion or erase records.
+- Explicit English/Vietnamese **request deletion by email** links on each privacy page, using existing `info@jurassiclearning.com` and a subject only. Clicking opens the visitor's email client; it does not send automatically, collect more data, promise deletion or erase records.
 
 Privacy choice logging deliberately remains local; no remote consent logging or visitor identifiers were introduced. Consent events are internal `je:analytics-consent` browser events, and storage events synchronize other tabs. No environment variables or secrets were added. Existing CSP/vendor settings are unchanged.
 
@@ -55,9 +55,9 @@ These examples are deliberately held in this report for Jay/legal approval; adap
 
 **VI analytics:** “Google Analytics và Vercel Analytics/Speed Insights chỉ được bật khi bạn chọn Đồng ý phân tích. Bạn vẫn có thể dùng trang web khi từ chối. Chọn Cài đặt quyền riêng tư để thay đổi lựa chọn. Chúng tôi ghi nhớ lựa chọn trong trình duyệt này trong 180 ngày. Việc rút lại sự đồng ý dừng thu thập tiếp theo qua các tùy chọn này, không thu hồi thông tin đã gửi.”
 
-**EN rights request:** “To request access, correction or deletion, email info@jurassicenglish.com. Describe the request and the email used with our service. Please do not send a passport, bank details or information about a child in your first message. We may need proportionate verification and may retain records where applicable law requires it.”
+**EN rights request:** “To request access, correction or deletion, email info@jurassiclearning.com. Describe the request and the email used with our service. Please do not send a passport, bank details or information about a child in your first message. We may need proportionate verification and may retain records where applicable law requires it.”
 
-**VI rights request:** “Để yêu cầu truy cập, sửa hoặc xóa dữ liệu, hãy gửi email tới info@jurassicenglish.com, nêu yêu cầu và địa chỉ email đã dùng với dịch vụ. Vui lòng không gửi hộ chiếu, thông tin ngân hàng hoặc thông tin của trẻ trong thư đầu tiên. Chúng tôi có thể cần xác minh phù hợp và có thể phải lưu một số hồ sơ theo pháp luật hiện hành.”
+**VI rights request:** “Để yêu cầu truy cập, sửa hoặc xóa dữ liệu, hãy gửi email tới info@jurassiclearning.com, nêu yêu cầu và địa chỉ email đã dùng với dịch vụ. Vui lòng không gửi hộ chiếu, thông tin ngân hàng hoặc thông tin của trẻ trong thư đầu tiên. Chúng tôi có thể cần xác minh phù hợp và có thể phải lưu một số hồ sơ theo pháp luật hiện hành.”
 
 ## Primary sources checked now
 

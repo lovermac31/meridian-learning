@@ -78,7 +78,7 @@ prompt for a human-authored piece; **do not auto-generate these.**
 5. Regulation Before Reasoning — *Regulation Before Reasoning*
 6. Why Quiet Learners Can Become Powerful Thinkers — *Regulation Before Reasoning*
 7. AI Should Make Student Thinking Visible, Not Replace Teachers — *AI + Education*
-8. How Jurassic English Uses AI Responsibly — *AI + Education*
+8. How Jurassic Learning Uses AI Responsibly — *AI + Education*
 9. Why Vocabulary Alone Does Not Produce IELTS Band 7 Speaking — *IELTS*
 10. How Students Learn to Defend an Idea in English — *Academic English / CEIW*
 

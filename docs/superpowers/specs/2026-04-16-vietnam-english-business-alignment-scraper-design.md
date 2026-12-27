@@ -1,12 +1,12 @@
 # Vietnam English Business Alignment Scraper Design
 
 Date: 2026-04-16
-Project: Jurassic English
+Project: Jurassic Learning
 Status: Approved design for implementation planning
 
 ## Executive Summary
 
-Build a compliant, broad-but-shallow research workflow that maps English education, EdTech, business-English, and institutional network targets in Vietnam against Jurassic English's institutional buyer positioning.
+Build a compliant, broad-but-shallow research workflow that maps English education, EdTech, business-English, and institutional network targets in Vietnam against Jurassic Learning's institutional buyer positioning.
 
 The first version prioritizes a lead list and alignment report, not a deep competitor dossier. It will start from known targets in the provided CRM and HCMC market-intelligence documents, add a controlled set of adjacent targets, scrape public pages lightly, and produce ranked CSV, JSON, and Markdown outputs for sales and partnership prioritization.
 
@@ -14,7 +14,7 @@ The first version prioritizes a lead list and alignment report, not a deep compe
 
 - Create a broad lead map of aligned English businesses and education-adjacent organizations in Vietnam.
 - Extract standardized public marketing signals from each target.
-- Score each target for Jurassic English fit using institutional, CEFR, curriculum, teacher-training, partnership, proof, and CTA signals.
+- Score each target for Jurassic Learning fit using institutional, CEFR, curriculum, teacher-training, partnership, proof, and CTA signals.
 - Produce outputs that are immediately useful for outreach, prioritization, and later deep-dive research.
 
 ## Non-Goals
@@ -24,7 +24,7 @@ The first version prioritizes a lead list and alignment report, not a deep compe
 - Do not submit forms or interact with lead-capture flows.
 - Do not scrape personal data beyond public business contact details.
 - Do not perform uncontrolled web crawling.
-- Do not change Jurassic English runtime, routing, BotUI, private routes, or form flows.
+- Do not change Jurassic Learning runtime, routing, BotUI, private routes, or form flows.
 
 ## Source Context
 
@@ -32,7 +32,7 @@ The seed strategy is grounded in:
 
 - `Marketing/CRM_Notes_BusinessNetwork_Saigon.docx`
 - `Marketing/HCMC_Market_Intelligence_Report_Jay_Adams.docx`
-- The user-provided `JURASSIC ENGLISH COMPETITIVE ALIGNMENT SCRAPER` draft
+- The user-provided `JURASSIC LEARNING COMPETITIVE ALIGNMENT SCRAPER` draft
 
 Relevant targets and channels identified in the source material include:
 
@@ -250,7 +250,7 @@ Alignment bands:
 - `65-79`: strong outreach target
 - `50-64`: moderate fit, nurture or content-led outreach
 - `35-49`: weak fit, monitor only
-- `0-34`: poor fit for Jurassic English institutional outreach
+- `0-34`: poor fit for Jurassic Learning institutional outreach
 
 ## Report Requirements
 
@@ -280,7 +280,7 @@ Alignment bands:
 - best EdTech targets
 - best association/network targets
 - common market positioning patterns
-- common gaps Jurassic English can exploit
+- common gaps Jurassic Learning can exploit
 - recommended next deep-dive targets
 - scrape limitations and skipped targets
 
@@ -301,7 +301,7 @@ The scraper must:
 Recommended user agent:
 
 ```text
-JurassicEnglish-ResearchBot/1.0 (+https://jurassicenglish.com/bot)
+JurassicEnglish-ResearchBot/1.0 (+https://jurassiclearning.com/bot)
 ```
 
 ## Reliability Design

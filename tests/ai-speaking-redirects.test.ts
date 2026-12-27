@@ -109,7 +109,7 @@ const PROXIED = [
   '/ai-speaking/assets/pay/vietqr.png',
   '/ai-speaking/brand/mr-jay-portrait.webp',
   '/ai-speaking/email/je-logo.png',
-  '/ai-speaking/report/jurassic-english-logo.png',
+  '/ai-speaking/report/jurassic-learning-logo.png',
   '/ai-speaking/sample/diagnostic-sample-answer.mp3',
   '/ai-speaking/social/ai-speaking-card.png',
   '/ai-speaking/voice/us/p1q1.mp3',

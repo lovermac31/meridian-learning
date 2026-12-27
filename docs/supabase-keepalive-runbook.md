@@ -1,8 +1,8 @@
-# Jurassic English Supabase Keepalive Runbook
+# Jurassic Learning Supabase Keepalive Runbook
 
 ## Purpose
 
-The Jurassic English free-tier Supabase project can pause after sustained
+The Jurassic Learning free-tier Supabase project can pause after sustained
 inactivity. The production health endpoint performs a minimal read against
 `je_leads` when called with the configured cron bearer.
 
@@ -22,7 +22,7 @@ Project reference: `hvuohtenmsqlsqrbgveg`
 
 Vercel production:
 
-- `SUPABASE_URL`: Jurassic English project URL.
+- `SUPABASE_URL`: Jurassic Learning project URL.
 - `SUPABASE_WRITE_KEY`: `sb_secret_...` backend key or legacy service-role JWT.
 - `CRON_SECRET`: bearer used by scheduled callers.
 

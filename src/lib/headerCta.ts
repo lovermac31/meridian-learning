@@ -17,7 +17,7 @@ const baselineLabel = (offer: ReturnType<typeof catalogueOffer>, lang: ReturnTyp
 export const SAMPLE_PACK_ANCHOR = 'free-sample-pack';
 
 /** Header Baseline links carry the migration tag so JurassicIELTS can see where the visit came from. */
-const tagged = (href: string) => `${href}${href.includes('?') ? '&' : '?'}utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move`;
+const tagged = (href: string) => `${href}${href.includes('?') ? '&' : '?'}utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move`;
 
 export type HeaderCta = { kind: 'sample' | 'baseline' | 'business' | 'lesson'; label: string; mobileLabel: string; href: string; offerId?: string };
 

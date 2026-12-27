@@ -64,7 +64,7 @@ export function createOrganizationJsonLd(locale: Locale = 'en'): JsonLd {
         { '@type': 'Brand', name: 'JurassicIELTS', url: JURASSICIELTS_URL },
       ],
     },
-    logo: `${SITE_URL}/jurassic-english-logo-200.png`,
+    logo: `${SITE_URL}/jurassic-learning-logo-200.png`,
   };
 }
 

@@ -11,7 +11,7 @@ All new Vietnamese user-facing strings in T3–T5 are flagged for native review.
 - Tính điểm overall
 - Nhập điểm từ 0 đến 9, theo bước 0,5 cho cả bốn kỹ năng.
 - Đây là kết quả ước tính, không phải điểm IELTS chính thức.
-- Jurassic English hoạt động độc lập với IELTS, British Council, IDP và Cambridge.
+- Jurassic Learning hoạt động độc lập với IELTS, British Council, IDP và Cambridge.
 - Quy tắc tính điểm IELTS (nguồn chính thức)
 - Nhập điểm của bốn kỹ năng. Công cụ cộng các điểm, chia cho bốn và áp dụng quy tắc làm tròn của IELTS. Dữ liệu nhập chỉ ở trong phiên trình duyệt này và không được gửi cho chúng tôi.
 - Cách tính điểm IELTS overall
@@ -47,7 +47,7 @@ All new Vietnamese user-facing strings in T3–T5 are flagged for native review.
 - Đang ghi âm trên thiết bị này
 - Nghe lại bản ghi
 - Không thể truy cập micro hoặc quyền đã bị từ chối. Bạn vẫn có thể dùng đồng hồ.
-- Ghi âm là tùy chọn. Âm thanh chỉ ở trên thiết bị này, chỉ được giữ trong tab trình duyệt và không bao giờ được Jurassic English tải lên hoặc lưu trữ. Đặt lại hoặc rời trang để xóa bản ghi.
+- Ghi âm là tùy chọn. Âm thanh chỉ ở trên thiết bị này, chỉ được giữ trong tab trình duyệt và không bao giờ được Jurassic Learning tải lên hoặc lưu trữ. Đặt lại hoặc rời trang để xóa bản ghi.
 - Khám phá AI Speaking dành cho người lớn
 - Âm báo nhẹ đánh dấu lúc chuyển sang phần nói và khi kết thúc.
 - Hãy kể về {chủ đề}. Bạn nên nói đó là gì, vì sao bạn nhớ và điều bạn học được.
@@ -66,7 +66,7 @@ All new Vietnamese user-facing strings in T3–T5 are flagged for native review.
 
 - Tính điểm IELTS overall: công cụ quy đổi band
 - Tính điểm IELTS overall từ bốn kỹ năng theo quy tắc làm tròn của IELTS.
-- Đồng hồ IELTS Speaking Part 2 | Jurassic English™
+- Đồng hồ IELTS Speaking Part 2 | Jurassic Learning™
 - Luyện nói với một phút chuẩn bị, hai phút trình bày và ghi âm tùy chọn chỉ trên thiết bị.
 
 ## src/yl/i18n.vi.json

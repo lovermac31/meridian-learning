@@ -1,5 +1,5 @@
-# Jurassic English — Discovery Call Guide
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Discovery Call Guide
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 
@@ -7,7 +7,7 @@
 
 The Discovery Call is a no-cost, no-obligation 30-minute scoping conversation. It has two purposes:
 
-**For the lead**: to understand what Jurassic English can do for their specific school, team, or organisation — not from a static document, but in dialogue with a person who can contextualise the programme to their situation.
+**For the lead**: to understand what Jurassic Learning can do for their specific school, team, or organisation — not from a static document, but in dialogue with a person who can contextualise the programme to their situation.
 
 **For WWL**: to gather the scope information required to issue a credible, appropriately sized proposal — and to confirm that the lead is a genuine fit before committing proposal time.
 
@@ -106,7 +106,7 @@ Secondary: Curriculum Review · Digital Reasoning Engine
 2. "How many teachers would be involved if you were to run a group training?"
 3. "Is there an existing CPD framework or accreditation requirement this needs to align to — for example, iPGCE, PGCE, or an internal performance framework?"
 4. "Are you thinking about a one-off training day, or building toward a sustained pathway — such as the Train-the-Trainer certification?"
-5. "Does your school or institution already have a Jurassic English licence, or is this an independent CPD enquiry?"
+5. "Does your school or institution already have a Jurassic Learning licence, or is this an independent CPD enquiry?"
 6. "What is the process for approving CPD spend at your school — is this something you can approve directly?"
 
 **What to listen for:**
@@ -128,7 +128,7 @@ Secondary: School Licensing · Curriculum Review
 
 **Core questions:**
 
-1. "Is your child currently at a school that uses Jurassic English, or is this an independent enquiry?"
+1. "Is your child currently at a school that uses Jurassic Learning, or is this an independent enquiry?"
 2. "What age and year group is your child in?"
 3. "What is the primary goal — supplementary support at home, or are you exploring whether the school should adopt JE?"
 
@@ -152,7 +152,7 @@ Secondary: Teacher Training · Digital Reasoning Engine · School Licensing · C
 
 **Core questions:**
 
-1. "Can you tell me about your organisation — what you do, and what you see as the potential overlap with Jurassic English?"
+1. "Can you tell me about your organisation — what you do, and what you see as the potential overlap with Jurassic Learning?"
 2. "Are you thinking about distribution, co-delivery, licensing to your network, or something more bespoke?"
 3. "What is the geographic scope you have in mind — regional, national, or international?"
 4. "How many schools or institutions would be in your network, approximately?"
@@ -180,7 +180,7 @@ Primary MAOIs: Teacher Training · Curriculum Review · Academic Consulting
 **Step 1 — Reclassify (first 5–8 minutes):**
 
 1. "Thanks for getting in touch. Before we get into the specifics, it would help to understand a bit more about your context. What is your role, and what does your organisation do?"
-2. "What prompted you to look at Jurassic English specifically?"
+2. "What prompted you to look at Jurassic Learning specifically?"
 3. "Who would be the end users of the programme — students, teachers, or both?"
 
 **After the first three questions**, you should be able to assign a buyer type. Reclassify in the tracker and continue with the corresponding question set above.
@@ -272,7 +272,7 @@ Action sequence:
 3. Prepare proposal within 5 business days of qualification (or post-RAA if applicable)
 4. Log Qualified date in tracker; set proposal target date in Notes
 
-Post-call email subject: `Jurassic English — next steps after our conversation`
+Post-call email subject: `Jurassic Learning — next steps after our conversation`
 
 ```
 Hi [Name],
@@ -285,8 +285,8 @@ I'll [action] by [date]. Please reply to this email with any questions in the me
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
-info@jurassicenglish.com
+Jurassic Learning / World Wise Learning
+info@jurassiclearning.com
 ```
 
 ---
@@ -318,7 +318,7 @@ please don't hesitate to get in touch.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 ```
 
 ---

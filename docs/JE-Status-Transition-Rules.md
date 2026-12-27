@@ -1,5 +1,5 @@
-# Jurassic English — Status Transition Rules
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Status Transition Rules
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 

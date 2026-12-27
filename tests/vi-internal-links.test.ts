@@ -178,7 +178,7 @@ test('English pages keep their English hrefs', () => {
     // IELTS migration P7: the AI Speaking home is a moved page (vercel.json redirect), so the footer links it straight
     // (and the Baseline link) to jurassicielts.com (src/config/movedToJurassicielts.ts) instead of the JE address.
     // IELTS migration P10: the footer has one IELTS line (jurassicielts.com home, tagged footer) and no Baseline link (ADR-20261223-FAMILY-SITE).
-    for (const href of ['https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
+    for (const href of ['https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
   }
   setServerLocation('/');
 });

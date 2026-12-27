@@ -1,5 +1,5 @@
-# Jurassic English — Operator Quick Reference
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Operator Quick Reference
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 
@@ -135,7 +135,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Alignment = `context_dependent`. Send before access link.
 **Status after send**: Stays at `Reviewed` — do not advance until reply received.
-**Subject**: `Your Jurassic English enquiry — a quick question before we proceed`
+**Subject**: `Your Jurassic Learning enquiry — a quick question before we proceed`
 **Key rule**: One question only. Frame it as helping them.
 **If no reply in 5 days**: One follow-up. If no reply in 10 days total: `On Hold`.
 **Full template**: `JE-Operator-Template-Pack.md` → Template 1
@@ -146,7 +146,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Decision = Approve. Access link generated via API.
 **Status after send**: `Reviewed` → `Access Sent`
-**Subject**: `Jurassic English — your Plans & Pricing access`
+**Subject**: `Jurassic Learning — your Plans & Pricing access`
 **Key rule**: Replace `[ACCESS_URL]` with the signed URL. Replace `[your school/team/organisation]` to match buyer type.
 **API call**: `POST /api/generate-pricing-access-link` with `email` + `ref` (registration_id)
 **Full template**: `JE-Operator-Template-Pack.md` → Template 2
@@ -157,9 +157,9 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Lead has replied / accepted; or proactively booking for school_admin or institutional_partner leads.
 **Status after confirmed booking**: → `Awaiting Discovery Call`
-**Subject**: `Jurassic English — scheduling our Discovery Call`
+**Subject**: `Jurassic Learning — scheduling our Discovery Call`
 **Key rule**: Always offer 2–3 specific times. Always state time zone.
-**After booking**: Send calendar invite — subject: `Jurassic English — Discovery Call with [Name], [Org]`
+**After booking**: Send calendar invite — subject: `Jurassic Learning — Discovery Call with [Name], [Org]`
 **Full template**: `JE-Operator-Template-Pack.md` → Template 3
 
 ---
@@ -168,7 +168,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Discovery Call held. Lead qualified (all 6 criteria met).
 **Status after send**: `Awaiting Discovery Call` → `Qualified`
-**Subject**: `Following our conversation — Jurassic English next steps`
+**Subject**: `Following our conversation — Jurassic Learning next steps`
 **Key rule**: One clear sentence for the next step. Send same day or next morning.
 **Full template**: `JE-Operator-Template-Pack.md` → Template 4
 
@@ -178,7 +178,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Lead is at `Qualified`. Proposal prepared. Ready to send.
 **Status after send**: `Qualified` → `Proposal Pending`
-**Subject**: `Jurassic English — proposal for [Organisation Name]`
+**Subject**: `Jurassic Learning — proposal for [Organisation Name]`
 **Key rule**: Attach proposal as PDF. List 2–3 highlights in the email body only.
 **After send**: Set Day 5, Day 14, Day 28 follow-up reminders.
 **Full template**: `JE-Operator-Template-Pack.md` → Template 5
@@ -191,7 +191,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 **T6a**: Day of no-show — reschedule offer with 2 times
 **T6b**: Day 3 — second reschedule offer
 **T6c**: Day 10 — final, gracious close of the reschedule sequence → `On Hold`
-**Subject**: a) `Jurassic English — missed you today` b) `Jurassic English — rescheduling our call` c) `Jurassic English — leaving the door open`
+**Subject**: a) `Jurassic Learning — missed you today` b) `Jurassic Learning — rescheduling our call` c) `Jurassic Learning — leaving the door open`
 **Full templates**: `JE-Operator-Template-Pack.md` → Template 6
 
 ---
@@ -200,7 +200,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Lead pauses decision; you are placing on hold with their knowledge.
 **Status after send**: → `On Hold`
-**Subject**: `Jurassic English — picking this up [timeframe]`
+**Subject**: `Jurassic Learning — picking this up [timeframe]`
 **Key rule**: Match their language. Set a specific re-engagement date in the email and in the tracker.
 **Full template**: `JE-Operator-Template-Pack.md` → Template 7
 
@@ -210,7 +210,7 @@ On Hold      → any active stage (re-engaged) / Closed Lost (90-day rule)
 
 **When**: Explicit decline; or no response after Day 28 post-proposal; or confirmed not proceeding.
 **Status after send**: → `Closed Lost`
-**Subject**: `Jurassic English — closing our conversation for now`
+**Subject**: `Jurassic Learning — closing our conversation for now`
 **Key rule**: Brief, gracious, no hard sell. Do not send if lead never engaged — just update tracker.
 **Full template**: `JE-Operator-Template-Pack.md` → Template 8
 
@@ -224,15 +224,15 @@ Use these exact formats for consistency and searchability:
 
 | Context | Format |
 |---------|--------|
-| Qualifying question | `Jurassic English — [a quick question / next steps]` |
-| Access link | `Jurassic English — your Plans & Pricing access` |
-| Discovery Call invite | `Jurassic English — scheduling our Discovery Call` |
-| Discovery Call confirm | `Jurassic English — Discovery Call with [Name], [Org]` (calendar invite) |
-| Post-call | `Following our conversation — Jurassic English next steps` |
-| Proposal | `Jurassic English — proposal for [Organisation Name]` |
-| No-show | `Jurassic English — missed you today / rescheduling / leaving the door open` |
-| Hold | `Jurassic English — picking this up [timeframe]` |
-| Close | `Jurassic English — closing our conversation for now` |
+| Qualifying question | `Jurassic Learning — [a quick question / next steps]` |
+| Access link | `Jurassic Learning — your Plans & Pricing access` |
+| Discovery Call invite | `Jurassic Learning — scheduling our Discovery Call` |
+| Discovery Call confirm | `Jurassic Learning — Discovery Call with [Name], [Org]` (calendar invite) |
+| Post-call | `Following our conversation — Jurassic Learning next steps` |
+| Proposal | `Jurassic Learning — proposal for [Organisation Name]` |
+| No-show | `Jurassic Learning — missed you today / rescheduling / leaving the door open` |
+| Hold | `Jurassic Learning — picking this up [timeframe]` |
+| Close | `Jurassic Learning — closing our conversation for now` |
 
 ### File Naming — Proposals
 
