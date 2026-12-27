@@ -21,6 +21,7 @@
  * 11 Dec 2026 (Owner Order 019): first session moved to Saturday 19 Dec 2026, 09:00 Vietnam time.
  * 22 Dec 2026 (REVENUE-P1-20261222): the 19 Dec date passed and no new date or seat count is confirmed (Raquel owns it).
  * STORY_CLUB_FIRST_SESSION is null, so every page states a neutral "next date will be announced" line and no weekly time.
+ * 27 Dec 2026 (Jay, reported by Raquel, ADR-20261227-BUILD-01): the start time is 09:00. The dates are still not set.
  * When a date is confirmed, set it here again; nothing else needs to change.
  */
 export const STORY_CLUB_LIST_PRICE_VND = 590_000;
@@ -38,8 +39,8 @@ export const STORY_CLUB_NEXT_DATE_PENDING = { en: 'The next session date will be
 export const STORY_CLUB_ENROLMENT_OPEN: boolean = false;
 /** The Vietnamese is AI-written and not checked by a native speaker. */
 export const STORY_CLUB_WAITING = {
-  en: { line: 'The next dates are not set yet. Join the waiting list and we will tell you when they are. No payment is needed now.', next: 'When the dates are set, we will message you with the day and time. You can then decide whether to book. Joining the list is free.', about: 'Each week, Mr. Jay reads an original Jurassic Learning story with the group. Your child then does one small task at home, and Mr. Jay replies personally on Zalo.', cta: 'Join the waiting list' },
-  vi: { line: 'Lịch học tiếp theo chưa được ấn định. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch. Hiện chưa cần thanh toán.', next: 'Khi có lịch, chúng tôi sẽ nhắn cho bạn ngày và giờ học. Lúc đó bạn mới quyết định có đăng ký hay không. Vào danh sách chờ là miễn phí.', about: 'Mỗi tuần, thầy Jay đọc một câu chuyện do Jurassic Learning sáng tác cùng cả nhóm. Sau đó, bé làm một bài nhỏ ở nhà và thầy Jay phản hồi riêng qua Zalo.', cta: 'Đăng ký danh sách chờ' },
+  en: { line: 'Story Club starts at 09:00 Vietnam time (GMT+7). The next dates are not set yet. Join the waiting list and we will tell you when they are. No payment is needed now.', next: 'When the dates are set, we will message you with them. You can then decide whether to book. Joining the list is free.', about: 'Each week, Mr. Jay reads an original Jurassic Learning story with the group. Your child then does one small task at home, and Mr. Jay replies personally on Zalo.', cta: 'Join the waiting list' },
+  vi: { line: 'Câu lạc bộ Truyện bắt đầu lúc 09:00 giờ Việt Nam (GMT+7). Ngày học tiếp theo chưa được ấn định. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch. Hiện chưa cần thanh toán.', next: 'Khi có lịch, chúng tôi sẽ nhắn cho bạn ngày học. Lúc đó bạn mới quyết định có đăng ký hay không. Vào danh sách chờ là miễn phí.', about: 'Mỗi tuần, thầy Jay đọc một câu chuyện do Jurassic Learning sáng tác cùng cả nhóm. Sau đó, bé làm một bài nhỏ ở nhà và thầy Jay phản hồi riêng qua Zalo.', cta: 'Đăng ký danh sách chờ' },
 } as const;
 export const STORY_CLUB_WEEKLY_TIME = '09:00';
 /** A transfer that reaches the bank up to this long after a cut-off is still accepted at the price the QR carried (review fix 2, 12 Nov 2026). */
