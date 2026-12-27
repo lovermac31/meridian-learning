@@ -259,7 +259,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Bằng chứng nào cho thấy động cơ của nhân vật? Tác giả dùng ngôn ngữ như thế nào để bộc lộ xung đột nội tâm? Bối cảnh góp gì vào không khí của văn bản?',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Phân tích điểm nhìn trần thuật và tác động của nó lên cách người đọc diễn giải. Thủ pháp chủ đạo của tác giả trong đoạn này là gì? Bối cảnh sinh thái vận hành như thế nào vượt lên khỏi vai trò phông nền?',
       },
@@ -322,7 +322,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Đánh giá lựa chọn của nhân vật bằng hai tiêu chí. Có một phương án tốt hơn không? Ai phải trả giá cho lựa chọn này? Hãy dùng lăng kính công bằng để bảo vệ phán đoán của em.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Đánh giá khung đạo đức ngầm trong văn bản của tác giả. Câu chuyện ưu tiên tiêu chí nào? Những góc nhìn nào bị làm mờ hoặc bị gạt ra ngoài? Hệ quả sinh thái dài hạn của thế giới được miêu tả là gì?',
       },
@@ -387,7 +387,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Viết một đoạn Claim + Evidence + Warrant. Luận điểm của em phải có thể tranh luận, và warrant phải giải thích VÌ SAO bằng chứng chứng minh được luận điểm.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Viết một đoạn CEIW đầy đủ bao gồm câu Impact và một phản biện. Dùng hai mẩu bằng chứng và biện minh cho việc em đã chọn chúng.',
       },
@@ -453,7 +453,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Viết một đoạn phản tư nối chủ đề của câu chuyện với một tình huống đời thực mà em biết. Hãy nêu điều em thấy trong văn bản, điều này khiến em nghĩ gì về cuộc sống, và vì sao điều đó quan trọng. Thêm phản tư sinh thái nếu phù hợp.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Viết một đoạn phản tư siêu nhận thức: văn bản này đã làm dịch chuyển tư duy của em như thế nào? Trước đây em giữ giả định nào? Sau văn bản này, trách nhiệm của em là gì? Hãy đưa thêm chiều kích đạo đức sinh thái.',
       },

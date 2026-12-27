@@ -375,7 +375,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
   '/series/compare': {
     title: 'Compare Curriculum Levels | Jurassic Learning™',
     description:
-      'Compare all five Jurassic Learning™ curriculum levels — ages 4–14+, Pre-A1 to C1 — by age band, CEFR range, text complexity, and reasoning expectations.',
+      'Compare all five Jurassic Learning™ curriculum levels — ages 4–15+, Pre-A1 to C1 — by age band, CEFR range, text complexity, and reasoning expectations.',
     canonicalPath: '/series/compare',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -887,9 +887,9 @@ const seriesLevelSeoDescriptions: Record<string, string> = {
   'level-3-expansion':
     'Jurassic Learning™ Level 3 develops the Literacy Pivot for ages 10–12, using complex chapter books to build academic reasoning and CEIW writing. Supports A2 to B1 CEFR progression.',
   'level-4-mastery':
-    'Jurassic Learning™ Level 4 develops novel analysis and academic argumentation for ages 12–14 through contested texts and multi-paragraph essays. Supports B1 to B2 CEFR progression.',
+    'Jurassic Learning™ Level 4 develops novel analysis and academic argumentation for ages 13–15 through contested texts and multi-paragraph essays. Supports B1+ to B2 CEFR progression.',
   'level-5-advanced':
-    'Jurassic Learning™ Level 5 builds full academic language proficiency for ages 14+ through intertextual analysis and research essays. Supports B2 to C1 CEFR and IB/Cambridge preparation.',
+    'Jurassic Learning™ Level 5 builds full academic language proficiency for ages 15+ through intertextual analysis and research essays. Supports B2+ to C1 CEFR and IB/Cambridge preparation.',
 };
 
 const viSeriesLevelSeoDescriptions: Record<string, string> = {
@@ -900,9 +900,9 @@ const viSeriesLevelSeoDescriptions: Record<string, string> = {
   'level-3-expansion':
     'Jurassic Learning™ Cấp độ 3 phát triển Literacy Pivot cho 10–12, dùng văn bản phức hợp để xây dựng lập luận học thuật và viết CEIW. CEFR từ A2 đến B1.',
   'level-4-mastery':
-    'Jurassic Learning™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho 12–14 qua văn bản đa nghĩa và bài luận nhiều đoạn. CEFR từ B1 đến B2.',
+    'Jurassic Learning™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho 13–15 tuổi qua văn bản đa nghĩa và bài luận nhiều đoạn. CEFR từ B1+ đến B2.',
   'level-5-advanced':
-    'Jurassic Learning™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho 14+ qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2 đến C1 và chuẩn bị cho IB/Cambridge.',
+    'Jurassic Learning™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho 15+ tuổi qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2+ đến C1 và chuẩn bị cho IB/Cambridge.',
 };
 
 function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | null {

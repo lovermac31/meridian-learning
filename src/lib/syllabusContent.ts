@@ -480,9 +480,9 @@ export const syllabusData: SyllabusData[] = [
       'At Level 4, students move from understanding to argumentation. They construct evidence-based cases, anticipate counterarguments, and write with the precision of academic discourse. In the eco-reasoning strand, they engage climate justice, indigenous knowledge systems, and the ethics of stewardship.',
     ],
     levelAtAGlance: {
-      ageRange: '12–14 years',
-      cefrRange: 'B1 → B2',
-      cefrProgression: 'B1 → B2 (approx. 500–600 instructional hours — the B2 Plateau)',
+      ageRange: '13–15 years',
+      cefrRange: 'B1+ → B2',
+      cefrProgression: 'B1+ → B2 (the full B1 to B2 step takes approx. 500–600 instructional hours — the B2 Plateau)',
       cognitiveFocus:
         'The B2 Plateau: abstract concepts, subtext, irony, and multi-perspectival analysis',
       textComplexity: 'Full novels with contested interpretations',
@@ -613,9 +613,9 @@ export const syllabusData: SyllabusData[] = [
       'This year prepares students directly for international examinations — IB English, Cambridge Advanced, AP Literature — and for the demands of university-level academic writing. It is also, for students who began at Level 1, the completion of an extraordinary journey from first story to full academic voice.',
     ],
     levelAtAGlance: {
-      ageRange: '14+ years',
-      cefrRange: 'B2 → C1',
-      cefrProgression: 'B2 → C1 (approx. 700–800+ instructional hours — Full CALP)',
+      ageRange: '15+ years',
+      cefrRange: 'B2+ → C1',
+      cefrProgression: 'B2+ → C1 (the full B2 to C1 step takes approx. 700–800+ instructional hours — Full CALP)',
       cognitiveFocus:
         'Full CALP: nuance, subtext, academic synthesis, and the register of IB HL / Cambridge Advanced',
       textComplexity: 'Diverse genres — memoir, satire, postcolonial fiction, scientific essay',

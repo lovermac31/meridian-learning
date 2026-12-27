@@ -266,7 +266,7 @@
 - ID: `teacher-pack-l4`
 - English: https://jurassiclearning.com/products/teacher-pack-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l4
-- English description: Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
+- English description: Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, a teacher implementation guide and 40 lesson plans. One teacher. 690,000₫.
 - Vietnamese title: Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4
 - VND price: 690.000 VND
 - PayPal USD: available on the product page

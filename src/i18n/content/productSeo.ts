@@ -155,12 +155,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 13–15',
       title: 'English Lesson Plans for Ages 13–15 | Teacher Pack L4',
-      description: 'Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, a teacher implementation guide and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thcs',
       title: 'Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4',
-      description: 'Tài liệu giáo viên Level 4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): khung chương trình, hướng dẫn triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-pack-l5': {

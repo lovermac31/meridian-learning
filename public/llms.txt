@@ -26,7 +26,7 @@ IELTS (Speaking, Writing, Reading, Listening), IELTS practice, guides and IELTS 
 
 - [Framework](https://jurassiclearning.com/framework): integrates the Jurassic Thinking Cycle™, CEFR progression and ecocentric pedagogy into a structured school curriculum from Pre-A1 to C1.
 - [Methodology](https://jurassiclearning.com/methodology): the four-stage reasoning architecture behind Jurassic Learning™ lessons — analyze, evaluate, justify and reflect.
-- [Curriculum levels compared](https://jurassiclearning.com/series/compare): five levels, ages 4–14+, Pre-A1 to C1, with a syllabus page for each level.
+- [Curriculum levels compared](https://jurassiclearning.com/series/compare): five levels, ages 4–15+, Pre-A1 to C1, with a syllabus page for each level.
 - [Jurassic Thinking Cycle™](https://jurassiclearning.com/thinking-cycle/compare): the four reasoning stages side by side.
 - [CEFR alignment](https://jurassiclearning.com/cefr-alignment): how the framework maps to CEFR, CEFR-V and MOET 2030 national standards.
 - [Teacher standards](https://jurassiclearning.com/teacher-standards): qualification standards, methodology preparation and delivery governance.
