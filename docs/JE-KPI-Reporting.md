@@ -9,6 +9,17 @@ This document defines the metrics, reporting cadence, and pipeline health indica
 
 All metrics are derived from the 18-field tracker schema (`docs/JE-Lead-Tracker-Schema.md`).
 
+### Address change on 27 December 2026
+
+The site moved from jurassicenglish.com to jurassiclearning.com on 27 December 2026 (Vietnam time). In every report that covers website traffic, search or clicks:
+
+- End the old-address period on 26 December 2026 and start the new-address period on 28 December 2026. Show 27 December on its own, because both addresses were in use that day.
+- Do not add the two periods together or read a drop across the date as lost demand. Search Console keeps a separate property for each address.
+- Leave test clicks from link checks on 27 December out of the lead counts.
+- Do not rewrite older reports. They keep the old name and address as a record.
+
+Lead-pipeline metrics (KPIs 1 to 7) come from the tracker, not from the web address, so they continue without a split.
+
 ---
 
 ## 2. Core KPIs
