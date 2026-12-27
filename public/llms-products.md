@@ -236,7 +236,7 @@
 - ID: `teacher-pack-l1`
 - English: https://jurassiclearning.com/products/teacher-pack-l1
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l1
-- English description: 40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.
+- English description: 40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫ (≈ US$26).
 - Vietnamese title: Giáo án tiếng Anh cho trẻ 4–8 tuổi | Level 1
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -246,7 +246,7 @@
 - ID: `teacher-pack-l2`
 - English: https://jurassiclearning.com/products/teacher-pack-l2
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l2
-- English description: Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.
+- English description: Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).
 - Vietnamese title: Giáo án tiếng Anh cho học sinh 8–10 tuổi | Level 2
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -256,7 +256,7 @@
 - ID: `teacher-pack-l3`
 - English: https://jurassiclearning.com/products/teacher-pack-l3
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l3
-- English description: Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.
+- English description: Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).
 - Vietnamese title: Giáo án tiếng Anh cho học sinh 10–12 tuổi | Level 3
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -286,7 +286,7 @@
 - ID: `teacher-bundle`
 - English: https://jurassiclearning.com/products/teacher-bundle
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-bundle
-- English description: All five Jurassic Learning Teacher Packs: the curriculum overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.
+- English description: All five Jurassic Learning Teacher Packs: a course overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫ (US$112).
 - Vietnamese title: Trọn bộ 200 giáo án tiếng Anh Level 1–5
 - VND price: 2.900.000 VND
 - PayPal USD: available on the product page

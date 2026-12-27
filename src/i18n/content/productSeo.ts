@@ -119,7 +119,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫ (≈ US$26).',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
@@ -131,7 +131,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
@@ -143,7 +143,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
@@ -179,7 +179,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic Learning Teacher Packs: the curriculum overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
+      description: 'All five Jurassic Learning Teacher Packs: a course overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫ (US$112).',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
