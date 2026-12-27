@@ -18,9 +18,9 @@ test('the line about previous addresses stays out until email is sent from the n
   assert.doesNotMatch(text, /no longer authori[sz]ed|previous website/i);
 });
 
-test('the page has its own metadata and one English address', () => {
+test('the page has its own metadata and stays out of the sitemap while it is a short notice', () => {
   const meta = resolveRouteMetadata('/official-announcement');
   assert.match(meta.title, /We've moved to Jurassic Learning/);
-  const routes = getExpectedPublicIndexableRoutes().filter((route) => route.includes('official-announcement'));
-  assert.deepEqual(routes, ['/official-announcement']);
+  assert.match(meta.robots, /noindex/);
+  assert.ok(!getExpectedPublicIndexableRoutes().some((route) => route.includes('official-announcement')));
 });
