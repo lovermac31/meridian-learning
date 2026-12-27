@@ -24,7 +24,10 @@ export function inspectHtml(html, url, xrobots = '') {
   if (/noindex|none/i.test([xrobots, ...metas.filter((a) => /^(robots|googlebot|bingbot)$/i.test(a.name || '')).map((a) => a.content)].join(' '))) errors.push('noindex');
   const main = countMainContentWords(html);
   const mainHtml = /<main\b[^>]*>[\s\S]*?<\/main>/i.exec(html)?.[0] || '';
-  if (main.mainCount < 1 || main.words < 150 || countWords(extractVisibleText(mainHtml)) < 50 || !/<h1\b/i.test(html)) errors.push('empty-or-placeholder-content');
+  // Approved short notices have their own floor, so an empty body still fails. Keep in step with
+  // SHORT_NOTICE_MIN_MAIN_WORDS in scripts/validate-prerender-routes.mjs.
+  const noticeFloor = new Map([['/official-announcement', 40]]).get(new URL(url).pathname);
+  if (main.mainCount < 1 || main.words < (noticeFloor ?? 150) || countWords(extractVisibleText(mainHtml)) < (noticeFloor ?? 50) || !/<h1\b/i.test(html)) errors.push('empty-or-placeholder-content');
   const title = decodeEntities(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] || '').trim();
   const description = metas.find((a) => a.name === 'description')?.content?.trim();
   if (!title) errors.push('missing-title');
