@@ -1,5 +1,5 @@
-# Jurassic English — Pilot Email Templates
-**Internal use only · Jurassic English / World Wise Learning · April 2026**
+# Jurassic Learning — Pilot Email Templates
+**Internal use only · Jurassic Learning / World Wise Learning · April 2026**
 
 These templates are for manual operator use. Each template includes a subject line, body, and operator notes. Adjust bracketed fields before sending. Do not send templated text unedited — at minimum personalise the opening line to reference the institution or the specific challenge they described.
 
@@ -11,13 +11,13 @@ These templates are for manual operator use. Each template includes a subject li
 ---
 
 **Subject:**
-`Jurassic English — Approved Pilot Access for [Organisation Name]`
+`Jurassic Learning — Approved Pilot Access for [Organisation Name]`
 
 **Body:**
 
 Hello [First Name],
 
-Thank you for your enquiry about the Jurassic English Pilot Programme.
+Thank you for your enquiry about the Jurassic Learning Pilot Programme.
 
 Your request has been approved for scoped review access. You can use the secure link below to access the materials selected for your institution:
 
@@ -30,7 +30,7 @@ Please reply to this email if you have questions about the materials or would li
 Kind regards,
 
 [Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 
 ---
@@ -49,13 +49,13 @@ info@jurassiclearning.com
 ---
 
 **Subject:**
-`Jurassic English — Pilot Consultation for [Organisation Name]`
+`Jurassic Learning — Pilot Consultation for [Organisation Name]`
 
 **Body:**
 
 Hello [First Name],
 
-Thank you for your interest in the Jurassic English Pilot Programme.
+Thank you for your interest in the Jurassic Learning Pilot Programme.
 
 Before we send wider pilot materials, the best next step is a short scoping conversation. This helps us understand your institution's context and avoid sending materials that are too broad or not relevant to your current stage.
 
@@ -72,7 +72,7 @@ We will hold broader access until after that conversation, then send the most re
 Kind regards,
 
 [Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 
 ---
@@ -93,13 +93,13 @@ info@jurassiclearning.com
 ---
 
 **Subject:**
-`Jurassic English — A Quick Question Before We Send Your Materials`
+`Jurassic Learning — A Quick Question Before We Send Your Materials`
 
 **Body:**
 
 Hello [First Name],
 
-Thank you for your enquiry about the Jurassic English Pilot Programme.
+Thank you for your enquiry about the Jurassic Learning Pilot Programme.
 
 Before I send through the materials, I have one short question so I can make sure I send you the most relevant information:
 
@@ -119,7 +119,7 @@ I will send the materials as soon as I hear back from you — it will only take 
 Kind regards,
 
 [Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 
 ---
@@ -138,13 +138,13 @@ info@jurassiclearning.com
 ---
 
 **Subject:**
-`Jurassic English — Pilot Access Request`
+`Jurassic Learning — Pilot Access Request`
 
 **Body:**
 
 Hello [First Name],
 
-Thank you for your interest in the Jurassic English Pilot Programme.
+Thank you for your interest in the Jurassic Learning Pilot Programme.
 
 At this stage, we are not able to provide gated pilot access for this request. The current pilot materials are intended for qualified institutional review by schools, academies, school groups, and aligned programme partners.
 
@@ -153,7 +153,7 @@ You are welcome to review the public information on jurassiclearning.com, and yo
 Kind regards,
 
 [Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 
 ---

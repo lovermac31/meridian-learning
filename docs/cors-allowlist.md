@@ -26,7 +26,7 @@ variants are denied.
 
 | Env var | Default | Effect |
 |---|---|---|
-| `API_CORS_ALLOWED_ORIGINS` | `""` (empty) | Comma-separated list of extra origins to append to the default allowlist. Example: `"https://partner-school.edu,https://staging.jurassicenglish.com"`. |
+| `API_CORS_ALLOWED_ORIGINS` | `""` (empty) | Comma-separated list of extra origins to append to the default allowlist. Example: `"https://partner-school.edu,https://staging.jurassiclearning.com"`. |
 | `API_CORS_ALLOW_VERCEL_PREVIEWS` | `"false"` | When `"true"`, any origin matching `^https://[a-z0-9][a-z0-9-]{0,253}\.vercel\.app$` is allowed. Use during preview-deploy smoke tests; **unset or `"false"` in production**. |
 
 ## Helper API

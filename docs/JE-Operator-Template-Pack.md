@@ -1,5 +1,5 @@
-# Jurassic English — Operator Template Pack
-**Internal use only · Jurassic English / World Wise Learning · March 2026**
+# Jurassic Learning — Operator Template Pack
+**Internal use only · Jurassic Learning / World Wise Learning · March 2026**
 
 ---
 
@@ -24,12 +24,12 @@ Use these as starting points. Adjust for the specific lead's context, buyer type
 
 ---
 
-**Subject**: Your Jurassic English enquiry — a quick question before we proceed
+**Subject**: Your Jurassic Learning enquiry — a quick question before we proceed
 
 ```
 Hi [Full Name],
 
-Thank you for your interest in Jurassic English — we appreciate you taking
+Thank you for your interest in Jurassic Learning — we appreciate you taking
 the time to get in touch.
 
 Before we send across the private Plans & Pricing briefing, it would help
@@ -44,7 +44,7 @@ It only takes a moment to reply.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -63,12 +63,12 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Jurassic English — your Plans & Pricing access
+**Subject**: Jurassic Learning — your Plans & Pricing access
 
 ```
 Hi [Full Name],
 
-Thank you for your interest in Jurassic English.
+Thank you for your interest in Jurassic Learning.
 
 Your access to the private Plans & Pricing briefing is now available at
 the secure link below:
@@ -84,7 +84,7 @@ arrange a short Discovery Call — no obligation.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -104,7 +104,7 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Jurassic English — scheduling our Discovery Call
+**Subject**: Jurassic Learning — scheduling our Discovery Call
 
 ```
 Hi [Full Name],
@@ -124,7 +124,7 @@ find a time that suits.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -132,7 +132,7 @@ info@jurassiclearning.com
 - Always offer 2–3 specific options — do not say "let me know when you're free"
 - Include time zone explicitly
 - Keep it short — this email's job is to get a reply, not to sell
-- Once call is confirmed: send a calendar invite with subject `Jurassic English — Discovery Call with [Name], [Organisation]`; include a one-sentence agenda in the body
+- Once call is confirmed: send a calendar invite with subject `Jurassic Learning — Discovery Call with [Name], [Organisation]`; include a one-sentence agenda in the body
 
 ---
 
@@ -144,7 +144,7 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Following our conversation — Jurassic English next steps
+**Subject**: Following our conversation — Jurassic Learning next steps
 
 ```
 Hi [Full Name],
@@ -162,7 +162,7 @@ In the meantime, please don't hesitate to reply with any questions.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -182,7 +182,7 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Jurassic English — proposal for [Organisation Name]
+**Subject**: Jurassic Learning — proposal for [Organisation Name]
 
 ```
 Hi [Full Name],
@@ -203,7 +203,7 @@ Please feel free to reply with any questions.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -225,7 +225,7 @@ info@jurassiclearning.com
 
 **Attempt 1 (Day of no-show)**
 
-**Subject**: Jurassic English — missed you today
+**Subject**: Jurassic Learning — missed you today
 
 ```
 Hi [Full Name],
@@ -243,7 +243,7 @@ Or just reply with your availability and I'll arrange something.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -251,7 +251,7 @@ info@jurassiclearning.com
 
 **Attempt 2 (Day 3)**
 
-**Subject**: Jurassic English — rescheduling our call
+**Subject**: Jurassic Learning — rescheduling our call
 
 ```
 Hi [Full Name],
@@ -266,7 +266,7 @@ Happy to work around your schedule.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -274,7 +274,7 @@ info@jurassiclearning.com
 
 **Attempt 3 (Day 10 — final)**
 
-**Subject**: Jurassic English — leaving the door open
+**Subject**: Jurassic Learning — leaving the door open
 
 ```
 Hi [Full Name],
@@ -286,7 +286,7 @@ If there's anything I can answer by email in the meantime, I'm happy to help.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -302,7 +302,7 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Jurassic English — picking this up [timeframe]
+**Subject**: Jurassic Learning — picking this up [timeframe]
 
 ```
 Hi [Full Name],
@@ -319,7 +319,7 @@ changes or if you have questions.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
@@ -338,12 +338,12 @@ info@jurassiclearning.com
 
 ---
 
-**Subject**: Jurassic English — closing our conversation for now
+**Subject**: Jurassic Learning — closing our conversation for now
 
 ```
 Hi [Full Name],
 
-Thank you for considering Jurassic English. I appreciate you taking the
+Thank you for considering Jurassic Learning. I appreciate you taking the
 time to explore whether it might be a fit for [your school / your team /
 your organisation].
 
@@ -352,7 +352,7 @@ a good moment to revisit, please feel free to get in touch.
 
 Kind regards,
 [Operator Name]
-Jurassic English / World Wise Learning
+Jurassic Learning / World Wise Learning
 info@jurassiclearning.com
 ```
 
