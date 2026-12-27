@@ -34,7 +34,7 @@ test('metadata: unique title ≤ 60 and description 80–160, self canonical, EN
   const titles = new Set<string>();
   for (const [path, locale, p] of pages) {
     const meta = resolveRouteMetadata(path);
-    assert.equal(meta.robots, 'index, follow', path);
+    assert.equal(meta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', path);
     assert.equal(meta.htmlLang.startsWith(locale), true, `${path}: lang`);
     assert.equal(meta.title, PRODUCT_SEO[p.id][locale].title, path);
     assert.ok(meta.title.length <= 60, `${path}: title ${meta.title.length}`);

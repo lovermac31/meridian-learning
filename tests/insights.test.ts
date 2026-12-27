@@ -91,10 +91,10 @@ test('published discovery resources have stable routes and no placeholder articl
   assert.ok(routes.includes('/vi/insights'), 'Vietnamese insights hub is listed');
   for (const route of [...getInsightRoutePaths(), '/about/nathaniel-jay-adams']) {
     const metadata = resolveRouteMetadata(route);
-    assert.equal(metadata.robots, 'index, follow', `${route} is released for English indexing`);
+    assert.equal(metadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', `${route} is released for English indexing`);
     assert.equal(metadata.canonical, `https://jurassiclearning.com${route}`);
   }
-  assert.equal(resolveRouteMetadata('/vi/insights').robots, 'index, follow');
+  assert.equal(resolveRouteMetadata('/vi/insights').robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(resolveRouteMetadata('/vi/about/nathaniel-jay-adams').robots, 'noindex, nofollow');
 });
 

@@ -39,7 +39,7 @@ test('reserve routes use campaign URLs and have indexable localized metadata', (
   assert.equal(getLocalizedPathname('/story-club/reserve', 'en'), '/en/story-club/reserve');
   for (const path of ['/story-club/reserve', '/en/story-club/reserve']) {
     assert.ok(getExpectedPublicIndexableRoutes().includes(path));
-    assert.equal(resolveRouteMetadata(path).robots, 'index, follow');
+    assert.equal(resolveRouteMetadata(path).robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   }
   assert.match(STORY_CLUB_SAMPLE_URL, /mina-and-the-midnight-drum#mina-and-the-midnight-drum$/);
 });

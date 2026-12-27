@@ -90,7 +90,7 @@ test('adult route inherits English canonical, description, Article schema and pr
   assert.ok(metadata.title.length <= 60, 'title fits in a search result');
   assert.equal(metadata.description, article.description);
   assert.equal(metadata.canonical, `https://jurassiclearning.com${route}`);
-  assert.equal(metadata.robots, 'index, follow');
+  assert.equal(metadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(metadata.htmlLang, 'en');
   assert.equal(metadata.og.url, metadata.canonical);
   const schema = metadata.jsonLd?.find((item) => item['@type'] === 'BlogPosting');

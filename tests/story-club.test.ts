@@ -16,7 +16,7 @@ test('story-club is released, indexable and paired EN/VI', () => {
   for (const route of [EN, VI]) {
     assert.ok(routes.includes(route), route);
     const m = resolveRouteMetadata(route);
-    assert.equal(m.robots, 'index, follow');
+    assert.equal(m.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.equal(m.alternates?.find((a) => a.hrefLang === 'vi')?.href, `https://jurassiclearning.com${VI}`);
   }
 });
