@@ -117,9 +117,9 @@ test('S1: the 13 digital cards take PayPal at the approved US$ prices; the Centr
     assert.equal(q.business, 'XW7RP68VVPZP2');
     assert.equal(q.currency_code, 'USD');
     assert.equal(q.amount, USD[p.id].toFixed(2), `${p.id}: US$${USD[p.id]} (ceil(${p.price} ÷ 25,897), or a fixed approved price)`);
-    assert.equal(q.item_name, `${p.en.title.replace(' (train-the-trainer)', '')} - /products ${p.id} code ${p.id.toUpperCase()} (Jurassic Learning)`);
+    assert.equal(q.item_name, `${p.en.title.replace(' (train-the-trainer)', '').replace('Challenge, Levels 1–2', 'Challenge, Levels 1-2')} - /products ${p.id} code ${p.id.toUpperCase()} (Jurassic Learning)`);
     // Sold on jurassicielts.com (its page here redirects there); its long name predates the rename.
-    if (p.id !== 'ielts-writing-task1-method') assert.ok(q.item_name.length <= 127, `${p.id}: PayPal item name limit`);
+    if (p.id !== 'ielts-writing-task1-method') assert.ok(Buffer.byteLength(q.item_name) <= 127, `${p.id}: PayPal item name limit`);
     assert.equal(q.custom, `${p.id}|${p.id.toUpperCase()}`, `${p.id}: card id and code for matching`);
     assert.equal(q.return, `https://jurassiclearning.com/products#${p.id}`);
     assert.equal(q.cancel_return, q.return);
