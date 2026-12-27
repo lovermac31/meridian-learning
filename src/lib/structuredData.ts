@@ -49,6 +49,7 @@ export function createOrganizationJsonLd(locale: Locale = 'en'): JsonLd {
     description:
       'Jurassic Learning™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.',
     url: SITE_URL,
+    email: 'info@jurassiclearning.com',
     inLanguage: locale,
     brand: {
       '@type': 'Brand',
