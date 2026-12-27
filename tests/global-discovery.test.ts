@@ -17,7 +17,7 @@ test('home and catalogue describe English stories, workbooks and tutoring', () =
 test('discovery pages preserve real English and Vietnamese alternates and self canonicals', () => {
   for (const route of ['/', '/products', '/vi', '/vi/products']) {
     const meta = resolveRouteMetadata(route);
-    assert.equal(meta.robots, 'index, follow');
+    assert.equal(meta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.equal(meta.canonical, `https://jurassiclearning.com${route === '/' ? '' : route}`);
     for (const lang of ['en', 'vi', 'x-default']) {
       assert.ok(meta.alternates?.some(item => item.hrefLang === lang), `${route}: ${lang}`);

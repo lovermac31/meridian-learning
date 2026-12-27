@@ -138,7 +138,7 @@ test('resolver returns route-specific public metadata', () => {
 
   assert.equal(home.title, 'English Tutors, Storybooks & Workbooks | Jurassic Learning™');
   assert.equal(home.canonical, 'https://jurassiclearning.com');
-  assert.equal(home.robots, 'index, follow');
+  assert.equal(home.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   // P1 — homepage JSON-LD = EducationalOrganization + WebSite + Service
   // (IELTS Speaking) + FAQPage (parent questions). Was 2 before the P1
   // SEO + bounce-rate pass; now 4.
@@ -152,7 +152,7 @@ test('resolver returns route-specific public metadata', () => {
   assert.equal(framework.alternates?.[0]?.href, 'https://jurassiclearning.com/framework');
 
   assert.equal(pilot.canonical, 'https://jurassiclearning.com/pilot-programme');
-  assert.equal(pilot.robots, 'index, follow');
+  assert.equal(pilot.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.match(pilot.description, /6-8 week/i);
   assert.equal(pilot.og.url, pilot.canonical);
 
@@ -171,7 +171,7 @@ test('resolver makes /knowledge a public, indexable hub route (EN, P0)', () => {
   const knowledge = resolveRouteMetadata('/knowledge');
 
   assert.equal(knowledge.canonical, 'https://jurassiclearning.com/knowledge');
-  assert.equal(knowledge.robots, 'index, follow');
+  assert.equal(knowledge.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.match(knowledge.title, /Knowledge Hub/i);
   assert.equal(knowledge.og.url, knowledge.canonical);
   // P0 ships EN-only; VI mirror is a P1 follow-up (route not yet localizable).
@@ -182,11 +182,11 @@ test('resolver returns localized metadata for released Vietnamese home and frame
   const homeVi = resolveRouteMetadata('/vi');
 
   assert.equal(frameworkVi.canonical, 'https://jurassiclearning.com/vi/framework');
-  assert.equal(frameworkVi.robots, 'index, follow');
+  assert.equal(frameworkVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(frameworkVi.og.url, 'https://jurassiclearning.com/vi/framework');
   assert.equal(frameworkVi.og.locale, 'vi_VN');
   assert.equal(homeVi.canonical, 'https://jurassiclearning.com/vi');
-  assert.equal(homeVi.robots, 'index, follow');
+  assert.equal(homeVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(homeVi.og.url, 'https://jurassiclearning.com/vi');
   assert.equal(homeVi.og.locale, 'vi_VN');
 });
@@ -195,7 +195,7 @@ test('resolver returns localized metadata for released Vietnamese series detail 
   const seriesVi = resolveRouteMetadata('/vi/series/level-3-expansion');
 
   assert.equal(seriesVi.canonical, 'https://jurassiclearning.com/vi/series/level-3-expansion');
-  assert.equal(seriesVi.robots, 'index, follow');
+  assert.equal(seriesVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(seriesVi.og.locale, 'vi_VN');
   assert.match(seriesVi.title, /Cấp độ 3|Level 3/i);
   assert.match(seriesVi.description, /A2|B1/i);
@@ -205,7 +205,7 @@ test('resolver returns localized metadata for released Vietnamese syllabus route
   const syllabusVi = resolveRouteMetadata('/vi/series/level-3-expansion/syllabus');
 
   assert.equal(syllabusVi.canonical, 'https://jurassiclearning.com/vi/series/level-3-expansion/syllabus');
-  assert.equal(syllabusVi.robots, 'index, follow');
+  assert.equal(syllabusVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(syllabusVi.og.locale, 'vi_VN');
   assert.match(syllabusVi.title, /Đề cương Cấp độ 3: Mở rộng/);
   assert.match(syllabusVi.description, /A2|B1/i);
@@ -216,12 +216,12 @@ test('resolver returns localized metadata for released Vietnamese Thinking Cycle
   const stageVi = resolveRouteMetadata('/vi/thinking-cycle/justify');
 
   assert.equal(compareVi.canonical, 'https://jurassiclearning.com/vi/thinking-cycle/compare');
-  assert.equal(compareVi.robots, 'index, follow');
+  assert.equal(compareVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(compareVi.og.locale, 'vi_VN');
   assert.match(compareVi.title, /Thinking Cycle|giai đoạn/i);
 
   assert.equal(stageVi.canonical, 'https://jurassiclearning.com/vi/thinking-cycle/justify');
-  assert.equal(stageVi.robots, 'index, follow');
+  assert.equal(stageVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(stageVi.og.locale, 'vi_VN');
   assert.match(stageVi.title, /LẬP LUẬN|JUSTIFY/i);
 });
@@ -230,7 +230,7 @@ test('resolver returns localized metadata for released Vietnamese legal routes',
   const legalVi = resolveRouteMetadata('/vi/legal/privacy');
 
   assert.equal(legalVi.canonical, 'https://jurassiclearning.com/vi/legal/privacy');
-  assert.equal(legalVi.robots, 'index, follow');
+  assert.equal(legalVi.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   assert.equal(legalVi.og.locale, 'vi_VN');
   assert.match(legalVi.title, /Chính sách quyền riêng tư/);
   assert.match(legalVi.description, /Jurassic Learning™/);

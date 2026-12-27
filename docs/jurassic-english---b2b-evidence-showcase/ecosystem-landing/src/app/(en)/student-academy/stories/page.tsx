@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Level stories | Jurassic Learning™ Kids Academy",
   description:
     "Two original Jurassic Learning storybooks for each Kids Academy level, and the next step with Mr. Jay.",
-  alternates: { canonical: STORIES_PATH, languages: { en: STORIES_PATH, vi: STORIES_VI_PATH } },
+  alternates: { canonical: STORIES_PATH, languages: { en: STORIES_PATH, vi: STORIES_VI_PATH, 'x-default': STORIES_PATH } },
   openGraph: {
     title: "Level stories | Jurassic Learning™ Kids Academy",
     description: "Two original Jurassic Learning storybooks for each Kids Academy level, and the next step with Mr. Jay.",
