@@ -28,9 +28,9 @@ const SITE = 'https://jurassiclearning.com';
 export const DIGITAL_PRODUCTS: readonly DigitalProduct[] = [{
   id: 'rr-l1-wind-sun-yellow-coat', prefix: 'PR1B', amount: 49_000, title: 'The Wind, the Sun and the Yellow Coat',
   files: [
-    { label: 'Story reader', path: 'pr1b/2026-11-16b/reader.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Reader.pdf' },
-    { label: 'Workbook', path: 'pr1b/2026-11-16b/workbook.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Workbook.pdf' },
-    { label: 'Teacher and parent guide', path: 'pr1b/2026-11-16b/guide.pdf', downloadName: 'Wind-Sun-Yellow-Coat-Guide.pdf' },
+    { label: 'Story reader', path: 'rr-l1-wind-sun-yellow-coat/v3/reader.pdf', bucket: 'je-product-masters', downloadName: 'Wind-Sun-Yellow-Coat-Reader.pdf' },
+    { label: 'Workbook', path: 'rr-l1-wind-sun-yellow-coat/v3/workbook.pdf', bucket: 'je-product-masters', downloadName: 'Wind-Sun-Yellow-Coat-Workbook.pdf' },
+    { label: 'Teacher and parent guide', path: 'rr-l1-wind-sun-yellow-coat/v3/guide.pdf', bucket: 'je-product-masters', downloadName: 'Wind-Sun-Yellow-Coat-Guide.pdf' },
   ],
 }, ...FILE_PRODUCTS];
 
