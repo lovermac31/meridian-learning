@@ -153,26 +153,26 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   },
   'teacher-pack-l4': {
     en: {
-      keyword: 'english lesson plans for ages 12–14',
-      title: 'English Lesson Plans for Ages 12–14 | Teacher Pack L4',
-      description: 'Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for ages 13–15',
+      title: 'English Lesson Plans for Ages 13–15 | Teacher Pack L4',
+      description: 'Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thcs',
-      title: 'Giáo án tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: 'Tài liệu giáo viên Level 4 cho học sinh 12–14 tuổi (CEFR B1 → B2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: 'Tài liệu giáo viên Level 4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-pack-l5': {
     en: {
-      keyword: 'english lesson plans for teenagers 14+',
-      title: 'English Lesson Plans for Teens 14+ | Teacher Pack L5',
-      description: 'Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for teenagers 15+',
+      title: 'English Lesson Plans for Teens 15+ | Teacher Pack L5',
+      description: 'Level 5 teacher materials for ages 15+ (CEFR B2+ → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thpt nâng cao',
-      title: 'Giáo án tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 14 tuổi (CEFR B2 → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 15 tuổi (CEFR B2+ → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-bundle': {
