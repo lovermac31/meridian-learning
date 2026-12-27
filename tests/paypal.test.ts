@@ -32,10 +32,10 @@ test('VND prices convert to whole US dollars, rounded up', () => {
 
 test('checkout link is a fully encoded _xclick to the Jurassic English account', () => {
   const href = paypalHref(paypalItemName('Live Speaking Baseline', 'Young Learners'), 27);
-  assert.equal(href, `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${PAYPAL_BUSINESS_ID}&item_name=Live+Speaking+Baseline+-+Young+Learners+%28Jurassic+English%29&amount=27.00&currency_code=USD&no_shipping=1`);
+  assert.equal(href, `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${PAYPAL_BUSINESS_ID}&item_name=Live+Speaking+Baseline+-+Young+Learners+%28Jurassic+Learning%29&amount=27.00&currency_code=USD&no_shipping=1`);
   const url = new URL(href);
   assert.equal(url.searchParams.get('business'), PAYPAL_BUSINESS_ID);
-  assert.equal(url.searchParams.get('item_name'), 'Live Speaking Baseline - Young Learners (Jurassic English)');
+  assert.equal(url.searchParams.get('item_name'), 'Live Speaking Baseline - Young Learners (Jurassic Learning)');
 });
 
 test('payments go to the business account by merchant ID, never to an email', () => {

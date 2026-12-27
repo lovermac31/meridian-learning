@@ -13,7 +13,7 @@
  *
  * Link shape, logo and item-name pattern match the market-page panel shipped in
  * PR #128 (src/components/SearchInsightsPage.tsx), so every PayPal payment Jay
- * receives reads the same way: "<offer> - <where> (Jurassic English)".
+ * receives reads the same way: "<offer> - <where> (Jurassic Learning)".
  *
  * Amounts: market pages use the approved USD tier prices in
  * src/content/marketPricing.json. Everything priced in VND converts with
@@ -39,9 +39,9 @@ export function usdFromVnd(vnd: number): number {
   return Math.ceil(vnd / VND_PER_USD);
 }
 
-/** "<offer> - <where> (Jurassic English)", the item name Jay matches payments against. */
+/** "<offer> - <where> (Jurassic Learning)", the item name Jay matches payments against. */
 export function paypalItemName(offer: string, where: string): string {
-  return `${offer} - ${where} (Jurassic English)`;
+  return `${offer} - ${where} (Jurassic Learning)`;
 }
 
 /** PayPal _xclick checkout for one item at a fixed USD amount; `custom` is passed through to the payment record. */
