@@ -25,6 +25,12 @@ const MIN_VISIBLE_WORDS = 150;
  */
 const MIN_MAIN_CONTENT_WORDS = 150;
 
+/**
+ * Approved short notices: listed for search although their wording is below the
+ * 150-word floor. Each has its own floor, so an empty or placeholder body still fails.
+ */
+const SHORT_NOTICE_MIN_MAIN_WORDS = new Map([['/official-announcement', 40]]);
+
 // Markers of React streaming output that hide or defer the page body.
 const OUTLINED_BOUNDARY_PATTERNS = [
   ['pending Suspense boundary <!--$?-->', /<!--\$\?-->/],
@@ -129,6 +135,7 @@ for (const route of prerenderRoutes) {
   const words = countVisibleWords(html);
   const main = countMainContentWords(html);
   const inSitemap = sitemapRoutes.has(route);
+  const minMainWords = SHORT_NOTICE_MIN_MAIN_WORDS.get(route) ?? MIN_MAIN_CONTENT_WORDS;
   wordCounts.push({ route, words, mainWords: main.words, inSitemap });
   if (inSitemap && words < MIN_VISIBLE_WORDS) {
     fallbackErrors.push(
@@ -138,9 +145,9 @@ for (const route of prerenderRoutes) {
   if (inSitemap && main.mainCount !== 1) {
     fallbackErrors.push(`${route}: expected exactly one <main> landmark in the server-rendered body, found ${main.mainCount}`);
   }
-  if (inSitemap && main.words < MIN_MAIN_CONTENT_WORDS) {
+  if (inSitemap && main.words < minMainWords) {
     fallbackErrors.push(
-      `${route}: only ${main.words} words inside <main> (minimum ${MIN_MAIN_CONTENT_WORDS}) — the page body is missing or a placeholder rendered`,
+      `${route}: only ${main.words} words inside <main> (minimum ${minMainWords}) — the page body is missing or a placeholder rendered`,
     );
   }
 }

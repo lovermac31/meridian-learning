@@ -101,6 +101,9 @@ export function getPublicContentGroup(pathname: string): PublicContentGroup | nu
 }
 
 export function isPublicContentReleased(pathname: string, locale: Locale) {
+  // The move notice has approved English wording only.
+  if (pathname === '/official-announcement') return locale === 'en';
+
   const group = getPublicContentGroup(pathname);
 
   if (!group) {

@@ -644,8 +644,6 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     title: "We've moved to Jurassic Learning | Official announcement",
     description: 'Our educational platform has transitioned to Jurassic Learning. Our courses, learning resources and educational services continue under our new official website.',
     canonicalPath: '/official-announcement',
-    // The approved notice is 40 words; sitemap pages need 150 (scripts/validate-prerender-routes.mjs).
-    shouldIndex: false,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Official announcement', path: '/official-announcement' }],
   },
   '/mock-report-pass': {
@@ -1405,6 +1403,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
       )),
     ),
     // English-only resources until translated copy receives its own review.
+    '/official-announcement',
     ...[INSIGHTS_BASE_PATH, '/vi/insights', ...getPublishedInsightArticles().map((article) => `${INSIGHTS_BASE_PATH}/${article.slug}`)],
     ...seoPagePaths,
     // Rewrite-served routes are listed AFTER the locale fanout because
