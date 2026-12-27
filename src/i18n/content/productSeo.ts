@@ -119,36 +119,36 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690,000₫.',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
       title: 'Giáo án tiếng Anh cho trẻ 4–8 tuổi | Level 1',
-      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm khung chương trình và sổ tay. 690.000₫.',
+      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm tổng quan chương trình. 690.000₫.',
     },
   },
   'teacher-pack-l2': {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 8–10 tuổi | Level 2',
-      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l3': {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 timed lesson plans, each with a rubric. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 10–12 tuổi | Level 3',
-      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l4': {
@@ -179,12 +179,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
+      description: 'All five Jurassic Learning Teacher Packs: the curriculum overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
       title: 'Trọn bộ 200 giáo án tiếng Anh Level 1–5',
-      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: khung chương trình, sổ tay triển khai và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
+      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: tổng quan chương trình và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
     },
   },
   // Jurassic Learning Phonics (15 Nov 2026, blueprint 6.1): titles from the blueprint; descriptions from the listing pack line.
