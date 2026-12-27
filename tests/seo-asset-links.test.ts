@@ -18,7 +18,7 @@ test('asset inventory covers published IELTS SEO pages, with localized anchors a
     for (const link of card.links) {
       assert.ok(link.text.length > 15, 'descriptive anchor');
       const url = new URL(link.href, 'https://jurassiclearning.com');
-      assert.equal(url.searchParams.get('utm_source'), 'jurassicenglish');
+      assert.equal(url.searchParams.get('utm_source'), 'jurassiclearning');
       assert.equal(url.searchParams.get('utm_medium'), 'internal');
       assert.equal(url.searchParams.get('utm_content'), card.path.slice(1).replaceAll('/', '-'));
       if (link.href.startsWith('/')) assert.ok(publicRoutes.has(url.pathname) || url.pathname === '/ai-speaking/baseline', link.href);

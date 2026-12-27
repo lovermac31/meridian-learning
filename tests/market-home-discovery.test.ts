@@ -12,7 +12,7 @@ test('English and Vietnamese footers expose one crawlable IELTS door to Jurassic
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Footer));
     // IELTS migration P10: every IELTS page lives on jurassicielts.com; the footer has one door there (tagged footer), no redirect hop and no internal redirecting link.
-    const hubHref = `https://jurassicielts.com/${path === '/' ? '' : 'vi/'}?utm_source=jurassicenglish&amp;utm_medium=footer&amp;utm_campaign=ielts-move`;
+    const hubHref = `https://jurassicielts.com/${path === '/' ? '' : 'vi/'}?utm_source=jurassiclearning&amp;utm_medium=footer&amp;utm_campaign=ielts-move`;
     assert.ok(html.includes(`href="${hubHref}"`), `${path} links to JurassicIELTS`);
     assert.doesNotMatch(html, /href="\/ielts-speaking-online"/, `${path} has no redirecting internal hub link`);
     assert.ok(html.includes(label), `${path} renders the localized navigation label`);

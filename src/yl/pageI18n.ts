@@ -183,7 +183,7 @@ function applyProductsLinks(lang: Lang): void {
   });
   // Header IELTS door: JurassicIELTS.com in the page language (mirrored in prerender-yl-vi.mjs).
   document.querySelectorAll<HTMLAnchorElement>('a[data-ielts-link]').forEach((a) => {
-    a.setAttribute('href', lang === 'vi' ? 'https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move' : 'https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move');
+    a.setAttribute('href', lang === 'vi' ? 'https://jurassicielts.com/vi/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move' : 'https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move');
   });
 }
 

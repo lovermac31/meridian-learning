@@ -1874,7 +1874,7 @@ type PageCopy = {
 
 /** IELTS migration P6: IELTS products are sold on jurassicielts.com; their JE pages redirect there (vercel.json). */
 export const IELTS_MOVED_SECTION: ProductSectionId = 'ielts';
-const IELTS_MOVED_UTM = 'utm_source=jurassicenglish&utm_medium=moved';
+const IELTS_MOVED_UTM = 'utm_source=jurassiclearning&utm_medium=moved';
 
 const PAGE: Record<Locale, PageCopy> = {
   en: {

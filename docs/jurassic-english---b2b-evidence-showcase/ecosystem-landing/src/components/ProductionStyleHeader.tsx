@@ -19,7 +19,7 @@ const IELTS = {
   label: "IELTS",
   aria: "IELTS · JurassicIELTS.com",
   desc: { en: "IELTS Writing and Speaking on JurassicIELTS.com", vi: "IELTS Writing và Speaking trên JurassicIELTS.com" },
-  href: { en: "https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move", vi: "https://jurassicielts.com/vi/?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move" },
+  href: { en: "https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move", vi: "https://jurassicielts.com/vi/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move" },
 };
 const STORY_CLUB = { label: "Story Club", desc: "Online story groups for children aged 5–8", href: "/story-club" };
 // Books & Prices goes straight to the Phonics tile while the main site's launch highlight runs (until 13 Dec 2026).
@@ -34,8 +34,8 @@ const PRODUCTS_NEW: boolean = false;
 // The Live Speaking Baseline booking page, linked straight to JurassicIELTS. This app is built and deployed on its own,
 // so the main site's scripts/rewrite-moved-links.mjs never sees its HTML: moved addresses must be written out here.
 const CTA_HREF: Record<HeaderLang, string> = {
-  en: "https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move",
-  vi: "https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&utm_medium=header&utm_campaign=ielts-move",
+  en: "https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move",
+  vi: "https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move",
 };
 // The desktop row drops a bracketed suffix ("Kids Academy (5–12)" shows "Kids Academy"): the full label
 // pushes the last item under the language switch (same header as the main site, measured 26 Oct).

@@ -39,7 +39,7 @@ export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
 export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' | 'D' = 'D';
 /** IELTS migration P10: the one door from jurassiclearning.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
 const jiDoor = (locale: 'en' | 'vi', medium: string) =>
-  `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassicenglish&utm_medium=${medium}&utm_campaign=ielts-move`;
+  `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassiclearning&utm_medium=${medium}&utm_campaign=ielts-move`;
 export const JI_FOOTER_HREF = { en: jiDoor('en', 'footer'), vi: jiDoor('vi', 'footer') } as const;
 export const JI_HOME_HREF = { en: jiDoor('en', 'home'), vi: jiDoor('vi', 'home') } as const;
 export const UNDER_18_POLICY_EN = 'Sessions with children are never recorded.';
