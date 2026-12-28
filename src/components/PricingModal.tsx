@@ -7,7 +7,7 @@ import { getUiString } from '../i18n/ui';
 import {
   buyerTypeOptions,
   initialPricingValues,
-  interestAreaOptions,
+  offeredInterestAreaOptions,
   normalizePricingRegistration,
   preferredContactMethodOptions,
   pricingLabel,
@@ -412,7 +412,7 @@ function RegistrationForm({
             aria-describedby={errors.interestArea ? 'pr-interestArea-error' : undefined}
           >
             <option value="">{getUiString(locale, 'pricingModal.placeholders.selectInterestArea')}</option>
-            {interestAreaOptions.map((opt) => (
+            {offeredInterestAreaOptions.map((opt) => (
               <option key={opt} value={opt}>
                 {pricingLabel(opt, locale)}
               </option>

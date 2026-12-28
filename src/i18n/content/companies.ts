@@ -46,7 +46,7 @@ export const companiesPageContent = {
         signals: [
           'Client-call and standup fluency',
           'Code-review and documentation clarity',
-          'Manager dashboard: team readiness score',
+          'Manager report: team readiness score',
           'Pilot-first, measured in CEFR gains',
         ],
       },
@@ -74,11 +74,11 @@ export const companiesPageContent = {
       },
       {
         role: 'English centres (white-label)',
-        headline: 'Add an AI-assisted business-English track you don\'t have to build.',
+        headline: 'Add a business-English track you don\'t have to build.',
         body: 'For owners and academic directors who want a corporate track without building it, we enable — not compete — with content, method, and assessment you can deliver under your own brand.',
         signals: [
           'Ready business & technical English content',
-          'AI speaking practice layer',
+          'Between-session practice tasks',
           'Evidence-first assessment framework',
           'Partner enablement, not competition',
         ],
@@ -89,7 +89,7 @@ export const companiesPageContent = {
   approach: {
     eyebrow: 'How it works',
     title: 'Measured outcomes, not hours.',
-    body: 'A blended program: human coaching for the outcome employers pay for, plus AI speaking practice so busy engineers improve between sessions. Every engagement starts with a CEFR/IELTS-aligned placement and ends with a measured readiness score.',
+    body: 'A blended program: human coaching for the outcome employers pay for, plus practice tasks so busy engineers keep practising between sessions. Every engagement starts with a CEFR/IELTS-aligned placement and ends with a measured readiness score.',
     steps: [
       {
         number: '01',
@@ -99,7 +99,7 @@ export const companiesPageContent = {
       {
         number: '02',
         title: 'Coached practice',
-        body: 'Focused live sessions on real work — client calls, standups, code review, email and docs — with AI speaking practice between sessions.',
+        body: 'Focused live sessions on real work — client calls, standups, code review, email and docs — with practice tasks between sessions.',
       },
       {
         number: '03',
@@ -117,7 +117,7 @@ export const companiesPageContent = {
       { label: 'Criteria-based', detail: 'Curriculum and assessment built on the public IELTS Speaking and CEFR descriptors' },
       { label: 'CEFR-aligned', detail: 'Placement and progress on the public CEFR/IELTS criteria' },
       { label: 'Business & technical', detail: 'Client calls, standups, code review, docs, presentations' },
-      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager dashboard' },
+      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager report' },
     ],
   },
 

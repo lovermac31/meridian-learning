@@ -25,8 +25,6 @@ export type SaBotDestinationKey =
   | "pathway"
   | "thinkingCycle"
   | "ceiw"
-  | "dre"
-  | "dreOverview"
   | "interactiveDemo"
   | "microDemo"
   | "everyLearner"
@@ -63,16 +61,6 @@ const SA_BOT_DESTINATIONS: Record<SaBotDestinationKey, SaBotDestination> = {
     key: "ceiw",
     label: "How students learn to write with evidence (CEIW)",
     path: "/student-academy#ceiw-heading",
-  },
-  dre: {
-    key: "dre",
-    label: "How the Digital Reasoning Engine supports thinking",
-    path: "/student-academy#dre-heading",
-  },
-  dreOverview: {
-    key: "dreOverview",
-    label: "Open the full DRE overview",
-    path: "/digital-reasoning-engine",
   },
   interactiveDemo: {
     key: "interactiveDemo",

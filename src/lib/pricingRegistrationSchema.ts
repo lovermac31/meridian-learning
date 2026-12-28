@@ -15,6 +15,9 @@ export const interestAreaOptions = [
   'digital_reasoning_engine',
 ] as const;
 
+// digital_reasoning_engine is still accepted (old enquiries carry it) but no longer offered: there is no such product.
+export const offeredInterestAreaOptions = interestAreaOptions.filter((option) => option !== 'digital_reasoning_engine');
+
 export const preferredContactMethodOptions = [
   'email',
   'phone_whatsapp',

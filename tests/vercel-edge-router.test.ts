@@ -70,7 +70,19 @@ test('every page gets exactly one CSP, and only separately built apps may run in
   for (const page of ['/', '/vi', '/pricing', '/vi/products', '/young-learners-speaking', '/challenges/one-change', '/evidence-based', '/vi/student-academy-info']) {
     assert.equal(inlineAllowed(page), false, page);
   }
-  for (const page of ['/student-academy', '/student-academy/stories', '/vi/student-academy/stories', '/school-framework', '/digital-reasoning-engine', '/interactive-demo', '/evidence', '/evidence/x', '/book-diagnostic', '/ai-speaking', '/ai-speaking/exam']) {
+  for (const page of ['/student-academy', '/student-academy/stories', '/vi/student-academy/stories', '/school-framework', '/interactive-demo', '/evidence', '/evidence/x', '/book-diagnostic', '/ai-speaking', '/ai-speaking/exam']) {
     assert.equal(inlineAllowed(page), true, page);
   }
+});
+
+// Removed product page, 28 Dec 2026: the old address forwards to /school-framework in every form, and nothing proxies it.
+test('/digital-reasoning-engine forwards to /school-framework, with a slash and with sub-paths', () => {
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const old = config.redirects.filter((r: { source: string }) => r.source.startsWith('/digital-reasoning-engine'));
+  assert.deepEqual(old, [
+    { source: '/digital-reasoning-engine', destination: '/school-framework', permanent: false },
+    { source: '/digital-reasoning-engine/:path(.*)', destination: '/school-framework', permanent: false },
+  ]);
+  const elsewhere = JSON.stringify({ rewrites: config.rewrites, headers: config.headers });
+  assert.doesNotMatch(elsewhere, /digital-reasoning-engine/);
 });

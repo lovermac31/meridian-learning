@@ -40,8 +40,6 @@ import {
   claimsSafeCopy,
   diagnosticCaption,
   diagnosticMeasures,
-  dreDoes,
-  dreDoesNot,
   learnerSupports,
   portfolioEvidenceTypes,
   pricingReference,
@@ -703,81 +701,6 @@ export function CEIWSection() {
         <p className="mt-6 text-sm text-muted-foreground text-center max-w-2xl mx-auto">
           Impact appears at senior levels (4 and 5). Counter-warrants are added
           at Level 5 for exam-ready argument.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function DRESection() {
-  return (
-    <section
-      className="py-20 px-6 bg-primary text-primary-foreground relative overflow-hidden"
-      aria-labelledby="dre-heading"
-    >
-      <div className="hidden lg:block absolute -right-32 top-20 h-80 w-80 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-      <div className="hidden lg:block absolute -left-32 bottom-10 h-72 w-72 rounded-full bg-muted/10 blur-3xl pointer-events-none" />
-      <div className="container mx-auto max-w-5xl relative">
-        <div className="text-center mb-10 max-w-3xl mx-auto">
-          <Badge variant="outline" className={JE_EYEBROW_DARK}>
-            Teacher-led. Auditable. Quiet.
-          </Badge>
-          <h2
-            id="dre-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-primary-foreground mb-4 leading-[1.2]"
-          >
-            What Is the Digital Reasoning Engine?
-          </h2>
-          <p className="text-lg font-light text-primary-foreground/70 leading-relaxed">
-            The Digital Reasoning Engine (DRE) is a quiet tool that makes your
-            child&rsquo;s thinking visible. It captures their work, organizes
-            their portfolio, and helps us send you clear updates.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-5">
-          <div className="rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md p-7">
-            <div className="flex items-center gap-2 mb-5">
-              <CheckCircle2 className="w-5 h-5 text-accent" />
-              <h3 className="font-bold text-primary-foreground">
-                The DRE does
-              </h3>
-            </div>
-            <ul className="space-y-3">
-              {dreDoes.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm text-primary-foreground/85"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md p-7">
-            <div className="flex items-center gap-2 mb-5">
-              <XCircle className="w-5 h-5 text-primary-foreground/60" />
-              <h3 className="font-bold text-primary-foreground">
-                The DRE does not
-              </h3>
-            </div>
-            <ul className="space-y-3">
-              {dreDoesNot.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm text-primary-foreground/70"
-                >
-                  <XCircle className="w-4 h-4 text-primary-foreground/50 mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p className="mt-10 text-center text-base font-semibold text-accent">
-          The teacher always has the final word.
         </p>
       </div>
     </section>

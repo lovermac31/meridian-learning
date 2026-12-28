@@ -114,7 +114,7 @@ export function RootShell({
           Must be the FIRST focusable element in <body> so that a keyboard
           user pressing Tab once on any ecosystem-rewritten page
           (/student-academy, /interactive-demo, /book-diagnostic,
-          /digital-reasoning-engine, /evidence, /school-framework) can jump
+          /evidence, /school-framework) can jump
           straight to <main id="main-content"> and skip the production-style
           header navigation. Visually hidden via `sr-only` until focused;
           on focus it lifts to a fixed-position high-contrast pill in the

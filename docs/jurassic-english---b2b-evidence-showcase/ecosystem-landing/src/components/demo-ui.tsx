@@ -109,7 +109,7 @@ export function DREBuilder({ level, onSubmit, examples }: { level: CEIWLevel; on
     <Card className="border-primary/20 shadow-lg">
       <CardHeader className="bg-primary/5 border-b border-primary/10 rounded-t-xl">
         <CardTitle className="text-xl text-primary flex justify-between items-center">
-          <span>Digital Reasoning Engine</span>
+          <span>CEIW Practice Card</span>
           <span className="text-sm px-3 py-1 bg-primary text-primary-foreground rounded-full">Level {level} Active</span>
         </CardTitle>
         <p className="text-sm text-muted-foreground pt-2 flex justify-between items-center">

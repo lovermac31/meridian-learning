@@ -94,7 +94,6 @@ export const enUi = {
       bookDiagnostic: 'Book a Diagnostic',
       schoolFramework: 'School Framework',
       evidencePolicy: 'Evidence Policy',
-      reasoningEngine: 'Digital Reasoning Engine',
     },
   },
   hero: {

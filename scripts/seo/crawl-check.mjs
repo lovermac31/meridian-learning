@@ -40,7 +40,7 @@ async function main() {
     const external = config.rewrites.some(rule => /^https:\/\//.test(rule.destination) && (pathname === rule.source || rule.source.endsWith('/:path*') && pathname.startsWith(rule.source.split('/:path*')[0]+'/')));
     let html, source = 'local-build';
     try {
-      if (external && /student-academy|interactive-demo|book-diagnostic|digital-reasoning-engine|school-framework|evidence/.test(pathname)) {
+      if (external && /student-academy|interactive-demo|book-diagnostic|school-framework|evidence/.test(pathname)) {
         html = await readFile(`docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/.next/server/app${pathname}.html`, 'utf8'); source = 'local-academy-build';
       } else if (external) {
         const response = await fetch(ORIGIN+pathname, { redirect: 'manual', signal: AbortSignal.timeout(20000) });

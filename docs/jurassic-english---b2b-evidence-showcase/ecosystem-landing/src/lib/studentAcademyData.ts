@@ -275,20 +275,6 @@ export const ceiwMoves: CEIWMove[] = [
   },
 ];
 
-export const dreDoes: string[] = [
-  "Show your child the reasoning scaffold",
-  "Capture portfolio evidence",
-  "Send you clear updates",
-  "Stay teacher-led",
-];
-
-export const dreDoesNot: string[] = [
-  "Replace your child's teacher",
-  "Grade work autonomously",
-  "Predict exam scores",
-  "Write your child's response",
-];
-
 export const studentOutcomes: StudentOutcome[] = [
   {
     iconKey: "speaking",
@@ -520,11 +506,6 @@ export const studentAcademyFAQs: FAQItem[] = [
     question: "What is CEIW?",
     answer:
       "CEIW stands for Claim, Evidence, Interpretation, Warrant — extended at senior levels with Impact. It is the visible architecture your child learns to use, taught from Level 1 in age-appropriate forms.",
-  },
-  {
-    question: "What is the Digital Reasoning Engine?",
-    answer:
-      "A quiet tool that makes your child's thinking visible. It captures their work, organizes their portfolio, and helps us send you clear updates. The teacher always has the final word.",
   },
   {
     question: "Will it help with IELTS?",

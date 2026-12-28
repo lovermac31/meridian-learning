@@ -206,7 +206,6 @@ export default function SchoolFramework() {
                     "Level 1–5 curriculum map",
                     "Teacher training",
                     "Assessment rubrics",
-                    "DRE integration",
                     "Parent reporting",
                     "Neuroinclusive learning support",
                     "Implementation review",

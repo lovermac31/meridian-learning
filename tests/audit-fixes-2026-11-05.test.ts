@@ -17,7 +17,7 @@ const getHeaderProducts = (productsModule.getHeaderProducts ?? productsModule.de
 const read = (path: string) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const anchors = (html: string, href: string) => [...html.matchAll(new RegExp(`<a\\b[^>]*href="${href}"[^>]*>`, 'g'))].map((match) => match[0]);
 
-test('ecosystem header (/student-academy, /school-framework, /digital-reasoning-engine, /vi/student-academy/stories): Products door, EN and VI', () => {
+test('ecosystem header (/student-academy, /school-framework, /vi/student-academy/stories): Products door, EN and VI', () => {
   // Header wording Option A (Jay, 15 Nov 2026): Books & Prices / Sách & Bảng giá.
   // Below 768 px the standalone link shows the short label (Jay, 15 Nov 2026: "Short label: Products").
   assert.deepEqual(getHeaderProducts('en'), { label: 'Books & Prices', short: 'Products', full: 'Books & Prices', href: '/products' });
