@@ -494,13 +494,13 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
   '/companies': {
     title: 'Business and Technical English for Teams | Jurassic Learning',
     description:
-      "AI-assisted business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi), measured in CEFR/IELTS gains. Book a scoping call.",
+      "Business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi), measured in CEFR/IELTS gains. Book a scoping call.",
     canonicalPath: '/companies',
     jsonLd: [
       createServiceJsonLd({
         name: 'Business & Technical English for Tech Teams',
         description:
-          'AI-assisted business and technical English training for tech and export employers in Vietnam, delivered as coached cohorts with CEFR/IELTS-aligned placement and measured readiness outcomes.',
+          'Business and technical English training for tech and export employers in Vietnam, delivered as coached cohorts with CEFR/IELTS-aligned placement and measured readiness outcomes.',
         url: `${SITE_URL}/companies`,
         serviceType: 'Corporate English training',
         areaServed: 'Ho Chi Minh City, Hanoi, and online',
