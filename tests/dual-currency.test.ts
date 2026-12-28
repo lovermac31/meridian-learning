@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { addSecondCurrency } from '../src/money/currency';
+import { APPROVED, addSecondCurrency } from '../src/money/currency';
 import { money } from '../src/money/props';
 
 const plain = (s: string) => s.replace(/\u00a0/g, ' ');
@@ -45,4 +45,34 @@ test('no built page or text file shows a price in only one currency', { skip: !e
     }
   }
   assert.deepEqual(alone, []);
+});
+
+test('a PayPal product never shows an estimate beside its own price', () => {
+  for (const [id, { vnd, usd }] of Object.entries(APPROVED)) {
+    const amount = vnd.toLocaleString('en-US') + '₫';
+    for (const key of ['data-price', 'data-paypal-link', 'data-buy-now', 'data-audience-price', 'data-audience-also']) {
+      assert.equal(plain(money('a', { [key]: id, children: `Buy now · ${amount}` }).children as string), `Buy now · ${amount} (US$${usd})`, `${id} ${key}`);
+    }
+  }
+  // The same 690,000₫ without a PayPal product stays an estimate: the Baseline is paid by bank transfer only.
+  assert.equal(plain(money('a', { 'data-buy-now': 'baseline', children: '690,000₫' }).children as string), '690,000₫ (≈ US$26)');
+});
+
+test('built product descriptions and the catalogue state the US$ price PayPal charges', { skip: !existsSync('dist/products') }, () => {
+  const wrong: string[] = [];
+  const check = (where: string, id: string, text: string) => {
+    for (const m of plain(text).matchAll(/([\d.,]+)₫ \((≈ )?US\$([\d.]+)\)/g)) {
+      if (Number(m[1].replace(/[.,]/g, '')) === APPROVED[id].vnd && `${m[2] ?? ''}${m[3]}` !== String(APPROVED[id].usd)) wrong.push(`${where} ${id}: ${m[0]}`);
+    }
+  };
+  const blocks = readFileSync('dist/llms-products.md', 'utf8').split(/^### /m);
+  for (const id of Object.keys(APPROVED)) {
+    for (const dir of ['', 'vi/']) {
+      const file = `dist/${dir}products/${id}/index.html`;
+      if (!existsSync(file)) continue;
+      for (const [tag] of readFileSync(file, 'utf8').matchAll(/<meta (?:name|property)="(?:og:|twitter:)?description" content="[^"]*"/g)) check(file, id, tag);
+    }
+    for (const block of blocks) if (block.includes(`- ID: \`${id}\``)) check('llms-products.md', id, block);
+  }
+  assert.deepEqual(wrong, []);
 });

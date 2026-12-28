@@ -364,7 +364,7 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
     tagline: 'Tiểu thuyết. Sự tinh tế. Những vấn đề thật.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'B1 → B2 (khoảng 500–600 giờ học có hướng dẫn — B2 Plateau)',
+    cefrProgression: 'B1+ → B2 (cả chặng B1 đến B2 cần khoảng 500–600 giờ học có hướng dẫn — B2 Plateau)',
     cognitiveFocus:
       'B2 Plateau: khái niệm trừu tượng, ẩn ý, mỉa mai và phân tích đa góc nhìn. Văn học chất lượng cao là phương tiện hiệu quả nhất cho bước chuyển này.',
     textComplexity: 'Tiểu thuyết hoàn chỉnh với các cách diễn giải có thể tranh luận',
@@ -417,7 +417,7 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
     tagline: 'Giọng điệu học thuật đầy đủ. Tư duy ở đẳng cấp cao.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'B2 → C1 (khoảng 700–800+ giờ học có hướng dẫn — CALP đầy đủ)',
+    cefrProgression: 'B2+ → C1 (cả chặng B2 đến C1 cần khoảng 700–800+ giờ học có hướng dẫn — CALP đầy đủ)',
     cognitiveFocus:
       'CALP đầy đủ: sắc thái nghĩa, hàm ý, tổng hợp học thuật và thanh giọng của IB HL / Cambridge Advanced',
     textComplexity: 'Văn bản phức tạp, đa lớp, có chiều sâu liên văn bản',

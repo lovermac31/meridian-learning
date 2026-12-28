@@ -119,72 +119,72 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690,000₫.',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
       title: 'Giáo án tiếng Anh cho trẻ 4–8 tuổi | Level 1',
-      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm khung chương trình và sổ tay. 690.000₫.',
+      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm tổng quan chương trình. 690.000₫.',
     },
   },
   'teacher-pack-l2': {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 8–10 tuổi | Level 2',
-      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l3': {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 10–12 tuổi | Level 3',
-      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l4': {
     en: {
-      keyword: 'english lesson plans for ages 12–14',
-      title: 'English Lesson Plans for Ages 12–14 | Teacher Pack L4',
-      description: 'Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for ages 13–15',
+      title: 'English Lesson Plans for Ages 13–15 | Teacher Pack L4',
+      description: 'Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, a teacher implementation guide and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thcs',
-      title: 'Giáo án tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: 'Tài liệu giáo viên Level 4 cho học sinh 12–14 tuổi (CEFR B1 → B2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: 'Tài liệu giáo viên Level 4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): khung chương trình, hướng dẫn triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-pack-l5': {
     en: {
-      keyword: 'english lesson plans for teenagers 14+',
-      title: 'English Lesson Plans for Teens 14+ | Teacher Pack L5',
-      description: 'Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for teenagers 15+',
+      title: 'English Lesson Plans for Teens 15+ | Teacher Pack L5',
+      description: 'Level 5 teacher materials for ages 15+ (CEFR B2+ → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thpt nâng cao',
-      title: 'Giáo án tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 14 tuổi (CEFR B2 → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 15 tuổi (CEFR B2+ → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-bundle': {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
+      description: 'All five Jurassic Learning Teacher Packs: a course overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫ (US$112).',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
       title: 'Trọn bộ 200 giáo án tiếng Anh Level 1–5',
-      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: khung chương trình, sổ tay triển khai và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
+      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: tổng quan chương trình và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
     },
   },
   // Jurassic Learning Phonics (15 Nov 2026, blueprint 6.1): titles from the blueprint; descriptions from the listing pack line.
@@ -274,26 +274,26 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   },
   'story-workbooks-l4': {
     en: {
-      keyword: 'english reading comprehension workbook 12-14',
-      title: 'English Reading Comprehension Workbooks 12–14 | Level 4',
-      description: '10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
+      keyword: 'english reading comprehension workbook 13-15',
+      title: 'English Reading Comprehension Workbooks 13–15 | Level 4',
+      description: '10 original storybooks as printable A4 workbooks for ages 13–15 (CEFR B1+ → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
     },
     vi: {
-      keyword: 'sách bài tập đọc hiểu tiếng anh 12-14 tuổi',
-      title: 'Sách bài tập đọc hiểu tiếng Anh 12–14 tuổi | Level 4',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
+      keyword: 'sách bài tập đọc hiểu tiếng anh 13-15 tuổi',
+      title: 'Sách bài tập đọc hiểu tiếng Anh 13–15 tuổi | Level 4',
+      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh 13–15 tuổi (CEFR B1+ → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
     },
   },
   'story-workbooks-l5': {
     en: {
       keyword: 'advanced english reading workbook for teens',
-      title: 'Advanced English Reading Workbooks for Teens 14+ | L5',
-      description: '10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
+      title: 'Advanced English Reading Workbooks for Teens 15+ | L5',
+      description: '10 original storybooks as printable A4 workbooks for learners 15+ (CEFR B2+ → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh nâng cao',
-      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 14+ | Level 5',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
+      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 15+ | Level 5',
+      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh từ 15 tuổi (CEFR B2+ → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
     },
   },
   'student-workbook-l1': {
@@ -334,26 +334,26 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
   },
   'student-workbook-l4': {
     en: {
-      keyword: 'english workbook for ages 12–14',
-      title: 'Printable English Workbook for Ages 12–14 | Level 4',
-      description: '62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      keyword: 'english workbook for ages 13–15',
+      title: 'Printable English Workbook for Ages 13–15 | Level 4',
+      description: '62 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh thcs',
-      title: 'Sách bài tập tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: '62 trang A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: '62 trang A4 in sẵn cho học sinh 13–15 tuổi (CEFR B1+ → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l5': {
     en: {
       keyword: 'advanced english workbook for teens',
-      title: 'Advanced English Workbook for Teens 14+ | Level 5',
-      description: '62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      title: 'Advanced English Workbook for Teens 15+ | Level 5',
+      description: '62 printable A4 pages for learners aged 15+ (CEFR B2+ → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh nâng cao',
-      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: '62 trang A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: '62 trang A4 in sẵn cho học sinh từ 15 tuổi (CEFR B2+ → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'thinking-cycle-set': {

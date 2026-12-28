@@ -86,7 +86,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "What evidence shows the character's motivation? How does the author use language to reveal internal conflict? What does the setting contribute to the mood?",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           "Analyse the narrative perspective and its effect on reader interpretation. What is the author's craft move in this passage? How does the ecological setting function as more than background detail?",
       },
@@ -157,7 +157,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "Evaluate the character's decision using two criteria. Was there a better alternative? Who bears the cost of this choice? Apply an equity lens to your judgment.",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Evaluate the moral framework implicit in the author’s text. What criteria does the narrative privilege? What perspectives are silenced or marginalised? What are the long-term ecological consequences of the world depicted?',
       },
@@ -230,7 +230,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           'Write a Claim + Evidence + Warrant paragraph. Your claim must be arguable, and your warrant must explain WHY the evidence proves the claim.',
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Write a full CEIW paragraph including an Impact sentence and one counterargument. Use two pieces of evidence and justify your selection.',
       },
@@ -304,7 +304,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "Write a reflection connecting the story's theme to a real-world situation you know. Include what you noticed in the text, what this makes you think about in life, and why this matters. Add an ecological reflection if applicable.",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Write a metacognitive reflection: how has this text shifted your thinking? What assumption did you hold before reading? What is your responsibility as a result of this text? Include an ecological ethics dimension.',
       },

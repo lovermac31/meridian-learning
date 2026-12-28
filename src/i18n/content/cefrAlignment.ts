@@ -124,8 +124,8 @@ export const cefrAlignmentPageContent = {
       {
         number: '04',
         title: 'Mastery',
-        cefrRange: 'B1 → B2',
-        ageBand: 'Ages 12–14',
+        cefrRange: 'B1+ → B2',
+        ageBand: 'Ages 13–15',
         path: '/series/level-4-mastery',
         descriptors: [
           'Novel analysis: contested texts with multiple interpretive positions',
@@ -138,8 +138,8 @@ export const cefrAlignmentPageContent = {
       {
         number: '05',
         title: 'Advanced',
-        cefrRange: 'B2 → C1',
-        ageBand: 'Ages 14+',
+        cefrRange: 'B2+ → C1',
+        ageBand: 'Ages 15+',
         path: '/series/level-5-advanced',
         descriptors: [
           'Intertextual analysis: comparative reading across literary and critical texts',
