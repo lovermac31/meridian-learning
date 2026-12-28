@@ -46,7 +46,7 @@ export const companiesPageContent = {
         signals: [
           'Client-call and standup fluency',
           'Code-review and documentation clarity',
-          'Manager dashboard: team readiness score',
+          'Manager report: team readiness score',
           'Pilot-first, measured in CEFR gains',
         ],
       },
@@ -117,7 +117,7 @@ export const companiesPageContent = {
       { label: 'Criteria-based', detail: 'Curriculum and assessment built on the public IELTS Speaking and CEFR descriptors' },
       { label: 'CEFR-aligned', detail: 'Placement and progress on the public CEFR/IELTS criteria' },
       { label: 'Business & technical', detail: 'Client calls, standups, code review, docs, presentations' },
-      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager dashboard' },
+      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager report' },
     ],
   },
 
