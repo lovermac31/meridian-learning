@@ -63,7 +63,7 @@ export function ProofStrip({ onNavigate }: ProofStripProps) {
           {STATS[copyLocale].map((s) => (
             <div key={s.label} className="text-center">
               <div className="font-display text-3xl font-bold text-jurassic-dark sm:text-4xl">{s.value}</div>
-              <div className="mt-1 text-xs font-medium uppercase tracking-widest text-jurassic-dark/55">{s.label}</div>
+              <div className="mt-1 text-sm font-medium text-jurassic-dark/80">{s.label}</div>
             </div>
           ))}
         </div>
@@ -73,21 +73,21 @@ export function ProofStrip({ onNavigate }: ProofStripProps) {
             secondary internal links (Knowledge / Get Started / a
             non-redundant default). */}
         <div className="mt-16 flex flex-col items-center gap-4 border-t border-jurassic-dark/10 pt-10 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-jurassic-dark/45">
+          <p className="text-sm font-semibold text-jurassic-dark/80">
             {fork?.reconsiderLabel ?? 'Still deciding?'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => go('/school-framework', 'For Schools (proof re-fork)', 'institutional')}
-              className={`rounded-full bg-jurassic-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95 ${FOCUS_RING}`}
+              className="atlas-button"
             >
               {fork?.schoolsTitle ?? 'For Schools'}
             </button>
             <button
               type="button"
               onClick={() => go('/student-academy', 'For Parents (proof re-fork)', 'parent_student')}
-              className={`rounded-full border border-jurassic-dark/15 bg-white px-6 py-3 text-sm font-bold text-jurassic-dark transition hover:border-jurassic-dark/30 ${FOCUS_RING}`}
+              className="atlas-button-outline"
             >
               {fork?.parentsTitle ?? 'For Parents'}
             </button>
@@ -100,12 +100,12 @@ export function ProofStrip({ onNavigate }: ProofStripProps) {
                   segment: 'parent_student',
                 })
               }
-              className={`rounded-full border border-jurassic-gold/55 bg-jurassic-gold/15 px-6 py-3 text-sm font-bold text-jurassic-dark transition hover:bg-jurassic-gold/25 ${FOCUS_RING}`}
+              className="atlas-button-outline"
             >
               {fork?.ieltsTitle ?? 'IELTS Speaking'}
             </a>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-jurassic-dark/55">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-jurassic-dark/80">
             <button
               type="button"
               onClick={() => go('/knowledge', 'Knowledge Hub (proof)', 'institutional')}

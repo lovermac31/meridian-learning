@@ -29,20 +29,20 @@ export const AboutSection = () => {
 
       <div className="relative z-10 mx-auto max-w-[88rem] px-6">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.55 }}
           className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start"
         >
           <div className="max-w-2xl">
-            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.22em] text-jurassic-accent">
+            <span className="atlas-eyebrow mb-3">
               {homeContent.about.eyebrow}
             </span>
-            <h2 className="mb-4 text-[1.85rem] font-bold leading-[1.05] tracking-tight text-jurassic-dark sm:text-4xl md:text-5xl">
+            <h2 className="mb-4 text-[1.85rem] font-bold leading-[1.05] tracking-tight text-sb-forest sm:text-4xl md:text-5xl">
               {homeContent.about.title}
             </h2>
-            <p className="text-base font-light leading-8 text-gray-700 md:text-lg">
+            <p className="text-base font-light leading-8 text-sb-slate md:text-lg">
               {homeContent.about.paragraphs[0]}
             </p>
           </div>
@@ -52,7 +52,7 @@ export const AboutSection = () => {
               {proofSignals.map((item, i) => (
                 <motion.div
                   key={item.text}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                   viewport={{ once: true }}
@@ -70,7 +70,7 @@ export const AboutSection = () => {
 
             <div className="grid gap-3 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
               <div className="rounded-[1.25rem] border border-jurassic-dark/80 bg-jurassic-dark p-4 text-white shadow-premium">
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">
+                <p className="mb-2 text-sm font-bold text-white/80">
                   {homeContent.about.buyerFitTitle}
                 </p>
                 <p className="text-sm font-medium leading-7 text-white/85">

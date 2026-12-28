@@ -24,7 +24,7 @@ export default function Home() {
           </Badge>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
             Jurassic Learning™<br />
-            <span className="text-accent font-serif font-light text-3xl md:text-5xl mt-2 block">From English Fluency to Academic Thought</span>
+            <span className="text-accent font-serif text-3xl md:text-5xl mt-2 block">From English Fluency to Academic Thought</span>
           </h1>
           <p className="text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto mb-10 leading-relaxed">
             A five-level literature-based learning ecosystem that helps students read deeply, speak clearly, write with evidence, and think in English.
@@ -36,7 +36,7 @@ export default function Home() {
             <Link href="/interactive-demo" className={buttonVariants({ size: "lg", variant: "outline", className: "bg-white text-primary hover:bg-white/90 border-0 shadow-lg shadow-black/10" })}>
               Try the Interactive Demo
             </Link>
-            <Link href="/school-framework" className={buttonVariants({ size: "lg", variant: "outline", className: "border-primary-foreground/20 text-primary-foreground hover:bg-white/10" })}>
+            <Link href="/school-framework" className={buttonVariants({ size: "lg", variant: "outline", className: "bg-transparent! border-primary-foreground/20 text-primary-foreground hover:bg-white/10" })}>
               See the Framework
             </Link>
           </div>

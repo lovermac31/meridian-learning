@@ -1,0 +1,120 @@
+/* Living Story Atlas: the parts the main site and the academy app draw the same way. The academy keeps its own copy at
+   docs/jurassic-english---b2b-evidence-showcase/ecosystem-landing/src/app/atlas-shared.css because it is built on its own;
+   tests/atlas-shared.test.ts fails if the two files differ. */
+@layer base {
+  /* The last line of a paragraph never holds one single word (browsers that cannot do this show the text as before). */
+  :where(p, li, dd, figcaption, blockquote):not(.be *, .cp-page *) { text-wrap-style: pretty; }
+}
+@layer components {
+  /* The site's two buttons. Main action: amber with white text. Second action: an outline. The insights and shop pages use older
+     names for the same pair. Containers set the --btn values below; the locked adult template (.be, .cp-page) draws its own. */
+  .atlas-button, .atlas-button-outline, .insights-button-primary, .insights-button-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.65rem 1.5rem;
+    border: 2px solid transparent; border-radius: 999px; font-size: 1rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; text-wrap: balance;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .atlas-button, .insights-button-primary { background-color: var(--color-sb-amber-deep); border-color: var(--btn-edge, var(--color-sb-amber-deep)); color: #fffdf8; }
+  .atlas-button-outline, .insights-button-secondary { background-color: transparent; border-color: var(--btn-line, var(--color-sb-forest)); color: var(--btn-ink, var(--color-sb-forest)); }
+  :is(.atlas-button, .atlas-button-outline, .insights-button-primary, .insights-button-secondary):hover { background-color: var(--btn-hover, var(--color-sb-forest)); border-color: var(--btn-hover, var(--color-sb-forest)); color: var(--btn-hover-ink, #fffdf8); }
+  :is(.atlas-button, .atlas-button-outline, .insights-button-primary, .insights-button-secondary):focus-visible { outline: 3px solid var(--btn-ink, var(--color-sb-forest)); outline-offset: 3px; }
+  :is(.atlas-button, .insights-button-primary):is(:disabled, [aria-disabled="true"]) { opacity: 0.6; cursor: not-allowed; }
+  /* The one card surface. */
+  .atlas-card { border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: 0 10px 30px -10px rgb(30 77 59 / 0.08); }
+  .atlas-card-link { transition: border-color 0.2s, translate 0.2s; }
+  .atlas-card-link:hover { border-color: var(--color-sb-amber); translate: 0 -2px; }
+  /* Small label over a heading, led by a compass point, which stands on the first line when a label needs two. */
+  .atlas-eyebrow {
+    display: inline-flex; align-items: baseline; gap: 0.6rem; color: var(--atlas-label, var(--color-sb-amber-deep));
+    font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .atlas-eyebrow::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; background: var(--color-sb-amber); clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%); }
+  /* The closing of a page, directly above the footer: the last spread of the book. A deeper parchment, one small watercolour, one
+     sentence and one amber button; every other way on is a quiet link. ClosingBand.tsx (both apps) draws it. */
+  .atlas-closing { border-top: 1px solid var(--color-sb-border); background: #f3ecda; color: var(--color-sb-ink); }
+  .atlas-closing-inner { display: grid; gap: 1.75rem; max-width: 1240px; margin-inline: auto; padding: 2.5rem var(--page-side) 3rem; box-sizing: content-box; }
+  .atlas-closing-picture { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border: 6px solid var(--color-sb-card); border-radius: 18px; box-shadow: 0 0 0 1px var(--color-sb-border), 0 18px 36px -22px rgb(20 36 58 / 0.4); }
+  .atlas-closing-picture::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgb(198 161 91 / 0.75); border-radius: 8px; pointer-events: none; }
+  .atlas-closing-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .atlas-closing h2 { margin-top: 0.75rem; max-width: 22em; font-size: var(--title-section); font-weight: 600; line-height: 1.2; color: var(--color-sb-forest); }
+  .atlas-closing-body { margin-top: 0.875rem; max-width: 60ch; line-height: 1.65; color: var(--color-sb-slate); }
+  .atlas-closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; margin-top: 1.5rem; }
+  .atlas-closing-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; color: var(--color-sb-forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-wrap: balance; }
+  .atlas-closing-link:hover { color: var(--color-sb-amber-deep); text-decoration-thickness: 2px; }
+  .atlas-closing-link:focus-visible { outline: 3px solid var(--color-sb-forest); outline-offset: 3px; border-radius: 4px; }
+  .atlas-closing-note { margin-top: 1rem; max-width: 70ch; font-size: 0.875rem; line-height: 1.6; color: var(--color-sb-slate); }
+  @media (max-width: 639px) { .atlas-closing-actions > .atlas-button { width: 100%; margin-bottom: 0.5rem; } }
+  @media (min-width: 768px) {
+    .atlas-closing-inner { grid-template-columns: 17rem minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 3.5rem; }
+    .atlas-closing-picture { aspect-ratio: 4 / 3; }
+  }
+  @media (min-width: 1024px) { .atlas-closing-inner { grid-template-columns: 22rem minmax(0, 1fr); gap: 4rem; padding-block: 4.5rem; } }
+  /* A picture that opens at full size (the real pages on the school pages). */
+  .atlas-map-hint { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; font-size: 1rem; font-weight: 700; color: var(--color-sb-forest); }
+  .atlas-viewer { width: min(1448px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0 clamp(12px, 2vw, 24px) 20px; border: 1px solid var(--color-sb-amber); border-radius: 18px; background: var(--color-sb-cream); color: var(--color-sb-ink); overflow-y: auto; overscroll-behavior: contain; }
+  .atlas-viewer::backdrop { background: rgb(20 36 58 / 0.72); }
+  .atlas-viewer-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; background: var(--color-sb-cream); }
+  .atlas-viewer-bar b { font-family: "Noto Serif", Georgia, serif; font-weight: 600; font-size: 1.125rem; color: var(--color-sb-forest); }
+  .atlas-viewer-close { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; min-height: 44px; padding-inline: 1rem; border: 1px solid var(--color-sb-forest); border-radius: 999px; font-weight: 700; color: var(--color-sb-forest); }
+  .atlas-viewer-close:hover { background: var(--color-sb-forest); color: #fffdf8; }
+  .atlas-viewer-scroll { overflow-x: auto; border-radius: 12px; }
+  .atlas-viewer-scroll img { display: block; width: 100%; min-width: 1000px; max-width: none; height: auto; }
+  .atlas-page-open { display: block; width: 100%; cursor: zoom-in; border-bottom: 1px solid var(--color-sb-border); background: var(--color-sb-card); text-align: start; }
+  .atlas-page-open img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--color-sb-border); }
+  .atlas-page-open:hover .atlas-map-hint { color: var(--color-sb-amber-deep); text-decoration: underline; text-underline-offset: 4px; }
+  :is(.atlas-page-open, .atlas-viewer-close, .atlas-viewer-scroll):focus-visible { outline: 3px solid var(--color-sb-forest); outline-offset: -3px; }
+  .atlas-viewer-page { width: min(1000px, calc(100vw - 24px)); }
+  .atlas-viewer-page .atlas-viewer-scroll img { min-width: 680px; }
+}
+
+@layer utilities {
+  /* The brand's words "JURASSIC LEARNING™": one treatment in the headers and footers of both apps, as on the young learners page
+     (.brand strong). The font is named here, not taken from --font-display, so the words stay in the brand font on a Vietnamese
+     page, where --font-display is a serif with the accents; the brand's words have none. */
+  .font-wordmark {
+    font-family: "Neuland-Inline", "Copperplate", "Copperplate Gothic Light", Georgia, serif;
+    font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; /* On a Mac the engraved line inside the letters stays open. */
+  }
+  .font-wordmark sup { position: relative; top: -0.55em; margin-left: 1px; font-family: inherit; font-size: max(0.5em, 0.75rem); font-weight: 600; line-height: 0; vertical-align: baseline; }
+}
+
+/* Titles: four steps for the whole site. Page 56/32 px, section 36/26, card 24/20, small card 20/18 (wide screen / phone).
+   A heading keeps its Tailwind size class, but on a heading the class only names the step, so a section title can never be larger
+   than the page title. Titles that a style file draws use the same four values. Not in a layer, so they win over the utilities.
+   The locked adult template (.be, .cp-page) and the wordmark keep their own sizes. */
+:root {
+  --title-page: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --title-section: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+  --title-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --title-small: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+}
+h1:not(.be *, .cp-page *, .font-wordmark, .sr-only) { font-size: var(--title-page); line-height: 1.12; text-wrap: balance; }
+:is(h2, h3):not(.be *, .cp-page *) {
+  --text-5xl: var(--title-section); --text-5xl--line-height: 1.2;
+  --text-4xl: var(--title-section); --text-4xl--line-height: 1.2;
+  --text-3xl: var(--title-section); --text-3xl--line-height: 1.2;
+  --text-2xl: var(--title-card); --text-2xl--line-height: 1.3;
+  --text-xl: var(--title-small); --text-xl--line-height: 1.35;
+  --text-lg: var(--title-small); --text-lg--line-height: 1.35;
+  text-wrap: balance;
+}
+h3:not(.be *, .cp-page *) { --text-3xl: var(--title-card); --text-3xl--line-height: 1.3; }
+
+/* The page margin, one for every page of both apps: 24 px, on a phone 20 px (16 px on the narrowest). On a phone the words of the
+   header's logo, the page, the closing and the footer then stand on one edge. The rule reaches page blocks only: a card, a chip or
+   a button has round corners and keeps its own. The locked adult template (.be, .cp-page) keeps its own too. */
+:root { --page-side: 1.5rem; }
+@media (max-width: 639px) {
+  :root { --page-side: 1.25rem; }
+  :is(main, section, footer, .mx-auto):is(.px-4, .px-5, .px-6):not([class*="rounded"], .be *, .cp-page *) { padding-inline: var(--page-side); }
+}
+@media (max-width: 359px) { :root { --page-side: 1rem; } }
+
+/* A dark band sets how the two buttons look on it; a light card inside the band sets them back. Not in a layer, so it wins over the utilities. */
+:is(.bg-jurassic-dark, .bg-sb-forest, .bg-primary, .bg-secondary, .bg-foreground, .atlas-forest, .insights-hero) {
+  --btn-edge: rgb(255 253 248 / 0.55); --btn-line: rgb(255 253 248 / 0.75); --btn-ink: #fffdf8; --btn-hover: #fffdf8; --btn-hover-ink: var(--color-sb-forest);
+}
+:is(.bg-jurassic-dark, .bg-sb-forest, .bg-primary, .bg-secondary, .bg-foreground, .atlas-forest, .insights-hero) :is(.bg-white, .bg-card, .bg-background, .bg-muted, .bg-sb-card, .bg-sb-cream, .bg-jurassic-soft, .bg-jurassic-ivory, .atlas-card, .insights-teacher) {
+  --btn-edge: var(--color-sb-amber-deep); --btn-line: var(--color-sb-forest); --btn-ink: var(--color-sb-forest); --btn-hover: var(--color-sb-forest); --btn-hover-ink: #fffdf8;
+}

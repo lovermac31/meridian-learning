@@ -39,25 +39,25 @@ export const FrameworkFoundations = ({
     <section className="relative overflow-hidden bg-jurassic-soft/35 py-14 md:py-16 xl:py-20">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start"
         >
           <div>
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span className="atlas-eyebrow mb-4">
               {homeContent.frameworkFoundations.eyebrow}
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-jurassic-dark mb-5 leading-tight">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-sb-forest mb-5 leading-tight">
               {homeContent.frameworkFoundations.title}
             </h2>
-            <p className="text-base md:text-lg text-gray-600 leading-8 font-light">
+            <p className="text-base md:text-lg text-sb-slate leading-8 font-light">
               {homeContent.frameworkFoundations.intro[0]}
             </p>
           </div>
 
           <div className="rounded-3xl bg-white border border-jurassic-soft/60 shadow-premium p-5 md:p-6">
-            <p className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4">
+            <p className="text-jurassic-accent font-bold text-sm mb-4">
               {homeContent.frameworkFoundations.coreCompetenciesTitle}
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export const FrameworkFoundations = ({
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ delay: 0.08 }}
@@ -79,14 +79,14 @@ export const FrameworkFoundations = ({
         >
           <div className="flex items-end justify-between gap-6 mb-6 flex-wrap">
             <div>
-              <p className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3">
+              <p className="text-jurassic-accent font-bold text-sm mb-3">
                 {homeContent.frameworkFoundations.pillarsEyebrow}
               </p>
-              <h3 className="text-3xl md:text-4xl font-bold text-jurassic-dark tracking-tight">
+              <h3 className="text-3xl md:text-4xl font-bold text-sb-forest tracking-tight">
                 {homeContent.frameworkFoundations.pillarsTitle}
               </h3>
             </div>
-            <p className="max-w-xl text-gray-500 leading-relaxed">
+            <p className="max-w-xl text-sb-slate leading-relaxed">
               {homeContent.frameworkFoundations.pillarsBody}
             </p>
           </div>
@@ -95,7 +95,7 @@ export const FrameworkFoundations = ({
             {pillars.map((pillar, index) => (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
@@ -107,14 +107,14 @@ export const FrameworkFoundations = ({
                 <h4 className="text-lg font-bold text-jurassic-dark leading-snug mb-3">
                   {pillar.title}
                 </h4>
-                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{pillar.description}</p>
+                <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{pillar.description}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ delay: 0.16 }}
@@ -125,7 +125,7 @@ export const FrameworkFoundations = ({
               <button
                 type="button"
                 onClick={onExploreFramework}
-                className="inline-flex items-center gap-2 rounded-full bg-jurassic-accent px-5 py-3 text-sm font-bold text-jurassic-dark transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+                className="atlas-button"
               >
                 {homeContent.frameworkFoundations.exploreCta}
                 <ArrowRight aria-hidden="true" className="w-4 h-4" />
@@ -135,7 +135,7 @@ export const FrameworkFoundations = ({
               <button
                 type="button"
                 onClick={onExploreMethodology}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+                className="atlas-button-outline"
               >
                 {homeContent.frameworkFoundations.methodologyCta}
               </button>
@@ -145,7 +145,7 @@ export const FrameworkFoundations = ({
             <button
               type="button"
               onClick={onExploreWorldWise}
-              className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-white/65 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+              className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-white/80 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
             >
               {homeContent.frameworkFoundations.worldwiseCta}
               <Scale aria-hidden="true" className="w-4 h-4" />

@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="w-14 h-14 mx-auto mb-6 rounded-full bg-red-50 flex items-center justify-center">
               <AlertCircle className="w-7 h-7 text-red-500" />
             </div>
-            <h2 className="text-2xl font-serif font-bold text-jurassic-dark mb-3">
+            <h2 className="text-2xl font-serif font-bold text-sb-forest mb-3">
               {title}
             </h2>
             <p className="text-gray-500 text-sm mb-6 font-light leading-relaxed">
@@ -66,7 +66,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
             <button
               onClick={this.handleRetry}
-              className="px-6 py-3 bg-jurassic-accent text-jurassic-dark rounded-full font-bold text-sm hover:bg-opacity-90 transition-all"
+              className="atlas-button"
             >
               {getUiString(locale, 'errorBoundary.retry')}
             </button>

@@ -21,5 +21,6 @@ test('ecosystem app links straight to JurassicIELTS for the moved Ages 9-18 Spea
     assert.doesNotMatch(source, /["'`](?:https:\/\/(?:www\.)?jurassiclearning\.com)?\/(?:young-learners-speaking|vi\/luyen-noi-ielts)(?:[/?#"'`])/, name);
     found += (source.match(/https:\/\/jurassicielts\.com\/(?:vi\/)?young-learners-speaking\//g) ?? []).length;
   }
-  assert.ok(found >= 3, `expected the three academy links to the JI page, found ${found}`);
+  // The academy header and footer now repeat the main site's, which have no Speaking door (28 Dec 2026): one link stays, in the page itself.
+  assert.ok(found >= 1, `expected the academy page's link to the JI page, found ${found}`);
 });

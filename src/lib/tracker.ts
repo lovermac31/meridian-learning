@@ -92,7 +92,8 @@ export function recordClientEvent(params: ClientEventParams): void {
  * Global Privacy Control, an earlier "Reject analytics" choice (countingAllowed), automated browsers and prerender.
  * api/event.ts repeats the automated-request check on the server, so a client that lies is still not counted.
  */
-const BOT_USER_AGENT = /HeadlessChrome|Playwright|Puppeteer|Lighthouse|Page ?Speed|(?<![a-z])bot(?![a-z])|bot[/;-]|crawler|spider|curl|wget|python-requests|node-fetch|undici|Go-http-client|facebookexternalhit|WhatsApp\/|Slackbot|Discordbot|Twitterbot|Selenium|PhantomJS|HeadlessShell/i;
+// No look-behind in a script for the browser: iPhones before iOS 16.4 cannot read it, and the whole script stops (tests/old-iphones.test.ts).
+const BOT_USER_AGENT = /HeadlessChrome|Playwright|Puppeteer|Lighthouse|Page ?Speed|(?:^|[^a-z])bot(?![a-z])|bot[/;-]|crawler|spider|curl|wget|python-requests|node-fetch|undici|Go-http-client|facebookexternalhit|WhatsApp\/|Slackbot|Discordbot|Twitterbot|Selenium|PhantomJS|HeadlessShell/i;
 
 /** Operator and per-client pages are never counted, so no id in a path reaches the events table. */
 const PRIVATE_PATH = /^(\/vi)?\/(internal|pilot|admin|api|go)(\/|$)/i;

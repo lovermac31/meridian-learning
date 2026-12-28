@@ -50,20 +50,20 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-28 bg-jurassic-soft/30 backdrop-blur-sm relative overflow-hidden border-t border-gray-100">
+    <section id="contact" className="py-28 bg-jurassic-soft/30 backdrop-blur-sm relative overflow-hidden border-t border-sb-border">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="bg-white rounded-3xl shadow-premium overflow-hidden flex flex-col md:flex-row border border-gray-100">
+        <div className="bg-white rounded-3xl shadow-premium overflow-hidden flex flex-col md:flex-row border border-sb-border">
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="md:w-1/2 p-12 md:p-16 flex flex-col justify-center"
           >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span className="atlas-eyebrow mb-4">
               {homeContent.contact.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold mb-6 tracking-tight text-jurassic-dark">{homeContent.contact.title}</h2>
-            <p className="text-gray-600 mb-10 leading-relaxed font-light">
+            <h2 className="text-4xl font-bold mb-6 tracking-tight text-sb-forest">{homeContent.contact.title}</h2>
+            <p className="text-sb-slate mb-10 leading-relaxed font-light">
               {homeContent.contact.body}
             </p>
             
@@ -73,7 +73,7 @@ export const Contact = () => {
                   <Mail aria-hidden="true" className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">{homeContent.contact.emailLabel}</div>
+                  <div className="text-sm font-bold text-gray-400">{homeContent.contact.emailLabel}</div>
                   <a href="mailto:info@jurassiclearning.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">info@jurassiclearning.com</a>
                 </div>
               </div>
@@ -82,7 +82,7 @@ export const Contact = () => {
                   <Globe aria-hidden="true" className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">{homeContent.contact.websiteLabel}</div>
+                  <div className="text-sm font-bold text-gray-400">{homeContent.contact.websiteLabel}</div>
                   <a href="https://www.jurassiclearning.com" className="rounded-md text-base font-semibold text-jurassic-dark hover:text-jurassic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2">www.jurassiclearning.com</a>
                 </div>
               </div>
@@ -90,10 +90,10 @@ export const Contact = () => {
           </motion.div>
           
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="md:w-1/2 bg-jurassic-dark p-12 md:p-16 text-white flex flex-col justify-center bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-black"
+            className="md:w-1/2 bg-jurassic-dark p-12 md:p-16 text-white flex flex-col justify-center"
           >
             <h3 className="text-2xl font-bold mb-8 tracking-tight border-b border-white/10 pb-4">{homeContent.contact.pathwaysTitle}</h3>
             <div className="space-y-6">
@@ -107,7 +107,7 @@ export const Contact = () => {
                   <h4 className="font-bold text-jurassic-accent mb-1 flex items-center gap-1 group-hover:text-jurassic-gold transition-colors text-sm">
                     {item.title} <ChevronRight aria-hidden="true" className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                   </h4>
-                  <p className="text-white/55 text-xs font-light">{item.desc}</p>
+                  <p className="text-white/80 text-xs font-light">{item.desc}</p>
                 </a>
               ))}
             </div>

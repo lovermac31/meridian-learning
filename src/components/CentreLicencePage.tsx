@@ -1,5 +1,6 @@
 import { shownPrice } from '../lib/shownPrice';
 import { Check } from 'lucide-react';
+import { glue } from '../i18n/glue';
 import type { Locale } from '../i18n/locales';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import {
@@ -9,13 +10,14 @@ import {
   FOUNDING_PRICE,
   centreLicenceContent,
 } from '../i18n/content/centreLicence';
+import { ClosingBand } from './ClosingBand';
 import { ToolHero } from './IeltsToolsPage';
 
 // Unlisted page shared in Zalo: App renders it without the site header, footer and contact launcher, so the
 // Zalo button is the only call to action. This slim bar and footer keep the brand and the legal links.
-function ZaloButton({ label }: { label: string }) {
+function ZaloButton({ label, className = 'insights-button-primary' }: { label: string; className?: string }) {
   return (
-    <a className="insights-button-primary" href={CENTRE_LICENCE_ZALO} target="_blank" rel="noopener noreferrer" data-cta="centre-licence-zalo">
+    <a className={className} href={CENTRE_LICENCE_ZALO} target="_blank" rel="noopener noreferrer" data-cta="centre-licence-zalo">
       {label}
     </a>
   );
@@ -27,7 +29,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
   return (
     <>
       <div className="centre-licence-bar border-b border-sb-border bg-sb-cream">
-        <div className="mx-auto flex h-14 max-w-4xl items-center px-5">
+        <div className="mx-auto flex h-14 max-w-[calc(1240px+2*var(--page-side))] items-center px-(--page-side)">
           <a href={getLocalizedHref('/', locale)} className="font-wordmark text-[1.05rem] text-sb-forest" dir="ltr">
             Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
           </a>
@@ -38,7 +40,8 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           locale={locale}
           title={c.title}
           lead={c.lead}
-          eyebrow={c.eyebrow}
+          eyebrow={glue(c.eyebrow).replace('Level 1', 'Level\u00a01')}
+          art="small-reading-circle"
           counterpart={locale === 'vi' ? CENTRE_LICENCE_PATH : CENTRE_LICENCE_VI_PATH}
         >
           <div className="centre-hero-cta mt-6 max-w-sm">
@@ -46,13 +49,13 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
             <p className="mt-2 text-sm">{c.ctaNote}</p>
           </div>
         </ToolHero>
-        <div className="ielts-tool-content mx-auto max-w-4xl space-y-12 px-5 py-14">
+        <div className="ielts-tool-content mx-auto max-w-4xl space-y-12 px-(--page-side) py-14">
           <section aria-labelledby="centre-why">
-            <h2 id="centre-why" className="text-3xl font-bold">{c.why.heading}</h2>
+            <h2 id="centre-why" className="text-3xl font-bold">{glue(c.why.heading)}</h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               {c.why.items.map((item) => (
                 <li key={item.title} className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm">
-                  <h3 className="text-lg font-bold">{item.title}</h3>
+                  <h3 className="text-lg font-bold">{glue(item.title)}</h3>
                   <p className="mt-2">{item.body}</p>
                 </li>
               ))}
@@ -60,7 +63,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           </section>
 
           <section aria-labelledby="centre-inside">
-            <h2 id="centre-inside" className="text-3xl font-bold">{c.inside.heading}</h2>
+            <h2 id="centre-inside" className="text-3xl font-bold">{glue(c.inside.heading)}</h2>
             <ul className="mt-5 space-y-3">
               {c.inside.items.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-lg">
@@ -73,10 +76,10 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           </section>
 
           <section aria-labelledby="centre-lesson">
-            <h2 id="centre-lesson" className="text-3xl font-bold">{c.lesson.heading}</h2>
+            <h2 id="centre-lesson" className="text-3xl font-bold">{glue(c.lesson.heading)}</h2>
             <p className="mt-3 text-lg">{c.lesson.intro}</p>
             <figure className="centre-lesson-sheet mt-6 rounded-2xl bg-white p-6 shadow-sm">
-              <figcaption className="text-sm font-semibold uppercase tracking-wide">{c.lesson.meta}</figcaption>
+              <figcaption className="text-sm font-semibold">{c.lesson.meta}</figcaption>
               <ol className="mt-4 space-y-5">
                 {c.lesson.phases.map((phase) => (
                   <li key={phase.time} className="centre-lesson-phase">
@@ -93,7 +96,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
                   </li>
                 ))}
               </ol>
-              <h3 className="mt-6 text-lg font-bold">{c.lesson.tiersHeading}</h3>
+              <h3 className="mt-6 text-lg font-bold">{glue(c.lesson.tiersHeading)}</h3>
               <ul className="mt-3 grid gap-3 md:grid-cols-3">
                 {c.lesson.tiers.map((tier) => (
                   <li key={tier.title} className="centre-lesson-tier rounded-xl p-4">
@@ -114,7 +117,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           </section>
 
           <section aria-labelledby="centre-books">
-            <h2 id="centre-books" className="text-3xl font-bold">{c.books.heading}</h2>
+            <h2 id="centre-books" className="text-3xl font-bold">{glue(c.books.heading)}</h2>
             <p className="mt-3 text-lg">{c.books.intro}</p>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {c.books.items.map((book) => (
@@ -139,7 +142,7 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
 
           <section aria-labelledby="centre-terms" className="grid gap-6 md:grid-cols-2">
             <div>
-              <h2 id="centre-terms" className="text-3xl font-bold">{c.terms.heading}</h2>
+              <h2 id="centre-terms" className="text-3xl font-bold">{glue(c.terms.heading)}</h2>
               <ul className="mt-5 space-y-3">
                 {c.terms.items.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -158,11 +161,11 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           </section>
 
           <section aria-labelledby="centre-steps">
-            <h2 id="centre-steps" className="text-3xl font-bold">{c.steps.heading}</h2>
+            <h2 id="centre-steps" className="text-3xl font-bold">{glue(c.steps.heading)}</h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-2">
               {c.steps.items.map((step) => (
                 <li key={step.title} className="ielts-tool-card rounded-2xl bg-white p-6 shadow-sm">
-                  <h3 className="text-lg font-bold">{step.title}</h3>
+                  <h3 className="text-lg font-bold">{glue(step.title)}</h3>
                   <p className="mt-2">{step.body}</p>
                 </li>
               ))}
@@ -170,33 +173,30 @@ export function CentreLicencePage({ locale }: { locale: Locale }) {
           </section>
 
           <section aria-labelledby="centre-faq">
-            <h2 id="centre-faq" className="text-3xl font-bold">{c.faq.heading}</h2>
-            <div className="mt-5 space-y-3">
+            <h2 id="centre-faq" className="text-3xl font-bold">{glue(c.faq.heading)}</h2>
+            <div className="atlas-questions mt-5">
               {c.faq.items.map((item) => (
-                <details key={item.q} className="ielts-tool-card rounded-2xl bg-white p-5 shadow-sm">
-                  <summary className="cursor-pointer text-lg font-bold">{item.q}</summary>
-                  <p className="mt-2">{item.a}</p>
+                <details key={item.q}>
+                  <summary>{glue(item.q)}</summary>
+                  <p>{item.a}</p>
                 </details>
               ))}
             </div>
           </section>
         </div>
 
-        <div className="insights-closing">
-          <div>
-            <p>{c.closing.heading}</p>
-            <p className="insights-cta-note">{c.closing.body}</p>
-            <div className="insights-closing-actions mt-5">
-              <ZaloButton label={c.cta} />
-            </div>
-          </div>
-        </div>
+        <ClosingBand
+          art="teacher-resource-desk"
+          title={c.closing.heading}
+          body={c.closing.body}
+          action={<ZaloButton label={c.cta} className="atlas-button" />}
+        />
       </main>
-      <footer className="border-t border-sb-border bg-white">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-6 text-sm text-sb-slate">
+      <footer className="border-t border-sb-amber bg-sb-forest">
+        <div className="mx-auto flex max-w-[calc(1240px+2*var(--page-side))] flex-wrap items-center gap-x-5 gap-y-2 px-(--page-side) py-6 text-sm text-[#f3ecdc]">
           <span>{c.footer.rights}</span>
-          <a className="font-semibold text-sb-forest underline underline-offset-4" href={getLocalizedHref('/legal/privacy', locale)}>{c.footer.privacy}</a>
-          <a className="font-semibold text-sb-forest underline underline-offset-4" href={getLocalizedHref('/legal/terms', locale)}>{c.footer.terms}</a>
+          <a className="font-semibold text-[#f3ecdc] underline underline-offset-4" href={getLocalizedHref('/legal/privacy', locale)}>{c.footer.privacy}</a>
+          <a className="font-semibold text-[#f3ecdc] underline underline-offset-4" href={getLocalizedHref('/legal/terms', locale)}>{c.footer.terms}</a>
         </div>
       </footer>
     </>

@@ -43,7 +43,6 @@ function section(number: string, heading: string, blocks: ContentBlock[]): Legal
 }
 
 const viLegalPageChrome = {
-  backCta: 'Quay lại Jurassic Learning',
   eyebrow: 'Pháp lý',
   effectiveDate: 'Ngày hiệu lực',
   lastUpdated: 'Cập nhật lần cuối',
@@ -641,7 +640,6 @@ export function getLocalizedLegalDocument(pathname: string, locale: Locale): Leg
 
 export function getLegalPageChrome(locale: Locale) {
   return locale === 'vi' ? viLegalPageChrome : {
-    backCta: 'Back to Jurassic Learning',
     eyebrow: 'Legal',
     effectiveDate: 'Effective Date',
     lastUpdated: 'Last Updated',

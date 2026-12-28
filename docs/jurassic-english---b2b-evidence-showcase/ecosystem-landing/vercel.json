@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "codex/monday-site-quality-20261029": false
+      "codex/monday-site-quality-20261029": false,
+      "release/jl-living-story-atlas-20261228": false
     }
   },
   "framework": "nextjs",

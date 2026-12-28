@@ -12,10 +12,10 @@ import { formatVnd, TERMS_VERSION } from "@/lib/familyRewards/terms";
 export const metadata: Metadata = { title: "Family Rewards administration", robots: { index: false, follow: false } };
 
 const ACTION = `${ACCOUNT_PATH}/admin/action`;
-const INPUT = "mt-1 block min-h-10 w-full rounded-lg border border-[#E6DEC8] px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B]";
-const BUTTON = "mt-3 inline-flex min-h-10 items-center rounded-full bg-[#1E4D3B] px-4 text-sm font-bold text-white hover:bg-[#B45309] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2";
-const TH = "border-b border-[#E6DEC8] px-2 py-1 text-left font-bold";
-const TD = "border-b border-[#E6DEC8] px-2 py-1 align-top";
+const INPUT = "mt-1 block min-h-10 w-full rounded-lg border border-sb-border px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest";
+const BUTTON = "mt-3 inline-flex min-h-10 items-center rounded-full bg-sb-forest px-4 text-sm font-bold text-white hover:bg-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2";
+const TH = "border-b border-sb-border px-2 py-1 text-left font-bold";
+const TD = "border-b border-sb-border px-2 py-1 align-top";
 
 // Request-time default for date inputs (server render, once per request).
 function hanoiNow() {
@@ -26,9 +26,9 @@ type Field = { name: string; label: string; type?: string; required?: boolean; p
 
 function OpForm({ op, title, fields, money = false, hint }: { op: string; title: string; fields: Field[]; money?: boolean; hint?: string }) {
   return (
-    <form method="post" action={ACTION} className="rounded-xl border border-[#E6DEC8] bg-white p-4">
-      <h3 className="font-extrabold text-[#1E4D3B]">{title}</h3>
-      {hint ? <p className="mt-1 text-xs text-[#4A5568]">{hint}</p> : null}
+    <form method="post" action={ACTION} className="rounded-xl border border-sb-border bg-white p-4">
+      <h3 className="font-extrabold text-sb-forest">{title}</h3>
+      {hint ? <p className="mt-1 text-xs text-sb-slate">{hint}</p> : null}
       <input type="hidden" name="op" value={op} />
       <input type="hidden" name="key" value={requestKey()} />
       {fields.map((f) => f.type === "checkbox" ? (
@@ -51,7 +51,7 @@ function Table({ caption, rows, cols }: { caption: string; rows: Record<string, 
   return (
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-[40rem] text-xs">
-        <caption className="text-left text-sm font-extrabold text-[#1E4D3B]">{caption}</caption>
+        <caption className="text-left text-sm font-extrabold text-sb-forest">{caption}</caption>
         <thead><tr>{cols.map((c) => <th key={c} scope="col" className={TH}>{c}</th>)}</tr></thead>
         <tbody>
           {rows.length ? rows.map((r, i) => (
@@ -73,23 +73,23 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     try { o = await ownerOverview(db(), session); } catch (error) { denied = error instanceof FrError; if (!denied) throw error; }
   }
   if (denied || !o) {
-    return <div className="px-4 py-16 text-center"><h1 className="text-2xl font-extrabold text-[#1E4D3B]">Owner access only</h1><p className="mt-2"><a className="font-bold underline" href={ACCOUNT_PATH}>Sign in</a></p></div>;
+    return <div className="px-4 py-16 text-center"><h1 className="text-2xl font-extrabold text-sb-forest">Owner access only</h1><p className="mt-2"><a className="font-bold underline" href={ACCOUNT_PATH}>Sign in</a></p></div>;
   }
   const p = await searchParams;
   const nowLocal = hanoiNow();
 
   return (
-    <div className="bg-[#FAF7F2] px-4 pb-16 pt-6 text-[#1C2526] sm:px-6">
+    <div className="bg-sb-cream px-4 pb-16 pt-6 text-sb-ink sm:px-6">
       <div className="mx-auto max-w-6xl">
         <p><a className="text-sm font-bold underline" href={ACCOUNT_PATH}>← My account</a></p>
-        <h1 className="mt-2 text-2xl font-extrabold text-[#1E4D3B]">Family Rewards administration</h1>
-        {p.ok ? <p role="status" className="mt-3 rounded-lg bg-[#E6F4EA] p-3 text-sm font-bold text-[#137333]">Saved: {p.ok}. {p.result}</p> : null}
+        <h1 className="mt-2 text-2xl font-extrabold text-sb-forest">Family Rewards administration</h1>
+        {p.ok ? <p role="status" className="mt-3 rounded-lg bg-sb-sage p-3 text-sm font-bold text-sb-sage-ink">Saved: {p.ok}. {p.result}</p> : null}
         {p.error ? <p role="alert" className="mt-3 rounded-lg bg-[#FDECEA] p-3 text-sm font-bold text-[#8A1C12]">Not applied ({p.error}): {p.message}</p> : null}
 
         <section className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="Programme status">
-          <div className="rounded-xl border border-[#E6DEC8] bg-white p-4 text-sm"><b>Funded</b><br />{formatVnd(o.budget.funded_vnd)}</div>
-          <div className="rounded-xl border border-[#E6DEC8] bg-white p-4 text-sm"><b>Reserved / issued</b><br />{formatVnd(o.budget.reserved_vnd)} / {formatVnd(o.budget.issued_vnd)}</div>
-          <div className="rounded-xl border border-[#E6DEC8] bg-white p-4 text-sm"><b>Switches</b><br />enrolment {String(o.settings.enrolment_open)} · accounts {String(o.settings.dashboard_open)} · credit changes {String(o.settings.ledger_writes_open)}</div>
+          <div className="rounded-xl border border-sb-border bg-white p-4 text-sm"><b>Funded</b><br />{formatVnd(o.budget.funded_vnd)}</div>
+          <div className="rounded-xl border border-sb-border bg-white p-4 text-sm"><b>Reserved / issued</b><br />{formatVnd(o.budget.reserved_vnd)} / {formatVnd(o.budget.issued_vnd)}</div>
+          <div className="rounded-xl border border-sb-border bg-white p-4 text-sm"><b>Switches</b><br />enrolment {String(o.settings.enrolment_open)} · accounts {String(o.settings.dashboard_open)} · credit changes {String(o.settings.ledger_writes_open)}</div>
         </section>
         <p className="mt-2 text-sm">Reconciliation: ledger total {formatVnd(Number(o.reconciliation.ledger_total))}; rewards posted {formatVnd(Number(o.reconciliation.rewards_posted))} = budget issued {formatVnd(Number(o.reconciliation.budget_issued))}; open reservations {formatVnd(Number(o.reconciliation.reserved_open))} = budget reserved {formatVnd(Number(o.reconciliation.budget_reserved))}. <a className="font-bold underline" href={`${ACCOUNT_PATH}/admin/export`}>Download private CSV</a></p>
 
@@ -99,7 +99,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <Table caption="Redemptions" rows={o.redemptions} cols={["code", "package", "invoice", "amount", "state", "external_ref", "id"]} />
         <Table caption="Ledger (append-only)" rows={o.ledger} cols={["at", "code", "type", "amount", "actor", "reason", "id"]} />
 
-        <h2 className="mt-10 text-xl font-extrabold text-[#1E4D3B]">Actions</h2>
+        <h2 className="mt-10 text-xl font-extrabold text-sb-forest">Actions</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <OpForm op="approve_member" title="Approve member and issue code" hint="Only after checking the person is a current or former academy family. They see their account after signing in with this email."
             fields={[{ name: "full_name", label: "Adult's full name", required: true }, { name: "email", label: "Their email (sign-in address)", type: "email", required: true },
@@ -138,7 +138,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               { name: "writes", label: "Allow credit changes", type: "checkbox", defaultValue: o.settings.ledger_writes_open ? "on" : "" }]} />
         </div>
 
-        <h2 className="mt-10 text-xl font-extrabold text-[#1E4D3B]">Recent audit</h2>
+        <h2 className="mt-10 text-xl font-extrabold text-sb-forest">Recent audit</h2>
         <Table caption="Audit log (latest 200)" rows={o.audit} cols={["at", "actor", "action", "target", "reason", "correlation_id"]} />
       </div>
     </div>

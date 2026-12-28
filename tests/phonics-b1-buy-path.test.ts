@@ -38,9 +38,13 @@ test('one order button and one reader link; order code, audio, thumbnails and Pa
   }
 });
 
-test('phone first screen: the floating Zalo button waits until the hero action is scrolled past', () => {
-  const css = readFileSync(new URL('../src/components/search-insights.css', import.meta.url), 'utf8');
-  assert.match(css, /data-phonics-first-screen\], \[data-one-to-one-first-screen\]\) \.zf:not\(\[data-zf-past-hero\]\) \{ visibility: hidden; \}/);
-  const float = readFileSync(new URL('../src/components/ZaloFloat.tsx', import.meta.url), 'utf8');
-  assert.match(float, /toggleAttribute\('data-zf-past-hero'/);
+test('phones: no floating button over a product hero; the bar with Zalo in it leaves while the page shows its own main button', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+  const phone = css.slice(css.indexOf('html.has-price-bar body'), css.indexOf('/* Reading size'));
+  assert.match(phone, /html\.has-price-bar \.zf \{\s*right: 0\.75rem;\s*bottom: calc\(0\.375rem/, 'Zalo sits inside the bar');
+  assert.match(phone, /html\.has-price-bar :is\(\[data-contact-panel\], \.je-botui-shell\) \{\s*display: none;/, 'no second floating launcher');
+  assert.match(phone, /html\.price-bar-away :is\(\[data-mobile-price-bar\], \.zf\) \{\s*visibility: hidden;/);
+  const bar = readFileSync(new URL('../src/components/MobilePriceBar.tsx', import.meta.url), 'utf8');
+  assert.match(bar, /main :is\(\[data-primary-cta\], \.insights-button-primary/);
+  assert.match(bar, /classList\.toggle\('price-bar-away', onScreen\.size > 0\)/);
 });

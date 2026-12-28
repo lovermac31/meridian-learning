@@ -17,13 +17,13 @@ export function LibraryRow({ level, locale }: { level: number; locale: LibraryLo
   if (!on || !titles.length) return null;
   const c = LIBRARY_COPY[locale];
   return (
-    <div className="mt-6 rounded-[1.25rem] border border-[#13294B]/25 bg-[#F3E8CF] p-4 text-[#13294B]" data-library-row={level}>
+    <div className="mt-6 rounded-[1.25rem] border border-sb-ink/25 bg-sb-cream p-4 text-sb-ink" data-library-row={level}>
       <h3 className="text-lg font-extrabold">{c.heading}</h3>
       <ul className="mt-3 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {titles.map((t) => (
-          <li key={t.id} id={`rl-${t.id.replace(/^rl-/, "")}`} data-library-title={t.id} data-availability={t.availability} className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#13294B]/30 bg-[#EADBB5] p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
-            <div role="img" aria-label={c.cover(t.title)} className="flex aspect-[3/2] items-center justify-center rounded-lg bg-[#13294B] p-3 text-center font-extrabold text-[#F3E8CF]"><span lang="en">{t.title}</span></div>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#9B1C31]">{c.level} {t.level} · {c.ages(t.ages)}</p>
+          <li key={t.id} id={`rl-${t.id.replace(/^rl-/, "")}`} data-library-title={t.id} data-availability={t.availability} className="flex min-w-0 flex-col gap-2 rounded-xl border border-sb-ink/30 bg-sb-border/60 p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+            <div role="img" aria-label={c.cover(t.title)} className="flex aspect-[3/2] items-center justify-center rounded-lg bg-sb-ink p-3 text-center font-extrabold text-sb-cream"><span lang="en">{t.title}</span></div>
+            <p className="text-sm font-extrabold text-[#9B1C31]">{c.level} {t.level} · {c.ages(t.ages)}</p>
             <h4 lang="en" className="text-base font-extrabold">{t.title}</h4>
             <p className="w-fit rounded-full border border-[#9B1C31] px-2.5 py-0.5 text-xs font-extrabold text-[#9B1C31]" data-library-pill="">{c.pill}</p>
             <p>{t[locale].synopsis}</p>

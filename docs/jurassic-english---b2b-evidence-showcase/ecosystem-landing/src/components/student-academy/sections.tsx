@@ -98,21 +98,21 @@ const learnerIconCycle = [BookOpen, MessageSquare, PenTool, Compass, Heart, User
 
 // JE-aligned reusable CTA recipe class strings
 const JE_CTA_PRIMARY_DARK =
-  "inline-flex items-center justify-center bg-accent text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-500 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.6)]";
+  "atlas-button";
 const JE_CTA_GLASS_DARK =
-  "inline-flex items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md text-white px-8 py-4 rounded-full text-sm font-bold hover:bg-white/10 transition";
+  "atlas-button-outline";
 const JE_CTA_PRIMARY_LIGHT =
-  "inline-flex items-center justify-center bg-accent text-white px-6 py-3 rounded-full text-sm font-bold transition-all duration-500 shadow-[0_15px_30px_-12px_rgba(242,100,25,0.3)] hover:shadow-[0_20px_40px_-12px_rgba(242,100,25,0.4)]";
+  "atlas-button";
 const JE_CTA_OUTLINE_LIGHT =
-  "inline-flex items-center justify-center bg-white border border-[#F4F1EA] text-foreground px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#F8F7F4] transition";
+  "atlas-button-outline";
 const JE_CTA_LINK_ACCENT =
   "inline-flex items-center justify-center text-accent hover:text-accent/80 underline underline-offset-4 decoration-accent text-sm font-semibold py-1";
 
 // JE-aligned eyebrow/badge recipes
 const JE_EYEBROW_LIGHT =
-  "bg-[#F8F7F4] border border-foreground/10 text-foreground/70 mb-4 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-3 min-h-0 rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-sb-amber-deep [&>svg]:hidden";
 const JE_EYEBROW_DARK =
-  "bg-white/5 border border-white/10 text-white/85 mb-4 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-4 min-h-0 rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-[#ead7a8] [&>svg]:hidden";
 
 function HeroVisual() {
   return (
@@ -153,7 +153,7 @@ export function StudentAcademyHero() {
               the eye flows directly into "Reading. Reasoning. Writing." rather
               than reading the badge as a separate stand-alone block.
             */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-xs font-semibold uppercase tracking-[0.12em] text-white/85 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-sm font-semibold text-white/85 mb-4">
               <Users className="w-3.5 h-3.5" />
               For Parents &amp; Students
             </div>
@@ -162,11 +162,11 @@ export function StudentAcademyHero() {
               className="text-5xl md:text-6xl font-bold leading-[1.05] mb-6 text-primary-foreground"
             >
               Reading. Reasoning. Writing.
-              <span className="block text-accent font-serif font-light italic mt-2">
+              <span className="mt-3 block text-2xl font-normal leading-snug text-accent md:text-3xl">
                 With the books your child deserves.
               </span>
             </h1>
-            <p className="text-xl font-light leading-relaxed text-primary-foreground/70 mb-8 max-w-xl">
+            <p className="text-xl leading-relaxed text-primary-foreground/80 mb-8 max-w-xl">
               Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
               Kids Academy is a five-level academic English program built
               around authentic literature, regulated thinking, and visible
@@ -184,7 +184,7 @@ export function StudentAcademyHero() {
                 Try one thinking move
               </Link>
             </div>
-            <p className="mt-3 text-sm italic text-primary-foreground/55">
+            <p className="mt-3 text-sm text-primary-foreground/80">
               {diagnosticCaption}
             </p>
             <div className="mt-8 flex flex-wrap gap-2 text-xs">
@@ -196,7 +196,7 @@ export function StudentAcademyHero() {
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-white/75 font-medium"
+                  className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-white/80 font-medium"
                 >
                   {tag}
                 </span>
@@ -234,7 +234,7 @@ export function QuickStartStripSection() {
 
   return (
     <section
-      className="py-10 md:py-12 px-6 bg-[#F4F1EA] border-b border-primary/5"
+      className="py-10 md:py-12 px-6 bg-sb-cream border-b border-primary/5"
       aria-labelledby="quick-start-strip-heading"
     >
       <div className="container mx-auto max-w-6xl">
@@ -259,7 +259,7 @@ export function QuickStartStripSection() {
             >
               <span
                 aria-hidden="true"
-                className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C5A059]/15 text-[#8a6f33] font-bold text-sm"
+                className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-sb-amber/15 text-sb-amber-deep font-bold text-sm"
               >
                 {step.n}
               </span>
@@ -277,7 +277,7 @@ export function QuickStartStripSection() {
           </Link>
           <Link
             href="/interactive-demo#try-one-thinking-move"
-            className="inline-flex items-center justify-center bg-white border border-primary/15 text-primary px-6 py-3 rounded-full text-sm font-bold hover:bg-primary/5 transition-colors"
+            className="atlas-button-outline"
           >
             Open the Interactive Demo
           </Link>
@@ -300,11 +300,11 @@ export function StudentProblemSection() {
           </Badge>
           <h2
             id="student-problem-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             Most English programs teach vocabulary and stop.
           </h2>
-          <p className="text-lg font-light text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Children sound fluent but cannot defend an idea, cite a source, or
             interpret what they read.
           </p>
@@ -321,7 +321,7 @@ export function StudentProblemSection() {
                     <AlertCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1 text-base">
+                    <h3 className="font-semibold text-primary mb-1 text-base">
                       {problem.title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -341,7 +341,7 @@ export function StudentProblemSection() {
 export function ThreeBeatSolution() {
   return (
     <section
-      className="py-14 md:py-16 px-6 bg-[#F8F7F4]"
+      className="py-14 md:py-16 px-6 bg-sb-card"
       aria-labelledby="three-beats-heading"
     >
       <div className="container mx-auto max-w-7xl">
@@ -351,12 +351,12 @@ export function ThreeBeatSolution() {
           </Badge>
           <h2
             id="three-beats-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
-            How Jurassic Learning<span className="align-super text-base text-accent">™</span>{" "}
+            How Jurassic Learning<span className="ml-0.5 align-super text-base text-accent">™</span>{" "}
             Works
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             Three principles that make academic reasoning land — every lesson,
             every level.
           </p>
@@ -374,11 +374,11 @@ export function ThreeBeatSolution() {
                     <div className="w-12 h-12 rounded-xl bg-foreground text-background flex items-center justify-center">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <div className="text-xs font-semibold text-accent uppercase tracking-[0.12em]">
+                    <div className="text-sm font-semibold text-accent">
                       Beat {i + 1}
                     </div>
                   </div>
-                  <h3 className="font-bold text-foreground text-lg mb-2">
+                  <h3 className="font-bold text-primary text-lg mb-2">
                     {beat.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -407,11 +407,11 @@ export function ThinkingCycleSection() {
           </Badge>
           <h2
             id="thinking-cycle-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             How we help students think before they write
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             A seven-stage routine &mdash; the Jurassic Thinking Cycle
             <span className="align-super text-xs text-accent">™</span>{" "}
             &mdash; that turns reading, speaking, and writing into a visible
@@ -430,11 +430,11 @@ export function ThinkingCycleSection() {
                   <div className="w-10 h-10 rounded-xl bg-foreground text-background flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-2xl font-bold text-accent/40 font-serif">
+                  <span className="text-2xl font-bold text-accent font-serif">
                     {stage.number}
                   </span>
                 </div>
-                <h3 className="font-bold text-foreground text-base mb-1">
+                <h3 className="font-bold text-primary text-base mb-1">
                   {stage.name}
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -453,7 +453,7 @@ export function LevelPathwaySection() {
   return (
     <section
       id="pathway"
-      className="py-20 px-6 bg-[#F8F7F4] scroll-mt-24"
+      className="py-20 px-6 bg-sb-card scroll-mt-24"
       aria-labelledby="level-pathway-heading"
     >
       <div className="container mx-auto max-w-7xl">
@@ -463,11 +463,11 @@ export function LevelPathwaySection() {
           </Badge>
           <h2
             id="level-pathway-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             From First Stories to Academic Argument
           </h2>
-          <p className="text-lg font-light text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Every student enters at the right level, anchored to CEFR and CEIW
             depth. Placement is based on the diagnostic, not on age alone.
           </p>
@@ -475,7 +475,7 @@ export function LevelPathwaySection() {
 
         <div className="hidden lg:block overflow-x-auto rounded-2xl border border-foreground/8 bg-white">
           <table className="w-full text-sm text-left">
-            <thead className="bg-foreground text-background uppercase font-semibold text-xs tracking-[0.12em]">
+            <thead className="bg-foreground text-background font-semibold text-sm">
               <tr>
                 <th className="px-6 py-4">Level</th>
                 <th className="px-6 py-4">Title</th>
@@ -491,7 +491,7 @@ export function LevelPathwaySection() {
                   className={
                     i % 2 === 0
                       ? "bg-white border-b border-foreground/5 last:border-0"
-                      : "bg-[#F8F7F4] border-b border-foreground/5 last:border-0"
+                      : "bg-sb-card border-b border-foreground/5 last:border-0"
                   }
                 >
                   <td className="px-6 py-5 font-bold text-foreground whitespace-nowrap">
@@ -534,7 +534,7 @@ export function LevelPathwaySection() {
                     {row.cefr}
                   </span>
                 </div>
-                <h3 className="font-semibold text-foreground mb-1">
+                <h3 className="font-semibold text-primary mb-1">
                   {row.title}
                 </h3>
                 <p className="italic text-sm text-foreground/80 mb-4">
@@ -559,7 +559,7 @@ export function LevelPathwaySection() {
         <div className="mt-10 text-center">
           <Link href="/book-diagnostic" className={JE_CTA_PRIMARY_LIGHT}>
             Find My Student&rsquo;s Level
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
           </Link>
         </div>
       </div>
@@ -582,11 +582,11 @@ export function LevelPathwaySection() {
 export function InteractiveDemoCTASection() {
   return (
     <section
-      className="py-16 px-6 bg-[#F4F1EA]"
+      className="py-16 px-6 bg-sb-cream"
       aria-labelledby="interactive-demo-cta-heading"
     >
       <div className="container mx-auto max-w-5xl">
-        <div className="rounded-3xl border border-primary/10 bg-[#F8F7F4] px-6 py-8 sm:px-10 sm:py-10 shadow-[0_18px_45px_rgba(11,59,36,0.08)]">
+        <div className="rounded-3xl border border-primary/10 bg-sb-card px-6 py-8 sm:px-10 sm:py-10 shadow-[0_18px_45px_rgba(11,59,36,0.08)]">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-10 items-center">
             {/* Left: headline + body */}
             <div>
@@ -618,7 +618,7 @@ export function InteractiveDemoCTASection() {
               </Link>
               <Link
                 href="/book-diagnostic"
-                className="inline-flex items-center justify-center bg-white border border-primary/15 text-primary px-6 py-3 rounded-full text-sm font-bold hover:bg-primary/5 transition-colors"
+                className="atlas-button-outline"
               >
                 Book a Student Thinking Diagnostic
               </Link>
@@ -643,11 +643,11 @@ export function CEIWSection() {
           </Badge>
           <h2
             id="ceiw-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             What your child will be doing
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             Every response leaves evidence of thinking. CEIW &mdash; Claim,
             Evidence, Interpretation, Warrant &mdash; is the visible
             architecture your child learns to use. We teach it from Level 1 in
@@ -658,7 +658,7 @@ export function CEIWSection() {
 
         <div className="overflow-x-auto rounded-2xl border border-foreground/8 bg-card">
           <table className="w-full text-sm text-left">
-            <thead className="bg-foreground text-background uppercase font-semibold text-xs tracking-[0.12em]">
+            <thead className="bg-foreground text-background font-semibold text-sm">
               <tr>
                 <th className="px-6 py-4 w-24">Move</th>
                 <th className="px-6 py-4">Plain statement</th>
@@ -684,7 +684,7 @@ export function CEIWSection() {
                       </span>
                     </div>
                     {move.isSenior && (
-                      <span className="ml-12 mt-1 inline-block text-[10px] uppercase tracking-[0.12em] text-accent font-semibold">
+                      <span className="ml-12 mt-1 inline-block text-sm text-accent font-semibold">
                         Senior levels (4 &amp; 5)
                       </span>
                     )}
@@ -720,11 +720,11 @@ export function StudentOutcomesGrid() {
           </Badge>
           <h2
             id="student-outcomes-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             Visible Growth Parents Can Understand
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             Students learn to explain their ideas, not just answer quickly.
             Growth shows up in real student work &mdash; speaking samples,
             CEIW writing, reflections, and Growth Portfolio artifacts parents
@@ -742,7 +742,7 @@ export function StudentOutcomesGrid() {
                 <div className="w-11 h-11 rounded-xl bg-foreground/5 text-foreground flex items-center justify-center mb-4 group-hover:bg-foreground group-hover:text-background transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-1.5">
+                <h3 className="font-semibold text-primary mb-1.5">
                   {outcome.label}
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -760,7 +760,7 @@ export function StudentOutcomesGrid() {
 export function BuiltForEveryLearnerSection() {
   return (
     <section
-      className="py-20 px-6 bg-[#F8F7F4]"
+      className="py-20 px-6 bg-sb-card"
       aria-labelledby="every-learner-heading"
     >
       <div className="container mx-auto max-w-7xl">
@@ -771,15 +771,15 @@ export function BuiltForEveryLearnerSection() {
             </Badge>
             <h2
               id="every-learner-heading"
-              className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+              className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
             >
               Built for Every Learner
             </h2>
-            <p className="text-xl font-light text-foreground/85 leading-relaxed mb-4">
+            <p className="text-xl text-foreground/85 leading-relaxed mb-4">
               We diversify the route, not the academic demand.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Jurassic Learning<span className="align-super text-[10px]">™</span>{" "}
+              Jurassic Learning<span className="align-super text-xs">™</span>{" "}
               gives students structured ways to read, speak, write, and show
               their thinking while keeping expectations high. Learners may need
               different routes into the work, but every student is still
@@ -812,7 +812,7 @@ export function BuiltForEveryLearnerSection() {
                     <div className="w-9 h-9 rounded-lg bg-foreground/5 text-foreground flex items-center justify-center mb-3">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-semibold text-foreground text-sm mb-1.5">
+                    <h3 className="font-semibold text-primary text-sm mb-1.5">
                       {support.title}
                     </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -848,7 +848,7 @@ export function DiagnosticCTASection() {
           >
             Start with a Student Thinking Diagnostic
           </h2>
-          <p className="text-lg font-light text-primary-foreground/70 leading-relaxed">
+          <p className="text-lg text-primary-foreground/80 leading-relaxed">
             The diagnostic is a placement conversation, not a test. It helps
             identify how the student currently reads, speaks, writes, justifies
             ideas, and reflects in English — and recommends a Level 1–5
@@ -868,7 +868,7 @@ export function DiagnosticCTASection() {
                   <h3 className="font-semibold text-primary-foreground mb-1 text-sm">
                     {m.title}
                   </h3>
-                  <p className="text-xs text-primary-foreground/70 leading-relaxed">
+                  <p className="text-xs text-primary-foreground/80 leading-relaxed">
                     {m.description}
                   </p>
                 </div>
@@ -885,11 +885,11 @@ export function DiagnosticCTASection() {
             See How Progress Is Tracked
           </Link>
         </div>
-        <p className="mt-4 text-center text-sm italic text-primary-foreground/55">
+        <p className="mt-4 text-center text-sm text-primary-foreground/80">
           {diagnosticCaption}
         </p>
 
-        <p className="mt-10 max-w-2xl mx-auto text-center text-xs text-primary-foreground/65 leading-relaxed">
+        <p className="mt-10 max-w-2xl mx-auto text-center text-xs text-primary-foreground/80 leading-relaxed">
           {pricingReference}
         </p>
       </div>
@@ -912,11 +912,11 @@ export function PortfolioEvidenceSection() {
             </Badge>
             <h2
               id="portfolio-evidence-heading"
-              className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+              className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
             >
               Progress You Can See
             </h2>
-            <p className="text-lg font-light text-muted-foreground leading-relaxed mb-8">
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               Each Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
               student builds a Growth Portfolio over time — not a grade, but
               visible evidence of how their reasoning, writing, and academic
@@ -950,7 +950,7 @@ export function PortfolioEvidenceSection() {
                       <Lightbulb className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground text-sm mb-1">
+                      <h3 className="font-semibold text-primary text-sm mb-1">
                         {item.title}
                       </h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -978,7 +978,7 @@ export function PortfolioEvidenceSection() {
 export function StudentProgramPathways() {
   return (
     <section
-      className="py-20 px-6 bg-[#F8F7F4]"
+      className="py-20 px-6 bg-sb-card"
       aria-labelledby="program-pathways-heading"
     >
       <div className="container mx-auto max-w-7xl">
@@ -988,11 +988,11 @@ export function StudentProgramPathways() {
           </Badge>
           <h2
             id="program-pathways-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             Recommended Pathways After Diagnostic
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             Placement comes from the Student Thinking Diagnostic, not from age.
             Academic Thinker and IELTS Reasoning Lab are sibling pathways for
             advanced learners — not Kids Academy sub-products.
@@ -1005,10 +1005,10 @@ export function StudentProgramPathways() {
               className="flex flex-col h-full bg-white"
             >
               <CardContent className="p-7 flex flex-col h-full">
-                <div className="text-[11px] font-semibold text-accent mb-2 uppercase tracking-[0.12em]">
+                <div className="text-sm font-semibold text-accent mb-2">
                   {p.audience}
                 </div>
-                <h3 className="font-bold text-foreground text-lg mb-3">
+                <h3 className="font-bold text-primary text-lg mb-3">
                   {p.name}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
@@ -1017,7 +1017,7 @@ export function StudentProgramPathways() {
                 <div className="space-y-2">
                   <Link href={p.ctaHref} className={`${JE_CTA_OUTLINE_LIGHT} w-full`}>
                     {p.ctaText}
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                    <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
                   </Link>
                   {p.secondaryCtaText && p.secondaryCtaHref ? (
                     <Link
@@ -1025,7 +1025,7 @@ export function StudentProgramPathways() {
                       className={`${JE_CTA_LINK_ACCENT} w-full`}
                     >
                       {p.secondaryCtaText}
-                      <ArrowRight className="w-3 h-3 ml-1" />
+                      <ArrowRight aria-hidden="true" className="w-3 h-3 shrink-0" />
                     </Link>
                   ) : null}
                 </div>
@@ -1048,11 +1048,11 @@ export function StudentFitBlock() {
         <div className="text-center mb-12">
           <h2
             id="student-fit-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             Is the Kids Academy the Right Fit?
           </h2>
-          <p className="text-lg font-light text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A clear picture of who this is for — and who it is not.
           </p>
         </div>
@@ -1061,7 +1061,7 @@ export function StudentFitBlock() {
             <CardContent className="p-7">
               <div className="flex items-center gap-2 mb-4">
                 <CheckCircle2 className="w-5 h-5 text-foreground" />
-                <h3 className="font-bold text-foreground">This is for</h3>
+                <h3 className="font-bold text-primary">This is for</h3>
               </div>
               <ul className="space-y-3">
                 {studentFitFor.map((item) => (
@@ -1079,8 +1079,8 @@ export function StudentFitBlock() {
           <Card className="bg-card">
             <CardContent className="p-7">
               <div className="flex items-center gap-2 mb-4">
-                <XCircle className="w-5 h-5 text-foreground/50" />
-                <h3 className="font-bold text-foreground/70">This is not</h3>
+                <XCircle className="w-5 h-5 text-foreground/75" />
+                <h3 className="font-bold text-foreground/75">This is not</h3>
               </div>
               <ul className="space-y-3">
                 {studentFitNotFor.map((item) => (
@@ -1112,7 +1112,7 @@ export function StudentFitBlock() {
 export function FinalConversionReminderSection() {
   return (
     <section
-      className="py-14 px-6 bg-[#F4F1EA]"
+      className="py-14 px-6 bg-sb-cream"
       aria-labelledby="final-conversion-reminder-heading"
     >
       <div className="container mx-auto max-w-4xl">
@@ -1142,18 +1142,18 @@ export function FinalConversionReminderSection() {
 export function StudentAcademyFAQ() {
   return (
     <section
-      className="py-20 px-6 bg-[#F8F7F4]"
+      className="py-20 px-6 bg-sb-card"
       aria-labelledby="student-faq-heading"
     >
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-10">
           <h2
             id="student-faq-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-4 leading-[1.2]"
+            className="text-3xl md:text-[2.25rem] font-bold text-primary mb-4 leading-[1.2]"
           >
             Parent &amp; Student Questions
           </h2>
-          <p className="text-lg font-light text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             Clear answers about the Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
             Kids Academy.
           </p>
@@ -1194,7 +1194,7 @@ export function StudentFinalCTA() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #101820 0%, #101820 60%, #101820 100%)",
+              "linear-gradient(135deg, #1E4D3B 0%, #1E4D3B 60%, #17402F 100%)",
           }}
         />
       </div>
@@ -1207,14 +1207,14 @@ export function StudentFinalCTA() {
           className="text-3xl md:text-5xl font-bold mb-6 leading-[1.1]"
         >
           Is Your Child Learning English — or Learning to{" "}
-          <span className="text-accent font-serif italic font-light">
+          <span className="font-normal text-accent">
             Think
           </span>{" "}
           in English?
         </h2>
-        <p className="text-lg font-light text-secondary-foreground/85 mb-10 leading-relaxed">
+        <p className="text-lg text-secondary-foreground/85 mb-10 leading-relaxed">
           Start with a diagnostic and receive a recommended Jurassic Learning
-          <span className="align-super text-base text-accent">™</span> pathway.
+          <span className="ml-0.5 align-super text-base text-accent">™</span> pathway.
           No score guarantees — just a clear, evidence-led plan for your
           student.
         </p>
@@ -1226,7 +1226,7 @@ export function StudentFinalCTA() {
             View the Full Ecosystem
           </Link>
         </div>
-        <p className="mt-4 text-sm italic text-secondary-foreground/55">
+        <p className="mt-4 text-sm text-secondary-foreground/80">
           {diagnosticCaption}
         </p>
       </div>

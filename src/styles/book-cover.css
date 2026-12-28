@@ -1,0 +1,151 @@
+/*
+ * Drawn books: BookCover.tsx (one cloth cover, and a set with its spines) and the shelf they stand on (SetShelf.tsx),
+ * and the cloth binding of a printed cover (.book-bound).
+ * Every measure of a cover is a share of its own width (cqi), so it looks the same at 100 px and at 240 px.
+ * The five cloths are the library's own level colours (books.jurassiclearning.com, style.css).
+ */
+.book-cover, .book-spine, .book-bound { --cloth: #1E4D3B; }
+:is(.book-cover, .book-spine, .book-bound)[data-level='2'] { --cloth: #2A5F86; }
+:is(.book-cover, .book-spine, .book-bound)[data-level='3'] { --cloth: #5E4790; }
+:is(.book-cover, .book-spine, .book-bound)[data-level='4'] { --cloth: #A03A30; }
+:is(.book-cover, .book-spine, .book-bound)[data-level='5'] { --cloth: #14243A; }
+.book-cover {
+  position: relative; display: flex; flex-direction: column; align-items: center; container-type: inline-size; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: 2px 4px 4px 2px; background-color: var(--cloth); color: #FFFDF8;
+  /* The weave of the cloth. */
+  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px);
+  box-shadow: 0 1px 2px rgb(20 36 58 / .3), 0 9px 16px -6px rgb(20 36 58 / .5);
+}
+/* The spine's groove on the left, light from above, shade at the foot. */
+.book-cover::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .22) 0, rgb(0 0 0 / .05) 3%, rgb(255 255 255 / .16) 4.4%, rgb(0 0 0 / .26) 5.6%, rgb(0 0 0 / .05) 7.2%, transparent 9%),
+    radial-gradient(130% 62% at 62% 0, rgb(255 255 255 / .12), transparent 72%),
+    linear-gradient(180deg, transparent 50%, rgb(0 0 0 / .18));
+}
+/* The brass line round the board. */
+.book-cover::after { content: ''; position: absolute; inset: 3.6% 5% 3.6% 10.4%; border: 1px solid rgb(198 161 91 / .85); border-radius: 2px; pointer-events: none; }
+.book-cover-arch { position: relative; flex: none; width: 74cqi; height: 62cqi; margin: 9.5cqi 0 0 5.4cqi; overflow: hidden; border-radius: 50% 50% 3px 3px / 58% 58% 3px 3px; }
+.book-cover-arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book-cover-arch::after { content: ''; position: absolute; inset: 0; border: max(1.5px, 1.1cqi) solid #C6A15B; border-radius: inherit; }
+.book-cover-arch.is-plain { display: grid; place-items: center; padding-top: 4cqi; background: rgb(0 0 0 / .1); font: 600 30cqi/1 var(--font-display); color: #ead7a8; }
+.book-cover-arch.is-plain::after { border-width: 1px; border-color: rgb(198 161 91 / .85); }
+.book-cover-number {
+  position: absolute; left: 52.7%; top: 71.5cqi; translate: -50% -54%; display: grid; place-items: center; min-width: 17cqi; height: 17cqi; padding: 0 2cqi;
+  border: 1px solid #C6A15B; border-radius: 999px; background: var(--cloth); font: 600 9.5cqi/1 var(--font-display); color: #ead7a8;
+}
+.book-cover-title { flex: 1; display: grid; place-content: center; width: 77cqi; margin: 0 0 6cqi 5.4cqi; padding-top: 5cqi; font: 600 clamp(12.5px, 7.7cqi, 24px)/1.26 var(--font-display); text-align: center; text-wrap: balance; }
+.book-cover-star { display: block; width: 15cqi; height: auto; fill: #C6A15B; }
+.is-plain > .book-cover-star { width: 32cqi; }
+/* Without a printed title the picture takes the room, and a brass star closes the board. */
+.book-cover.is-untitled .book-cover-arch { height: 84cqi; border-radius: 50% 50% 3px 3px / 44% 44% 3px 3px; }
+.book-cover-foot { flex: 1; display: grid; place-items: center; margin: 0 0 5cqi 5.4cqi; }
+/* A small book, three in a row on a phone: the arch keeps its brass line, the board loses its own, and the title gets the room. */
+@container (max-width: 140px) {
+  .book-cover::after { content: none; }
+  .book-cover-arch { width: 80cqi; height: 58cqi; margin: 9cqi 0 0 6cqi; }
+  .book-cover-number { left: 53%; top: 67cqi; min-width: 20px; height: 20px; font-size: 12px; }
+  .book-cover-title { width: 83cqi; margin: 0 0 4cqi 6cqi; padding-top: 6cqi; line-height: 1.2; letter-spacing: -.01em; }
+  .book-cover.is-untitled .book-cover-arch { height: 86cqi; }
+  .book-cover-foot { margin: 0 0 2cqi 6cqi; }
+}
+
+/*
+ * The shelf. On a phone it runs from edge to edge; each row of books stands on its own plank. The books above are a little
+ * larger than the books below, so that nine, ten and eleven books all end on a full plank:
+ *   phone 3+3+3, 2+2+3+3, 2+3+3+3 · tablet 3+3+3, 3+3+4, 3+4+4 · desktop 4+5, 5+5, 5+6.
+ */
+.set-shelf > p { max-width: 52rem; margin: .5rem 0 0; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; color: #465266; }
+.book-shelf {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem .5rem; overflow: hidden;
+  margin: 1.25rem calc(-1 * var(--shop-side, 1rem)) 0; padding: 1.25rem var(--shop-side, 1rem) .9rem; border: solid #E3D6B8; border-width: 1px 0; background: #F4ECD9; list-style: none;
+}
+.book-shelf li { position: relative; grid-column: span 2; margin: 0; padding: 0 0 11px; }
+.book-shelf li::after { content: ''; position: absolute; z-index: 0; left: -2rem; right: -2rem; bottom: 0; height: 11px; border-top: 1px solid rgb(20 36 58 / .1); background: linear-gradient(#EBDFC3, #DECEA5); box-shadow: 0 1px 0 #CDB98A; }
+/* The last plank carries on to the wall, also where a very narrow phone leaves a place empty. */
+.book-shelf li:last-child::after { right: -100vw; }
+.book-shelf .book-cover { z-index: 1; }
+@media (max-width: 349px) { .book-shelf li { grid-column: span 3; } }
+@media (max-width: 639px) {
+  .book-shelf[data-books='10'] li:nth-child(-n + 4), .book-shelf[data-books='11'] li:nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (min-width: 640px) {
+  .book-shelf { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; margin-inline: 0; padding: 1.75rem 1.75rem .9rem; border-width: 1px; border-radius: 18px; }
+  .book-shelf li { grid-column: span 4; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .book-shelf[data-books='10'] li:nth-child(n + 7), .book-shelf[data-books='11'] li:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 1024px) {
+  .book-shelf[data-books='9'] { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .book-shelf[data-books='9'] li { grid-column: span 4; }
+  .book-shelf[data-books='9'] li:nth-child(-n + 4) { grid-column: span 5; }
+  .book-shelf[data-books='10'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .book-shelf[data-books='10'] li { grid-column: auto; }
+  .book-shelf[data-books='11'] { grid-template-columns: repeat(30, minmax(0, 1fr)); }
+  .book-shelf[data-books='11'] li { grid-column: span 5; }
+  .book-shelf[data-books='11'] li:nth-child(-n + 5) { grid-column: span 6; }
+}
+
+/*
+ * A printed cover bound in the cloth of its level: a strip of cloth with a round back, a brass line along the board and two
+ * brass bands at the head and the foot, like the drawn spines. It is painted in the picture's own left padding, so the cover
+ * stays whole and nothing lies on it. Every rule that limits the width of a cover leaves room for it with --spine.
+ */
+.book-bound {
+  --spine: 12px; --head: 12px; --bands: repeating-linear-gradient(#C6A15B 0 1px, transparent 1px 4px);
+  box-sizing: content-box; padding-left: var(--spine);
+  background:
+    linear-gradient(#C6A15B, #C6A15B) calc(var(--spine) - 1px) 0 / 1px 100% no-repeat,
+    var(--bands) left 0 top var(--head) / var(--spine) 5px no-repeat,
+    var(--bands) left 0 bottom var(--head) / var(--spine) 5px no-repeat,
+    linear-gradient(90deg, rgb(0 0 0 / .36), rgb(255 255 255 / .2) 30%, rgb(255 255 255 / .05) 58%, rgb(0 0 0 / .32)) 0 0 / var(--spine) 100% no-repeat,
+    var(--cloth);
+}
+@media (min-width: 640px) { .book-bound { --spine: 20px; --head: 22px; } }
+
+/* One printed cover, whole, on its own piece of shelf (home). */
+.book-stand { position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 4 / 5; padding: .9rem .9rem 11px; background: #F4ECD9; }
+.book-stand::after { content: ''; position: absolute; inset: auto 0 0; height: 11px; border-top: 1px solid rgb(20 36 58 / .1); background: linear-gradient(#EBDFC3, #DECEA5); box-shadow: 0 1px 0 #CDB98A; }
+.book-stand > img { width: auto; max-width: calc(100% - var(--spine, 0px)); height: auto; max-height: 100%; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgb(20 36 58 / .3), 0 9px 16px -6px rgb(20 36 58 / .5); }
+/* The same piece of shelf as the picture of a card: small and upright beside the words on a phone, 8:5 above them from 640 px. */
+.book-stand.is-card { flex: none; align-self: flex-start; width: 7rem; padding: .625rem .625rem 11px; overflow: hidden; border-radius: 12px; }
+.is-card > .book-bound { --spine: 8px; --head: 8px; }
+@media (min-width: 640px) {
+  .book-stand.is-card { align-self: stretch; width: auto; aspect-ratio: 8 / 5; padding: 1rem 1rem 11px; border-radius: 0; }
+  .is-card > .book-bound { --spine: 13px; --head: 14px; }
+}
+
+/*
+ * A set of books (BookSet): one faces you, the others stand beside it with their spines out, one spine for every other
+ * book. The measures are shares of the stand (cqi), so eleven books just fill it. On a phone's small stand the row runs on
+ * behind the edge.
+ */
+.book-set { container-type: inline-size; }
+.book-set > .book-cover { z-index: 1; flex: none; width: 40cqi; }
+.book-spine {
+  position: relative; flex: none; display: grid; place-items: end center; width: 5.9cqi; height: 53.33cqi; padding-bottom: 8.5cqi; overflow: hidden; border-radius: 2px 2px 1px 1px;
+  background-color: var(--cloth); box-shadow: 0 1px 2px rgb(20 36 58 / .3);
+  /* Round like a real spine: light a little left of the middle, dark at both edges; then the weave of the cloth. */
+  background-image: linear-gradient(90deg, rgb(0 0 0 / .38), rgb(255 255 255 / .16) 32%, rgb(255 255 255 / .04) 62%, rgb(0 0 0 / .34)), repeating-linear-gradient(0deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px);
+  font: 600 12px/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; color: #ead7a8;
+}
+/* Brass bands, two at the head and two at the foot. */
+.book-spine::before, .book-spine::after { content: ''; position: absolute; left: 0; right: 0; height: 1.1cqi; border: solid #C6A15B; border-width: 1px 0; }
+.book-spine::before { top: 5cqi; }
+.book-spine::after { bottom: 5cqi; }
+/* Too small for the words: the book keeps its picture and its number, the spines keep their bands. */
+@container (max-width: 118px) {
+  .book-set .book-cover-title { display: none; }
+  .book-set .book-cover-arch { height: 85cqi; border-radius: 50% 50% 3px 3px / 44% 44% 3px 3px; }
+  .book-set .book-cover-number { top: 115cqi; }
+}
+@container (max-width: 330px) { .book-spine { color: transparent; } }
+@media (max-width: 639px) {
+  .book-stand.book-set { justify-content: flex-start; padding-right: 0; }
+  .book-set > .book-cover { width: 78cqi; }
+  .book-spine { width: 11cqi; height: 104cqi; }
+  .book-spine::before { top: 9cqi; height: 3px; }
+  .book-spine::after { bottom: 9cqi; height: 3px; }
+}

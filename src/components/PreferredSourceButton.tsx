@@ -89,7 +89,7 @@ export const PreferredSourceButton = ({
       className={`bg-jurassic-dark border-t border-white/5 ${className}`}
     >
       <div className="max-w-7xl mx-auto px-6 py-12 md:py-14 text-center"><div className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-jurassic-gold/80">
+        <p className="atlas-eyebrow mb-2">
           {copy.eyebrow}
         </p>
         <h2
@@ -98,7 +98,7 @@ export const PreferredSourceButton = ({
         >
           {heading}
         </h2>
-        <p className="mt-3 mx-auto max-w-xl text-sm md:text-base leading-relaxed font-light text-white/65">
+        <p className="mt-3 mx-auto max-w-xl text-sm md:text-base leading-relaxed font-light text-white/80">
           {description}
         </p>
         <div className="mt-6 flex justify-center">

@@ -31,19 +31,19 @@ export const Services = () => {
     <section id="training" className="py-28 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
+          <span className="atlas-eyebrow mb-4">
             {homeContent.services.eyebrow}
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-jurassic-dark">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-sb-forest">
             {homeContent.services.title}
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-sb-slate max-w-2xl mx-auto font-light leading-relaxed">
             {homeContent.services.body}
           </p>
         </div>
 
         <motion.div 
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true }}
           variants={{
@@ -58,17 +58,17 @@ export const Services = () => {
               variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
               className="p-8 rounded-2xl bg-jurassic-soft/20 border border-transparent hover:border-jurassic-accent/20 hover:bg-white hover:shadow-premium transition-all duration-300 group"
             >
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:bg-jurassic-accent group-hover:text-white group-hover:rotate-3 transition-all duration-300 border border-gray-100">
+              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:bg-jurassic-accent group-hover:text-white group-hover:rotate-3 transition-all duration-300 border border-sb-border">
                 {service.icon}
               </div>
-              <h3 className="text-xl font-bold mb-3 text-jurassic-dark tracking-tight">{service.title}</h3>
-              <p className="text-xs font-semibold uppercase tracking-widest text-jurassic-accent/80 mb-3">
+              <h3 className="text-xl font-bold mb-3 text-sb-forest tracking-tight">{service.title}</h3>
+              <p className="text-sm font-semibold text-jurassic-accent/80 mb-3">
                 {service.audience}
               </p>
-              <p className="text-gray-500 text-sm leading-relaxed font-light">
+              <p className="text-sb-slate text-sm leading-relaxed font-light">
                 {service.desc}
               </p>
-              <p className="text-sm text-jurassic-dark/80 leading-relaxed mt-4 pt-4 border-t border-gray-100">
+              <p className="text-sm text-jurassic-dark/80 leading-relaxed mt-4 pt-4 border-t border-sb-border">
                 {service.outcome}
               </p>
             </motion.div>

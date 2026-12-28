@@ -54,7 +54,7 @@ test('tool pages render the shared hero, language counterpart, and closing CTA',
     assert.match(html, /insights-hero/, path);
     assert.match(html, /bg-jurassic-dark(?:\s|")/, path);
     assert.match(html, /ielts-tool-card/, path);
-    assert.match(html, /insights-closing/, path);
+    assert.match(html, /class="atlas-closing"/, path);
     assert.ok(html.includes(`href="${counterpart}"`), path);
   }
 });

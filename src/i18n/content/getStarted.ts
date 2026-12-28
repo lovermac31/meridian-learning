@@ -20,7 +20,7 @@ const enGetStartedContent = {
     'Thank you. We’ve received your {{interest}} enquiry and will review it shortly.',
   submissionReference: 'Submission reference',
   urgentContact: 'If your request is urgent, you can also contact',
-  formTitle: 'Institutional intake form',
+  formTitle: 'Tell us about your school',
   formIntro:
     'Select the offer path that best fits your current goal, then add the context we need to respond accurately.',
   pilotAccess: {
@@ -65,7 +65,7 @@ const viGetStartedContent = {
     'Cảm ơn bạn. Chúng tôi đã nhận yêu cầu {{interest}} của bạn và sẽ sớm xem xét.',
   submissionReference: 'Mã tham chiếu',
   urgentContact: 'Nếu yêu cầu của bạn khẩn cấp, bạn cũng có thể liên hệ',
-  formTitle: 'Biểu mẫu tiếp nhận cho tổ chức',
+  formTitle: 'Hãy kể cho chúng tôi về trường của bạn',
   formIntro:
     'Hãy chọn lộ trình phù hợp nhất với mục tiêu hiện tại của bạn, sau đó bổ sung bối cảnh cần thiết để chúng tôi phản hồi chính xác.',
   pilotAccess: {

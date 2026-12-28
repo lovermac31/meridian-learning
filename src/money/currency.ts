@@ -31,19 +31,20 @@ for (const p of PRODUCTS) {
 }
 for (const set of HOLIDAY_SETS) BY_VND.set(set.saleVnd, set.usd);
 BY_VND.set(800_000, 31); // one-to-one lesson, approved in lib/paygConfig.ts
+BY_VND.set(5_600_000, usdFromVnd(5_600_000)); // the month of 8 lessons: US$217, what PayPal charges (tests/usd-estimates.test.ts)
 
 const NUM = String.raw`\d(?:[\d.,]*\d)?`;
 const UNIT = String.raw`(?:k(?![\p{L}])|M(?![\p{L}])|triệu|万)`;
 const DONG = String.raw`(?:₫|越南盾（₫）|越南盾|VNĐ(?![\p{L}])|VND(?![\p{L}])|đồng(?=\/))`;
 const MONEY = new RegExp([
   // 1: amount [–amount] unit? dong
-  `(?<![\\d.,])(?<a>${NUM})(?:\\s?[–-]\\s?(?<a2>${NUM}))?\\s?(?<u>${UNIT})?\\s?${DONG}`,
+  `(?<a>${NUM})(?:\\s?[–-]\\s?(?<a2>${NUM}))?\\s?(?<u>${UNIT})?\\s?${DONG}`,
   // 2: ₫amount / VND amount
   `(?:₫|VND\\s)\\s?(?<b>${NUM})`,
   // 3: US$amount / USD amount
   `(?:US\\$|USD\\s)\\s?(?<c>${NUM})(?:\\s?–\\s?(?:US\\$)?(?<c2>${NUM}))?`,
   // 4: amount USD
-  `(?<![\\d.,])(?<d>${NUM})\\s?USD(?![\\p{L}])`,
+  `(?<d>${NUM})\\s?USD(?![\\p{L}])`,
 ].join('|'), 'gu');
 
 const SCALE: Record<string, number> = { k: 1e3, M: 1e6, 'triệu': 1e6, '万': 1e4 };
@@ -54,7 +55,8 @@ const group = (n: number, sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d)
 
 const DONG_NEAR = /₫|越南盾|VNĐ|VND|đồng/u;
 const USD_NEAR = /US\$|USD|~\$/u; // "~$27" is an approved estimate already on the page: add nothing beside it
-const VIETNAMESE = /[ăđơưạảấầẩậắằẳặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/iu;
+// Letters no other language of the site uses, plus "Thanh toán": "Thanh toán US$15 qua PayPal" has none of those letters (VI-7).
+const VIETNAMESE = /[ăđơưạảấầẩậắằẳặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|thanh\s+toán/iu;
 
 export type Options = { vi?: boolean; productId?: string | null };
 
@@ -68,9 +70,7 @@ export function addSecondCurrency(text: string, { vi, productId }: Options = {})
   const product = productId ? APPROVED[productId] : undefined;
   const wrap = (value: string) => (text.includes('越南盾') || /[\u4e00-\u9fff]/.test(text)
     ? `（${value}）` : ` (${value.replace(/ /g, '\u00a0')})`);
-  return text.replace(MONEY, (match: string, ...rest: unknown[]) => {
-    const g = rest[rest.length - 1] as Record<string, string | undefined>;
-    const offset = rest[rest.length - 3] as number;
+  const withOther = (match: string, g: Record<string, string | undefined>, offset: number) => {
     const end = offset + match.length;
     const dong = g.a ?? g.b;
     if (dong !== undefined) {
@@ -88,11 +88,39 @@ export function addSecondCurrency(text: string, { vi, productId }: Options = {})
     if (product && product.usd === usd) return match + wrap(`${group(product.vnd, sep)}₫`);
     if (g.c2) return match + wrap(`≈ ${toVnd(usd)}–${toVnd(usdValue(g.c2))}₫`);
     return match + wrap(`≈ ${toVnd(usd)}₫`);
-  });
+  };
+  // The sign before an amount is read here, not by a look-behind in MONEY: iPhones before iOS 16.4 cannot read one, and
+  // then the whole script stops (tests/old-iphones.test.ts). An amount never starts inside a longer number.
+  let out = '';
+  let from = 0;
+  MONEY.lastIndex = 0;
+  for (let m = MONEY.exec(text); m; m = MONEY.exec(text)) {
+    const g = m.groups as Record<string, string | undefined>;
+    if ((g.a ?? g.d) !== undefined && /[\d.,]/.test(text.charAt(m.index - 1))) {
+      MONEY.lastIndex = m.index + 1;
+      continue;
+    }
+    out += text.slice(from, m.index) + withOther(m[0], g, m.index);
+    from = m.index + m[0].length;
+  }
+  return out + text.slice(from);
 }
 
+/**
+ * A price that follows the buyer's country is a range in dollars and has no dong figure of its own ("from US$8 to
+ * US$15"). Its element carries this attribute, and nothing is added inside it.
+ */
+export const DOLLARS_ONLY = 'data-dollars-only';
+
 /** For finished HTML or text files: script, style and tags' own URLs are left as they are. */
-export const addSecondCurrencyToHtml = (html: string, options: Options = {}) => html
-  .split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|\b(?:href|src)="[^"]*")/i)
-  .map((part, i) => (i % 2 ? part : part.split(/(<[^>]*>)/).map((s) => addSecondCurrency(s, options)).join('')))
-  .join('');
+export const addSecondCurrencyToHtml = (html: string, options: Options = {}) => {
+  let dollarsOnly = false;
+  return html
+    .split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|\b(?:href|src)="[^"]*")/i)
+    .map((part, i) => (i % 2 ? part : part.split(/(<[^>]*>)/).map((piece) => {
+      if (piece.includes(DOLLARS_ONLY)) dollarsOnly = true;
+      else if (piece.startsWith('<')) dollarsOnly = false;
+      return dollarsOnly ? piece : addSecondCurrency(piece, options);
+    }).join('')))
+    .join('');
+};

@@ -50,7 +50,7 @@ export const InsightArticlePage = ({ article, children, related, onNavigate, fol
       <article className="mx-auto max-w-3xl px-6 py-12 md:py-16">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 text-sm">
-          <ol className="flex flex-wrap items-center gap-2 text-jurassic-dark/55">
+          <ol className="flex flex-wrap items-center gap-2 text-jurassic-dark/80">
             <li><a href="/" onClick={(e) => go(e, '/')} className="rounded hover:text-jurassic-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent">Home</a></li>
             <li aria-hidden="true">/</li>
             <li><a href="/insights" onClick={(e) => go(e, '/insights')} className="rounded hover:text-jurassic-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent">Insights</a></li>
@@ -61,10 +61,10 @@ export const InsightArticlePage = ({ article, children, related, onNavigate, fol
 
         {/* Header */}
         <header>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-jurassic-accent">{article.section}</p>
+          <p className="atlas-eyebrow mb-3">{article.section}</p>
           <h1 className="font-sans text-3xl md:text-4xl font-semibold tracking-tight leading-[1.1]">{article.title}</h1>
-          <p className="mt-4 text-lg font-light leading-relaxed text-jurassic-dark/70">{article.deck}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-jurassic-dark/55">
+          <p className="mt-4 text-lg font-light leading-relaxed text-jurassic-dark/80">{article.deck}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-jurassic-dark/80">
             <span>By <span className="font-medium text-jurassic-dark/80">{article.authorName}</span></span>
             <span aria-hidden="true">·</span>
             <time dateTime={article.datePublished}>{published}</time>
@@ -98,7 +98,7 @@ export const InsightArticlePage = ({ article, children, related, onNavigate, fol
         {/* Related */}
         {related && related.length > 0 && (
           <aside aria-labelledby="related-heading" className="mt-12 border-t border-jurassic-dark/10 pt-8">
-            <h2 id="related-heading" className="text-xs font-bold uppercase tracking-[0.2em] text-jurassic-dark/55">Related</h2>
+            <h2 id="related-heading" className="text-sm font-bold text-sb-forest">Related</h2>
             <ul className="mt-4 space-y-2">
               {related.map((link) => (
                 <li key={link.href}>
@@ -122,7 +122,7 @@ export const InsightArticlePage = ({ article, children, related, onNavigate, fol
           <a
             href="/get-started"
             onClick={(e) => go(e, '/get-started')}
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-jurassic-accent px-6 py-3 text-sm font-semibold text-jurassic-dark shadow-premium transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+            className="atlas-button mt-4"
           >
             Book a Student Thinking Diagnostic
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -134,7 +134,7 @@ export const InsightArticlePage = ({ article, children, related, onNavigate, fol
           <a
             href="/insights"
             onClick={(e) => go(e, '/insights')}
-            className="inline-flex items-center gap-1.5 rounded text-sm text-jurassic-dark/60 hover:text-jurassic-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
+            className="inline-flex items-center gap-1.5 rounded text-sm text-jurassic-dark/80 hover:text-jurassic-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             All insights

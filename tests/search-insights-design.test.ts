@@ -42,7 +42,7 @@ test('RTL markets set direction and isolate price and range runs', async () => {
     assert.match(html, /class="insights-page" lang="(?:ar|ur)" dir="rtl"/, page.path);
     assert.match(html, /<bdi dir="ltr">US\$\d+<\/bdi>/, page.path);
     assert.match(html, /<bdi dir="ltr">15–20<\/bdi>/, page.path);
-    assert.match(html, /<button[^>]*dir="ltr"[^>]*>Jurassic Learning<sup[^>]*>™<\/sup><\/button>/, page.path);
+    assert.match(html, /<a[^>]*dir="ltr"[^>]*>Jurassic Learning<sup[^>]*>™<\/sup><\/a>/, page.path);
     assert.match(html, /<bdi dir="ltr">Mr\. Jay Adams \(CELTA\)<\/bdi>/, page.path);
     assert.doesNotMatch(html, /&<bdi[^>]*>amp<\/bdi>;/, page.path);
   }
@@ -106,9 +106,12 @@ test('non-Latin market pages render without Google Fonts requests', async () => 
 test('market closing band offers the booking request, AI Speaking and a free tool', async () => {
   for (const page of seoPages.filter(item => isInternationalMarketPath(item.path))) {
     const html = await renderRoute(page.path);
-    const closing = html.match(/<div class="insights-closing"[\s\S]*?<\/main>/)?.[0] ?? '';
-    const hrefs = [...closing.matchAll(/class="insights-button-(?:primary|secondary)" href="([^"]+)"/g)].map(match => match[1]);
+    const closing = html.match(/<section class="atlas-closing"[\s\S]*?<\/main>/)?.[0] ?? '';
+    // One amber button, then two quiet links; the page's own two next steps follow in their marked box.
+    const band = closing.split('<aside data-seo-asset-links')[0];
+    const hrefs = [...band.matchAll(/class="atlas-(?:button|closing-link)" href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(hrefs.length, 3, page.path);
+    assert.equal([...closing.matchAll(/class="atlas-button"/g)].length, 1, page.path);
     const slug = page.path.split('/').at(-1)!;
     const market = slug === 'ielts-speaking-online' ? undefined : slug === 'brasil' ? 'brazil' : slug;
     if (market && market !== 'pakistan' && market !== 'bangladesh') assert.equal(hrefs[0], `${JI}/ai-speaking/baseline?market=${market}`, page.path);
@@ -116,6 +119,21 @@ test('market closing band offers the booking request, AI Speaking and a free too
     assert.equal(hrefs[1], '/ai-speaking', page.path); // SearchInsightsPage.tsx still links the JE address (not a P7-JE owned file; it redirects to JI)
     assert.equal(hrefs[2], page.locale === 'vi' ? 'https://jurassicielts.com/vi/practice/tools/band-score-calculator/' : 'https://jurassicielts.com/practice/tools/band-score-calculator/', page.path);
     if (page.locale !== 'en') assert.doesNotMatch(closing, /See how AI Speaking|Free IELTS band/, page.path);
+  }
+});
+
+test("Mr. Jay's own page ends in the shared closing with its own words, one amber button and nothing repeated above it", async () => {
+  for (const [path, title, button] of [
+    ['/about/nathaniel-jay-adams', 'Start with evidence, not a promise.', 'https://jurassicielts.com/ai-speaking/baseline'],
+    ['/vi/ve-thay-jay-adams', 'Muốn biết điều gì đang giữ band Speaking của bạn lại?', 'https://jurassicielts.com/ai-speaking/vi/baseline'],
+  ]) {
+    // A fixed space between the parts of a Vietnamese word (src/i18n/glue.ts) reads as a space.
+    const html = (await renderRoute(path)).replace(/\u00a0/g, ' ');
+    const closing = html.match(/<section class="atlas-closing"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(closing.includes(`<h2>${title}</h2>`), path);
+    assert.ok(closing.includes(`<a class="atlas-button" href="${button}">`), path);
+    assert.equal(html.split(title).length - 1, 1, `${path}: the words stand once`);
+    assert.equal([...closing.matchAll(/<a /g)].length, 2, path);
   }
 });
 

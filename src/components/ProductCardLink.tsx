@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { glue } from '../i18n/glue';
 import type { Locale } from '../i18n/locales';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import { PRODUCTS, PRODUCTS_PATH, type ProductSectionId } from '../i18n/content/products';
@@ -20,7 +21,8 @@ type ProductCardLinkProps = {
   id: string;
   source: string;
   locale: Locale;
-  tone?: 'light' | 'dark';
+  /** `closing`: one of the quiet links under the button of a ClosingBand. */
+  tone?: 'light' | 'dark' | 'closing';
   className?: string;
 };
 
@@ -28,6 +30,8 @@ type ProductCardLinkProps = {
 export function ProductCardLink({ id, source, locale, tone = 'light', className = '' }: ProductCardLinkProps) {
   const product = PRODUCTS.find((entry) => entry.id === id && entry.live);
   if (!product) return null;
+  const label = glue(`${LEADS[locale][product.section]} ${product[locale].title}`);
+  if (tone === 'closing') return <a href={productCardHref(id, source, locale)} className={`atlas-closing-link ${className}`} data-link={`product-card-${id}`}>{label}</a>;
   const color = tone === 'dark' ? 'text-white hover:text-jurassic-accent' : 'text-jurassic-dark hover:text-jurassic-accent';
   return (
     <p className={`text-sm ${className}`}>
@@ -36,7 +40,7 @@ export function ProductCardLink({ id, source, locale, tone = 'light', className 
         className={`inline-flex items-center gap-1.5 font-bold underline underline-offset-4 transition ${color}`}
         data-link={`product-card-${id}`}
       >
-        {LEADS[locale][product.section]} {product[locale].title}
+        {label}
         <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
     </p>

@@ -19,7 +19,7 @@ const read = (p: string) => readFileSync(p, 'utf8');
 // Code comments are not customer copy (as in claims-safety.test.ts); strip them before scanning for forbidden wording.
 const code = (p: string) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 const amp = (s: string) => s.replaceAll('&amp;', '&').replaceAll('<!-- -->', '');
-const PILOTS = [['rl-je-l1-18', 1, 'The Wind, the Sun and the Yellow Coat', '4–8'], ['rl-je-l3-c03', 3, 'The Last Seat on the Night Ferry', '10–12'], ['rl-je-l5-c02', 5, 'The Heron Stamp', '14+']] as const;
+const PILOTS = [['rl-je-l1-18', 1, 'The Wind, the Sun and the Yellow Coat', '4–8'], ['rl-je-l3-c03', 3, 'The Last Seat on the Night Ferry', '10–12'], ['rl-je-l5-c02', 5, 'The Heron Stamp', '15+']] as const;
 
 test('three pilots, all PREVIEW_ONLY, with the inventory titles and the site level age bands', () => {
   assert.deepEqual(LIBRARY_TITLES.map((t) => [t.id, t.level, t.title, t.ages]), PILOTS.map((p) => [...p]));
@@ -52,7 +52,7 @@ test('AC2: default render has zero library cards (EN + VI /products; the hub row
 
 test('AC2 regression: a live product labelled "Reading & Reasoning" passes; a real library card, band or heading fails', () => {
   const legit = amp('<li class="product-row" id="rr-l1-wind-sun-yellow-coat"><p class="product-row-meta"><span class="product-row-pill">Digital download · Reading &amp; Reasoning · New</span></p>'
-    + '<dd>An earlier edition of this story is one of the 10 books in the Level 1 Story Workbooks; this Reading &amp; Reasoning edition is new and is sold on its own.</dd></li>'
+    + '<dd>An earlier edition of this story is one of the 11 books in the Level 1 Story Workbooks; this Reading &amp; Reasoning edition is new and is sold on its own.</dd></li>'
     + '<li class="product-row" id="mango-l2"><span class="product-row-pill">Đọc &amp; Tư duy · Mới</span></li>');
   assert.deepEqual(libraryMarkup(legit), [], 'a live product label is not library markup');
   const t = LIBRARY_TITLES[0];

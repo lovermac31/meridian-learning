@@ -32,7 +32,7 @@ export const LIBRARY_TITLES: LibraryTitle[] = [
     vi: { synopsis: "Trong buổi tối cuối cùng của chuyến phà cũ, Sela mang tấm biển KEEP OUR FERRY. Việc Tala cần một cách về nhà khiến bạn đặt những câu hỏi tốt hơn." },
   },
   {
-    id: "rl-je-l5-c02", level: 5, ages: "14+", availability: "PREVIEW_ONLY",
+    id: "rl-je-l5-c02", level: 5, ages: "15+", availability: "PREVIEW_ONLY",
     includes: { reader: true, workbook: true, guide: true },
     title: "The Heron Stamp",
     en: { synopsis: "For a school archive project, Ana sets two accounts of why a pottery cooperative shrank side by side, then checks the ledgers." },

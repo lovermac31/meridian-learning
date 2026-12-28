@@ -30,9 +30,9 @@ export const ThinkingCycle = ({ onSelectStage, onCompareStages }: ThinkingCycleP
 
   const glowMap = {
     analyze: 'group-hover:text-jurassic-accent',
-    evaluate: 'group-hover:text-amber-500',
+    evaluate: 'group-hover:text-sb-amber-deep',
     justify: 'group-hover:text-jurassic-gold',
-    reflect: 'group-hover:text-emerald-500',
+    reflect: 'group-hover:text-sb-forest',
   } as const;
 
   const stages = getLocalizedThinkingCycleStages(locale).map((stage) => ({
@@ -55,18 +55,18 @@ export const ThinkingCycle = ({ onSelectStage, onCompareStages }: ThinkingCycleP
       </div>
 
       <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-        <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
+        <span className="atlas-eyebrow mb-4">
           {homeContent.thinkingCycle.eyebrow}
         </span>
         <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white tracking-tight">
           {homeContent.thinkingCycle.title}
         </h2>
-        <p className="text-white/60 max-w-2xl mx-auto mb-20 font-light leading-relaxed">
+        <p className="text-white/80 max-w-2xl mx-auto mb-20 font-light leading-relaxed">
           {homeContent.thinkingCycle.body}
         </p>
 
         <motion.div 
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={{
@@ -95,16 +95,16 @@ export const ThinkingCycle = ({ onSelectStage, onCompareStages }: ThinkingCycleP
                 </div>
                 <div className="text-white/20 text-4xl font-black absolute top-6 right-8 font-sans">0{i+1}</div>
                 <h3 className="text-xl font-bold mb-4 tracking-wider text-white font-sans">{stage.title}</h3>
-                <p className="text-white/65 text-sm leading-relaxed font-medium">
+                <p className="text-white/80 text-sm leading-relaxed font-medium">
                   {stage.line}
                 </p>
-                <div className="mt-5 space-y-2 text-xs leading-relaxed text-white/50 font-light">
+                <div className="mt-5 space-y-2 text-xs leading-relaxed text-white/80 font-light">
                   <p><span className="text-white/70 font-semibold">{homeContent.thinkingCycle.labels.cognitiveOperation}:</span> {stage.operation}</p>
                   <p><span className="text-white/70 font-semibold">{homeContent.thinkingCycle.labels.bloomLevel}:</span> {stage.bloom}</p>
                   <p><span className="text-white/70 font-semibold">{homeContent.thinkingCycle.labels.primaryTarget}:</span> {stage.target}</p>
                   <p><span className="text-white/70 font-semibold">{homeContent.thinkingCycle.labels.lessonSlot}:</span> {stage.slot}</p>
                 </div>
-                <p className="mt-5 text-white/55 text-xs leading-relaxed font-light">
+                <p className="mt-5 text-white/80 text-xs leading-relaxed font-light">
                   {homeContent.thinkingCycle.stageNote}
                 </p>
                 <div className="mt-auto pt-6 flex items-center gap-2 text-xs font-bold text-jurassic-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -117,7 +117,7 @@ export const ThinkingCycle = ({ onSelectStage, onCompareStages }: ThinkingCycleP
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 10 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-16 flex flex-col items-center gap-4"

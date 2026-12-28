@@ -3,8 +3,10 @@ export type SeriesLevelDetail = {
   slug: string;
   path: string;
   syllabusRoutePath: string;
+  /** The free sample pages of this level's Teacher Pack: the address with "#…-sample" opens them on arrival. */
   demoMaterialPath: string;
-  demoMaterialFileName: string;
+  /** Only for a link that downloads a file. */
+  demoMaterialFileName?: string;
   title: string;
   levelName: string;
   tagline: string;
@@ -36,8 +38,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     slug: 'level-1-foundation',
     path: '/series/level-1-foundation',
     syllabusRoutePath: '/series/level-1-foundation/syllabus',
-    demoMaterialPath: '/available-soon?resource=je-level1-demo',
-    demoMaterialFileName: 'JE-Level1-Foundation-Demo.pdf',
+    demoMaterialPath: '/products/teacher-pack-l1#teacher-pack-l1-sample',
     title: 'Level 1: Foundation',
     levelName: 'Foundation',
     tagline: 'First Stories. First Thinking.',
@@ -45,7 +46,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     cefrRange: 'Pre-A1 → A1',
     lessonsPerYear: '40 structured lessons per academic year',
     coreTexts: '10 core texts (4 lessons each)',
-    cefrProgression: 'Pre-A1 → A1 (approx. 90–100 instructional hours)',
+    cefrProgression: 'Pre-A1 → A1 (approx. 90–100 guided learning hours in total, in class and at home)',
     cognitiveFocus: 'BICS — phonics, high-frequency vocabulary, context-embedded language',
     textComplexity: 'Picture books and predictable narratives',
     intro: [
@@ -89,15 +90,14 @@ export const seriesLevels: SeriesLevelDetail[] = [
       nextStageSummary:
         'In Level 2, students move from picture books into chapter books and begin writing full justification paragraphs.',
     },
-    color: 'border-l-jurassic-accent',
+    color: 'border-l-jurassic-gold',
   },
   {
     order: 2,
     slug: 'level-2-development',
     path: '/series/level-2-development',
     syllabusRoutePath: '/series/level-2-development/syllabus',
-    demoMaterialPath: '/available-soon?resource=je-level2-demo',
-    demoMaterialFileName: 'JE-Level2-Development-Demo.pdf',
+    demoMaterialPath: '/products/teacher-pack-l2#teacher-pack-l2-sample',
     title: 'Level 2: Development',
     levelName: 'Development',
     tagline: 'Growing Thinkers. Growing Readers.',
@@ -105,7 +105,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     cefrRange: 'A1 → A2',
     lessonsPerYear: '40 structured lessons per academic year',
     coreTexts: '10 core texts (4 lessons each)',
-    cefrProgression: 'A1 → A2 (approx. 180–200 instructional hours, 6–10 months at high intensity)',
+    cefrProgression: 'A1 → A2 (approx. 180–200 guided learning hours in total, in class and at home, 6–10 months at high intensity)',
     cognitiveFocus:
       'Context-Embedded Learning — students describe their world and begin to evaluate it',
     textComplexity: 'Early chapter books with clear moral dilemmas',
@@ -150,15 +150,14 @@ export const seriesLevels: SeriesLevelDetail[] = [
       nextStageSummary:
         "Level 3 is the Literacy Pivot: English shifts from describing the immediate world to reasoning about abstract ideas across subjects.",
     },
-    color: 'border-l-amber-500',
+    color: 'border-l-jurassic-accent',
   },
   {
     order: 3,
     slug: 'level-3-expansion',
     path: '/series/level-3-expansion',
     syllabusRoutePath: '/series/level-3-expansion/syllabus',
-    demoMaterialPath: '/available-soon?resource=je-level3-demo',
-    demoMaterialFileName: 'JE-Level3-Expansion-Demo.pdf',
+    demoMaterialPath: '/products/teacher-pack-l3#teacher-pack-l3-sample',
     title: 'Level 3: Expansion',
     levelName: 'Expansion',
     tagline: 'Complex Texts. Deeper Thinking.',
@@ -166,7 +165,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     cefrRange: 'A2 → B1',
     lessonsPerYear: '40 structured lessons per academic year',
     coreTexts: '10 core texts (4 lessons each)',
-    cefrProgression: 'A2 → B1 (approx. 350–400 instructional hours — the Literacy Pivot)',
+    cefrProgression: 'A2 → B1 (approx. 350–400 guided learning hours in total, in class and at home — the Literacy Pivot)',
     cognitiveFocus:
       'The Literacy Pivot (Cummins): English transitions from social communication to the medium of academic reasoning across subjects',
     textComplexity: 'Chapter books with ambiguous endings',
@@ -211,15 +210,14 @@ export const seriesLevels: SeriesLevelDetail[] = [
       nextStageSummary:
         'Level 4 moves into full novels, contested interpretations, and the B1–B2 transition known as the B2 Plateau.',
     },
-    color: 'border-l-jurassic-gold',
+    color: 'border-l-jurassic-accent-ink',
   },
   {
     order: 4,
     slug: 'level-4-mastery',
     path: '/series/level-4-mastery',
     syllabusRoutePath: '/series/level-4-mastery/syllabus',
-    demoMaterialPath: '/available-soon?resource=je-level4-demo',
-    demoMaterialFileName: 'JE-Level4-Mastery-Demo.pdf',
+    demoMaterialPath: '/products/teacher-pack-l4#teacher-pack-l4-sample',
     title: 'Level 4: Mastery',
     levelName: 'Mastery',
     tagline: 'Novels. Nuance. Real-World Stakes.',
@@ -227,7 +225,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     cefrRange: 'B1+ → B2',
     lessonsPerYear: '40 structured lessons per academic year',
     coreTexts: '10 core texts (4 lessons each)',
-    cefrProgression: 'B1+ → B2 (the full B1 to B2 step takes approx. 500–600 instructional hours — the B2 Plateau)',
+    cefrProgression: 'B1+ → B2 (the full B1 to B2 step takes approx. 500–600 guided learning hours, in class and at home — the B2 Plateau)',
     cognitiveFocus:
       'The B2 Plateau: abstract concepts, subtext, irony, and multi-perspectival analysis. High-quality literature is the most effective vehicle for this transition.',
     textComplexity: 'Full novels with contested interpretations',
@@ -272,15 +270,14 @@ export const seriesLevels: SeriesLevelDetail[] = [
       nextStageSummary:
         'Level 5 reaches full CALP, intertextual analysis, multi-source arguments, and the register of international examinations.',
     },
-    color: 'border-l-teal-500',
+    color: 'border-l-sb-forest',
   },
   {
     order: 5,
     slug: 'level-5-advanced',
     path: '/series/level-5-advanced',
     syllabusRoutePath: '/series/level-5-advanced/syllabus',
-    demoMaterialPath: '/demo/JE-Level5-Advanced-Demo.docx',
-    demoMaterialFileName: 'JE-Level5-Advanced-Demo.docx',
+    demoMaterialPath: '/products/teacher-pack-l5#teacher-pack-l5-sample',
     title: 'Level 5: Advanced',
     levelName: 'Advanced',
     tagline: 'Academic Excellence. Global Responsibility.',
@@ -288,7 +285,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
     cefrRange: 'B2+ → C1',
     lessonsPerYear: '40 structured lessons per academic year',
     coreTexts: '10 core texts (4 lessons each)',
-    cefrProgression: 'B2+ → C1 (the full B2 to C1 step takes approx. 700–800+ instructional hours — Full CALP)',
+    cefrProgression: 'B2+ → C1 (the full B2 to C1 step takes approx. 700–800+ guided learning hours, in class and at home — Full CALP)',
     cognitiveFocus:
       'Full CALP (Cognitive Academic Language Proficiency): nuance, subtext, academic synthesis, and the register of IB HL / Cambridge Advanced',
     textComplexity: 'Diverse genres — memoir, satire, postcolonial fiction, scientific essay',
@@ -333,7 +330,7 @@ export const seriesLevels: SeriesLevelDetail[] = [
       nextStageSummary:
         'For students who began at Level 1, this is the completion of the journey from first story to full academic voice.',
     },
-    color: 'border-l-jurassic-blue',
+    color: 'border-l-sb-ink',
   },
 ];
 

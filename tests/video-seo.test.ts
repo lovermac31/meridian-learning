@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { PRODUCT_VIDEOS, STORY_CLUB_VIDEOS } from '../src/i18n/content/productVideos';
 import { PRODUCTS_WITH_VIDEO, VIDEO_UPLOAD_DATE, isoDuration, videosForPath } from '../src/lib/videoSeo';
@@ -79,4 +79,16 @@ test('isoDuration', () => {
 test('the generator script and the sitemap builder are wired', () => {
   assert.match(readFileSync('scripts/generate-sitemap.mjs', 'utf8'), /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
   assert.match(readFileSync('scripts/prerender-route-metadata.mjs', 'utf8'), /withTranscript\(block, locale\)/);
+});
+
+// Code check, 28 Dec 2026: the Centre Licence film said "4." "900." "000₫" on three lines, and its page then read "US$0".
+test('no subtitle splits a number over two lines, and every line ends after it starts', () => {
+  for (const file of readdirSync('public/videos', { recursive: true }).map(String).filter((f) => f.endsWith('.vtt'))) {
+    const cues = [...readFileSync(`public/videos/${file}`, 'utf8').matchAll(/(\d\d:\d\d:\d\d\.\d{3}) --> (\d\d:\d\d:\d\d\.\d{3})[^\n]*\n((?:[^\n]+\n?)+)/g)];
+    assert.ok(cues.length > 0, `${file} has lines`);
+    for (const [, start, end, text] of cues) {
+      assert.ok(end > start, `${file}: ${start} --> ${end}`);
+      assert.doesNotMatch(text.trim(), /^(\d{1,3}[.,]|0+(\D[\s\S]*)?)$/, `${file} at ${start}: "${text.trim()}" is a piece of a number`);
+    }
+  }
 });

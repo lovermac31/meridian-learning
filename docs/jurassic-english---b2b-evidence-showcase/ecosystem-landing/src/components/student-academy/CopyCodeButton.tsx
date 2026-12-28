@@ -7,7 +7,7 @@ import { Copy, Share2 } from "lucide-react";
 // identifier, not a password; it is already shown on this private page.
 export function CopyCodeButton({ code, shareText }: { code: string; shareText: string }) {
   const [status, setStatus] = useState("");
-  const button = "inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1E4D3B]/30 bg-white px-4 py-2 text-sm font-bold text-[#1E4D3B] hover:border-[#1E4D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2";
+  const button = "inline-flex min-h-11 items-center gap-2 rounded-full border border-sb-forest/30 bg-white px-4 py-2 text-sm font-bold text-sb-forest hover:border-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2";
   return (
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" className={button} onClick={async () => {
@@ -23,7 +23,7 @@ export function CopyCodeButton({ code, shareText }: { code: string; shareText: s
       }}>
         <Share2 aria-hidden="true" className="h-4 w-4" /> Share
       </button>
-      <span role="status" aria-live="polite" className="text-sm text-[#4A5568]">{status}</span>
+      <span role="status" aria-live="polite" className="text-sm text-sb-slate">{status}</span>
     </div>
   );
 }

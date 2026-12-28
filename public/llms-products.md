@@ -306,7 +306,7 @@
 - ID: `student-workbook-l2`
 - English: https://jurassiclearning.com/products/student-workbook-l2
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l2
-- English description: 62 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- English description: 58 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
 - Vietnamese title: Sách bài tập tiếng Anh cho học sinh 8–10 tuổi | Level 2
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
@@ -326,7 +326,7 @@
 - ID: `student-workbook-l4`
 - English: https://jurassiclearning.com/products/student-workbook-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l4
-- English description: 62 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- English description: 58 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
 - Vietnamese title: Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4
 - VND price: 190.000 VND
 - PayPal USD: available on the product page

@@ -1,57 +1,207 @@
-/* The shared product checkout, in the Business English checkout design. Everything is scoped to .cp-page. */
-.cp-page.cp-page{padding:0 0 88px;background:#f4f0e8;color:#19382e}
-.cp-page :is(a,button,input,select):focus-visible{outline:3px solid #d97706;outline-offset:3px}
-.cp-hero{background:#1e4d3b;color:#fff;padding:120px 32px 128px}
-.cp-hero>div{max-width:1120px;margin:0 auto;padding-right:436px}
-.cp-eyebrow{font-size:14px;font-weight:700;color:#f3c98b}
-.cp-hero h1{margin:14px 0;color:#fff;font:400 clamp(34px,4.2vw,54px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-wrap:balance}
-.cp-lead{max-width:50ch;font-size:18px;line-height:1.55;color:#dfedda}
-.cp-language{display:flex;gap:4px;margin-top:20px}
-.cp-language a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;color:#dfedda;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-.cp-language a[aria-current]{background:#143a2c;color:#fff;font-weight:700;text-decoration:none}
-.cp-grid{max-width:1184px;margin:-72px auto 0;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:56px;align-items:start}
-.cp-main{grid-column:1;grid-row:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.cp-ticket{grid-column:2;grid-row:1;position:sticky;top:92px;margin-top:-196px;filter:drop-shadow(0 22px 26px rgba(15,40,30,.28))}
-.cp-picture{height:250px;overflow:hidden;border-radius:10px 10px 0 0;background:#12382f}
-.cp-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cp-ticket-body{padding:24px 24px 20px;background:#fff;font-size:15px;line-height:1.5}
-.cp-page .cp-ticket-body h2{font:400 28px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.015em;color:#1e4d3b}
-.cp-ticket-body p{margin-top:10px}
-.cp-ticket-body .cp-licence{padding:10px 12px;border-radius:6px;background:#eef4ea;font-size:14px}
-.cp-stub{position:relative;padding:22px 24px;border-radius:0 0 10px 10px;background:radial-gradient(circle at 0 0,transparent 11px,#fff 11.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#fff 11.5px) 100% 0/51% 100% no-repeat}
-.cp-stub:before{content:"";position:absolute;top:-1px;left:20px;right:20px;border-top:2px dashed #cfc8b8}
-.cp-total,.cp-ref{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.cp-total strong{font:400 36px/1.1 Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:-.02em;color:#1e4d3b;text-align:right}
-.cp-total small{display:block;margin-top:4px;font:400 15px/1.4 Arial,sans-serif;letter-spacing:0;color:#55665e}
-.cp-ref{margin-top:12px;font-size:15px}.cp-ref span{color:#55665e}.cp-ref b{text-align:right}
-.cp-page.cp-page .ielts-tool-card,.cp-care{padding:32px;border:0;border-radius:6px;background:#fff;box-shadow:0 18px 40px -28px rgba(20,50,38,.5)}
-.cp-page.cp-page .cp-main h2{font:400 28px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.015em;color:#1e4d3b}
-.cp-page .cp-main h3{color:#19382e}
-.cp-care ul{display:grid;gap:16px;margin:20px 0 14px;padding:0;list-style:none}
-.cp-care li{position:relative;padding-left:40px}
-.cp-care li:before{content:"";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#1e4d3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7.5 13.5 3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
-.cp-care li b{display:block;font-size:17px}.cp-care li span{color:#3d5148}
-.cp-care>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1e4d3b;text-decoration:underline;text-underline-offset:4px}
-.cp-page [data-order-summary] dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;margin:0;padding:14px 0;border-top:1px solid #e6dfd0}
-.cp-page [data-order-summary] dt{font-size:15px;color:#55665e}
-.cp-page [data-order-summary-row=price] dd{font-weight:700}
-.cp-page [data-agree-time-first]{border:0;border-radius:6px;background:#eef4ea;color:#19382e}
-.cp-page [data-checkout-steps] li{border:0;border-radius:6px;background:#f4f0e8;padding:12px;color:#3d5148}
-.cp-page [data-checkout-steps] li[aria-current]{background:#1e4d3b;color:#fff}
-.cp-page.cp-page.cp-page :is(a,button).insights-button-primary{border:1px solid #1e4d3b;border-radius:6px;background:#1e4d3b;color:#fff;font-weight:700}
-.cp-page.cp-page.cp-page :is(a,button).insights-button-primary:hover{background:#143a2c}
-.cp-page.cp-page.cp-page :is(a,button).insights-button-secondary{border:1px solid #1e4d3b;border-radius:6px;background:#fff;color:#1e4d3b}
-.cp-page.cp-page [data-get-payment-code]{min-height:56px;max-width:none;font-size:18px}
-.cp-page [data-payment-amount]{font:400 36px/1.1 Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;color:#1e4d3b}
-.cp-page [data-payment-qr]{padding:8px;border:6px solid #1e4d3b;border-radius:10px;background:#fff}
-/* A ticket with a list of terms can be taller than a laptop screen: let it scroll so the total is never cut off. */
-.cp-ticket:has(ul){position:relative;top:auto}
-@media(max-height:760px){.cp-picture{height:170px}}
-@media(max-width:1040px){.cp-hero>div{padding-right:360px}.cp-grid{grid-template-columns:minmax(0,1fr) 320px;column-gap:32px;padding:0 24px}}
-@media(max-width:900px){
-.cp-hero{padding:96px 20px 72px}.cp-hero>div{padding:0}
-.cp-grid{display:block;margin-top:-44px;padding:0 14px}
-.cp-ticket{position:static;margin:0 0 24px}.cp-picture{height:200px}
-.cp-page.cp-page .ielts-tool-card,.cp-care{padding:24px 20px}
-.cp-page [data-order-summary] dl>div{grid-template-columns:1fr}
+/* The order page (StoryClubReservePage.tsx): one page, two looks. Orders for families, teachers and schools have the site's own
+   look. Orders for adults keep the design of 22 Dec 2026 (docs/adult-template-standard.md). Everything is scoped to .cp-page.
+   A doubled class beats older shared rules of the same weight that are loaded later (components/search-insights.css). */
+.cp-page[data-order-look=family]{
+--atlas-heading:var(--color-sb-forest);--atlas-label:var(--color-sb-amber-deep);
+--cp-ground:var(--color-sb-cream);--cp-card:var(--color-sb-card);--cp-ink:var(--color-sb-ink);--cp-soft:var(--color-sb-slate);--cp-label:var(--color-sb-slate);--cp-head:var(--color-sb-forest);
+--cp-line:var(--color-sb-border);--cp-tear:#d8c9a4;--cp-tint:var(--color-sb-sage);--cp-box:var(--color-sb-cream);--cp-now:var(--color-sb-sage);--cp-now-ink:var(--color-sb-sage-ink);--cp-tick:var(--color-sb-amber-deep);
+--cp-edge:1px solid var(--color-sb-border);--cp-radius:18px;--cp-inner-radius:12px;--cp-shadow:0 10px 30px -10px rgb(30 77 59/.08);
+--cp-font:var(--font-display);--cp-weight:600;--cp-track:0;--cp-h2:600 var(--title-card)/1.3 var(--font-display);--cp-amount:700 1.6rem/1.25 var(--font-sans);--cp-amount-ink:var(--color-sb-ink);--cp-small:var(--font-sans);--cp-dot:22px;
+--cp-hero-ground:none;--cp-hero-pad:calc(73px + 1rem) var(--page-side) 1rem;--cp-eyebrow:var(--color-sb-amber-deep);--cp-h1:var(--title-page);--cp-h1-line:1.12;--cp-h1-gap:.375rem;--cp-h1-ink:var(--color-sb-forest);--cp-lead:1.0625rem;--cp-lead-ink:var(--color-sb-slate);
+--cp-gutter:var(--page-side);--cp-gap:16px;--cp-pad:16px;--cp-pull:0px;--cp-foot:4rem;--cp-row:8px;
 }
+.cp-page[data-order-look=adult]{
+--cp-ground:#f4f0e8;--cp-card:#fff;--cp-ink:#19382e;--cp-soft:#3d5148;--cp-label:#55665e;--cp-head:#1e4d3b;
+--cp-line:#e6dfd0;--cp-tear:#cfc8b8;--cp-tint:#eef4ea;--cp-box:#f4f0e8;--cp-now:#1e4d3b;--cp-now-ink:#fff;--cp-tick:#1e4d3b;
+--cp-edge:0;--cp-radius:6px;--cp-inner-radius:6px;--cp-shadow:0 18px 40px -28px rgba(20,50,38,.5);
+--cp-font:Georgia,"Times New Roman",serif;--cp-weight:400;--cp-track:-.015em;--cp-h2:400 1.75rem/1.2 var(--cp-font);--cp-amount:400 2.25rem/1.1 var(--cp-font);--cp-amount-ink:#1e4d3b;--cp-small:Arial,sans-serif;--cp-dot:26px;
+--cp-hero-ground:#1e4d3b;--cp-hero-pad:96px 20px 72px;--cp-eyebrow:#f3c98b;--cp-h1:clamp(2.125rem,4.2vw,3.375rem);--cp-h1-line:1.1;--cp-h1-gap:14px;--cp-h1-ink:#fff;--cp-lead:1.125rem;--cp-lead-ink:#dfedda;
+--cp-gutter:14px;--cp-gap:24px;--cp-pad:24px 20px;--cp-pull:-44px;--cp-foot:88px;--cp-row:14px;
+}
+
+/* The page and its title. */
+.cp-page.cp-page{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;padding:0 0 var(--cp-foot);background:var(--cp-ground);color:var(--cp-ink);text-wrap:pretty}
+.cp-page.cp-page :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--color-sb-amber-deep);outline-offset:3px;box-shadow:none}
+.cp-page.cp-page[data-order-look=adult] .cp-hero a:focus-visible{outline-color:#e3c98f}
+.cp-hero{min-width:0;padding:var(--cp-hero-pad);background:var(--cp-hero-ground)}
+.cp-eyebrow{font-size:.875rem;font-weight:700;color:var(--cp-eyebrow)}
+.cp-hero h1{margin:var(--cp-h1-gap) 0;color:var(--cp-h1-ink);font:var(--cp-weight) var(--cp-h1)/var(--cp-h1-line) var(--cp-font);text-wrap:balance}
+.cp-lead{max-width:60ch;font-size:var(--cp-lead);line-height:1.5;color:var(--cp-lead-ink)}
+.cp-language{display:inline-flex;gap:2px;margin-top:20px;padding:4px;border:1px solid var(--color-sb-border);border-radius:999px;background:var(--color-sb-card)}
+.cp-language a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;color:var(--color-sb-slate)}
+.cp-language a[aria-current]{background:var(--color-sb-forest);color:#fffdf8}
+.cp-side,.cp-main{display:grid;gap:var(--cp-gap);align-content:start;min-width:0;padding-inline:var(--cp-gutter)}
+.cp-side{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-top:var(--cp-pull)}
+.cp-main{grid-template-columns:minmax(0,1fr);margin-top:var(--cp-gap)}
+.cp-page.cp-page .ielts-tool-card,.cp-care{padding:var(--cp-pad);border:var(--cp-edge);border-radius:var(--cp-radius);background:var(--cp-card);box-shadow:var(--cp-shadow);line-height:1.5}
+.cp-page.cp-page :is(.cp-main,.cp-care) h2{font:var(--cp-h2);letter-spacing:var(--cp-track);color:var(--cp-head)}
+.cp-page.cp-page .cp-main h3{color:var(--cp-ink)}
+.cp-page.cp-page[data-order-look=family] .cp-main h3{font:600 var(--title-small)/1.35 var(--cp-font);color:var(--cp-head)}
+.cp-note{font-size:.875rem;line-height:1.5;color:var(--cp-soft)}
+.cp-links{display:flex;flex-wrap:wrap;gap:0 28px}:is(.cp-links a,.cp-ask){display:inline-flex;align-items:center;min-height:44px}
+
+/* The order ticket: picture, product, total and payment code. */
+.cp-ticket{position:relative;font-size:.9375rem;line-height:1.5}
+.cp-picture{overflow:hidden}
+.cp-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cp-ticket-body p:not(.cp-name),.cp-terms p+p{margin-top:10px}
+.cp-page .cp-licence{padding:10px 12px;border-radius:var(--cp-inner-radius);background:var(--cp-tint);font-size:.875rem}
+.cp-total,.cp-ref{display:flex;justify-content:space-between;align-items:baseline;gap:0 12px}
+/* The label keeps its own width, so a long price can never split the word "Total" across two lines. */
+.cp-total>span,.cp-ref>span{flex:none;color:var(--cp-label)}
+.cp-total strong{font:var(--cp-amount);font-variant-numeric:lining-nums;color:var(--cp-amount-ink);text-align:right}
+.cp-total small{display:block;margin-top:4px;font:400 .9375rem/1.4 var(--cp-small);letter-spacing:0;color:var(--cp-label)}
+.cp-ref b{text-align:right}
+
+/* "Feel sure before you buy": the first line is open, the rest folds out. Placed above the ticket's shadow, which would grey its top. */
+.cp-care{position:relative}
+.cp-care ul{display:grid;gap:12px;margin-top:10px;padding:0;list-style:none}
+.cp-care li{position:relative;padding-left:calc(var(--cp-dot) + 12px)}
+.cp-care li:before{content:"";position:absolute;left:0;top:1px;width:var(--cp-dot);height:var(--cp-dot);border-radius:50%;background:#1e4d3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7.5 13.5 3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
+.cp-care li b{display:block}.cp-care li span{color:var(--cp-soft)}
+.cp-care summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;margin-inline:-8px;padding-inline:8px;border-radius:6px;font-weight:600;color:var(--cp-head);cursor:pointer;list-style:none}
+.cp-care summary::-webkit-details-marker{display:none}
+.cp-page.cp-page .cp-care summary:focus-visible{outline-offset:-3px}
+.cp-care summary:after{content:"";flex:none;width:.6rem;height:.6rem;margin:-.3rem .375rem 0 0;border:solid var(--cp-tick);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+.cp-care details[open]>summary:after{margin-top:.3rem;transform:rotate(-135deg)}
+.cp-care details>ul{margin:2px 0 10px}
+.cp-care>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--cp-head);text-decoration:underline;text-underline-offset:4px}
+
+/* The order summary: label and text run on in one line on a phone, two columns where there is room. */
+.cp-page [data-order-summary] dl{margin-top:10px}
+.cp-page [data-order-summary] dl>div{padding:var(--cp-row) 0;border-top:1px solid var(--cp-line)}
+.cp-page [data-order-summary] :is(dt,dd){display:inline}
+.cp-page [data-order-summary] dt{font-weight:600}
+.cp-page [data-order-summary] dt:after{content:": "}
+.cp-page [data-order-summary-row=price] dd{font-weight:700}
+.cp-page [data-agree-time-first]{border-radius:var(--cp-inner-radius);background:var(--cp-tint)}
+
+/* The three steps, the form and its errors. */
+.cp-steps{display:grid;gap:4px;margin:10px 0 0;padding:0;list-style:none;font-size:.9375rem;line-height:1.4;color:var(--cp-soft)}
+.cp-steps li{display:flex;gap:6px}
+.cp-steps li>span:first-child{flex:none}
+.cp-steps li[aria-current]{font-weight:700;color:var(--cp-head)}
+.cp-explain{margin-top:12px}
+.cp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+/* The form, and what happens when you press its button: beside it where the card is wide enough, under it where not. */
+.cp-page [data-payment-gate]{container-type:inline-size}
+.cp-gate{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+.cp-gate>*{min-width:0;max-width:448px}
+.cp-gate .cp-form{margin-top:0}
+/* After a refused send the first wrong box comes into view with its label, clear of the header, also when the page is enlarged. */
+.cp-form :is(input,select){scroll-margin-top:calc(73px + 3.5rem)}
+.cp-aside p+p{margin-top:8px}
+.cp-aside strong{white-space:nowrap}
+@container(min-width:640px){
+.cp-gate{grid-template-columns:minmax(0,448px) minmax(0,1fr);gap:28px;align-items:start}
+.cp-gate>.cp-aside{max-width:none;padding:14px 16px;border-radius:var(--cp-inner-radius);background:var(--cp-tint)}
+}
+.cp-gate .insights-button-primary{margin-top:0}
+/* The whole line is the target: the 24 px box has 10 px of it on every side. */
+.cp-tick{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:-10px 0 -10px -10px;padding:10px 0 10px 10px;font-size:.9375rem;line-height:1.5;cursor:pointer}
+.cp-tick input{width:24px;height:24px;margin:0;accent-color:var(--cp-tick);cursor:pointer}
+.cp-error{margin-top:6px;font-weight:600;color:var(--color-red-700,#b91c1c)}
+.cp-page [aria-invalid=true]:not([type=checkbox]),.cp-page div:has(>#reserve-phone[aria-invalid=true]){border-color:var(--color-red-700,#b91c1c)}
+/* A shadow, not an outline: so the red mark stays when the focus ring lies around it. */
+.cp-page.cp-page .cp-tick input[aria-invalid=true]{border-radius:4px;box-shadow:0 0 0 2px var(--cp-card),0 0 0 4px var(--color-red-700,#b91c1c);outline-offset:6px}
+/* The country code and the number share one frame, so the frame shows the focus. */
+.cp-page.cp-page div:has(>#reserve-phone)>:focus-visible{outline:0}
+.cp-page.cp-page div:has(>#reserve-phone):focus-within{outline:3px solid var(--color-sb-amber-deep);outline-offset:3px;box-shadow:none}
+.cp-page.cp-page [data-get-payment-code]{width:100%;min-height:56px;font-size:1.125rem}
+
+/* The payment step. */
+.cp-page [data-payment-amount]{font:var(--cp-amount);font-variant-numeric:lining-nums;color:var(--cp-amount-ink)}
+.cp-page [data-payment-qr]{padding:10px;border:1px solid var(--cp-line);border-radius:var(--cp-inner-radius);background:#fff}
+.cp-page [data-payment-bank-transfer] .insights-button-secondary{margin-top:0}
+
+/* The site's look: a receipt with a quiet tear line. */
+[data-order-look=family] .cp-ticket{border:var(--cp-edge);border-radius:var(--cp-radius);background:var(--cp-card);box-shadow:var(--cp-shadow)}
+[data-order-look=family] .cp-picture{background:#f4ecd9}
+[data-order-look=family] .cp-picture-cover{overflow:visible;background:none}
+[data-order-look=family] .cp-picture-cover img{height:auto;border-radius:4px;box-shadow:0 1px 2px rgb(20 36 58/.2),0 10px 22px rgb(20 36 58/.2)}
+[data-order-look=family] .cp-name{font:600 1.0625rem/1.35 var(--font-sans);color:var(--cp-ink)}
+[data-order-look=family] .cp-stub{border-top:2px dashed var(--cp-tear)}
+[data-order-look=family] .cp-form :is(input,select){font-weight:400}
+/* One main button at a time: "I've paid" steps back once the files have their own. */
+.cp-page.cp-page[data-order-look=family] :is([data-after-submit-zalo],[data-payment-instructions]:has([data-order-download] .insights-button-primary) [data-open-contact-form]){border-color:var(--color-sb-forest);background:none;color:var(--color-sb-forest)}
+.cp-page.cp-page[data-order-look=family] :is([data-after-submit-zalo],[data-payment-instructions]:has([data-order-download] .insights-button-primary) [data-open-contact-form]):hover{background:var(--color-sb-forest);color:#fffdf8}
+
+/* The adult look: a forest band, a cut ticket and green buttons. */
+[data-order-look=adult] .cp-side{grid-template-columns:minmax(0,1fr)}
+[data-order-look=adult] .cp-hero h1{letter-spacing:-.02em}
+[data-order-look=adult] .cp-ticket{filter:drop-shadow(0 22px 26px rgba(15,40,30,.28))}
+[data-order-look=adult] .cp-picture{height:200px;border-radius:10px 10px 0 0;background:#12382f}
+[data-order-look=adult] .cp-ticket-body{padding:24px 24px 20px;background:#fff}
+[data-order-look=adult] .cp-ticket-body h2{font:400 1.75rem/1.15 var(--cp-font);letter-spacing:-.015em;color:#1e4d3b}
+[data-order-look=adult] .cp-stub{position:relative;padding:22px 24px;border-radius:0 0 10px 10px;background:radial-gradient(circle at 0 0,transparent 11px,#fff 11.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,#fff 11.5px) 100% 0/51% 100% no-repeat}
+[data-order-look=adult] .cp-stub:before{content:"";position:absolute;top:-1px;left:20px;right:20px;border-top:2px dashed var(--cp-tear)}
+[data-order-look=adult] .cp-total strong{letter-spacing:-.02em}
+[data-order-look=adult] .cp-ref{margin-top:12px}
+[data-order-look=adult] .cp-care li b{font-size:1.0625rem}
+.cp-page.cp-page[data-order-look=adult] :is(a,button).insights-button-primary{border:1px solid #1e4d3b;border-radius:6px;background:#1e4d3b;color:#fff}
+.cp-page.cp-page[data-order-look=adult] :is(a,button).insights-button-primary:hover{background:#143a2c}
+.cp-page.cp-page[data-order-look=adult] :is(a,button).insights-button-secondary{border:1px solid #1e4d3b;border-radius:6px;background:#fff;color:#1e4d3b}
+.cp-page[data-order-look=adult] [data-payment-qr]{padding:8px;border:6px solid #1e4d3b;border-radius:10px}
+
+@media(max-width:639px){
+.cp-page[data-order-look=family]{--cp-gap:12px;--cp-row:6px}
+.cp-page[data-order-look=adult]{--cp-gap:16px;--cp-pad:20px;--cp-row:8px}
+.cp-page [data-order-summary]{font-size:.9375rem}
+}
+@media(max-width:359px){
+.cp-page.cp-page [data-get-payment-code]{padding-inline:12px;font-size:1.0625rem}
+[data-order-look=family] .cp-ref>span{flex:0 1 auto}
+}
+@media(max-width:900px){
+[data-order-look=family] .cp-ticket{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 16px;padding:var(--cp-pad)}
+[data-order-look=family] .cp-picture{grid-row:1/3;align-self:start;border-radius:12px}
+[data-order-look=family] .cp-stub{margin-top:8px;padding-top:8px}
+[data-order-look=family] :is(.cp-total,.cp-ref){flex-wrap:wrap;justify-content:flex-start}
+[data-order-look=family] :is(.cp-total strong,.cp-ref b){text-align:left}
+[data-order-look=family] .cp-terms{grid-column:1/-1;margin-top:12px}
+}
+@media(min-width:640px){
+.cp-page [data-order-summary] dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 20px}
+.cp-page [data-order-summary] dt{font-size:.9375rem;font-weight:400;color:var(--cp-label)}
+.cp-page [data-order-summary] dt:after{content:none}
+.cp-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cp-steps li{padding:10px 12px;border-radius:var(--cp-inner-radius);background:var(--cp-box)}
+.cp-steps li[aria-current]{background:var(--cp-now);color:var(--cp-now-ink)}
+}
+
+/* A computer: the summary and the form on the left, the ticket and the reassurance beside them. */
+@media(min-width:901px){
+.cp-page[data-order-look=family]{--cp-text:804px;--cp-hero-pad:calc(73px + 1.75rem) 0 1.25rem;--cp-side-top:calc(73px + 1.75rem);--cp-main-top:0px;--cp-gap:20px;--cp-pad:24px 28px;--cp-row:10px;--cp-gutter:0px}
+.cp-page[data-order-look=adult]{--cp-text:684px;--cp-hero-pad:120px 32px 128px;--cp-side-top:180px;--cp-main-top:-72px;--cp-pad:32px;--cp-gutter:0px}
+.cp-page.cp-page{--cp-ticket:380px;--cp-between:56px;grid-template:auto 1fr/minmax(32px,1fr) minmax(0,var(--cp-text)) var(--cp-between) var(--cp-ticket) minmax(32px,1fr)}
+.cp-hero{grid-row:1;grid-column:2}
+.cp-side{grid-row:1/3;grid-column:4;align-self:start;margin-top:var(--cp-side-top)}
+.cp-main{grid-row:2;grid-column:2;margin-top:var(--cp-main-top)}
+[data-order-look=adult] .cp-hero{grid-column:1/-1}
+[data-order-look=adult] .cp-hero>div{max-width:1120px;margin:0 auto;padding-right:calc(var(--cp-ticket) + var(--cp-between))}
+[data-order-look=adult] .cp-picture{height:250px}
+[data-order-look=family] .cp-picture{height:190px;border-radius:17px 17px 0 0}
+[data-order-look=family] .cp-picture-cover{display:grid;place-items:center;background:#f4ecd9}
+[data-order-look=family] .cp-picture-cover img{width:auto;height:158px}
+[data-order-look=family] :is(.cp-ticket-body,.cp-terms){padding:14px 24px}
+[data-order-look=family] .cp-stub{position:relative;margin:0 24px;padding:14px 0 16px}
+[data-order-look=family] .cp-ref{margin-top:4px}
+[data-order-look=family] .cp-terms{padding-top:0;padding-bottom:20px}
+/* Two half circles cut the edge of the ticket at the tear line. */
+[data-order-look=family] .cp-stub:is(:before,:after){content:"";position:absolute;top:-10px;width:18px;height:18px;border:1px solid var(--cp-line);border-radius:50%;background:var(--cp-ground)}
+[data-order-look=family] .cp-stub:before{left:-34px;clip-path:inset(0 0 0 9px)}
+[data-order-look=family] .cp-stub:after{right:-34px;clip-path:inset(0 9px 0 0)}
+}
+@media(min-width:901px) and (max-width:1040px){.cp-page.cp-page{--cp-ticket:320px;--cp-between:32px}}
+@media(min-width:901px) and (max-height:760px){[data-order-look=adult] .cp-picture{height:170px}}
+/* The ticket stays in view beside the form. When the column is higher than the window, its lower edge stays in view instead, so no line of it is ever out of reach (the page sets the height). */
+@media(min-width:901px){.cp-side{position:sticky;top:min(92px,calc(100vh - var(--cp-side-height,0px) - 16px))}}
+
+/* An order address loads the product's own page first. The start script marks it (scripts/prerender-route-metadata.mjs), so no buyer sees it on the way to the order.
+   A slow connection shows a quiet ring. If the app never starts, the product page shows after 12 s. */
+html[data-order] #root>div{background:var(--color-sb-cream)}
+html[data-order] :is([data-product-page-main],[data-holiday-set-page]){visibility:hidden;animation:cp-show 0s 12s forwards}
+html[data-order] :is([data-product-page-main],[data-holiday-set-page]):before{content:"";position:fixed;top:50%;left:50%;width:36px;height:36px;margin:-18px;border:3px solid #e3d6b8;border-top-color:var(--color-sb-amber-deep);border-radius:50%;visibility:hidden;animation:cp-turn 1s linear infinite,cp-show 0s .6s forwards,cp-gone 0s 12s forwards}
+@keyframes cp-show{to{visibility:visible}}
+@keyframes cp-gone{to{visibility:hidden}}
+@keyframes cp-turn{to{transform:rotate(1turn)}}

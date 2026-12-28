@@ -108,7 +108,10 @@ test('insights index discovers adult guide with bounded repeated-card styling', 
   // The adult guide moved to jurassicielts.com (PR #295): the index links straight to it, with no redirect hop.
   assert.match(html, /href="https:\/\/jurassicielts\.com\/speaking\/articles\/online-ielts-speaking-coaching\/"/);
   assert.doesNotMatch(html, /href="\/insights\/online-ielts-speaking-coaching"/);
-  assert.match(html, /rounded-lg/);
+  // Every article in the list uses the site's one card style (Living Story Atlas), never a style of its own.
+  const cards = [...html.matchAll(/<article class="([^"]*)"/g)].map((match) => match[1].split(' '));
+  assert.ok(cards.length >= 2);
+  for (const card of cards) assert.ok(card.includes('atlas-card'));
   assert.doesNotMatch(html, /rounded-2xl/);
   assert.match(render(), /class="insights-title font-display"/);
 });

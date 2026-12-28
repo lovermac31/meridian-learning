@@ -10,6 +10,7 @@ import { hasRegionalPrice, regionalUsd } from './regionalPrice';
 import { isPhonicsPaused } from './productsSource';
 import { PHONICS_SHOWN } from '../config/phonicsHold';
 import type { Product } from '../i18n/content/products';
+import { shopPicture } from './shopCatalogue';
 import sameAsSource from '../../docs/SAMEAS.json';
 
 const SITE_URL = 'https://jurassiclearning.com';
@@ -304,7 +305,7 @@ export function createFaqJsonLd(entries: FaqEntry[]): JsonLd {
 export const vndPriceValue = (price: string) => price.replace(/\D/g, '');
 
 // /products (master, 27 Oct 2026): one Product with a VND Offer for every live card, in the page language. The
-// offer URL is the card itself; the description is the card's "What's inside" line.
+// offer URL is the card itself. No description: the cards are short, and each product's own page describes it (28 Dec 2026).
 export function createProductListJsonLd(locale: Locale): JsonLd {
   const pageUrl = `${SITE_URL}${locale === 'vi' ? '/vi' : ''}${PRODUCTS_PATH}`;
   // IELTS migration P6: IELTS products are sold on jurassicielts.com and are no longer on /products.
@@ -322,9 +323,8 @@ export function createProductListJsonLd(locale: Locale): JsonLd {
       item: {
         '@type': 'Product',
         name: product[locale].title,
-        description: product[locale].inside,
         url: `${pageUrl}#${product.id}`,
-        ...(product.image ? { image: `${SITE_URL}${PRODUCT_IMAGE_DIR}/${product.image}.webp` } : {}),
+        ...productPicture(product),
         brand: { '@type': 'Brand', name: 'Jurassic Learning' },
         offers: {
           '@type': 'Offer',
@@ -376,6 +376,12 @@ export function createHolidaySetJsonLd(set: HolidaySet, locale: Locale): JsonLd 
   };
 }
 
+/** The picture the visitor sees: a book's own cover, so no picture here can count the books differently from the page. */
+function productPicture(product: Product): { image?: string } {
+  const picture = shopPicture(product);
+  return picture ? { image: `${SITE_URL}${picture.src}` } : {};
+}
+
 export function createProductJsonLd(product: Product, locale: Locale, videoId?: string): JsonLd {
   const pageUrl = `${SITE_URL}${locale === 'vi' ? '/vi' : ''}${PRODUCTS_PATH}/${product.id}`;
   const vnd = vndPriceValue(product.price);
@@ -396,7 +402,7 @@ export function createProductJsonLd(product: Product, locale: Locale, videoId?: 
     description: `${product[locale].problem} ${product[locale].inside}`,
     url: pageUrl,
     sku: product.id,
-    ...(product.image ? { image: `${SITE_URL}${PRODUCT_IMAGE_DIR}/${product.image}.webp` } : {}),
+    ...productPicture(product),
     brand: { '@type': 'Brand', name: 'Jurassic Learning' },
     // A regional-price product lists its default (highest) tier in US$; the page's picker shows the buyer's own.
     // A fixed US$ price (Phonics, US$7.99) is listed as it is charged.

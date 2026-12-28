@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { APPROVED, addSecondCurrency } from '../src/money/currency';
 import { money } from '../src/money/props';
+import { PAYPAL_CARD_COPY } from '../src/lib/productsSource';
 
 const plain = (s: string) => s.replace(/\u00a0/g, ' ');
 
@@ -26,9 +27,44 @@ test('an approved pair is used as written, and an existing pair is left alone', 
   assert.equal(addSecondCurrency(once), once);
 });
 
+test('the PayPal button writes đồng as its language does: dots in Vietnamese, commas everywhere else (VI-7)', () => {
+  for (const [productId, { usd, vnd }] of Object.entries(APPROVED)) {
+    const dots = String(vnd).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    assert.equal(plain(addSecondCurrency(PAYPAL_CARD_COPY.vi.pay(usd), { productId })), `Thanh toán US$${usd} (${dots}₫) qua PayPal`, productId);
+    assert.equal(plain(addSecondCurrency(PAYPAL_CARD_COPY.en.pay(usd), { productId })), `Pay US$${usd} (${dots.replaceAll('.', ',')}₫) with PayPal`, productId);
+  }
+  assert.ok(addSecondCurrency('Thanh\u00a0toán US$15 qua PayPal').includes('394.000₫'), 'also with a fixed space between the two words');
+  for (const other of ['Práctica de conversación: US$15', 'Prática de conversação à noite: US$15', 'Latihan bertutur: US$15']) {
+    assert.ok(addSecondCurrency(other).includes('394,000₫'), other);
+  }
+});
+
 test('a price split across JSX children is read as one', () => {
   const props = money('p', { children: [690000, '₫'] }) as { children: string[] };
   assert.equal(plain(props.children[0]), '690000₫ (≈ US$26)');
+});
+
+// Review finding 4, 28 Dec 2026: Level 1 Story Workbooks read "US$15" as the price, "≈ US$11" on the Buy button and
+// US$15 on PayPal. An element that names its product now always shows the figure PayPal charges.
+test('a price that names its product shows the approved dollars, wherever it stands', () => {
+  const read = (props: Record<string, unknown>) => plain(String((money('a', props) as { children: unknown }).children));
+  for (const key of ['data-money-for', 'data-price', 'data-buy-now', 'data-paypal-link']) {
+    assert.equal(read({ [key]: 'story-workbooks-l1', children: 'Buy now · 290,000₫' }), 'Buy now · 290,000₫ (US$15)', key);
+    assert.equal(read({ [key]: 'story-workbooks-l2', children: 'Buy now · 290,000₫' }), 'Buy now · 290,000₫ (US$10)', key);
+  }
+  // Five levels cost 290,000₫ and two different dollar prices, so without a product the figure is only an estimate.
+  assert.equal(read({ children: 'Buy now · 290,000₫' }), 'Buy now · 290,000₫ (≈ US$11)');
+  // The explicit name wins, an empty attribute does not count, and the label of a button follows the same rule.
+  assert.equal(read({ 'data-money-for': 'story-workbooks-l1', 'data-buy-now': 'story-workbooks-l2', children: '290,000₫' }), '290,000₫ (US$15)');
+  assert.equal(read({ 'data-price': undefined, 'data-buy-now': 'story-workbooks-l1', children: '290,000₫' }), '290,000₫ (US$15)');
+  assert.equal(plain(String(money('a', { 'data-buy-now': 'story-workbooks-l1', 'aria-label': 'Buy now: 290,000₫' })['aria-label'])), 'Buy now: 290,000₫ (US$15)');
+  // Every approved pair, both number styles.
+  for (const [id, { vnd, usd }] of Object.entries(APPROVED)) {
+    for (const sep of ['.', ',']) {
+      const price = `${String(vnd).replace(/\B(?=(\d{3})+(?!\d))/g, sep)}₫`;
+      assert.equal(read({ 'data-money-for': id, children: price }), `${price} (US$${usd})`, `${id} ${price}`);
+    }
+  }
 });
 
 const dist = join(import.meta.dirname, '..', 'dist');

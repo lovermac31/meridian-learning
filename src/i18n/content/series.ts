@@ -4,6 +4,7 @@ import {
   type SeriesLevelDetail,
 } from '../../lib/seriesContent';
 import type { Locale } from '../locales';
+import { localizeRouteTarget } from '../routing';
 import type { DeepWiden } from './types';
 
 export { seriesLevels, getSeriesLevelByPath };
@@ -22,7 +23,6 @@ const seriesContentByLocale: Partial<Record<Locale, SeriesContentModule>> = {
 
 const enSeriesComparisonContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Series Comparison',
     title: 'Compare all five Jurassic Learning™ levels',
     body:
@@ -33,7 +33,6 @@ const enSeriesComparisonContent = {
     title: 'One comparison card per level',
   },
   labels: {
-    level: 'Level',
     ages: 'Ages',
     cefrRange: 'CEFR Range',
     lessonsPerYear: 'Lessons / Year',
@@ -51,7 +50,6 @@ const enSeriesComparisonContent = {
 
 const viSeriesComparisonContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'So sánh chuỗi cấp độ',
     title: 'So sánh cả năm cấp độ Jurassic Learning™',
     body:
@@ -62,7 +60,6 @@ const viSeriesComparisonContent = {
     title: 'Một thẻ so sánh cho mỗi cấp độ',
   },
   labels: {
-    level: 'Cấp độ',
     ages: 'Độ tuổi',
     cefrRange: 'Dải CEFR',
     lessonsPerYear: 'Bài học / năm',
@@ -95,7 +92,6 @@ export function getSeriesComparisonContent(locale: Locale) {
 
 const enSeriesDetailPageContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Series Level Detail',
     demoMaterial: 'Demo Material',
     viewSyllabus: 'View Syllabus',
@@ -138,7 +134,6 @@ const enSeriesDetailPageContent = {
 
 const viSeriesDetailPageContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'Chi tiết cấp độ',
     demoMaterial: 'Tài liệu mẫu',
     viewSyllabus: 'Xem đề cương',
@@ -205,16 +200,16 @@ type SeriesLevelTranslation = Pick<
 
 const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
   'level-1-foundation': {
-    title: 'Cấp độ 1: Nền tảng',
+    title: 'Level 1: Nền tảng',
     levelName: 'Nền tảng',
     tagline: 'Những câu chuyện đầu tiên. Những suy nghĩ đầu tiên.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'Pre-A1 → A1 (khoảng 90–100 giờ học có hướng dẫn)',
+    cefrProgression: 'Pre-A1 → A1 (tổng cộng khoảng 90–100 giờ học có hướng dẫn, ở lớp và ở nhà)',
     cognitiveFocus: 'BICS — ngữ âm, từ vựng tần suất cao, ngôn ngữ gắn với ngữ cảnh',
     textComplexity: 'Sách tranh và truyện có cấu trúc dự đoán được',
     intro: [
-      'Chào mừng đến với Cấp độ 1: Nền tảng — điểm khởi đầu của một hành trình tư duy đặc biệt.',
+      'Chào mừng đến với Level 1: Nền tảng — điểm khởi đầu của một hành trình tư duy đặc biệt.',
       'Ở cấp độ này, trẻ sẽ khám phá thế giới qua những sách tranh và truyện ngắn được tuyển chọn cẩn thận. Ngay từ bài học đầu tiên, trẻ sẽ được mời suy nghĩ thành lời, chia sẻ quan điểm và dùng chính ngôn ngữ của văn bản để giải thích điều mình tin là đúng.',
     ],
     competencies: [
@@ -241,31 +236,31 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
     ],
     assessmentSnapshot: [
       'Quan sát bài học trong từng buổi: giáo viên ghi nhận học sinh nào đưa ra bằng chứng thay vì chỉ nêu ý kiến.',
-      'Bài viết lập luận 2–3 lần mỗi tuần: một câu Claim + Evidence với phản hồi được trả trong vòng 24 giờ.',
+      'Bài viết lập luận 2–3 lần mỗi tuần: một câu Claim + Evidence (luận điểm + bằng chứng) với phản hồi được trả trong vòng 24 giờ.',
       'Phiếu thoát cuối mỗi buổi học: một câu hỏi Reflect; học sinh trả lời bằng một câu.',
       'Tự đánh giá CEFR mỗi học kỳ trên bảng mô tả Pre-A1 / A1.',
     ],
     assessmentNote:
-      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric.',
+      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric (thang đánh giá lập luận bốn mức của WWL).',
     progression: {
       thisLevel:
         'Đến cuối năm học này, học sinh có thể phân tích câu chuyện, đánh giá lựa chọn của nhân vật và viết những ý kiến có lý lẽ đầu tiên.',
-      nextStageTitle: 'Dẫn tới Cấp độ 2: Phát triển',
+      nextStageTitle: 'Dẫn tới Level 2: Phát triển',
       nextStageSummary:
-        'Ở Cấp độ 2, học sinh chuyển từ sách tranh sang truyện chương hồi và bắt đầu viết các đoạn văn lập luận hoàn chỉnh.',
+        'Ở Level 2, học sinh chuyển từ sách tranh sang truyện chương hồi và bắt đầu viết các đoạn văn lập luận hoàn chỉnh.',
     },
   },
   'level-2-development': {
-    title: 'Cấp độ 2: Phát triển',
+    title: 'Level 2: Phát triển',
     levelName: 'Phát triển',
     tagline: 'Người học lớn lên. Tư duy trưởng thành.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'A1 → A2 (khoảng 180–200 giờ học có hướng dẫn, 6–10 tháng ở cường độ cao)',
+    cefrProgression: 'A1 → A2 (tổng cộng khoảng 180–200 giờ học có hướng dẫn, ở lớp và ở nhà, 6–10 tháng ở cường độ cao)',
     cognitiveFocus: 'Học tập gắn ngữ cảnh — học sinh mô tả thế giới của mình và bắt đầu đánh giá nó',
     textComplexity: 'Truyện chương hồi đầu cấp với các tình huống đạo đức rõ ràng',
     intro: [
-      'Chào mừng đến với Cấp độ 2: Phát triển — nơi tư duy trở thành một thói quen có kỷ luật.',
+      'Chào mừng đến với Level 2: Phát triển — nơi tư duy trở thành một thói quen có kỷ luật.',
       'Ở cấp độ này, trẻ chuyển từ sách tranh sang truyện chương hồi: dài hơn, phong phú hơn và chứa đựng những câu hỏi đạo đức không có đáp án dễ dàng. Trẻ học cách dùng bằng chứng văn bản để bảo vệ quan điểm, cấu trúc lập luận trong viết, và lắng nghe kỹ lập luận của bạn cùng lớp.',
     ],
     competencies: [
@@ -287,37 +282,37 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
       {
         title: 'Diễn đạt học thuật',
         description:
-          'Học sinh viết đoạn văn Claim + Evidence và duy trì các cuộc trao đổi có trách nhiệm trong cặp đôi và toàn lớp.',
+          'Học sinh viết đoạn văn Claim + Evidence (luận điểm + bằng chứng) và duy trì các cuộc trao đổi có trách nhiệm trong cặp đôi và toàn lớp.',
       },
     ],
     assessmentSnapshot: [
       'Quan sát bài học trong từng buổi: giáo viên ghi nhận học sinh nào phân biệt được thông tin hiển ngôn và hàm ngôn.',
       'Thảo luận theo cặp trong từng buổi: giáo viên lắng nghe cách dùng tiêu chí đánh giá và nêu bật các đánh giá mạnh.',
-      'Bài viết lập luận 2–3 lần mỗi tuần: đoạn văn Claim + Evidence + Warrant với phản hồi trong vòng 24 giờ.',
+      'Bài viết lập luận 2–3 lần mỗi tuần: đoạn văn Claim + Evidence + Warrant (luận điểm + bằng chứng + lý giải) với phản hồi trong vòng 24 giờ.',
       'Tự đánh giá CEFR mỗi học kỳ trên bảng mô tả A1 / A2.',
     ],
     assessmentNote:
-      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric.',
+      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric (thang đánh giá lập luận bốn mức của WWL).',
     progression: {
       thisLevel:
         'Đến cuối năm học này, học sinh có thể viết đoạn văn lập luận hoàn chỉnh, dẫn dắt một cuộc thảo luận có cấu trúc và kết nối văn học với cuộc sống của mình cũng như với thế giới sinh thái.',
-      nextStageTitle: 'Dẫn tới Cấp độ 3: Mở rộng',
+      nextStageTitle: 'Dẫn tới Level 3: Mở rộng',
       nextStageSummary:
-        'Cấp độ 3 là Literacy Pivot: tiếng Anh chuyển từ mô tả thế giới gần gũi sang lập luận về các ý tưởng trừu tượng ở nhiều môn học.',
+        'Level 3 là Literacy Pivot (bước ngoặt về năng lực đọc viết): tiếng Anh chuyển từ mô tả thế giới gần gũi sang lập luận về các ý tưởng trừu tượng ở nhiều môn học.',
     },
   },
   'level-3-expansion': {
-    title: 'Cấp độ 3: Mở rộng',
+    title: 'Level 3: Mở rộng',
     levelName: 'Mở rộng',
     tagline: 'Văn bản phức hợp. Tư duy sâu hơn.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'A2 → B1 (khoảng 350–400 giờ học có hướng dẫn — Literacy Pivot)',
+    cefrProgression: 'A2 → B1 (tổng cộng khoảng 350–400 giờ học có hướng dẫn, ở lớp và ở nhà — Literacy Pivot: bước ngoặt về năng lực đọc viết)',
     cognitiveFocus:
       'Literacy Pivot (Cummins): tiếng Anh chuyển từ giao tiếp xã hội sang phương tiện lập luận học thuật xuyên môn',
     textComplexity: 'Truyện chương hồi với kết thúc đa nghĩa',
     intro: [
-      'Chào mừng đến với Cấp độ 3: Mở rộng — năm học mà văn học trở thành một lăng kính để nhìn thế giới.',
+      'Chào mừng đến với Level 3: Mở rộng — năm học mà văn học trở thành một lăng kính để nhìn thế giới.',
       'Các nhà nghiên cứu gọi bước chuyển từ A2 lên B1 là “Literacy Pivot”: thời điểm tiếng Anh không còn chỉ dùng để mô tả thế giới trước mắt mà trở thành công cụ lập luận về những ý tưởng trừu tượng. Ở cấp độ này, học sinh được kỳ vọng giữ nhiều cách diễn giải có thể đúng cùng một lúc và giải thích cách mình cân nhắc giữa chúng.',
     ],
     competencies: [
@@ -339,38 +334,38 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
       {
         title: 'Diễn đạt học thuật',
         description:
-          'Học sinh viết đoạn phân tích CEIW hoàn chỉnh và dẫn dắt các seminar Socratic có cấu trúc.',
+          'Học sinh viết đoạn phân tích CEIW hoàn chỉnh (luận điểm, bằng chứng, lý giải, tác động) và dẫn dắt các buổi thảo luận Socratic có cấu trúc.',
       },
     ],
     assessmentSnapshot: [
-      'Quan sát bài học trong từng buổi: giáo viên ghi nhận học sinh nào nhận ra các cách diễn giải cạnh tranh và dùng Socratic pressing/revoicing để đào sâu lập luận.',
-      'Socratic seminar theo từng đơn vị: được đánh giá dựa trên cách dùng bằng chứng, phản hồi với bạn học, tiêu chí đánh giá và mở rộng sinh thái trong các đơn vị eco.',
+      'Quan sát bài học trong từng buổi: giáo viên ghi nhận học sinh nào nhận ra các cách diễn giải cạnh tranh và dùng cách hỏi Socratic (hỏi sâu hơn và nhắc lại ý của học sinh) để đào sâu lập luận.',
+      'Thảo luận Socratic theo từng đơn vị: được đánh giá dựa trên cách dùng bằng chứng, phản hồi với bạn học, tiêu chí đánh giá và mở rộng sinh thái trong các đơn vị eco.',
       'Đoạn văn CEIW 2–3 lần mỗi tuần: cấu trúc Claim–Evidence–Warrant–Impact hoàn chỉnh với phản hồi trong vòng 24 giờ.',
       'Tự đánh giá CEFR mỗi học kỳ trên bảng mô tả A2 / B1; mốc Literacy Pivot (B1) được xác nhận chính thức tại đây.',
     ],
     assessmentNote:
-      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric.',
+      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric (thang đánh giá lập luận bốn mức của WWL).',
     progression: {
       thisLevel:
         'Ở cấp độ này, học sinh có thể xử lý những văn bản có kết thúc thật sự đa nghĩa mà không tìm kiếm một đáp án “đúng” duy nhất.',
-      nextStageTitle: 'Dẫn tới Cấp độ 4: Thành thạo',
+      nextStageTitle: 'Dẫn tới Level 4: Thành thạo',
       nextStageSummary:
-        'Cấp độ 4 chuyển sang các tiểu thuyết hoàn chỉnh, các cách diễn giải tranh luận được và bước chuyển B1–B2 được gọi là B2 Plateau.',
+        'Level 4 chuyển sang các tiểu thuyết hoàn chỉnh, các cách diễn giải tranh luận được và bước chuyển B1–B2 được gọi là B2 Plateau.',
     },
   },
   'level-4-mastery': {
-    title: 'Cấp độ 4: Thành thạo',
+    title: 'Level 4: Thành thạo',
     levelName: 'Thành thạo',
     tagline: 'Tiểu thuyết. Sự tinh tế. Những vấn đề thật.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'B1+ → B2 (cả chặng B1 đến B2 cần khoảng 500–600 giờ học có hướng dẫn — B2 Plateau)',
+    cefrProgression: 'B1+ → B2 (cả chặng B1 đến B2 cần khoảng 500–600 giờ học có hướng dẫn, ở lớp và ở nhà — B2 Plateau)',
     cognitiveFocus:
       'B2 Plateau: khái niệm trừu tượng, ẩn ý, mỉa mai và phân tích đa góc nhìn. Văn học chất lượng cao là phương tiện hiệu quả nhất cho bước chuyển này.',
     textComplexity: 'Tiểu thuyết hoàn chỉnh với các cách diễn giải có thể tranh luận',
     intro: [
-      'Chào mừng đến với Cấp độ 4: Thành thạo — trái tim của chương trình Jurassic Learning™.',
-      'Đây là năm học của tiểu thuyết trọn vẹn, của những cách diễn giải có thể tranh luận và của kiểu lập luận đạo đức chuẩn bị cho đời sống học thuật ở mức cao nhất. Ở Cấp độ 4, học sinh chuyển từ hiểu sang tranh luận: các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện và viết với độ chính xác của diễn ngôn học thuật.',
+      'Chào mừng đến với Level 4: Thành thạo — trái tim của chương trình Jurassic Learning™.',
+      'Đây là năm học của tiểu thuyết trọn vẹn, của những cách diễn giải có thể tranh luận và của kiểu lập luận đạo đức chuẩn bị cho đời sống học thuật ở mức cao nhất. Ở Level 4, học sinh chuyển từ hiểu sang tranh luận: các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện và viết với độ chính xác của diễn ngôn học thuật.',
     ],
     competencies: [
       {
@@ -397,33 +392,33 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
     assessmentSnapshot: [
       'Quan sát bài học trong từng buổi: giáo viên đánh giá lập luận đa góc nhìn. Các động tác đối thoại pressing và eco-pressing được dùng để đào sâu phân tích vượt qua lập trường ban đầu.',
       'Tranh biện chính thức theo từng học kỳ: có yêu cầu ngôn ngữ học thuật. Được đánh giá theo độ mạnh của bằng chứng, chất lượng phản biện và mở rộng sinh thái khi phù hợp.',
-      'Bài luận nhiều đoạn theo từng đơn vị: cấu trúc CEIW với phản biện và bác bỏ phản biện. Phản hồi trong vòng 24 giờ.',
+      'Bài luận nhiều đoạn theo từng đơn vị: cấu trúc CEIW (luận điểm, bằng chứng, lý giải, tác động) với phản biện và bác bỏ phản biện. Phản hồi trong vòng 24 giờ.',
       'Hồ sơ eco-reasoning theo từng đơn vị eco: phản tư Temporal Extension hoặc Indigenous Perspective. Giáo viên đánh giá chiều sâu triết học và mức độ gắn kết sinh thái thực chất.',
       'Tự đánh giá CEFR mỗi học kỳ trên bảng mô tả B1 / B2; B2 Plateau là bước chuyển khó nhất và có thể cần 1.5–2 năm nỗ lực bền bỉ.',
     ],
     assessmentNote:
-      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric.',
+      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric (thang đánh giá lập luận bốn mức của WWL).',
     progression: {
       thisLevel:
-        'Cấp độ này chuẩn bị cho học sinh bước vào Cấp độ 5 với khả năng viết phân tích nhiều đoạn, tranh biện chính thức và so sánh liên văn bản ở trình độ cao.',
-      nextStageTitle: 'Dẫn tới Cấp độ 5: Nâng cao',
+        'Cấp độ này chuẩn bị cho học sinh bước vào Level 5 với khả năng viết phân tích nhiều đoạn, tranh biện chính thức và so sánh liên văn bản ở trình độ cao.',
+      nextStageTitle: 'Dẫn tới Level 5: Nâng cao',
       nextStageSummary:
-        'Cấp độ 5 hướng tới CALP đầy đủ, phân tích liên văn bản tinh vi và chuẩn bị trực tiếp cho các bối cảnh thi cử quốc tế.',
+        'Level 5 hướng tới CALP đầy đủ, phân tích liên văn bản tinh vi và chuẩn bị trực tiếp cho các bối cảnh thi cử quốc tế.',
     },
   },
   'level-5-advanced': {
-    title: 'Cấp độ 5: Nâng cao',
+    title: 'Level 5: Nâng cao',
     levelName: 'Nâng cao',
     tagline: 'Giọng điệu học thuật đầy đủ. Tư duy ở đẳng cấp cao.',
     lessonsPerYear: '40 bài học có cấu trúc mỗi năm học',
     coreTexts: '10 văn bản cốt lõi (4 bài học cho mỗi văn bản)',
-    cefrProgression: 'B2+ → C1 (cả chặng B2 đến C1 cần khoảng 700–800+ giờ học có hướng dẫn — CALP đầy đủ)',
+    cefrProgression: 'B2+ → C1 (cả chặng B2 đến C1 cần khoảng 700–800+ giờ học có hướng dẫn, ở lớp và ở nhà — CALP đầy đủ)',
     cognitiveFocus:
       'CALP đầy đủ: sắc thái nghĩa, hàm ý, tổng hợp học thuật và thanh giọng của IB HL / Cambridge Advanced',
     textComplexity: 'Văn bản phức tạp, đa lớp, có chiều sâu liên văn bản',
     intro: [
-      'Chào mừng đến với Cấp độ 5: Nâng cao — điểm hoàn tất của hành trình Jurassic Learning™.',
-      'Đây là cấp độ của Cognitive Academic Language Proficiency (CALP) hoàn chỉnh: thanh giọng của bài luận đại học, tranh luận học thuật và tổng hợp tri thức nghiêm ngặt. Ở Cấp độ 5, học sinh phân tích liên văn bản, so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
+      'Chào mừng đến với Level 5: Nâng cao — điểm hoàn tất của hành trình Jurassic Learning™.',
+      'Đây là cấp độ của Cognitive Academic Language Proficiency (CALP) hoàn chỉnh: thanh giọng của bài luận đại học, tranh luận học thuật và tổng hợp tri thức nghiêm ngặt. Ở Level 5, học sinh phân tích liên văn bản, so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
     ],
     competencies: [
       {
@@ -454,13 +449,13 @@ const viSeriesLevelTranslations: Record<string, SeriesLevelTranslation> = {
       'Tự đánh giá CEFR mỗi học kỳ trên bảng mô tả B2 / C1; mức sẵn sàng C1 được xác nhận thông qua điều tiết hồ sơ, kết quả kiểm tra và đánh giá giáo viên.',
     ],
     assessmentNote:
-      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric.',
+      'Tất cả các bài viết lập luận đều được đánh giá bằng WWL Four-Level Reasoning Rubric (thang đánh giá lập luận bốn mức của WWL).',
     progression: {
       thisLevel:
         'Năm học này chuẩn bị trực tiếp cho học sinh bước vào các kỳ thi quốc tế và yêu cầu của viết học thuật bậc đại học.',
       nextStageTitle: 'Kết quả của toàn bộ chuỗi',
       nextStageSummary:
-        'Với học sinh bắt đầu từ Cấp độ 1, đây là điểm hoàn tất hành trình từ câu chuyện đầu tiên đến một giọng điệu học thuật trưởng thành.',
+        'Với học sinh bắt đầu từ Level 1, đây là điểm hoàn tất hành trình từ câu chuyện đầu tiên đến một giọng điệu học thuật trưởng thành.',
     },
   },
 };
@@ -482,11 +477,17 @@ function mergeSeriesLevel(
   return {
     ...baseLevel,
     ...translation,
+    demoMaterialPath: localizeRouteTarget(baseLevel.demoMaterialPath, locale),
     competencies: translation.competencies,
     intro: translation.intro,
     assessmentSnapshot: translation.assessmentSnapshot,
     progression: translation.progression,
   };
+}
+
+/** The age band as a page shows it: "10–12 years" in English, "10–12 tuổi" in Vietnamese. */
+export function shownAgeBand(ageBand: string, locale: Locale) {
+  return locale === 'vi' ? ageBand.replace(/\s*years?$/i, ' tuổi') : ageBand;
 }
 
 export function getLocalizedSeriesLevels(locale: Locale) {

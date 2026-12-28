@@ -20,7 +20,7 @@ export function OfficialAnnouncementPage() {
         </div>
         <a
           href="/"
-          className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-sb-amber-deep px-6 py-3 text-center font-extrabold text-white shadow-warm transition hover:bg-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2"
+          className="atlas-button mt-8"
         >
           www.jurassiclearning.com
         </a>

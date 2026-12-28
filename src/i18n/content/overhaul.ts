@@ -14,6 +14,7 @@
  *
  * Vietnamese: machine-assisted translation, pending native-speaker review.
  */
+import { MR_JAY_QUALIFICATIONS } from '../../config/teacherFacts';
 import type { Locale } from '../locales';
 import { PHONICS_SHOWN } from '../../config/phonicsHold';
 
@@ -36,7 +37,7 @@ export const PRODUCTS_NEW_HREF = '/products?utm_source=header-new#phonics';
  * 'C' (28 Nov 2026, Jay): the free sample pack first, in line with "a sample before a price"; Try Mango (A) moves to the second button.
  * 'A' is the earlier live choice (Try Mango), 'B' the other option (Level 1 workbooks).
  */
-export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' | 'D' = 'D';
+export const HOME_PRIMARY_OPTION: 'A' | 'B' | 'C' | 'D' | 'E' = 'E';
 /** IELTS migration P10: the one door from jurassiclearning.com to JurassicIELTS (a sister brand of World Wise Learning), tagged by placement. */
 const jiDoor = (locale: 'en' | 'vi', medium: string) =>
   `https://jurassicielts.com/${locale === 'vi' ? 'vi/' : ''}?utm_source=jurassiclearning&utm_medium=${medium}&utm_campaign=ielts-move`;
@@ -57,6 +58,8 @@ const en = {
       // Products in the main menu (website assessment, 27 Oct 2026, fix 3: Jay wants easy access; supersedes footer-only).
       // `short`: the standalone link beside the header button below 768 px (Jay, 15 Nov 2026: "Short label: Products").
       { key: 'products', label: 'Books & Prices', short: 'Products', desc: '', href: '/products', kind: 'route' },
+      // Teachers and schools get their own way in (blueprint, 27 Dec 2026): the catalogue, already filtered for them.
+      { key: 'teachers', label: 'For teachers', desc: 'Lesson packs, centre licence and training', href: '/products?for=teachers', kind: 'native' },
     ],
     // Small badge: on Books & Prices while PRODUCTS_NEW_HIGHLIGHT is on, otherwise on IELTS (Navbar badgeFor).
     newBadge: 'New',
@@ -95,13 +98,13 @@ const en = {
     institutionalLead: 'Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
+      'Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam. Contact: info@jurassiclearning.com, Zalo/Phone +84 396 085 076. It is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.',
   },
   home: {
     hero: {
-      eyebrow: 'Story-led English, speaking confidence · Hanoi & live online (GMT+3 to GMT+8)',
+      eyebrow: 'Story-led English and speaking confidence · Hanoi and live online',
       title: 'English your child can use—not just memorise.',
-      body: 'Story-led lessons that help children and teens explain ideas using details from real books, speak confidently out loud, and write clearly.',
+      body: 'Story-led lessons help children and teens explain ideas with details from real books. They learn to speak with confidence and to write clearly.',
       primary: 'Explore Learning Paths',
       // The main button (audit fix 2, 11 Nov 2026): lead with what can be bought today, not the postponed Story Club
       // try-out. Two options under 8 words go to Jay; HOME_PRIMARY_OPTION picks the live one (one-line swap).
@@ -112,6 +115,8 @@ const en = {
         C: { label: 'Free sample pack', href: '#free-sample-pack', track: 'home_hero_sample' },
         // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026): the one-to-one lesson leads; the free sample pack is the second button.
         D: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-hero', track: 'home_hero_private_lesson' },
+        // Living Story Atlas (27 Dec 2026): the finder leads and Mr. Jay is second. D is one word away, on HOME_PRIMARY_OPTION.
+        E: { label: 'Find the right story', href: '#find-story', track: 'home_hero_find_story' },
       },
       // One clear secondary button to the products (master, 27 Oct 2026: a clean path from home to /products).
       secondary: 'See all products',
@@ -177,6 +182,7 @@ const en = {
       ],
     },
     lesson: {
+      phases: ['Read', 'Think', 'Explain'],
       badge: 'Illustrative Teaching Example · How we teach students to explain an idea',
       heading: 'How we move learners from a one-line opinion to a supported explanation',
       excerptLabel: 'Short story excerpt (sample prompt)',
@@ -201,9 +207,9 @@ const en = {
       eyebrow: 'Meet your teacher',
       title: 'Mr. Jay Adams — Founder & Lead Teacher',
       portraitAlt: 'Mr. Jay Adams, founder and lead teacher of Jurassic Learning (photo)',
-      credentials: 'M.S. in IT Management, WGU · International PGCE, University of Warwick (completing 2026) · Advanced TEFL',
+      credentials: MR_JAY_QUALIFICATIONS.en,
       intro:
-        'Hi, I’m Mr. Jay. Over the past decade teaching in international classrooms in Asia and here in Hanoi, I kept meeting students who could pass grammar worksheets on paper, yet froze when asked to explain an opinion out loud or write a clear paragraph from scratch.',
+        'Hi, I’m Mr. Jay. Over the past decade I have taught in international classrooms in Asia and here in Hanoi. I kept meeting students who could pass grammar worksheets on paper. Yet they froze when asked to explain an opinion out loud or write a clear paragraph from scratch.',
       expectTitle: 'What you can expect when working with me:',
       expect: [
         { title: 'We start from your learner’s actual work.', body: 'Every lesson begins with how your child (or you) actually reads, speaks or writes today.' },
@@ -212,18 +218,19 @@ const en = {
       ],
     },
     pricing: {
-      heading: 'Clear starting options & transparent pricing',
-      disclosure:
-        'Prices in VND. USD is approximate.',
+      heading: 'Lesson prices',
+      disclosure: 'Prices in đồng. US dollar prices with ≈ are approximate.',
       entryLabel: 'Start here',
-      ongoingLabel: 'Ongoing options & full commitment totals',
+      allLabel: 'See all prices',
+      ongoingLabel: 'Next steps',
+      ongoingHint: 'Free Story Quest, placement consultation, small groups, 8-lesson package.',
       rows: [
         {
           key: 'reading',
           title: '1. Reading & Story Adventures',
           ages: 'Ages 6–14',
           entry: [
-            { name: 'Free Story Quest activity (ages 6–12)', price: '0₫', note: '' },
+            { name: 'Story Quest activity (ages 6–12)', price: 'Free', note: '' },
             { name: '45-min Reading & Thinking Placement Consultation', price: '', note: 'Request by email or Zalo: we review a short reading & writing sample and suggest a level.' },
           ],
           ongoing: [
@@ -236,12 +243,12 @@ const en = {
           title: '2. Speaking Confidence',
           ages: 'From age 6',
           entry: [
-            { name: 'Private English lesson, 60 min (Google Meet)', price: '800.000₫ (~$31)', note: 'Lessons are not recorded.' },
+            { name: 'Private English lesson, 60 min (Google Meet)', price: '800.000₫ (US$31)', note: 'Lessons are not recorded.' },
           ],
           ongoing: [
-            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2,900,000₫ total (~$112)', note: '' },
-            { name: 'Self-Study Speaking Toolkit', price: '990.000₫ (~$39)', note: '' },
-            { name: '8-lesson package · one payment, used within 35 days · 700,000₫/lesson', price: '5,600,000₫ total (~$217)', note: '' },
+            { name: 'Small-Group Speaking Lab (ages 9–14, max 6, 6 weeks)', price: '2,900,000₫ total (US$112)', note: '' },
+            { name: 'Self-Study Speaking Toolkit', price: '990.000₫ (US$39)', note: '' },
+            { name: '8-lesson package · one payment, used within 35 days · 700,000₫/lesson', price: '5,600,000₫ total (US$217)', note: '' },
           ],
           cta: { label: 'Book a Private English Lesson', href: '/private-lessons?utm_source=home-pricing' },
         },
@@ -264,10 +271,11 @@ const vi: OverhaulContent = {
   nav: {
     items: [
       // Option A, Vietnamese (master's proposal, 15 Nov 2026): needs a native read before merge.
-      { key: 'reading', label: 'Học viện Thiếu nhi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy', kind: 'route' },
+      { key: 'reading', label: 'Học viện Thiếu nhi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/vi/student-academy/stories', kind: 'native' },
       { key: 'speaking', label: 'Học 1 kèm 1', desc: 'Buổi học tiếng Anh 1 kèm 1 từ 6 tuổi', href: '/private-lessons', kind: 'native' },
       { key: 'storyclub', label: 'Câu lạc bộ Truyện', desc: 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi', href: '/story-club', kind: 'route' },
       { key: 'products', label: 'Sách & Bảng giá', short: 'Sản phẩm', desc: '', href: '/products', kind: 'route' },
+      { key: 'teachers', label: 'Cho giáo viên', desc: 'Bộ giáo án, giấy phép trung tâm và đào tạo', href: '/products?for=teachers', kind: 'native' },
     ],
     newBadge: 'Mới',
     cta: 'Đặt Đánh giá · 690k₫',
@@ -279,7 +287,7 @@ const vi: OverhaulContent = {
     navLabel: 'Chân trang',
     ielts: { label: 'Đang luyện thi IELTS? Xem JurassicIELTS.', href: JI_FOOTER_HREF.vi },
     links: [
-      { label: 'Đọc sách & Phiêu lưu truyện', href: '/student-academy' },
+      { label: 'Đọc sách & Phiêu lưu truyện (trang tiếng Anh)', href: '/student-academy' },
       { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
       { label: 'Học tiếng Anh 1 kèm 1', href: '/private-lessons' },
       { label: 'Khung học thuật', href: '/framework' },
@@ -291,24 +299,24 @@ const vi: OverhaulContent = {
     schools: {
       label: 'Dành cho trường học',
       links: [
-        { label: 'Trung tâm kiến thức', href: '/knowledge' },
+        { label: 'Trung tâm kiến thức (trang tiếng Anh)', href: '/knowledge' },
         { label: 'Bộ giáo trình', href: '/series/compare' },
         { label: 'Thinking Cycle', href: '/thinking-cycle/compare' },
-        { label: 'Khung chương trình cho trường', href: '/school-framework' },
-        { label: 'Cho doanh nghiệp', href: '/companies' },
+        { label: 'Khung chương trình cho trường (trang tiếng Anh)', href: '/school-framework' },
+        { label: 'Cho doanh nghiệp (trang tiếng Anh)', href: '/companies' },
       ],
     },
     legalLabel: 'Yêu cầu pháp lý & quyền riêng tư:',
-    institutionalLead: 'Bạn đang tìm giải pháp quản trị AI cho trường đại học, chuẩn bị theo Thông tư 54 hay cấp phép chương trình cho trường học? Mời bạn ghé',
+    institutionalLead: 'Bạn đang tìm giải pháp quản trị AI cho trường đại học, hay đang chuẩn bị theo Thông tư 54? Hay cần cấp phép chương trình cho trường học? Mời bạn ghé',
     institutionalName: 'WorldWise Learning',
     notice:
-      'Jurassic Learning™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam (info@jurassiclearning.com, Zalo/Điện thoại +84 396 085 076), không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
+      'Jurassic Learning™ là đơn vị giáo dục độc lập do WorldWise Learning vận hành tại Hà Nội, Việt Nam. Liên hệ: info@jurassiclearning.com, Zalo/Điện thoại +84 396 085 076. Đơn vị không liên kết và không được IELTS, IDP, British Council hay Cambridge xác nhận. Các mức band là ước tính trong quá trình học, không bao giờ là điểm thi chính thức được bảo đảm.',
   },
   home: {
     hero: {
-      eyebrow: 'Tiếng Anh qua câu chuyện, tự tin giao tiếp · Hà Nội & học trực tuyến (GMT+3 đến GMT+8)',
-      title: 'Tiếng Anh con dùng được—không chỉ học thuộc.',
-      body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật, tự tin nói thành lời và viết mạch lạc.',
+      eyebrow: 'Tiếng Anh qua câu chuyện, tự tin giao tiếp · Hà Nội và học trực tuyến',
+      title: 'Tiếng Anh con dùng được—không chỉ học thuộc.',
+      body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật. Các em tự tin nói thành lời và viết mạch lạc.',
       primary: 'Xem các lộ trình học',
       primaryOptions: {
         A: { label: 'Thử sách truyện Mango · 49.000₫', href: '/products/mango-l2?utm_source=home-hero', track: 'home_hero_mango' },
@@ -316,6 +324,7 @@ const vi: OverhaulContent = {
         C: { label: 'Nhận bộ mẫu miễn phí', href: '#free-sample-pack', track: 'home_hero_sample' },
         // ADR-20261223-FAMILY-SITE (Jay, 23 Dec 2026): the one-to-one lesson leads; the free sample pack is the second button.
         D: { label: 'Đặt buổi học tiếng Anh 1 kèm 1', href: '/private-lessons?utm_source=home-hero', track: 'home_hero_private_lesson' },
+        E: { label: 'Tìm truyện cho con', href: '#find-story', track: 'home_hero_find_story' },
       },
       secondary: 'Xem tất cả sản phẩm',
       imageAlt: 'Tranh minh hoạ truyện: Giáo sư Rex và các nhà thám hiểm nhỏ quây quanh tấm bản đồ các thế giới truyện',
@@ -335,9 +344,9 @@ const vi: OverhaulContent = {
     find: {
       heading: 'Tìm đúng thứ bạn cần',
       tiles: [
-        { anchor: 'families', title: 'Dành cho gia đình', promise: 'Lớp học trực tiếp, và tài liệu in để học ở nhà.', from: 'từ 49.000₫', image: 'printable-pack-l1' },
+        { anchor: 'families', title: 'Dành cho gia đình', promise: 'Lớp học trực tiếp, và tài liệu để in cho con học ở nhà.', from: 'từ 49.000₫', image: 'printable-pack-l1' },
         { anchor: 'phonics', title: 'Phonics', promise: 'Học đọc cùng Dane và Kate: sách có âm thanh cho bé 4–7 tuổi.', from: 'từ 79.000₫', image: 'phonics-b1', isNew: true },
-        { anchor: 'story-workbooks', title: 'Sách truyện bài tập', promise: 'Sách truyện bài tập in sẵn cho Level 1–5, có đáp án và hướng dẫn cho giáo viên.', from: 'từ 49.000₫', image: 'story-workbooks-l1' },
+        { anchor: 'story-workbooks', title: 'Sách truyện bài tập', promise: 'Sách truyện bài tập PDF để in cho Level 1–5, có đáp án và hướng dẫn cho giáo viên.', from: 'từ 49.000₫', image: 'story-workbooks-l1' },
         { anchor: 'teachers', title: 'Dành cho giáo viên', promise: 'Tài liệu dùng ngay cho giáo viên và gia sư.', from: 'từ 149.000₫', image: 'student-workbook-l1' },
         { anchor: 'centres', title: 'Dành cho trung tâm', promise: 'Chương trình và tài liệu cho trường học và trung tâm.', from: 'từ 290.000₫', image: 'curriculum-overview' },
       ],
@@ -353,12 +362,12 @@ const vi: OverhaulContent = {
           key: 'reading',
           label: 'Lộ trình 1',
           title: 'Đọc sách & Phiêu lưu truyện',
-          bestFor: '6–14 tuổi, xếp lớp theo mức độ sẵn sàng qua Cấp 1–5 (ứng dụng Story Quest miễn phí cho 6–12 tuổi)',
+          bestFor: '6–14 tuổi, xếp lớp theo mức độ sẵn sàng qua Level 1–5 (ứng dụng Story Quest miễn phí cho 6–12 tuổi)',
           purpose: 'Yêu thích những cuốn truyện thật và học cách giải thích “vì sao” bằng chi tiết trong bài—cả khi nói lẫn khi viết.',
           noteTitle: 'Đồng hành cùng Giáo sư Rex',
           note: 'Bốn Thế giới truyện minh hoạ:',
           worlds: ['Mistwood Harbor', 'Whispering Woods', 'Grand Archive', 'Cloudpeak Observatory'],
-          primary: { label: 'Xem Học viện Thiếu nhi', href: '/student-academy', kind: 'route' },
+          primary: { label: 'Xem Học viện Thiếu nhi', href: '/vi/student-academy/stories', kind: 'native' },
           secondary: { label: 'Chơi thử Story Quest miễn phí', href: STORY_QUEST_URL, kind: 'external' },
         },
         {
@@ -376,6 +385,7 @@ const vi: OverhaulContent = {
       ],
     },
     lesson: {
+      phases: ['Đọc', 'Suy nghĩ', 'Giải thích'],
       badge: 'Ví dụ giảng dạy minh hoạ · Cách chúng tôi dạy học sinh giải thích một ý tưởng',
       heading: 'Cách chúng tôi đưa người học từ một câu ý kiến đến một lời giải thích có dẫn chứng',
       excerptLabel: 'Trích đoạn truyện ngắn (đề bài mẫu)',
@@ -392,7 +402,7 @@ const vi: OverhaulContent = {
         { tag: '3. Giải thích (Explain)', hint: 'Vì sao chi tiết đó quan trọng', text: '“...which shows she values saving several lives right now over keeping a backup for herself.”' },
       ],
       stallTitle: 'Vì sao câu trả lời dừng lại',
-      stall: 'Con dùng tính từ chung chung (brave, kind) mà không chỉ ra điều thực sự đã xảy ra trong truyện.',
+      stall: 'Con dùng tính từ chung chung (brave, kind) mà không chỉ ra điều thực sự đã xảy ra trong truyện.',
       progressTitle: 'Phụ huynh thấy tiến bộ thế nào, mà không cần ghi âm trẻ',
       progress: 'Bản nháp đoạn văn và ghi chú từ vựng Word Fossil của con cho thấy cách con suy nghĩ tiến bộ ra sao. Buổi học không được ghi âm, ghi hình.',
     },
@@ -400,9 +410,9 @@ const vi: OverhaulContent = {
       eyebrow: 'Gặp giáo viên của bạn',
       title: 'Thầy Jay Adams — Người sáng lập & Giáo viên chính',
       portraitAlt: 'Ảnh thầy Jay Adams, người sáng lập và giáo viên chính của Jurassic Learning',
-      credentials: 'Thạc sĩ Quản lý CNTT, WGU · International PGCE, University of Warwick (hoàn thành năm 2026) · Advanced TEFL',
+      credentials: MR_JAY_QUALIFICATIONS.vi,
       intro:
-        'Chào bạn, tôi là thầy Jay. Hơn mười năm dạy học trong các lớp học quốc tế ở châu Á và tại Hà Nội, tôi gặp rất nhiều học sinh làm tốt bài ngữ pháp trên giấy, nhưng lại lúng túng khi phải nói ra một ý kiến hoặc tự viết một đoạn văn rõ ràng.',
+        'Chào bạn, tôi là thầy Jay. Hơn mười năm qua, tôi dạy học trong các lớp học quốc tế ở châu Á và tại Hà Nội. Tôi gặp rất nhiều học sinh làm tốt bài ngữ pháp trên giấy. Nhưng các em lại lúng túng khi phải nói ra một ý kiến hoặc tự viết một đoạn văn rõ ràng.',
       expectTitle: 'Khi học cùng tôi, bạn có thể yên tâm:',
       expect: [
         { title: 'Bắt đầu từ chính bài làm của người học.', body: 'Mỗi buổi học đều bắt đầu từ cách con (hoặc bạn) đọc, nói, viết hôm nay.' },
@@ -411,22 +421,23 @@ const vi: OverhaulContent = {
       ],
     },
     pricing: {
-      heading: 'Lựa chọn bắt đầu rõ ràng & học phí minh bạch',
-      disclosure:
-        'Giá tính bằng VND. USD chỉ tham khảo.',
+      heading: 'Học phí',
+      disclosure: 'Giá tính bằng đồng. Dấu ≈ cho biết giá đô la gần đúng.',
       entryLabel: 'Bắt đầu tại đây',
-      ongoingLabel: 'Lựa chọn tiếp theo & tổng chi phí cam kết',
+      allLabel: 'Xem bảng giá',
+      ongoingLabel: 'Các bước tiếp theo',
+      ongoingHint: 'Story Quest miễn phí, tư vấn xếp lớp, lớp nhóm nhỏ, gói 8 buổi.',
       rows: [
         {
           key: 'reading',
           title: '1. Đọc sách & Phiêu lưu truyện',
           ages: '6–14 tuổi',
           entry: [
-            { name: 'Hoạt động Story Quest miễn phí (6–12 tuổi)', price: '0₫', note: '' },
+            { name: 'Hoạt động Story Quest (6–12 tuổi)', price: 'Miễn phí', note: '' },
             { name: 'Buổi tư vấn xếp lớp Đọc & Tư duy 45 phút', price: '', note: 'Gửi yêu cầu qua email hoặc Zalo: chúng tôi xem một bài đọc & viết ngắn của con và gợi ý cấp độ phù hợp.' },
           ],
           ongoing: [
-            { name: 'Học phí Học viện nhóm nhỏ & 1 kèm 1', price: '', note: 'Xếp lớp theo mức độ sẵn sàng (Cấp 1–5) sau buổi tư vấn xếp lớp.' },
+            { name: 'Học phí Học viện nhóm nhỏ & 1 kèm 1', price: '', note: 'Xếp lớp theo mức độ sẵn sàng (Level 1–5) sau buổi tư vấn xếp lớp.' },
           ],
           cta: { label: 'Gửi yêu cầu tư vấn xếp lớp Đọc', href: '/student-academy#diagnostic' },
         },
@@ -435,12 +446,12 @@ const vi: OverhaulContent = {
           title: '2. Tự tin nói tiếng Anh',
           ages: 'Từ 6 tuổi',
           entry: [
-            { name: 'Buổi học tiếng Anh 1 kèm 1, 60 phút (Google Meet)', price: '800.000₫ (~$31)', note: 'Buổi học không được ghi âm, ghi hình.' },
+            { name: 'Buổi học tiếng Anh 1 kèm 1, 60 phút (Google Meet)', price: '800.000₫ (US$31)', note: 'Buổi học không được ghi âm, ghi hình.' },
           ],
           ongoing: [
-            { name: 'Lớp Luyện nói nhóm nhỏ (9–14 tuổi, tối đa 6 bạn, 6 tuần)', price: 'Tổng 2.900.000₫ (~$112)', note: '' },
-            { name: 'Bộ công cụ tự học Nói', price: '990.000₫ (~$39)', note: '' },
-            { name: 'Gói 8 buổi · thanh toán một lần, dùng trong 35 ngày · 700.000₫/buổi', price: 'Tổng 5.600.000₫ (~$217)', note: '' },
+            { name: 'Lớp Luyện nói nhóm nhỏ (9–14 tuổi, tối đa 6 bạn, 6 tuần)', price: 'Tổng 2.900.000₫ (US$112)', note: '' },
+            { name: 'Bộ công cụ tự học Nói', price: '990.000₫ (US$39)', note: '' },
+            { name: 'Gói 8 buổi · thanh toán một lần, dùng trong 35 ngày · 700.000₫/buổi', price: 'Tổng 5.600.000₫ (US$217)', note: '' },
           ],
           cta: { label: 'Đặt buổi học tiếng Anh 1 kèm 1', href: '/private-lessons?utm_source=home-pricing' },
         },

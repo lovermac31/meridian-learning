@@ -1,16 +1,55 @@
-/* Free stories page (draft): champagne, navy and crimson; no white fills. */
-.free-stories-page .ielts-tool-content { background: #F3E8CF; color: #13294B; }
-.free-stories-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .free-stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .free-stories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.free-story-card { min-width: 0; display: flex; flex-direction: column; gap: .5rem; padding: 1rem; background: #EADBB5; border: 1px solid rgb(19 41 75 / .3); border-radius: 1rem; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; color: #13294B; }
-.free-story-card h2 { font-size: 1.15rem; font-weight: 800; color: #13294B; }
-.free-story-cover { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; padding: .75rem; background: #13294B; color: #F3E8CF; border-radius: .7rem; font-weight: 800; text-align: center; }
-.free-story-eyebrow { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #9B1C31; }
-.free-story-teen { align-self: flex-start; padding: .15rem .6rem; border: 1px solid #9B1C31; border-radius: 999px; font-size: .75rem; font-weight: 800; color: #9B1C31; }
-.free-story-free { color: #13294B; }
-.free-story-note, .free-story-pending { font-size: .8rem; }
-.free-story-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: #13294B; text-decoration: underline; text-underline-offset: 4px; }
-.free-story-link:focus-visible { outline: 3px solid #9B1C31; outline-offset: 2px; }
-.free-story-card .free-story-link:first-of-type { margin-top: auto; }
-.free-stories-note { margin-top: 1.25rem; font-size: .85rem; color: #13294B; }
+/*
+ * Free stories page (draft): two shelves of books, four for younger readers and three for older ones, so every row is full.
+ * A book stands on its own piece of the plank; the pieces join, because the places on a shelf have no gap between them.
+ * On a phone the title stands beside its book, on the same shelf. Covers: book-cover.css.
+ */
+.free-stories-page .ielts-tool-content { max-width: calc(1240px + 2 * var(--page-side)); padding: 2rem var(--page-side) 3rem; background: var(--color-sb-cream); color: var(--color-sb-ink); }
+.free-stories-group + .free-stories-group { margin-top: 2.5rem; }
+.free-stories-group > h2 { margin: 0; font-family: var(--font-display); font-size: var(--title-section, 1.75rem); font-weight: 600; line-height: 1.2; }
+.free-stories-shelf { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+
+.free-story { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); min-width: 0; overflow: hidden; border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); scroll-margin-top: 6rem; }
+.free-story-stand, .free-story-head { position: relative; background: #F4ECD9; }
+:is(.free-story-stand, .free-story-head)::after { content: ''; position: absolute; inset: auto 0 0; height: 11px; border-top: 1px solid rgb(20 36 58 / .1); background: linear-gradient(#EBDFC3, #DECEA5); box-shadow: 0 1px 0 #CDB98A; }
+.free-story-stand { display: flex; align-items: flex-end; justify-content: center; padding: 1rem 0 11px 1rem; }
+.free-story-stand .book-cover { z-index: 1; width: 104px; transform-origin: 50% 100%; transition: transform .25s ease-out; }
+.free-story-head { display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-width: 0; padding: 1rem 1rem 1.6rem .95rem; }
+.free-story-eyebrow { margin: 0; font-size: .875rem; font-weight: 700; line-height: 1.4; color: var(--color-sb-amber-deep); }
+.free-story h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.free-story-body { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1rem .6rem; font-size: 1rem; line-height: 1.6; }
+.free-story-body > p { margin: 0; text-wrap: pretty; }
+.free-story-body > .free-story-teen { margin-top: .35rem; font-size: .875rem; font-weight: 700; line-height: 1.5; }
+/* The button's touch area is the whole place on the shelf; the smaller links lie above it. */
+.free-story-read { width: 100%; margin: .9rem 0 .7rem; }
+.free-story-read::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.free-story-pending { font-size: .875rem; line-height: 1.5; color: var(--color-sb-slate); }
+.free-story-link { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 44px; padding-block: .4rem; font-size: .9375rem; font-weight: 500; line-height: 1.45; text-wrap: balance; }
+@media (hover: hover) { .free-story:hover .book-cover { transform: translateY(-5px) rotate(-.8deg); } }
+@media (prefers-reduced-motion: reduce) { .free-story-stand .book-cover { transition: none; } .free-story:hover .book-cover { transform: none; } }
+
+/* On a phone the first book is in the first screen; the picture at the end of the page stays. */
+@media (max-width: 639px) { .free-stories-page .insights-hero-art { display: none; } }
+
+@media (min-width: 768px) {
+  .free-stories-page .ielts-tool-content { padding-block: 3.25rem 4rem; }
+  .free-stories-group + .free-stories-group { margin-top: 3.5rem; }
+  .free-stories-shelf { gap: 0; margin-top: 1.4rem; overflow: hidden; border: 1px solid var(--color-sb-border); border-radius: 24px; background: var(--color-sb-card); }
+  .free-stories-shelf[data-free-stories='younger'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .free-stories-shelf[data-free-stories='older'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Book, title and story share their rows with the neighbours, so all of them start at the same height. */
+  .free-story { grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; overflow: visible; border: 0; border-radius: 0; background: none; }
+  .free-story-stand { padding: 2rem 1rem 11px; }
+  .free-story-stand .book-cover { width: 168px; }
+  .free-story-head { justify-content: flex-start; padding: 1.25rem 1.4rem 0; background: none; }
+  .free-story-head::after { content: none; }
+  .free-story-body { padding: .6rem 1.4rem 1.1rem; }
+  .free-story-read { margin-top: auto; }
+  .free-story-body > :is(p:first-child:not(:has(+ .free-story-teen)), .free-story-teen) { margin-bottom: 1.1rem; }
+}
+@media (min-width: 1024px) { .free-stories-shelf[data-free-stories='younger'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* What is free now, and what comes later. */
+.free-stories-notes { display: grid; gap: 1.75rem; margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--color-sb-border); font-size: 1.0625rem; line-height: 1.6; }
+.free-stories-notes h2 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: var(--title-small, 1.25rem); font-weight: 600; line-height: 1.35; }
+.free-stories-notes p { max-width: 60ch; margin: 0; text-wrap: pretty; }
+@media (min-width: 768px) { .free-stories-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 3.5rem; padding-top: 2.5rem; } }

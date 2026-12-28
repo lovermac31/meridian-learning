@@ -390,7 +390,7 @@ const en: Dict = {
   'pricing.buyH': 'Book 1-to-1 lessons online',
   'pricing.buyP': 'Pay by bank transfer with VietQR, then book each 60-minute lesson with Jay on Google Meet from his calendar. Cancel at least 24 hours ahead and the lesson comes back.',
   'pricing.buySingle': 'Buy 1 lesson · 800,000₫ (US$31)',
-  'pricing.buyMonth': 'Buy a month · 8 lessons · 5,600,000₫ (≈ US$213)',
+  'pricing.buyMonth': 'Buy a month · 8 lessons · 5,600,000₫ (US$217)',
   'pricing.buyNote': 'The 6-Month Journey and Annual Mastery plans are arranged with us after the Speaking Baseline.',
   'pricing.paypalH': 'Paying from outside Vietnam? Pay with PayPal',
   'pricing.paypalP': "Prices in US dollars. Choose an option to open our checkout and pay with PayPal there. Your order code is attached automatically, and we email your confirmation as soon as the payment is recorded.",

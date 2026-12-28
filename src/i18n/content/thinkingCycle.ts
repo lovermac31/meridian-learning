@@ -26,7 +26,6 @@ export function getThinkingCycleContent(locale: Locale) {
 
 const enThinkingCycleComparisonContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Stage Comparison',
     title: 'Compare all four Thinking Cycle stages',
     body:
@@ -55,7 +54,6 @@ const enThinkingCycleComparisonContent = {
 
 const viThinkingCycleComparisonContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'So sánh các giai đoạn',
     title: 'So sánh toàn bộ bốn giai đoạn của Thinking Cycle',
     body:
@@ -91,7 +89,6 @@ const comparisonContentByLocale: Record<Locale, ThinkingCycleComparisonContent> 
 
 const enThinkingCycleDetailPageContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Thinking Cycle Stage Detail',
     studentManual: 'Student Manual',
     teacherManual: 'Teacher Manual',
@@ -140,7 +137,6 @@ const enThinkingCycleDetailPageContent = {
 
 const viThinkingCycleDetailPageContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'Chi tiết giai đoạn Thinking Cycle',
     studentManual: 'Sổ tay học sinh',
     teacherManual: 'Sổ tay giáo viên',
@@ -220,7 +216,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Tách văn bản ra. Tìm bằng chứng. Xác lập điều thật sự hiện diện trong văn bản.',
     cognitiveOperation:
       'Phân rã các yếu tố văn bản để thiết lập sự hiểu biết khách quan.',
-    bloomLevel: '3 (Phân tích)',
+    bloomLevel: 'Phân tích',
     primaryTarget: 'Phân rã',
     lessonSlot: '5–15 phút',
     intro: [
@@ -282,7 +278,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Đưa ra phán đoán. Áp dụng tiêu chuẩn. Bảo vệ phán đoán đó bằng lý lẽ.',
     cognitiveOperation:
       'Đánh giá chất lượng, hiệu quả hoặc đạo đức dựa trên các tiêu chí đã xác lập.',
-    bloomLevel: '4 (Đánh giá)',
+    bloomLevel: 'Đánh giá',
     primaryTarget: 'Phán đoán',
     lessonSlot: '15–25 phút',
     intro: [
@@ -346,7 +342,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Nêu luận điểm. Trích bằng chứng. Giải thích mối nối. Chỉ ra tác động.',
     cognitiveOperation:
       'Hỗ trợ các luận điểm bằng bằng chứng văn bản và lập luận logic chặt chẽ.',
-    bloomLevel: '5 (Tổng hợp / Biện minh)',
+    bloomLevel: 'Tổng hợp / Biện minh',
     primaryTarget: 'Kiến tạo',
     lessonSlot: '25–35 phút',
     intro: [
@@ -412,7 +408,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Kết nối. Chuyển hóa. Đưa suy nghĩ của em vượt ra ngoài văn bản.',
     cognitiveOperation:
       'Kết nối chủ đề văn bản với trải nghiệm cá nhân, bối cảnh rộng hơn, nguyên tắc đạo đức và thế giới sống.',
-    bloomLevel: '6 (Sáng tạo / Siêu nhận thức)',
+    bloomLevel: 'Sáng tạo / Siêu nhận thức',
     primaryTarget: 'Chuyển giao',
     lessonSlot: '35–40 phút',
     intro: [

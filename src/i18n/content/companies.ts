@@ -5,13 +5,15 @@
 // must come later from measured pilot/survey data (the English-Readiness Index).
 export const companiesPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'For Companies · Tech & Export Teams',
     title: 'English readiness for your technical teams.',
     body: 'Your engineers are technically excellent — but on US, Japanese, and European client work, communication becomes the bottleneck, not code. Jurassic Learning turns technical talent into confident, client-ready communicators, and measures the gain in CEFR/IELTS terms — human coaching built on the public assessment criteria, not an app alone.',
     primaryCta: 'Book a scoping call',
     secondaryCta: 'See the 6-week pilot',
     badge: 'Ho Chi Minh City · Hanoi · Online',
+    portraitName: 'Nathaniel Jay Adams (Mr. Jay)',
+    portraitRole: 'Founder and lead teacher of Jurassic Learning',
+    portraitAlt: 'Photo of Mr. Jay Adams in glasses and a dark blue suit, smiling',
   },
 
   problem: {
@@ -132,6 +134,36 @@ export const companiesPageContent = {
 } as const;
 
 import type { Locale } from '../locales';
+import type { Proof, ProofPage } from '../../components/SchoolProof';
+import { adultSamples } from './adultSamples';
+
+// Two of the published Business English sample pages, shown on /companies before the first call. The pictures are the approved
+// samples themselves (locked adult template), never redrawn here.
+const samplePage = (id: string, preview: string, body: string, open: string): ProofPage => {
+  const sample = adultSamples.find((entry) => entry.id === id)!;
+  return {
+    id: `business-english-${id}`,
+    preview,
+    full: `/adult-samples/${id}.webp?v=3`,
+    alt: sample.alt[0],
+    label: `Speaking task, level ${sample.level}`,
+    title: sample.title[0],
+    body,
+    open,
+    text: [{ heading: 'Say it aloud', lines: [sample.task] }, ...sample.blocks],
+    link: { href: '/business-english', label: 'Business English lessons and fees' },
+  };
+};
+
+export const companyProof: Proof = {
+  eyebrow: 'Real pages',
+  title: 'See what your team will practise',
+  intro: 'Two pages from our Business English course, marked SAMPLE. Every page starts with something to say aloud. Open either one to read it at full size.',
+  pages: [
+    samplePage('office', 'office-update', 'Tell the team what is done, what is next and what is blocking you. Useful phrases first, then a short model conversation.', 'Open the update task'),
+    samplePage('business', 'business-options', 'A buyer wants 20 lamps tomorrow and only 12 are ready. Call, explain two options and recommend one.', 'Open the buyer call task'),
+  ],
+};
 
 // Vietnamese content will be added before /vi/companies is released.
 export function getCompaniesPageContent(_locale: Locale = 'en') {

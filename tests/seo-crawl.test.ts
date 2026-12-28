@@ -29,7 +29,8 @@ test('editorial is page-specific, substantial and rendered; Article and Course s
    setServerLocation(pathname);
    const html=renderToStaticMarkup(createElement(GscEditorial));
    assert.ok(html.includes('data-gsc-editorial'),pathname);
-   assert.ok(html.includes(entry.title),pathname);
+   // A drawn Vietnamese title holds each word together with a fixed space (src/i18n/glue.ts). It is the same title.
+   assert.ok(html.replaceAll('\u00a0',' ').includes(entry.title.replaceAll('\u00a0',' ')),pathname);
    const meta=resolveRouteMetadata(pathname);
    for(const ld of meta.jsonLd ?? []) {
      if(ld['@type']==='Course') { assert.ok(ld.name); assert.ok(ld.description); assert.ok(ld.provider); }

@@ -32,11 +32,8 @@
 <link rel="preload" as="image" href="/young-learners-speaking/assets/images/page-main-1.webp" fetchpriority="high" type="image/webp">
 <!-- Vercel Web Analytics and Speed Insights are injected by src/yl/main.tsx
      using the official packages, so Vite does not resolve runtime-only URLs. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Lilita One is inlined below (fonts.google.com css2 output, OFL) instead of a
-     render-blocking third-party stylesheet; the latin woff2 is preloaded so the
-     display face lands before first paint on typical connections. -->
-<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/lilitaone/v17/i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2" crossorigin>
+<!-- Headings use Noto Serif from this site (SIL OFL 1.1); preloaded so the title does not shift. No outside font host. -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/noto-serif-latin.woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,9 +80,6 @@
 </script>
 <!-- FAQPage removed (Oct 2026 overhaul): the condensed page has no visible FAQ, and FAQ markup must match visible content. -->
 <style>
-/* Lilita One (OFL) — inlined from fonts.googleapis.com/css2?family=Lilita+One&display=swap */
-@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/lilitaone/v17/i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/lilitaone/v17/i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Neuland-Inline — the brand wordmark display font, same declaration the main
    site's index.html inlines (single hop, font-display:swap falls back to the
    Copperplate/Georgia stack). Restores the header brand look that commit
@@ -119,7 +113,7 @@ a{color:inherit;text-decoration:none}
 .skip-link{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:var(--ink);border-radius:8px;padding:10px 14px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .skip-link:focus{top:12px}
 h1,h2,h3,p{margin-top:0}
-h1,h2,.display{font-family:"Lilita One","Avenir Next",system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:1.04}
+h1,h2,.display{font-family:"Noto Serif","Noto Serif Fallback",Georgia,system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:1.04}
 h1{font-size:clamp(3rem,8vw,6.4rem);max-width:980px;margin:0 auto 22px;text-align:center;color:#fff}
 h2{font-size:clamp(2.1rem,5vw,4rem);margin-bottom:18px}
 h3{font-size:1.22rem;line-height:1.22;margin-bottom:8px}
@@ -205,7 +199,7 @@ section.page{padding:clamp(64px,8vw,88px) 0}
 .stage-head{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:18px;padding:22px 26px;background:var(--ink3);color:#fff}
 .stage-card.bronze .stage-head{background:#ad7635}
 .stage-card.orange .stage-head{background:#df7925}
-.age{font-family:"Lilita One","Avenir Next",sans-serif;font-size:2rem;line-height:.9;text-transform:uppercase}
+.age{font-family:"Noto Serif","Noto Serif Fallback",Georgia,sans-serif;font-size:2rem;line-height:.9;text-transform:uppercase}
 .age small{display:block;font-family:"Avenir Next","Trebuchet MS",sans-serif;font-size:.76rem;font-weight:900;letter-spacing:.05em;margin-top:8px}
 .stage-head h3{font-size:1.65rem;text-transform:uppercase;margin:0;color:#fff}
 .stage-head p{margin:4px 0 0;color:#fff;font-weight:800}
@@ -230,7 +224,7 @@ section.page{padding:clamp(64px,8vw,88px) 0}
 .method-card p{color:var(--warm);margin-bottom:0}
 .moves{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
 .move{background:var(--ink2);border-radius:12px;padding:22px;color:#fff}
-.move h3{color:var(--orange);font-family:"Lilita One","Avenir Next",sans-serif;text-transform:uppercase;font-size:1.6rem}
+.move h3{color:var(--orange);font-family:"Noto Serif","Noto Serif Fallback",Georgia,sans-serif;text-transform:uppercase;font-size:1.6rem}
 .move p{color:#d5dbe3;margin-bottom:0}
 .session-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
 .session{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:inset 0 4px 0 var(--bronze)}
@@ -309,8 +303,8 @@ section.page{padding:clamp(64px,8vw,88px) 0}
 .form-qr img{width:168px;height:168px;margin:0 auto}
 .form-qr.form-price-tile{min-height:0;padding:22px 14px}
 .form-price{font-size:2.1rem;line-height:1;color:var(--orange);text-transform:none;letter-spacing:.01em}
-.booking-next{margin:26px auto 0!important;color:#fff!important;font-weight:700}
-.booking-next a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.booking-next{margin:26px auto 0!important;color:var(--ink)!important;font-weight:700}
+.booking-next a{color:#1E4D3B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .booking-next a:hover{color:var(--ink)}
 .contact-line{text-align:center;color:#d7c8b1;margin-top:22px;font-weight:800}
 footer{background:#0b0e11;color:#9e9482;padding:28px 0;text-align:center;border-top:1px solid var(--line-dark)}
@@ -368,76 +362,102 @@ footer{background:#0b0e11;color:#9e9482;padding:28px 0;text-align:center;border-
 }
 
 /* ── Human-centered overhaul (Oct 2026): warm storybook tokens ──
-   White text only on #1E4D3B (9.4:1) or #B45309 (5.0:1); #D97706 decorative. */
-:root{--cream:#FAF7F2;--cream2:#FFFFFF;--card:#FFFFFF;--orange:#B45309;--line:#E6DEC8;--text:#1C2526;--ink:#1E4D3B;--warm:#4A5568}
-body{background:#FAF7F2;color:#1C2526}
-nav.yl2-nav{background:rgba(250,247,242,.96);border-bottom:1px solid #E6DEC8}
+   White text only on #1E4D3B (9.4:1) or #A54508 (5.0:1); #C6A15B decorative. */
+:root{--cream:#FAF5E9;--cream2:#FFFDF8;--card:#FFFDF8;--orange:#A54508;--line:#E3D6B8;--text:#14243A;--ink:#1E4D3B;--warm:#4A5568}
+body{background:#FAF5E9;color:#14243A}
+nav.yl2-nav{background:rgba(250,245,233,.96);border-bottom:1px solid #E3D6B8}
 nav.yl2-nav .navlinks a:not(.navcta){color:#1E4D3B;font-weight:700}
 nav.yl2-nav .brand strong{color:#1E4D3B}
-nav.yl2-nav .navlinks .navcta{background:#B45309;color:#fff;border-radius:999px}
+nav.yl2-nav .navlinks .navcta{background:#A54508;color:#fff;border-radius:999px}
 nav.yl2-nav .navlinks .navcta:hover{background:#1E4D3B}
 nav.yl2-nav .lang-select button{color:#4A5568}
 nav.yl2-nav .lang-select button.is-active{background:#1E4D3B;color:#fff}
 /* The page-wide nav{position:sticky;top:0} rule also matched the floating contact
    panel's <nav>, stretching it to full height over the left edge of the page. */
-/* Neuland has no Vietnamese diacritics; match the main site's VI fallback. */
-html[lang='vi'] .yl2 h1,html[lang='vi'] .yl2 h2,html[lang='vi'] .yl2 h3{font-family:Georgia,"Times New Roman",serif}
+/* Living Story Atlas type (27 Dec 2026): the same headings and reading font as the main site, in English and Vietnamese. */
+@font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-vietnamese.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-latin.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif Fallback";src:local("Georgia");size-adjust:104%}
+body{font-family:"Aptos","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.yl2 :is(h1,h2,h3),.yl2 .yl2-report-title{font-family:"Noto Serif","Noto Serif Fallback",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}
+.yl2 h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;text-wrap:balance}
+.yl2 h3{line-height:1.3}
 nav[data-contact-panel][hidden],[data-contact-panel] [hidden]{display:none!important}
 nav[data-contact-panel]{top:auto;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:880px){
   nav.yl2-nav{position:relative}
-  nav.yl2-nav .navlinks a:not(.navcta){display:inline-block;font-size:.8rem;padding:5px 10px;border:1px solid #E6DEC8;border-radius:999px;background:#fff}
+  nav.yl2-nav .navlinks a:not(.navcta){display:inline-block;font-size:.8rem;padding:5px 10px;border:1px solid #E3D6B8;border-radius:999px;background:#fff}
   nav.yl2-nav .navlinks{flex-wrap:wrap;justify-content:center;gap:8px}
   nav.yl2-nav .navin{height:auto;padding:12px 0;flex-direction:column;gap:10px}
   .yl2-hero{padding-top:28px}
 }
-.yl2 .btn{background:#B45309;color:#fff;border-radius:999px}
+.yl2 .btn{background:#A54508;color:#fff;border-radius:999px}
 .yl2 .btn:hover{background:#1E4D3B}
 .yl2 .btn.dark{background:#1E4D3B;border-color:#1E4D3B}
 .yl2 .yl2-ghost{background:#fff;color:#1E4D3B;border-color:#1E4D3B}
 /* Hero hierarchy (EXEC-02 C6): one filled primary (Book), one outline secondary (pricing), the overview video as a tertiary text button. */
-.yl2 .yl-promo-trigger{background:transparent;border-color:transparent;color:#1E4D3B;text-decoration:underline;text-underline-offset:4px;padding-left:8px;padding-right:8px;min-height:44px;font-weight:800}
-.yl2 .yl-promo-trigger:hover{color:#B45309}
-.yl2 a:focus-visible,.yl2 .btn:focus-visible,nav a:focus-visible,nav button:focus-visible,.yl2-footer a:focus-visible{outline:3px solid #1E4D3B;outline-offset:3px}
+.yl2 .yl-promo-trigger{background:transparent;border-color:transparent;color:#1E4D3B;text-decoration:underline;text-underline-offset:4px;padding-left:8px;padding-right:8px;min-height:44px;font-weight:800;gap:.5rem}
+.yl2 .yl-promo-trigger:hover{color:#A54508}
+.yl2 a:focus-visible,.yl2 .btn:focus-visible,nav a:focus-visible,nav button:focus-visible{outline:3px solid #1E4D3B;outline-offset:3px}
 .yl2-hero{padding:120px 0 56px}
 @media(max-width:880px){.yl2-hero{padding-top:40px}} /* the earlier 28px rule sits above the base rule and never applied */
 .yl2-hero-grid{display:grid;gap:32px;align-items:start}
 @media(min-width:900px){.yl2-hero-grid{grid-template-columns:1.1fr .9fr}}
-.yl2-hero h1{color:#1E4D3B;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;margin:.4rem 0 1rem}
-.yl2 .kicker{color:#B45309}
+.yl2-hero h1{color:#1E4D3B;font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:.4rem 0 1rem;text-align:left;text-wrap:balance}
+.yl2 .kicker{color:#A54508}
 .yl2-lead{font-size:1.1rem;line-height:1.6;color:#4A5568}
 .yl2-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
 .yl2-small{font-size:1rem;max-width:62ch;color:#4A5568}
+.yl2-small a{color:#1E4D3B;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.yl2-small a:hover{color:#A54508}
 .yl2-fine{font-size:1rem;max-width:62ch;color:#4A5568;margin-top:.8rem}
-.yl2-footlinks{max-width:58ch}
-.yl2-policy{margin-top:16px;padding:12px 14px;border-radius:12px;background:#E6F4EA;color:#1C2526;font-size:.95rem}
-.yl2-policy strong{color:#137333}
-.yl2-report{background:#fff;border:1px solid #E6DEC8;border-radius:20px;padding:20px;box-shadow:0 10px 30px -10px rgba(30,77,59,.08)}
-.yl2-badge{display:inline-block;border:1px solid #D97706;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#B45309}
+.yl2-policy{margin-top:16px;padding:12px 14px;border-radius:12px;background:#E4EDDF;color:#14243A;font-size:.95rem}
+.yl2-policy strong{color:#1F5E3F}
+.yl2-report{background:#fff;border:1px solid #E3D6B8;border-radius:20px;padding:20px;box-shadow:0 10px 30px -10px rgba(30,77,59,.08)}
+.yl2-badge{display:inline-block;border:1px solid #C6A15B;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#A54508}
 .yl2-report h3,.yl2-report .yl2-report-title{color:#1E4D3B;margin:.6rem 0}
 .yl2 .yl2-report-title{font-family:inherit;font-weight:700;text-transform:none;letter-spacing:0;font-size:1.22rem;line-height:1.22}
 .yl2-bands{display:grid;gap:6px;margin:0 0 12px}
-.yl2-bands div{display:flex;justify-content:space-between;border-bottom:1px solid #E6DEC8;padding:4px 0}
-.yl2-bands dt{color:#1C2526}.yl2-bands dd{margin:0;font-weight:800;color:#1E4D3B}
+.yl2-bands div{display:flex;justify-content:space-between;border-bottom:1px solid #E3D6B8;padding:4px 0}
+.yl2-bands dt{color:#14243A}.yl2-bands dd{margin:0;font-weight:800;color:#1E4D3B}
 .yl2-overall dt,.yl2-overall dd{font-weight:900}
-.yl2-report blockquote{margin:4px 0 10px;padding:8px 12px;border-left:4px solid #1E4D3B;font-style:italic;background:#FAF7F2}
+.yl2-report blockquote{margin:4px 0 10px;padding:8px 12px;border-left:4px solid #1E4D3B;font-style:italic;background:#FAF5E9}
 .yl2-priority{font-weight:700;color:#1E4D3B}
 .yl2-section h2{color:#1E4D3B}
 .yl2-stages,.yl2-cards{display:grid;gap:18px;margin-top:22px}
 @media(min-width:860px){.yl2-stages,.yl2-cards{grid-template-columns:repeat(3,1fr)}}
-.yl2-stage,.yl2-card{background:#fff;border:1px solid #E6DEC8;border-radius:18px;padding:20px}
+.yl2-stage,.yl2-card{background:#fff;border:1px solid #E3D6B8;border-radius:18px;padding:20px}
 .yl2-stage h3,.yl2-card h3{color:#1E4D3B;margin:.3rem 0 .5rem}
-.yl2-tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#B45309}
+.yl2-tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#A54508}
 .yl2-price{font-size:1.45rem;font-weight:900;color:#1E4D3B;margin:.2rem 0}
 .yl2-card ul{padding-left:1.1rem;margin:.6rem 0 1rem}.yl2-card li{margin:.3rem 0}
 .yl2-card .btn{width:100%}
 .yl2-link{display:block;margin-top:10px;font-weight:700;color:#1E4D3B;text-decoration:underline}
-.yl2-loop{margin-top:28px;background:#fff;border:1px solid #E6DEC8;border-radius:18px;padding:20px}
+.yl2-loop{margin-top:28px;background:#fff;border:1px solid #E3D6B8;border-radius:18px;padding:20px}
 .yl2-loop h3{color:#1E4D3B}
-.yl2-buy{margin-top:26px;background:#fff;border:1px solid #E6DEC8;border-radius:18px;padding:20px}
+.yl2-buy{margin-top:26px;background:#fff;border:1px solid #E3D6B8;border-radius:18px;padding:20px}
 .yl2-buy h3{color:#1E4D3B}
-.yl2-footer{background:#fff;border-top:1px solid #E6DEC8;padding:28px 0 96px;color:#4A5568}
-.yl2-footer a{color:#1E4D3B;font-weight:700}
+.yl2-footer{background:#1E4D3B;color:#F3ECDC;padding:48px 0 112px;font-size:1rem;line-height:1.6;text-align:left}
+.yl2-footer nav{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.yl2-footer p{margin:0;max-width:68ch}
+.yl2-footer ul{list-style:none;margin:8px 0 0;padding:0}
+.yl2-footer a{display:inline-flex;align-items:center;min-height:44px;color:#FFFDF8;font-weight:500;text-decoration:none}
+.yl2-footer a:hover{color:#EAD7A8;text-decoration:underline;text-underline-offset:4px}
+.yl2-footer .yl2-foot-inline{display:inline;text-decoration:underline;text-underline-offset:3px}
+.yl2-footer a:focus-visible,.yl2-footer summary:focus-visible,.yl2-footer button:focus-visible{outline:3px solid #EAD7A8;outline-offset:3px;border-radius:6px}
+.yl2-foot-in{max-width:1288px;padding-left:24px;padding-right:24px}
+.yl2-foot-top{display:grid;gap:32px 24px}
+.yl2-foot-word{font-family:"Neuland-Inline","Copperplate","Copperplate Gothic Light",Georgia,serif;text-transform:uppercase;font-size:1.5rem;line-height:1.2;color:#FFFDF8}
+.yl2-foot-word sup{color:#EAD7A8;font-size:.5em;line-height:0}
+.yl2-footer .yl2-foot-body{margin-top:16px;max-width:40ch}
+.yl2-foot-h{color:#EAD7A8;font-size:.8125rem;font-weight:700;letter-spacing:.04em}
+.yl2-footer summary{display:list-item;min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;font-size:.875rem}
+.yl2-foot-row{display:grid;gap:12px 64px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,253,248,.25);font-size:.875rem}
+.yl2-foot-row .yl2-foot-util{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;font-size:1rem}
+.yl2-foot-row>p>a{align-items:flex-start;line-height:1.6;padding:10px 0;min-height:0}
+.yl2-foot-row>div>p+p{margin-top:12px}
+@media(min-width:620px){.yl2-foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.yl2-foot-top{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:48px}.yl2-footer li a{min-height:36px}.yl2-foot-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Balanced cards (§1.5): bottom CTAs share one baseline in every grid row. */
 .yl2-stages,.yl2-cards{align-items:stretch}
@@ -454,50 +474,49 @@ nav[data-contact-panel]{top:auto;background:transparent;border:0;backdrop-filter
 .yl2-stage-soon .btn{overflow-wrap:anywhere;text-align:center}
 @media(min-width:620px){.yl2-stages-5{grid-template-columns:repeat(2,minmax(0,1fr))}.yl2-stages-5 .yl2-stage-soon{grid-column:span 2}}
 @media(min-width:900px){.yl2-stages-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.yl2-stage-soon{border:2px dashed #B45309;background:#FFFBF2}
-.yl2-wt2-list{margin:.6rem 0 0;padding-left:1.1rem;color:#1C2526;font-size:.95rem}
+.yl2-stage-soon{border:2px dashed #A54508;background:#FFFBF2}
+.yl2-wt2-list{margin:.6rem 0 0;padding-left:1.1rem;color:#14243A;font-size:.95rem}
 .yl2-wt2-list li{margin:.2rem 0}
 .card-balanced-cta-wrapper .btn{min-height:48px}
 /* Cambridge Flyers waitlist banner (§3.1): after the offer, so the first screen is the current offer only (15 Oct audit P1.5) */
 .yl2-flyers{background:#1E4D3B;color:#fff;padding:28px 0}
 .yl2-flyers-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.yl2-flyers-tag{margin:0;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:#FAF7F2;color:#1E4D3B;border-radius:999px;padding:3px 10px}
+.yl2-flyers-tag{margin:0;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:#FAF5E9;color:#1E4D3B;border-radius:999px;padding:3px 10px}
 .yl2-flyers-h{margin:0;font-weight:900;font-size:1.05rem}
 .yl2-flyers-p{margin:0;flex:1 1 320px;color:rgba(255,255,255,.88);font-size:1rem}
-.yl2 .yl2-flyers-cta{background:#B45309;color:#fff;min-height:42px}
-.yl2 .yl2-flyers-cta:hover{background:#FAF7F2;color:#1E4D3B}
+.yl2 .yl2-flyers-cta{background:#A54508;color:#fff;min-height:42px}
+.yl2 .yl2-flyers-cta:hover{background:#FAF5E9;color:#1E4D3B}
 
 /* ===== Header symmetry (Oct 2026) ===== */
 nav.yl2-hdr{position:relative;z-index:40}
 .yl2-hdr-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;height:72px;gap:16px}
 .yl2-hdr-left,.yl2-hdr-right{display:flex;align-items:center;flex-wrap:nowrap;gap:1.5rem;min-width:0}
 .yl2-hdr-right{gap:12px;flex-shrink:0}
+/* Vietnamese link names are longer: tighter gaps, so the last link clears the language switch. */
+@media(min-width:1280px){html[lang='vi'] .yl2-hdr-links{gap:.9rem}html[lang='vi'] .yl2-hdr-links a{font-size:.875rem}html[lang='vi'] .yl2-hdr-in{max-width:1400px}}
 .yl2-hdr .brand{flex-shrink:0;white-space:nowrap}
 .yl2-hdr-links{display:none;align-items:center;gap:1.5rem}
 .yl2-hdr-links a{white-space:nowrap;color:#1E4D3B;font-weight:600;font-size:.95rem;text-decoration:none;padding:6px 2px;border-radius:6px}
-.yl2-hdr-links a:hover{color:#B45309}
-/* "New" badge (on Books & Prices during the Phonics launch, until 13 Dec 2026): white on amber #B45309 (5.0:1). */
-.yl2-nb{display:inline-block;margin-left:2px;padding:0 6px;border-radius:999px;background:#B45309;color:#fff;font-size:11px;font-weight:700;line-height:16px;vertical-align:1px;text-decoration:none}
+.yl2-hdr-links a:hover{color:#A54508}
 .yl2-hdr-links a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .yl2-hdr-right .lang-select{display:none}
 /* Products stays one tap away at every width (4 Nov 2026): beside the CTA below 1280px, in the link row from 1280px. */
 .yl2-hdr-products{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;color:#1E4D3B;font-weight:600;font-size:.95rem;text-decoration:none;border-radius:6px;white-space:nowrap}
-.yl2-hdr-products:hover{color:#B45309}
+.yl2-hdr-products:hover{color:#A54508}
 /* Below 768 px the short label (Jay, 15 Nov 2026: "Short label: Products"), so it clears the logo at 360 px. */
 @media(max-width:767px){.yl2-hdr-products .yl2-hdr-long{display:none}}
 @media(min-width:768px){.yl2-hdr-products .yl2-hdr-short{display:none}}
 .yl2-hdr-products:focus-visible{outline:3px solid #1E4D3B;outline-offset:3px}
-.yl2-hdr-cta{display:none;align-items:center;white-space:nowrap;min-height:44px;padding:.5rem 1.25rem;font-weight:700;font-size:.9rem;background:#B45309;color:#fff;border-radius:999px;text-decoration:none}
+.yl2-hdr-cta{display:none;align-items:center;white-space:nowrap;min-height:44px;padding:.5rem 1.25rem;font-weight:700;font-size:.9rem;background:#A54508;color:#fff;border-radius:999px;text-decoration:none}
 .yl2-hdr-cta:hover{background:#1E4D3B;color:#fff}
 .yl2-hdr-menu{position:relative}
-.yl2-hdr-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid #E6DEC8;background:#fff;color:#1E4D3B;cursor:pointer}
+.yl2-hdr-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid #E3D6B8;background:#fff;color:#1E4D3B;cursor:pointer}
 .yl2-hdr-menu>summary::-webkit-details-marker{display:none}
 .yl2-hdr-menu>summary:focus-visible{outline:3px solid #1E4D3B;outline-offset:3px}
-.yl2-hdr-panel{position:absolute;right:0;top:52px;width:min(20rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:8px;padding:14px;background:#FAF7F2;border:1px solid #E6DEC8;border-radius:16px;box-shadow:0 18px 40px -18px rgba(28,37,38,.35)}
-.yl2-hdr-panel>a:not(.yl2-hdr-cta){display:block;padding:10px 12px;border:1px solid #E6DEC8;border-radius:12px;background:#fff;text-decoration:none}
+.yl2-hdr-panel{position:absolute;right:0;top:52px;width:min(20rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:8px;padding:14px;background:#FAF5E9;border:1px solid #E3D6B8;border-radius:16px;box-shadow:0 18px 40px -18px rgba(28,37,38,.35)}
+.yl2-hdr-panel>a:not(.yl2-hdr-cta){display:block;padding:10px 12px;border:1px solid #E3D6B8;border-radius:12px;background:#fff;text-decoration:none}
 .yl2-hdr-panel>a strong{display:block;color:#1E4D3B}
-.yl2-hdr-panel>a span{display:block;color:#1C2526;font-size:.85rem}
-.yl2-hdr-panel>a .yl2-nb{display:inline-block;color:#fff;font-size:11px}
+.yl2-hdr-panel>a span{display:block;color:#14243A;font-size:.85rem}
 .yl2-hdr-panel .yl2-hdr-cta-panel{display:flex;justify-content:center}
 .yl2-hdr-panel .lang-select{display:inline-flex;align-self:flex-start}
 .yl2-hdr-menu:not([open]) .yl2-hdr-panel{display:none}
@@ -505,35 +524,36 @@ nav.yl2-hdr{position:relative;z-index:40}
 @media(min-width:600px){.yl2-hdr-right>.yl2-hdr-cta{display:inline-flex}}
 /* Five links need the SPA header's width: inline from 1280px in a 1280px row (matches max-w-7xl + px-6), menu below. */
 @media(min-width:1280px){.yl2-hdr-in{max-width:1280px;padding:0 24px}.yl2-hdr-links{display:flex}.yl2-hdr-right .lang-select{display:inline-flex}.yl2-hdr-menu{display:none}.yl2-hdr-right>.yl2-hdr-products{display:none}}
-.yl2-foot-lang{margin-top:10px;border-color:#E6DEC8;background:#fff}
-.yl2-foot-lang button{color:#1C2526}
-.yl2-foot-lang button.is-active{background:#1E4D3B;color:#fff}
+.yl2-foot-lang{margin-top:18px;border-color:rgba(255,253,248,.45);background:transparent}
+.yl2-foot-lang button{color:#FFFDF8;min-height:44px;min-width:44px;font-size:.875rem}
+.yl2-foot-lang button:hover{color:#EAD7A8}
+.yl2-foot-lang button.is-active{background:#FAF5E9;color:#1E4D3B}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
 <nav class="yl2-nav yl2-hdr" aria-label="Primary" data-i18n-attr="aria-label:attr.navPrimary">
   <!-- Header symmetry (Oct 2026): one 72px row, two balanced clusters, never wrapping:
-       [logo + five links] … [EN | Tiếng Việt + Book Baseline]. Below 1280px the links move into a menu. -->
+       [logo + the site's five links] … [EN | VI + Book Baseline]. Below 1280px the links move into a menu. -->
   <div class="wrap yl2-hdr-in">
     <div class="yl2-hdr-left">
       <a class="brand" href="/" aria-label="Jurassic Learning™ home" data-i18n-attr="aria-label:attr.brandHome">
         <div><strong>Jurassic Learning<sup>™</sup></strong></div>
       </a>
-      <div class="yl2-hdr-links"><a href="/student-academy" data-i18n="yl2.nav.kidsShort" aria-label="Kids Academy · Reading &amp; Story Adventures" data-i18n-attr="aria-label:yl2.nav.kidsAria">Kids Academy</a><a href="#top" aria-current="page" data-i18n="yl2.nav.teens" aria-label="Speaking · Speaking Confidence &amp; Teen IELTS" data-i18n-attr="aria-label:yl2.nav.teensAria">Speaking</a><a href="https://jurassicielts.com/?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move" data-ielts-link aria-label="IELTS · JurassicIELTS.com">IELTS</a><a href="/story-club" data-story-club-link data-i18n="yl2.nav.storyClub" aria-label="Story Club · Online story groups for children aged 5–8" data-i18n-attr="aria-label:yl2.nav.storyClubAria">Story Club</a><a href="/products" data-products-link aria-label="Books &amp; Prices New" data-i18n-attr="aria-label:yl2.nav.productsNewAria"><span data-i18n="yl2.nav.products">Books &amp; Prices</span> <span class="yl2-nb" data-i18n="yl2.nav.new">New</span></a></div>
+      <div class="yl2-hdr-links"><a href="/student-academy" data-href-vi="/vi/student-academy/stories" data-i18n="yl2.nav.kidsShort" aria-label="Kids Academy · Reading &amp; Story Adventures" data-i18n-attr="aria-label:yl2.nav.kidsAria">Kids Academy</a><a href="/private-lessons" data-href-vi="/vi/private-lessons" data-i18n="yl2.nav.lessons" aria-label="Private lessons · One-to-one English lessons from age 6" data-i18n-attr="aria-label:yl2.nav.lessonsAria">Private lessons</a><a href="/story-club" data-story-club-link data-i18n="yl2.nav.storyClub" aria-label="Story Club · Online story groups for children aged 5–8" data-i18n-attr="aria-label:yl2.nav.storyClubAria">Story Club</a><a href="/products" data-products-link><span data-i18n="yl2.nav.products">Books &amp; Prices</span></a><a href="/products?for=teachers" data-href-vi="/vi/products?for=teachers" data-i18n="yl2.nav.teachers" aria-label="For teachers · Lesson packs, centre licence and training" data-i18n-attr="aria-label:yl2.nav.teachersAria">For teachers</a></div>
     </div>
     <div class="yl2-hdr-right">
       <div class="lang-select" data-lang-selector role="group" aria-label="Language">
-        <button type="button" data-lang-btn="en" aria-pressed="true" class="is-active">EN</button>
-        <button type="button" data-lang-btn="vi" aria-pressed="false">Tiếng Việt</button>
+        <button type="button" data-lang-btn="en" aria-pressed="true" class="is-active" aria-label="English" lang="en">EN</button>
+        <button type="button" data-lang-btn="vi" aria-pressed="false" aria-label="Tiếng Việt" lang="vi">VI</button>
       </div>
       <a class="yl2-hdr-products" href="/products" data-products-link><span class="yl2-hdr-short" data-i18n="yl2.nav.productsShort">Products</span><span class="yl2-hdr-long" data-i18n="yl2.nav.products">Books &amp; Prices</span></a>
       <a class="yl2-hdr-cta" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.nav.cta">Book Baseline · 690k₫ →</a>
       <details class="yl2-hdr-menu">
         <summary aria-label="Menu" data-i18n-attr="aria-label:yl2.nav.menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <div class="yl2-hdr-panel"><a href="/student-academy"><strong data-i18n="yl2.nav.kids">Kids Academy</strong><span data-i18n="yl2.nav.kidsDesc">Reading &amp; Story Adventures</span></a><a href="#top" aria-current="page"><strong data-i18n="yl2.nav.teens">Speaking</strong><span data-i18n="yl2.nav.teensDesc">Speaking Confidence &amp; Teen IELTS</span></a><a href="https://jurassicielts.com/?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move" data-ielts-link><strong>IELTS</strong><span data-i18n="yl2.nav.ieltsDesc">IELTS Writing and Speaking on JurassicIELTS.com</span></a><a href="/story-club" data-story-club-link><strong data-i18n="yl2.nav.storyClub">Story Club</strong><span data-i18n="yl2.nav.storyClubDesc">Online story groups for children aged 5–8</span></a><a href="/products" data-products-link><strong><span data-i18n="yl2.nav.productsFull">Books &amp; Prices</span> <span class="yl2-nb" data-i18n="yl2.nav.new">New</span></strong></a>
+        <div class="yl2-hdr-panel"><a href="/student-academy" data-href-vi="/vi/student-academy/stories"><strong data-i18n="yl2.nav.kids">Kids Academy</strong><span data-i18n="yl2.nav.kidsDesc">Reading &amp; Story Adventures</span></a><a href="/private-lessons" data-href-vi="/vi/private-lessons"><strong data-i18n="yl2.nav.lessons">Private lessons</strong><span data-i18n="yl2.nav.lessonsDesc">One-to-one English lessons from age 6</span></a><a href="/story-club" data-story-club-link><strong data-i18n="yl2.nav.storyClub">Story Club</strong><span data-i18n="yl2.nav.storyClubDesc">Online story groups for children aged 5–8</span></a><a href="/products" data-products-link><strong data-i18n="yl2.nav.productsFull">Books &amp; Prices</strong></a><a href="/products?for=teachers" data-href-vi="/vi/products?for=teachers"><strong data-i18n="yl2.nav.teachers">For teachers</strong><span data-i18n="yl2.nav.teachersDesc">Lesson packs, centre licence and training</span></a>
           <a class="yl2-hdr-cta yl2-hdr-cta-panel" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.nav.cta">Book Baseline · 690k₫ →</a>
-          <div class="lang-select" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true" class="is-active">EN</button><button type="button" data-lang-btn="vi" aria-pressed="false">Tiếng Việt</button></div>
+          <div class="lang-select" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true" class="is-active" aria-label="English" lang="en">EN</button><button type="button" data-lang-btn="vi" aria-pressed="false" aria-label="Tiếng Việt" lang="vi">VI</button></div>
         </div>
       </details>
     </div>
@@ -579,7 +599,7 @@ nav.yl2-hdr{position:relative;z-index:40}
     <div class="wrap">
       <p class="kicker" data-i18n="yl2.stages.kicker">One path from Band 5.0 Foundation to Band 8.5 Mastery</p>
       <h2 id="yl2-stages-h" data-i18n="yl2.stages.h2">Four Band stages, one 60-minute correction loop</h2>
-      <div class="yl2-stages yl2-stages-4 yl2-stages-5"><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band1.tag">Band 5.0–5.5</p><h3 data-i18n="yl2.band1.h">Foundation &amp; Fluency Bridge</h3><p data-i18n="yl2.band1.p">Full sentences without freezing, everyday vocabulary, clear sounds, and Part 1 answers with a reason.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band1.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band2.tag">Band 6.0–6.5</p><h3 data-i18n="yl2.band2.h">Structured Explanation</h3><p data-i18n="yl2.band2.p">Point, reason and example; longer Part 2 answers; more precise words.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band2.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band3.tag">Band 7.0–7.5</p><h3 data-i18n="yl2.band3.h">Socratic Reasoning</h3><p data-i18n="yl2.band3.p">Part 3 discussion: compare views, weigh causes and effects, defend an opinion.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band3.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band4.tag">Band 8.0–8.5</p><h3 data-i18n="yl2.band4.h">Advanced Rhetorical Mastery</h3><p data-i18n="yl2.band4.p">Precise language under pressure, nuanced argument, and full timed mocks for interviews.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band4.cta">Find your stage</a></div></article><article class="yl2-stage yl2-stage-soon card-balanced-item" aria-labelledby="yl2-wt2-h"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.wt2.tag">COMING SOON · 1-TO-1 COACHING &amp; PRACTICE</p><h3 id="yl2-wt2-h" data-i18n="yl2.wt2.h">IELTS Writing Task 2 — Evidence-First Argumentation</h3><p data-i18n="yl2.wt2.p">Stop memorizing rigid essay templates that examiners penalize. Learn to structure original, high-scoring 250-word Task 2 essays using our signature Point + Proof + Explain habit.</p><ul class="yl2-wt2-list"><li data-i18n="yl2.wt2.f1">5-minute prompt breakdown</li><li data-i18n="yl2.wt2.f2">Band 7.0–8.5 Coherence &amp; Cohesion mastery</li><li data-i18n="yl2.wt2.f3">Real-world evidence expansion</li><li data-i18n="yl2.wt2.f4">Detailed criterion feedback</li></ul></div><div class="card-balanced-cta-wrapper"><a class="btn" href="mailto:info@jurassiclearning.com?subject=IELTS%20Writing%20Task%202%20Waitlist" data-i18n="yl2.wt2.cta">Join Writing Waitlist (info@jurassiclearning.com) →</a></div></article></div>
+      <div class="yl2-stages yl2-stages-4 yl2-stages-5"><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band1.tag">Band 5.0–5.5</p><h3 data-i18n="yl2.band1.h">Foundation &amp; Fluency Bridge</h3><p data-i18n="yl2.band1.p">Full sentences without freezing, everyday vocabulary, clear sounds, and Part 1 answers with a reason.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band1.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band2.tag">Band 6.0–6.5</p><h3 data-i18n="yl2.band2.h">Structured Explanation</h3><p data-i18n="yl2.band2.p">Point, reason and example; longer Part 2 answers; more precise words.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band2.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band3.tag">Band 7.0–7.5</p><h3 data-i18n="yl2.band3.h">Socratic Reasoning</h3><p data-i18n="yl2.band3.p">Part 3 discussion: compare views, weigh causes and effects, defend an opinion.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band3.cta">Find your stage</a></div></article><article class="yl2-stage card-balanced-item"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.band4.tag">Band 8.0–8.5</p><h3 data-i18n="yl2.band4.h">Advanced Rhetorical Mastery</h3><p data-i18n="yl2.band4.p">Precise language under pressure, nuanced argument, and full timed mocks for interviews.</p></div><div class="card-balanced-cta-wrapper"><a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.band4.cta">Find your stage</a></div></article><article class="yl2-stage yl2-stage-soon card-balanced-item" aria-labelledby="yl2-wt2-h"><div class="card-balanced-body"><p class="yl2-tag" data-i18n="yl2.wt2.tag">Coming soon · 1-to-1 coaching &amp; practice</p><h3 id="yl2-wt2-h" data-i18n="yl2.wt2.h">IELTS Writing Task 2 — Evidence-First Argumentation</h3><p data-i18n="yl2.wt2.p">Stop memorizing rigid essay templates that examiners penalize. Learn to structure original, high-scoring 250-word Task 2 essays using our signature Point + Proof + Explain habit.</p><ul class="yl2-wt2-list"><li data-i18n="yl2.wt2.f1">5-minute prompt breakdown</li><li data-i18n="yl2.wt2.f2">Band 7.0–8.5 Coherence &amp; Cohesion mastery</li><li data-i18n="yl2.wt2.f3">Real-world evidence expansion</li><li data-i18n="yl2.wt2.f4">Detailed criterion feedback</li></ul></div><div class="card-balanced-cta-wrapper"><a class="btn" href="mailto:info@jurassiclearning.com?subject=IELTS%20Writing%20Task%202%20Waitlist" data-i18n="yl2.wt2.cta">Join Writing Waitlist (info@jurassiclearning.com) →</a></div></article></div>
       <p class="yl2-small" data-i18n="yl2.bands.note">Placed by the Baseline, not by age. Band figures are coaching targets, not guarantees.</p>
       <div class="yl2-loop">
         <h3 data-i18n="yl2.loop.h3">Every 60-minute lesson</h3>
@@ -593,24 +613,24 @@ nav.yl2-hdr{position:relative;z-index:40}
     <div class="wrap">
       <p class="kicker" data-i18n="yl2.pricing.kicker">Family pricing</p>
       <h2 id="yl2-pricing-h" data-i18n="yl2.pricing.h2">Three simple ways to start</h2>
-      <p class="yl2-small" data-i18n="yl2.pricing.usd">VietQR and online checkout are billed in VND. Approximate USD (~$) figures are rounded for reference; other conversions use 1 USD ≈ 26,250₫; outside Vietnam you can pay the set US$ amounts below by PayPal.</p>
+      <p class="yl2-small" data-i18n="yl2.pricing.usd">VietQR and online checkout are billed in VND. US$ figures are rounded for reference; other conversions use 1 USD ≈ 26,250₫; outside Vietnam you can pay the set US$ amounts below by PayPal.</p>
       <div class="yl2-cards">
         <article class="yl2-card card-balanced-item"><div class="card-balanced-body">
-          <p class="yl2-tag" data-i18n="yl2.card1.tag">Option 1 · Start here</p><h3 data-i18n="yl2.card1.h">Live Speaking Baseline</h3><p class="yl2-price" data-i18n="yl2.card1.price">690,000₫ (~$27)</p><p class="yl2-small" data-i18n="yl2.card1.note">One 15–20 minute live session</p>
+          <p class="yl2-tag" data-i18n="yl2.card1.tag">Option 1 · Start here</p><h3 data-i18n="yl2.card1.h">Live Speaking Baseline</h3><p class="yl2-price" data-i18n="yl2.card1.price">690,000₫ (US$27)</p><p class="yl2-small" data-i18n="yl2.card1.note">One 15–20 minute live session</p>
           <ul><li data-i18n="yl2.card1.b1">A friendly 3-part live chat on Google Meet</li><li data-i18n="yl2.card1.b2">Band estimates on all 4 public IELTS Speaking criteria</li><li data-i18n="yl2.card1.b3">A written family plan for your child’s #1 priority</li></ul>
           </div><div class="card-balanced-cta-wrapper">
           <a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.card1.cta">Book your child’s Baseline</a>
           </div></article>
         <article class="yl2-card card-balanced-item"><div class="card-balanced-body">
-          <p class="yl2-tag" data-i18n="yl2.card2.tag">Option 2 · Ages 9–14</p><h3 data-i18n="yl2.card2.h">Small-Group Speaking Lab</h3><p class="yl2-price" data-i18n="yl2.card2.price">2.900,000₫ total (~$112)</p><p class="yl2-small" data-i18n="yl2.card2.note">A 6-week course · for ages 9–14 only</p>
-          <ul><li data-i18n="yl2.card2.b1">Max 6 international students, matched by level</li><li data-i18n="yl2.card2.b2">Speaking habits, confidence and peer energy</li><li data-i18n="yl2.card2.b3">Prefer self-study? Self-Study Speaking Toolkit: 990,000₫ (~$39)</li></ul>
+          <p class="yl2-tag" data-i18n="yl2.card2.tag">Option 2 · Ages 9–14</p><h3 data-i18n="yl2.card2.h">Small-Group Speaking Lab</h3><p class="yl2-price" data-i18n="yl2.card2.price">2,900,000₫ total (US$112)</p><p class="yl2-small" data-i18n="yl2.card2.note">A 6-week course · for ages 9–14 only</p>
+          <ul><li data-i18n="yl2.card2.b1">Max 6 international students, matched by level</li><li data-i18n="yl2.card2.b2">Speaking habits, confidence and peer energy</li><li data-i18n="yl2.card2.b3">Prefer self-study? Self-Study Speaking Toolkit: 990,000₫ (US$39)</li></ul>
           </div><div class="card-balanced-cta-wrapper">
           <a class="yl2-link" href="https://zalo.me/84396085076" target="_blank" rel="noopener noreferrer" data-i18n="yl2.card2.zalo">Zalo +84 396 085 076</a>
           <a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.card2.cta">Book Baseline or message us on Zalo</a>
           </div></article>
         <article class="yl2-card card-balanced-item"><div class="card-balanced-body">
-          <p class="yl2-tag" data-i18n="yl2.card3.tag">Option 3 · All ages 9–18</p><h3 data-i18n="yl2.card3.h">1-to-1 Personal Coaching</h3><p class="yl2-price" data-i18n="yl2.card3.price">575.000–800,000₫ (~$23–$31)</p><p class="yl2-small" data-i18n="yl2.card3.note">per 60-minute lesson</p>
-          <ul><li data-i18n="yl2.card3.b1">Single lesson: 800,000₫ (~$31)</li><li data-i18n="yl2.card3.b2">8-lesson package (use within 35 days): 700,000₫/lesson · 5.600,000₫ total (~$217)</li><li data-i18n="yl2.card3.b3">6-month plan, 48 lessons: 625,000₫/lesson · 30.000,000₫ total (~$1,159)</li><li data-i18n="yl2.card3.b4">Annual plan, 96 lessons: 575,000₫/lesson · 55.200,000₫ total (~$2,132)</li><li data-i18n="yl2.card3.b5">6-month and annual plans: schedule and terms agreed in a written summary before you pay.</li></ul>
+          <p class="yl2-tag" data-i18n="yl2.card3.tag">Option 3 · All ages 9–18</p><h3 data-i18n="yl2.card3.h">1-to-1 Personal Coaching</h3><p class="yl2-price" data-i18n="yl2.card3.price">575,000–800,000₫ (US$23–US$31)</p><p class="yl2-small" data-i18n="yl2.card3.note">per 60-minute lesson</p>
+          <ul><li data-i18n="yl2.card3.b1">Single lesson: 800,000₫ (US$31)</li><li data-i18n="yl2.card3.b2">8-lesson package (use within 35 days): 700,000₫/lesson · 5,600,000₫ total (US$217)</li><li data-i18n="yl2.card3.b3">6-month plan, 48 lessons: 625,000₫/lesson · 30,000,000₫ total (US$1,159)</li><li data-i18n="yl2.card3.b4">Annual plan, 96 lessons: 575,000₫/lesson · 55,200,000₫ total (US$2,132)</li><li data-i18n="yl2.card3.b5">6-month and annual plans: schedule and terms agreed in a written summary before you pay.</li></ul>
           </div><div class="card-balanced-cta-wrapper">
           <a class="btn" data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.card3.cta">Book 1-to-1 or Baseline</a>
           </div></article>
@@ -620,7 +640,7 @@ nav.yl2-hdr{position:relative;z-index:40}
         <p data-i18n="yl2.buy.p" style="max-width:62ch">Pay by VietQR, then book each 60-minute Google Meet lesson from the calendar. Cancel 24 hours ahead and the lesson comes back. 6-month and annual plans are set up after the Baseline.</p>
         <div class="yl2-actions">
           <a class="btn" data-lessons-pack="lesson_single" href="/ai-speaking/lessons?pack=lesson_single" data-i18n="yl2.buy.single">Buy 1 lesson · 800,000₫</a>
-          <a class="btn dark" data-lessons-pack="lesson_month" href="/ai-speaking/lessons?pack=lesson_month" data-i18n="yl2.buy.month">Buy a month · 8 lessons · 5.600,000₫</a>
+          <a class="btn dark" data-lessons-pack="lesson_month" href="/ai-speaking/lessons?pack=lesson_month" data-i18n="yl2.buy.month">Buy a month · 8 lessons · 5,600,000₫</a>
         </div>
         <p class="yl2-small" data-i18n="pricing.flexTrust2">Bank transfer with VietQR in Vietnam, or PayPal in US dollars from outside Vietnam. Both are confirmed automatically.</p>
         <p class="booking-next"><a href="#paypal" data-paypal-jump="booking" data-i18n="book.paypalLink">Paying from outside Vietnam? Pay with PayPal</a></p>
@@ -650,20 +670,73 @@ nav.yl2-hdr{position:relative;z-index:40}
 </main>
 
 <footer class="yl2-footer">
-  <div class="wrap">
-    <div class="lang-select yl2-foot-lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true" class="is-active">EN</button><button type="button" data-lang-btn="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-lang-btn="zh-CN" aria-pressed="false">中文</button></div>
-    <p class="yl2-footlinks">
-      <a href="/student-academy" data-i18n="yl2.foot.academy">Reading & Story Adventures</a> ·
-      <a href="/young-learners-speaking/" data-i18n="yl2.foot.speaking">Speaking & Teen IELTS</a> ·
-      <a href="/ai-speaking" data-i18n="yl2.foot.adult">Adult IELTS Practice</a> ·
-      <a href="/ai-speaking/writing" data-i18n="yl2.foot.writing">IELTS Writing Task 2: intro & demo</a> ·
-      <a data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.foot.baseline">Live Speaking Baseline</a> ·
-      <a href="/framework" data-i18n="yl2.foot.framework">Academic Framework</a> ·
-      <a href="/legal/privacy" data-i18n="yl2.foot.privacy">Privacy</a> ·
-      <a href="/legal/terms" data-i18n="yl2.foot.terms">Terms</a>
-    </p>
-    <p><a href="https://www.worldwiselearning.app/" target="_blank" rel="noopener" data-i18n="yl2.foot.inst">Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit WorldWise Learning.</a></p>
-    <p class="yl2-fine" data-i18n="yl2.foot.notice">Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam (info@jurassiclearning.com, Zalo/Phone +84 396 085 076) and is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.</p>
+  <div class="wrap yl2-foot-in">
+    <div class="yl2-foot-top">
+      <div>
+        <p class="yl2-foot-word">Jurassic Learning<sup>™</sup></p>
+        <p class="yl2-foot-body" data-i18n="yl2.foot.body">Story-led lessons help children and teens explain ideas with details from real books. They learn to speak with confidence and to write clearly.</p>
+        <div class="lang-select yl2-foot-lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true" class="is-active">EN</button><button type="button" data-lang-btn="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-lang-btn="zh-CN" aria-pressed="false">中文</button></div>
+      </div>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:yl2.foot.nav">
+        <p class="yl2-foot-h" data-i18n="yl2.foot.explore">Explore</p>
+        <ul>
+          <li><a href="/student-academy" data-i18n="yl2.foot.academy">Reading &amp; Story Adventures</a></li>
+          <li><a href="/story-club" data-href-vi="/vi/story-club" data-i18n="yl2.foot.club">Story Club (ages 5–8)</a></li>
+          <li><a href="/private-lessons" data-href-vi="/vi/private-lessons" data-i18n="yl2.foot.lessons">Private English lessons</a></li>
+          <li><a href="/framework" data-href-vi="/vi/framework" data-i18n="yl2.foot.framework">Academic Framework</a></li>
+          <li><a href="/products" data-href-vi="/vi/products" data-i18n="yl2.foot.products">Products &amp; prices</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="yl2-foot-h" data-i18n="yl2.foot.schools">For schools</p>
+        <ul>
+          <li><a href="/knowledge" data-i18n="yl2.foot.knowledge">Knowledge Hub</a></li>
+          <li><a href="/series/compare" data-href-vi="/vi/series/compare" data-i18n="yl2.foot.series">Curriculum Series</a></li>
+          <li><a href="/thinking-cycle/compare" data-href-vi="/vi/thinking-cycle/compare">Thinking Cycle</a></li>
+          <li><a href="/school-framework" data-i18n="yl2.foot.school">School Framework</a></li>
+          <li><a href="/digital-reasoning-engine">Digital Reasoning Engine</a></li>
+          <li><a href="/companies" data-i18n="yl2.foot.companies">For Companies</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="yl2-foot-h" data-i18n="yl2.foot.practice">Practice and lessons</p>
+        <ul>
+          <li><a href="/student-academy/stories" data-href-vi="/vi/student-academy/stories" data-i18n="yl2.foot.stories">Level stories</a></li>
+          <li><a data-baseline-link href="/ai-speaking/baseline?for=child#book" data-i18n="yl2.foot.baseline">Live Speaking Baseline</a></li>
+          <li><a href="/ai-speaking" data-i18n="yl2.foot.adult">Adult IELTS Practice</a></li>
+          <li><a href="/ai-speaking/writing" data-i18n="yl2.foot.writing">IELTS Writing Task 2: intro &amp; demo</a></li>
+          <li><a href="https://jurassicielts.com/?utm_source=jurassiclearning&amp;utm_medium=footer&amp;utm_campaign=ielts-move" data-href-vi="https://jurassicielts.com/vi/?utm_source=jurassiclearning&amp;utm_medium=footer&amp;utm_campaign=ielts-move" data-i18n="yl2.foot.ielts">Preparing for IELTS? Visit JurassicIELTS.</a></li>
+        </ul>
+        <details>
+          <summary data-i18n="yl2.foot.more">More learning resources</summary>
+          <ul>
+            <li><a href="/cefr-alignment" data-i18n="yl2.foot.cefr">CEFR alignment</a></li>
+            <li><a href="/teacher-standards" data-i18n="yl2.foot.standards">Teacher standards</a></li>
+            <li><a href="/worldwise">WorldWise Learning</a></li>
+            <li><a href="/about/nathaniel-jay-adams" data-href-vi="/vi/ve-thay-jay-adams" data-i18n="yl2.foot.jay">About Mr. Jay Adams</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <div class="yl2-foot-row">
+      <nav aria-label="Contact and legal" data-i18n-attr="aria-label:yl2.foot.utility">
+        <ul class="yl2-foot-util">
+          <li><a href="/get-started" data-href-vi="/vi/get-started" data-i18n="yl2.foot.contact">Contact</a></li>
+          <li><a href="/legal/privacy" data-href-vi="/vi/legal/privacy" data-i18n="yl2.foot.privacy">Privacy</a></li>
+          <li><a href="/legal/terms" data-href-vi="/vi/legal/terms" data-i18n="yl2.foot.terms">Terms</a></li>
+          <li><a href="/site-map" data-href-vi="/vi/so-do-trang" data-i18n="yl2.foot.sitemap">Site map</a></li>
+          <li><a href="https://worldwiselearning.app">WorldWise Learning</a></li>
+        </ul>
+      </nav>
+      <p><a href="https://www.worldwiselearning.app/" target="_blank" rel="noopener" data-i18n="yl2.foot.inst">Looking for university AI governance, Circular 54 readiness, or school curriculum licensing? Visit WorldWise Learning.</a></p>
+    </div>
+    <div class="yl2-foot-row">
+      <p data-i18n="yl2.foot.notice">Jurassic Learning™ is an independent education provider operated by WorldWise Learning in Hanoi, Vietnam. Contact: info@jurassiclearning.com, Zalo/Phone +84 396 085 076. It is not affiliated with or endorsed by IELTS, IDP, the British Council, or Cambridge. Band figures are coaching estimates, never guaranteed official exam scores.</p>
+      <div>
+        <p><span data-i18n="yl2.foot.legal">Legal &amp; privacy requests:</span> <a class="yl2-foot-inline" href="mailto:info@jurassiclearning.com">info@jurassiclearning.com</a></p>
+        <p data-i18n="yl2.foot.copyright">© 2026 World Wise Learning. All rights reserved. Jurassic Learning™ is a trademark of World Wise Learning.</p>
+      </div>
+    </div>
   </div>
 </footer>
 

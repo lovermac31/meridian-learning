@@ -72,10 +72,10 @@ export const Hero = ({ onNavigate }: HeroProps) => {
         {!heroImageAvailable && <div className="absolute inset-0 bg-jurassic-dark" />}
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="grid items-center gap-3 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] lg:gap-14">
           <div className="max-w-2xl">
-            <span className="text-jurassic-accent font-semibold tracking-widest uppercase text-xs mb-4 block">
+            <span className="atlas-eyebrow mb-4">
               {hero.eyebrow}
             </span>
 
@@ -97,13 +97,13 @@ export const Hero = ({ onNavigate }: HeroProps) => {
                 href={STORY_QUEST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-jurassic-accent hover:bg-[#f97b38] px-7 py-3.5 text-base font-extrabold text-jurassic-dark shadow-[0_12px_30px_-10px_rgba(249,87,12,0.6)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+                className="atlas-button"
                 aria-label={hero.storyQuest.ariaLabel}
               >
                 <span>{hero.storyQuest.cta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <span className="text-xs font-medium text-white/60">{hero.storyQuest.note}</span>
+              <span className="text-xs font-medium text-white/80">{hero.storyQuest.note}</span>
             </div>
           </div>
           <HeroTeacherPanel />
@@ -121,11 +121,11 @@ export const Hero = ({ onNavigate }: HeroProps) => {
             className="group mt-4 flex w-full flex-col items-start gap-3 rounded-2xl border border-white/12 bg-white/[0.03] px-6 py-4 text-left transition hover:border-jurassic-accent/40 hover:bg-white/[0.06] sm:flex-row sm:items-center sm:justify-between sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
           >
             <span className="min-w-0">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-jurassic-accent">
+              <span className="block text-sm font-semibold text-jurassic-accent">
                 {hero.companiesStrip.eyebrow}
               </span>
               <span className="mt-1 block text-base font-bold text-white">{hero.companiesStrip.title}</span>
-              <span className="mt-1 block text-sm leading-relaxed text-white/60">{hero.companiesStrip.body}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-white/80">{hero.companiesStrip.body}</span>
             </span>
             <span className="inline-flex flex-none items-center gap-1.5 text-sm font-bold text-jurassic-accent">
               {hero.companiesStrip.cta}
@@ -134,7 +134,7 @@ export const Hero = ({ onNavigate }: HeroProps) => {
           </RouteLink>
 
           <div className="mt-10 pt-6 border-t border-white/5 flex flex-wrap gap-x-6 gap-y-3 items-center">
-            <div className="text-white/55 text-xs uppercase tracking-widest font-semibold">{hero.publishedBy}</div>
+            <div className="text-white/80 text-sm font-semibold">{hero.publishedBy}</div>
             {/* Publisher lockup: mark + name form one link target. The mark is decorative
                 (alt=""), so the link's accessible name is the publisher name alone. */}
             <WorldWiseLink className="inline-flex items-center gap-3 text-white/85 font-serif text-lg italic tracking-wide">

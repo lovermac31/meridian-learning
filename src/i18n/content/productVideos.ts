@@ -26,7 +26,7 @@ const ALL_LANGS: VideoLang[] = [...VIDEO_LANGS];
 export const PRODUCT_VIDEOS: Record<string, ProductVideo> = {
   'je-01-the-one-question': { langs: ['en', 'vi', 'zh'], title: { en: 'The one question', vi: 'Một câu hỏi' } },
   'je-02-spot-the-clue': { langs: ['en', 'vi', 'zh'], title: { en: 'Spot the clue', vi: 'Tìm manh mối' } },
-  'je-03-why-stories': { langs: ['en', 'vi', 'zh'], title: { en: 'Why Mr. Jay teaches with stories', vi: 'Vì sao Mr. Jay dạy bằng truyện' } },
+  'je-03-why-stories': { langs: ['en', 'vi', 'zh'], title: { en: 'Why Mr. Jay teaches with stories', vi: 'Vì sao thầy Jay dạy bằng truyện' } },
   // Product films (video factory, 27 Oct 2026): slug = product id, one line each.
   'ielts-writing-ladder-task2': { langs: ALL_LANGS },
   'ielts-writing-task1-method': { langs: ALL_LANGS },

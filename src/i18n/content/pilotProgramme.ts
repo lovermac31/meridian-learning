@@ -1,19 +1,28 @@
+import { shownPrice } from '../../lib/shownPrice';
+import { addSecondCurrency } from '../../money/currency';
+import { PRODUCTS } from './products';
+
+/** A public price of the shop in đồng and US dollars, read from the product data, so this page can never show another figure. */
+const publicPrice = (productId: string) => {
+  const product = PRODUCTS.find(({ id }) => id === productId)!;
+  return addSecondCurrency(shownPrice(product.price, 'en'), { vi: false, productId });
+};
+
 export const pilotProgrammePageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Institutional Pilot Programme',
     badge: '6–8 Week Evaluation Pathway',
     title: 'A governed pilot framework for institutional adoption decisions.',
-    body: 'The Jurassic Learning Pilot Programme gives schools, academies, and training centres a structured way to evaluate academic fit, teacher readiness, operational load, and commercial rollout logic before committing to full licensing or multi-class deployment.',
+    body: 'The Jurassic Learning Pilot Programme gives schools, academies, and training centres a structured way to check academic fit, teacher readiness, workload, and whether a wider rollout makes sense, before they commit to a full licence or more classes.',
     primaryCta: 'Request Full Pilot Pack',
     consultationCta: 'Request a Pilot Consultation',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
   },
 
   overview: {
     eyebrow: 'What the Pilot Is',
     title: 'A structured institutional evaluation framework, not a sample lesson.',
-    body: 'The pilot creates a controlled evidence base around a defined learner group, named implementation roles, agreed decision gates, and a final rollout recommendation. It is built for procurement, academic leadership, and investor-grade proof of adoption readiness.',
+    body: 'The pilot gathers evidence around one defined group of learners, named people who are responsible, agreed decision points, and a final recommendation on rollout. It is built for school leaders, academic leads, and the people who approve the purchase.',
     points: [
       'A scoped learner cohort, class level, or programme segment agreed before launch.',
       'A practical implementation plan aligned to the school or centre context.',
@@ -25,7 +34,7 @@ export const pilotProgrammePageContent = {
   audiences: {
     eyebrow: 'Who It Is For',
     title: 'Designed for institutions that need proof before scale.',
-    body: 'The pilot is most useful when a buyer has moved beyond general interest and needs a structured way to test fit, feasibility, and implementation risk.',
+    body: 'The pilot is most useful when your school has moved beyond general interest and needs a structured way to test fit, feasibility, and risk.',
     cards: [
       {
         role: 'School Leaders',
@@ -40,7 +49,7 @@ export const pilotProgrammePageContent = {
       {
         role: 'Centre Owners',
         headline: 'You need a low-risk way to differentiate before investing in full rollout.',
-        body: 'Use the pilot to test commercial fit, operational load, teacher adoption, and whether the programme creates a defensible market position.',
+        body: 'Use the pilot to test whether the programme fits your centre, how much work it brings, whether your teachers take it up, and whether it sets you apart from other centres.',
       },
     ],
   },
@@ -196,7 +205,7 @@ export const pilotProgrammePageContent = {
   commercial: {
     eyebrow: 'Commercial Model',
     title: 'Three pilot pathways for different levels of readiness.',
-    body: 'The commercial model keeps adoption low-risk while preserving seriousness. Each pathway is scoped before launch and designed to produce an evidence-backed decision, not an open-ended trial.',
+    body: `Each pathway keeps the risk small. The scope is agreed before the start, and the pilot ends with a decision based on evidence, not an open-ended trial. Some materials already have a public price. The Level 1 Centre Licence costs ${publicPrice('centre-licence')} per campus, per school year (founding price for the first centres). A Level 1 Teacher Pack, for one teacher’s own classes, costs ${publicPrice('teacher-pack-l1')}, paid once.`,
     pathways: [
       {
         title: 'Advisory-First Pilot',
@@ -211,7 +220,7 @@ export const pilotProgrammePageContent = {
       {
         title: 'Scale Readiness Pilot',
         fit: 'Best for multi-class, multi-campus, or school-group buyers evaluating a wider adoption pathway.',
-        model: 'Pilot architecture focused on governance, teacher consistency, operational load, and hub-and-spoke expansion planning.',
+        model: 'Pilot architecture focused on governance, teacher consistency, operational load, and planning for more classes or campuses.',
       },
     ],
   },
@@ -219,7 +228,7 @@ export const pilotProgrammePageContent = {
   deliverables: {
     eyebrow: 'What Institutions Receive',
     title: 'Concrete outputs for academic, operational, and commercial review.',
-    body: 'The pilot produces decision assets that can be reviewed by school leadership, academic directors, owners, and investment stakeholders.',
+    body: 'The pilot gives you documents that school leaders, academic directors, and owners can read and use to decide.',
     items: [
       'Pilot scope and readiness note',
       'Teacher orientation and delivery protocol',
@@ -233,9 +242,9 @@ export const pilotProgrammePageContent = {
   },
 
   proof: {
-    eyebrow: 'Institutional Proof Assets',
-    title: 'The pilot sits inside a broader evaluation pack.',
-    body: 'Jurassic Learning evaluation materials are structured around three institutional proof assets. They can be requested through the enquiry pathway as part of a serious review conversation.',
+    eyebrow: 'Documents You Can Ask For',
+    title: 'The pilot is one part of a larger evaluation pack.',
+    body: 'Three documents help a school look closely at Jurassic Learning. You can ask for them when you send us an enquiry.',
     assets: [
       {
         title: 'Curriculum Overview',
@@ -277,25 +286,25 @@ export const pilotProgrammePageContent = {
   },
 
   investor: {
-    eyebrow: 'Investor Logic',
-    title: 'Why a pilot-first model is commercially defensible.',
-    body: 'For investors and strategic partners, the pilot model creates a repeatable adoption mechanism. It reduces buyer risk while producing proof assets that support sales, training, licensing, and expansion.',
+    eyebrow: 'Why Start with a Small Pilot',
+    title: 'Test first. Then decide.',
+    body: 'A small pilot lowers the risk for your school. It follows the same steps each time and leaves you with written evidence that helps with teacher training, licensing, and a wider rollout.',
     points: [
       {
-        title: 'Reduced adoption risk',
-        body: 'Institutions can test fit and feasibility before full rollout, lowering the perceived risk of switching curriculum architecture.',
+        title: 'Less risk',
+        body: 'You can test whether the programme fits and is practical before a full rollout. That makes a change of curriculum feel less risky.',
       },
       {
-        title: 'Proof-led sales collateral',
-        body: 'Each completed pilot can generate structured evidence, case-study inputs, objection handling, and implementation benchmarks.',
+        title: 'Evidence you can show',
+        body: 'Each completed pilot can give you structured evidence, notes for a case study, answers to common questions, and benchmarks for later classes.',
       },
       {
-        title: 'Lower-friction conversion',
-        body: 'The pilot bridges the gap between interest and procurement by creating a defined next step with bounded scope and clear decision logic.',
+        title: 'A clear next step',
+        body: 'Between first interest and a purchase, the pilot gives you one defined step, with a limited scope and a clear way to decide.',
       },
       {
-        title: 'Hub-and-spoke expansion logic',
-        body: 'A successful pilot can expand from one class to a year group, campus, school group, teacher-training cohort, or regional partner network.',
+        title: 'Room to grow',
+        body: 'A successful pilot can grow from one class to a year group, a campus, a school group, a teacher-training group, or a regional partner network.',
       },
     ],
   },
@@ -306,7 +315,7 @@ export const pilotProgrammePageContent = {
     body: 'Use the enquiry pathway if your institution is ready to evaluate Jurassic Learning in a defined, evidence-producing pilot. If you are still exploring fit, begin with a Discovery Call.',
     primaryCta: 'Request Full Pilot Pack',
     consultationCta: 'Request a Pilot Consultation',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     note: 'Pilot scope is confirmed before any implementation begins. The WorldWise Learning team will recommend a smaller entry point if your institution is not yet ready for a pilot.',
   },
 } as const;

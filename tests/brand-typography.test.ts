@@ -14,7 +14,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -86,11 +86,17 @@ test('YL page declares the Neuland-Inline @font-face', () => {
   );
 });
 
-test('YL hero display font (Lilita One) is @font-face-loaded', () => {
-  assert.ok(
-    fontFaceFamilies(ylPage).has('lilita one'),
-    'YL page must keep the inlined Lilita One @font-face used by the hero/display typography'
-  );
+test('YL headings lead with Noto Serif, loaded from this site for English and Vietnamese', () => {
+  // Living Story Atlas (27 Dec 2026): the campaign page uses the same headings as the main site. Lilita One came from an
+  // outside host and has no Vietnamese letters, so it was removed.
+  assert.ok(fontFaceFamilies(ylPage).has('noto serif'), 'YL page must inline the Noto Serif @font-face used by its headings');
+  for (const file of ['noto-serif-latin.woff2', 'noto-serif-vietnamese.woff2']) {
+    assert.ok(ylPage.includes(`url("/fonts/${file}")`), `YL page must load /fonts/${file}`);
+    assert.ok(existsSync(resolve(ROOT, 'public/fonts', file)), `public/fonts/${file} is missing`);
+  }
+  const fam = ruleFontFamily(ylPage, /\.yl2 :is\(h1,h2,h3\)[^{]*\{[^}]*?font-family:([^;}]+)/, 'YL headings');
+  assert.equal(familiesOf(fam)[0], 'noto serif', 'YL headings must lead with Noto Serif');
+  assert.doesNotMatch(ylPage, /fonts\.(?:gstatic|googleapis)\.com/, 'YL page must not fetch fonts from an outside host');
 });
 
 test('homepage declares the Neuland-Inline @font-face', () => {

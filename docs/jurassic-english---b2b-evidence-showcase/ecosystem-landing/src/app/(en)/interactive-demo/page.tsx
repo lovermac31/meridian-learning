@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  ArrowRight,
   BookOpen,
   Compass,
   MessageSquare,
@@ -15,7 +14,9 @@ import { PathwayExplorer } from "@/components/interactive-demo/PathwayExplorer";
 import { TryOneThinkingMove } from "@/components/interactive-demo/TryOneThinkingMove";
 import { DiagnosticBridge } from "@/components/interactive-demo/DiagnosticBridge";
 import { MobileStickyConvBar } from "@/components/interactive-demo/MobileStickyConvBar";
+import { ClosingBand } from "@/components/ClosingBand";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroColumns, HeroPage } from "@/components/HeroPicture";
 import { parentEvidenceItems } from "@/lib/interactiveDemoLevels";
 
 // Sprint 3A — page-level structured data. WebPage describes the
@@ -73,42 +74,42 @@ export const metadata: Metadata = {
 // rather than a separate technical product.
 const interactiveDemoThemeCss = `
   .id-theme {
-    --background:           #ffffff;
-    --foreground:           #101820;
-    --primary:              #101820;
-    --primary-foreground:   #F4F1EA;
-    --secondary:            #101820;
-    --secondary-foreground: #F4F1EA;
-    --accent:               #F26419;
-    --accent-foreground:    #ffffff;
-    --card:                 #F8F7F4;
-    --card-foreground:      #101820;
-    --muted:                #F4F1EA;
-    --muted-foreground:     #475569;
-    --border:               rgba(16, 24, 32, 0.08);
-    --input:                rgba(16, 24, 32, 0.08);
-    --ring:                 #F26419;
+    --background:           #FAF5E9;
+    --foreground:           #14243A;
+    --primary:              #1E4D3B;
+    --primary-foreground:   #FAF5E9;
+    --secondary:            #1E4D3B;
+    --secondary-foreground: #FAF5E9;
+    --accent:               #A54508;
+    --accent-foreground:    #FFFDF8;
+    --card:                 #FFFDF8;
+    --card-foreground:      #14243A;
+    --muted:                #F5EFE0;
+    --muted-foreground:     #465266;
+    --border:               #E3D6B8;
+    --input:                #E3D6B8;
+    --ring:                 #A54508;
     font-family: Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
   .id-theme [data-slot="button"] { border-radius: 9999px; }
   .id-theme [data-slot="badge"]  { border-radius: 9999px; }
   .id-theme [data-slot="card"] {
     border-radius: 1rem;
-    box-shadow: inset 0 0 0 1px rgba(16, 24, 32, 0.08) !important;
+    box-shadow: inset 0 0 0 1px #E3D6B8 !important;
   }
   .id-theme h1, .id-theme h2, .id-theme h3 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
   }
 `;
 
 const JE_CTA_PRIMARY_DARK =
-  "inline-flex items-center justify-center bg-[#B45309] text-white px-8 py-4 rounded-full text-sm font-bold transition-all duration-500 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.6)]";
+  "atlas-button";
 const JE_CTA_GLASS_DARK =
-  "inline-flex items-center justify-center bg-white/5 border border-white/10 backdrop-blur-md text-white px-8 py-4 rounded-full text-sm font-bold hover:bg-white/10 transition";
+  "atlas-button-outline";
 const JE_EYEBROW_LIGHT =
-  "bg-[#F8F7F4] border border-foreground/10 text-foreground/70 mb-4 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-3 min-h-0 items-baseline justify-start gap-[0.6rem] rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-sb-amber-deep [&>svg]:hidden";
 const JE_EYEBROW_DARK =
-  "bg-white/5 border border-white/10 text-white/85 mb-4 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-4 min-h-0 items-baseline justify-start gap-[0.6rem] rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-[#ead7a8] [&>svg]:hidden";
 
 const evidenceIconMap = {
   reading: BookOpen,
@@ -123,42 +124,47 @@ function InteractiveDemoHero() {
       className="relative overflow-hidden bg-primary text-primary-foreground"
       aria-labelledby="interactive-demo-hero-heading"
     >
-      <div className="hidden lg:block absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-      <div className="hidden lg:block absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-muted/15 blur-3xl pointer-events-none" />
-      <div className="container mx-auto max-w-5xl px-6 py-16 md:py-20 lg:py-24 relative">
-        <div className="text-center">
+      <div className="container mx-auto max-w-[calc(1240px+3rem)] px-6 py-16 md:py-20 lg:py-24 relative">
+        <HeroColumns
+          picture={
+            <HeroPage
+              name="odd-one-out"
+              alt="Workbook page called Odd one out: rows of four pictures with stars, eggs and dinosaurs, and a line under each row that begins the reason with because"
+              book="A real page from Thinking Expeditions Level 1"
+            />
+          }
+        >
           <Badge variant="outline" className={JE_EYEBROW_DARK}>
             <Users className="w-3 h-3 mr-1.5" />
-            Interactive demo for parents and students
+            Demo for parents and students
           </Badge>
           <h1
             id="interactive-demo-hero-heading"
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
+            className="text-balance text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
           >
             See how Jurassic Learning
-            <span className="align-super text-base text-[#B45309]">™</span>{" "}
-            grows student thinking from
-            <span className="block text-[#B45309] font-serif font-light italic mt-2">
-              Level 1 to Level 5.
-            </span>
+            <span className="ml-0.5 align-super text-base text-accent">™</span>{" "}
+            grows student thinking from{" "}
+            <span className="whitespace-nowrap">Level 1</span> to{" "}
+            <span className="whitespace-nowrap">Level 5.</span>
           </h1>
-          <p className="text-lg md:text-xl font-light leading-relaxed text-primary-foreground/75 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl leading-relaxed text-primary-foreground/80 mb-8 max-w-2xl">
             Preview how students move from first story claims to evidence-based
             interpretation, academic writing, and advanced argument.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col gap-4 sm:flex-row">
             <Link href="/book-diagnostic" className={JE_CTA_PRIMARY_DARK}>
               Book a Student Thinking Diagnostic
             </Link>
-            <Link href="/student-academy" className={JE_CTA_GLASS_DARK}>
-              Back to Kids Academy
-            </Link>
+            <a href="#try-one-thinking-move" className={JE_CTA_GLASS_DARK}>
+              Try the demo
+            </a>
           </div>
-          <p className="mt-4 text-xs italic text-primary-foreground/55 max-w-xl mx-auto">
+          <p className="mt-4 text-sm text-primary-foreground/80 max-w-xl">
             We do not promise scores. The teacher always has the final word on
             placement and progress.
           </p>
-        </div>
+        </HeroColumns>
       </div>
     </section>
   );
@@ -171,19 +177,19 @@ function ParentEvidencePanel() {
       aria-labelledby="parent-evidence-heading"
       className="py-16 md:py-20 px-6 bg-background"
     >
-      <div className="container mx-auto max-w-5xl">
-        <div className="text-center mb-10">
+      <div className="container mx-auto max-w-[1240px]">
+        <div className="mb-8 max-w-3xl">
           <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
             What parents can see
           </Badge>
           <h2
             id="parent-evidence-heading"
-            className="text-3xl md:text-[2.25rem] font-bold text-foreground mb-3 leading-[1.2]"
+            className="text-3xl font-bold text-primary mb-3 leading-[1.2]"
           >
             Visible learning evidence at every level.
           </h2>
-          <p className="text-[15px] md:text-base font-light text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Jurassic Learning<span className="align-super text-xs text-[#B45309]">™</span>{" "}
+          <p className="text-[15px] md:text-base text-muted-foreground max-w-2xl leading-relaxed">
+            Jurassic Learning<span className="align-super text-xs text-sb-amber-deep">™</span>{" "}
             does not ask parents to trust vague progress. Each level produces
             visible learning evidence: claim cards, evidence notes,
             interpretation paragraphs, CEIW writing, reflections, and portfolio
@@ -200,10 +206,10 @@ function ParentEvidencePanel() {
                 className="bg-card border border-primary/10"
               >
                 <CardContent className="p-6">
-                  <div className="mb-4 inline-flex w-10 h-10 items-center justify-center rounded-lg bg-accent/10 text-[#B45309]">
+                  <div className="mb-4 inline-flex w-10 h-10 items-center justify-center rounded-lg bg-accent/10 text-sb-amber-deep">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-semibold text-primary mb-2">
+                  <h3 className="text-lg font-semibold text-primary mb-2">
                     {item.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -215,11 +221,11 @@ function ParentEvidencePanel() {
           })}
         </div>
 
-        <div className="mt-10 max-w-3xl mx-auto rounded-2xl bg-[#F4F1EA] border border-primary/5 p-5 text-center">
+        <div className="mt-10 max-w-3xl mx-auto rounded-2xl bg-sb-cream border border-primary/5 p-5 text-center">
           <p className="text-sm md:text-[15px] text-foreground/75 leading-relaxed">
-            <ScrollText className="inline-block w-4 h-4 mr-1.5 align-text-bottom text-[#B45309]" />
+            <ScrollText className="inline-block w-4 h-4 mr-1.5 align-text-bottom text-sb-amber-deep" />
             Portfolio evidence is reviewed and described by your child&rsquo;s
-            teacher. Jurassic Learning<span className="align-super text-[10px] text-[#B45309]">™</span>{" "}
+            teacher. Jurassic Learning<span className="align-super text-xs text-sb-amber-deep">™</span>{" "}
             does not replace teacher judgement — it makes student thinking
             easier to see.
           </p>
@@ -231,44 +237,30 @@ function ParentEvidencePanel() {
 
 function FinalConversionSection() {
   return (
-    <section
-      aria-labelledby="interactive-demo-final-cta-heading"
-      className="py-14 md:py-16 px-6 bg-primary text-primary-foreground"
-    >
-      <div className="container mx-auto max-w-3xl text-center">
-        <Badge variant="outline" className={JE_EYEBROW_DARK}>
-          Ready to take the next step?
-        </Badge>
-        <h2
-          id="interactive-demo-final-cta-heading"
-          className="text-3xl md:text-[2.25rem] font-bold leading-[1.2] mb-3"
-        >
-          Not sure where your child should begin?
-        </h2>
-        <p className="text-base md:text-lg font-light text-primary-foreground/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-          That is exactly what the Student Thinking Diagnostic is for. The demo
-          shows the pathway; the diagnostic helps identify the right starting
-          point for your child.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/book-diagnostic" className={JE_CTA_PRIMARY_DARK}>
-            Book a Student Thinking Diagnostic
-          </Link>
-          <Link href="/student-academy" className={JE_CTA_GLASS_DARK}>
-            Return to Kids Academy
-          </Link>
-        </div>
-        <p className="mt-4 text-xs italic text-primary-foreground/55">
-          No pressure to enroll immediately. Start with a clear,
-          parent-friendly next step.
-        </p>
-        <div className="mt-8 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-primary-foreground/55">
-          <ArrowRight className="w-3 h-3" />
+    <ClosingBand
+      art="rex-expedition"
+      eyebrow="Ready to take the next step?"
+      title="Not sure where your child should begin?"
+      body="That is exactly what the Student Thinking Diagnostic is for. The demo shows the pathway; the diagnostic helps identify the right starting point for your child."
+      action={
+        <Link href="/book-diagnostic" className="atlas-button">
+          Book a Student Thinking Diagnostic
+        </Link>
+      }
+      links={
+        <Link href="/student-academy" className="atlas-closing-link">
+          Return to Kids Academy
+        </Link>
+      }
+      note={
+        <>
+          No pressure to enroll immediately. Start with a clear, parent-friendly
+          next step.
           {/* Visible-progress / portfolio-evidence claims-safety markers */}
-          Visible progress · Portfolio evidence
-        </div>
-      </div>
-    </section>
+          <span className="block">Visible progress · Portfolio evidence</span>
+        </>
+      }
+    />
   );
 }
 
@@ -277,19 +269,21 @@ export default function InteractiveDemoPage() {
     <>
       <style dangerouslySetInnerHTML={{ __html: interactiveDemoThemeCss }} />
       <JsonLd data={INTERACTIVE_DEMO_WEBPAGE_LD} id="ld-interactive-demo" />
-      {/*
-        Page bottom padding on mobile keeps page content from hiding behind
-        the MobileStickyConvBar (which is fixed-position, lg:hidden).
-      */}
-      <div className="id-theme bg-background pb-20 lg:pb-0">
+      {/* The footer keeps the room for the MobileStickyConvBar, so the closing stands directly above it. */}
+      <div className="id-theme bg-background">
         <InteractiveDemoHero />
         <PathwayExplorer />
         <TryOneThinkingMove />
         <DiagnosticBridge />
-        <section className="mx-auto max-w-3xl px-6 py-12">
-          <h2 className="text-2xl font-bold">Try the demo as a conversation, then compare the answers</h2>
-          <p className="mt-4">Choose one thinking move in the demo and ask the learner to answer before reading any suggested wording. If the response is a claim without a reason, ask which detail supports it. Then invite a second attempt. Keep the two versions separate: the useful observation is what the learner changed after a prompt, rather than whether their first sentence sounded polished. This is a way to use the demonstration, not a scored assessment or a report of a real learner’s progress.</p>
-          <p className="mt-4">Parents can note three things: what the learner understood independently, what required a question and what remained unclear. Avoid correcting every language error while the learner is trying to explain an idea. A brief explanation in the learner’s own words can reveal more than a long answer supplied by an adult. The pathway explorer shows how the reasoning demands change across levels; a diagnostic conversation serves a different purpose by considering a learner’s needs. Use the demo to prepare a specific question for that conversation, rather than treating one activity as a placement result or an enrolment decision.</p>
+        {/* On the page's own left edge, the title beside the words: the form of the last notes on the main site's pages (GscEditorial). */}
+        <section className="px-6 py-12 md:py-16">
+          <div className="mx-auto grid max-w-[1240px] gap-x-10 md:grid-cols-[17rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-x-16">
+            <h2 className="mb-4 text-2xl font-semibold">Try the demo as a conversation, then compare the answers</h2>
+            <div className="max-w-[68ch] space-y-4 leading-relaxed">
+              <p>Choose one thinking move in the demo and ask the learner to answer before reading any suggested wording. If the response is a claim without a reason, ask which detail supports it. Then invite a second attempt. Keep the two versions separate: the useful observation is what the learner changed after a prompt, rather than whether their first sentence sounded polished. This is a way to use the demonstration, not a scored assessment or a report of a real learner’s progress.</p>
+              <p>Parents can note three things: what the learner understood independently, what required a question and what remained unclear. Avoid correcting every language error while the learner is trying to explain an idea. A brief explanation in the learner’s own words can reveal more than a long answer supplied by an adult. The pathway explorer shows how the reasoning demands change across levels; a diagnostic conversation serves a different purpose by considering a learner’s needs. Use the demo to prepare a specific question for that conversation, rather than treating one activity as a placement result or an enrolment decision.</p>
+            </div>
+          </div>
         </section>
         <ParentEvidencePanel />
         <FinalConversionSection />

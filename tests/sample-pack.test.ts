@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { coerceSampleInput, toSampleLead } from '../api/sample-pack';
 import { SAMPLE_LEADS_DB_ID, sampleLeadNotes, sampleLeadProperties } from '../api/_lib/notionCrmWriter';
-import { isValidContactEmail, normalizePhoneNumber, normalizeVietnamesePhone, sampleContactError, samplePackContent } from '../src/i18n/content/samplePack';
+import { SAMPLE_PACK_PAGES, isValidContactEmail, normalizePhoneNumber, normalizeVietnamesePhone, sampleContactError, samplePackContent } from '../src/i18n/content/samplePack';
 
 // The free sample pack (website assessment, 27 Oct 2026; master's decision): no Supabase change, a Notion CRM lead plus
 // a Resend email to Jay. Contact is a Zalo number OR an email; name and age optional; consent required.
@@ -53,7 +53,34 @@ test('free sample pack: success needs Notion, the order store, the owner alert o
   const logged = api.match(/console\.info\('\[sample-pack\] submission', \{[\s\S]*?\}\);/)![0];
   assert.doesNotMatch(logged, /lead\.(email|zalo|name)\b(?!\s*\?)/);
   for (const locale of ['en', 'vi'] as const) {
-    assert.deepEqual(samplePackContent[locale].thanks.items.map((item) => item.id), ['story-club', 'printable-pack', 'teacher-pack-l1', 'baseline', 'phonics-b1']);
+    assert.deepEqual(samplePackContent[locale].thanks.items.map((item) => item.id), ['printable-pack', 'story-club', 'teacher-pack-l1', 'baseline', 'phonics-b1']);
+  }
+});
+
+// AR-1 (28 Dec 2026): home promises one storybook, one activity page and one lesson plan. The picture above each name is a
+// page of the same product's public sample, and the link after the form opens that same sample.
+test('free sample pack: the picture, its name and its link show the same thing', async () => {
+  const { PRODUCTS, productSampleFiles } = await import('../src/i18n/content/products');
+  assert.deepEqual(SAMPLE_PACK_PAGES.map((page) => page.id), ['printable-pack', 'story-club', 'teacher-pack-l1']);
+  for (const page of SAMPLE_PACK_PAGES) {
+    const product = PRODUCTS.find((entry) => entry.id === page.id)!;
+    assert.ok(productSampleFiles(product.sample!).pages.some((file) => file.includes(`/${page.page}.webp`)), `${page.id}: the picture is one of its own sample pages`);
+    assert.ok(existsSync(`public/samples/pages/${page.page}.webp`));
+    for (const width of [300, 600]) assert.ok(statSync(`public${page.image}-${width}.webp`).size < 60_000, `${page.image}-${width}`);
+  }
+  const { createElement } = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { SamplePackForm } = await import('../src/components/SamplePackForm');
+  const { setServerLocation } = await import('../src/lib/ssrLocation');
+  for (const [route, locale] of [['/', 'en'], ['/vi', 'vi']] as const) {
+    setServerLocation(route);
+    const html = renderToStaticMarkup(createElement(SamplePackForm, { placement: 'home' }));
+    setServerLocation('/');
+    const list = html.slice(html.indexOf('data-sample-pack-pages'), html.indexOf('</ul>', html.indexOf('data-sample-pack-pages')));
+    const shown = [...list.matchAll(/<img[^>]*src="([^"]+)-300\.webp"[^>]*alt="([^"]+)"[^>]*>\s*<p[^>]*>([^<]+)<\/p>/g)].map((m) => ({ image: m[1], label: m[3] }));
+    const items = samplePackContent[locale].thanks.items;
+    assert.deepEqual(shown, SAMPLE_PACK_PAGES.map((page) => ({ image: page.image, label: items.find((item) => item.id === page.id)!.label })), route);
+    assert.doesNotMatch(list, /samples\/small\/[a-z0-9-]+-p1\.webp/, `${route}: no product front page stands for a page inside`);
   }
 });
 

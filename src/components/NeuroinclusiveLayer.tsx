@@ -67,7 +67,7 @@ export const NeuroinclusiveLayer = () => {
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="max-w-3xl">
-          <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
+          <span className="atlas-eyebrow mb-4">
             {homeContent.neuroinclusive.eyebrow}
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mb-8 tracking-tight">{homeContent.neuroinclusive.title}</h2>
@@ -76,12 +76,12 @@ export const NeuroinclusiveLayer = () => {
           </p>
           
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="glass-dark p-8 rounded-2xl border border-white/10 mb-12 glow-hover"
           >
-            <h3 className="text-jurassic-accent font-bold uppercase tracking-widest text-sm mb-4">{homeContent.neuroinclusive.principleTitle}</h3>
+            <h3 className="text-jurassic-accent font-bold text-sm mb-4">{homeContent.neuroinclusive.principleTitle}</h3>
             <p className="text-xl italic leading-relaxed font-light text-white/90">
               {homeContent.neuroinclusive.principleQuote}
             </p>
@@ -91,14 +91,14 @@ export const NeuroinclusiveLayer = () => {
             {homeContent.neuroinclusive.cards.map((box, i) => (
               <motion.div 
                 key={box.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 viewport={{ once: true }}
                 className="bg-white/5 backdrop-blur-sm border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-colors duration-300"
               >
                 <h4 className="font-bold text-lg mb-4 text-jurassic-accent border-b border-white/5 pb-2 font-sans">{box.title}</h4>
-                <ul className="space-y-2.5 text-sm text-white/50 font-light">
+                <ul className="space-y-2.5 text-sm text-white/80 font-light">
                   {box.items.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-jurassic-accent mt-1">•</span>

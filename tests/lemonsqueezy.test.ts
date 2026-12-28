@@ -57,33 +57,36 @@ test('pages: no button and no footer line until a URL is configured; then EN pag
     for (const locale of ['en', 'vi'] as const) {
       setServerLocation(locale === 'vi' ? '/vi/products' : '/products');
       assert.doesNotMatch(renderToStaticMarkup(createElement(ProductsPage, { locale })), /lemonsqueezy/i, `${locale}: hidden by default`);
+      assert.doesNotMatch(renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === 'printable-pack')!, locale })), /lemonsqueezy/i, `${locale}: hidden by default on a product page`);
       assert.doesNotMatch(renderToStaticMarkup(createElement(Footer, { onNavigate: () => {} })), /Lemon Squeezy/, `${locale}: no footer line by default`);
     }
-    // IELTS migration P6: the IELTS cards left /products, so the hub check uses the Printable Pack (a digital card still
-    // on /products); the product page check below keeps the IELTS Cue Card Bank page, which still builds.
+    // The ways to pay stand on each product's own page (28 Dec 2026: a shop card is picture, name, age, price, one button), so
+    // the block is checked on the Printable Pack's page; the IELTS Cue Card Bank page, which still builds, is checked too.
     _setLemonSqueezyCheckouts({ 'ielts-cue-card-bank': CUE, 'printable-pack': CUE });
     assert.equal(isLemonSqueezyEnabled('ielts-cue-card-bank'), true);
     assert.equal(isLemonSqueezyEnabled('printable-pack'), true);
     setServerLocation('/products');
     const en = amp(renderToStaticMarkup(createElement(ProductsPage, { locale: 'en' })));
     assert.ok(en.includes('id="printable-pack"'), 'the Printable Pack card is on /products');
-    const card = en.slice(en.indexOf('id="printable-pack"'), en.indexOf('</li>', en.indexOf('id="printable-pack"')));
+    assert.doesNotMatch(en, /data-lemonsqueezy/, 'no card payment on a shop card');
+    const card = amp(renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === 'printable-pack')!, locale: 'en' })));
     assert.match(card, /data-lemonsqueezy="printable-pack"/);
     assert.match(card, new RegExp(`<a href="${CUE.replace(/[.]/g, '\\.')}\\?checkout%5Bcustom%5D%5Border_ref%5D=printable-pack%7CPRINTABLE-PACK[^"]*" target="_blank" rel="noopener noreferrer"[^>]*data-lemonsqueezy-link="printable-pack">Pay US\\$6 by card, Alipay or WeChat</a>`));
     assert.equal([...card.matchAll(/data-cta="/g)].length, 1, 'still one order CTA');
     assert.ok(card.indexOf('data-paypal="printable-pack"') >= 0 && card.indexOf('data-paypal="printable-pack"') < card.indexOf('data-lemonsqueezy="printable-pack"'), 'VietQR first, PayPal, then card');
     assert.ok(en.includes('id="parent-pack-l1"'), 'the Parent Pack L1 card is on /products');
-    assert.doesNotMatch(en.slice(en.indexOf('id="parent-pack-l1"'), en.indexOf('</li>', en.indexOf('id="parent-pack-l1"'))), /lemonsqueezy/, 'a product without a URL shows nothing');
-    assert.doesNotMatch(en, /data-lemonsqueezy="ielts-cue-card-bank"/, 'no IELTS card on /products');
+    assert.doesNotMatch(renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === 'parent-pack-l1')!, locale: 'en' })), /lemonsqueezy/, 'a product without a URL shows nothing');
+    assert.doesNotMatch(en, /ielts-cue-card-bank/, 'no IELTS card on /products');
     const page = amp(renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === 'ielts-cue-card-bank')!, locale: 'en' })));
     assert.match(page, /data-lemonsqueezy="ielts-cue-card-bank"/);
     assert.match(page, /Processed by Lemon Squeezy, which emails your download link\./);
     assert.match(renderToStaticMarkup(createElement(Footer, { onNavigate: () => {} })), /data-lemonsqueezy-footer="">Card payments processed by Lemon Squeezy\.</);
     setServerLocation('/vi/products');
     assert.doesNotMatch(renderToStaticMarkup(createElement(ProductsPage, { locale: 'vi' })), /data-lemonsqueezy=/, 'VI pages keep VietQR + PayPal only');
+    assert.doesNotMatch(renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === 'printable-pack')!, locale: 'vi' })), /data-lemonsqueezy=/, 'VI product pages too');
     assert.match(renderToStaticMarkup(createElement(Footer, { onNavigate: () => {} })), /Thanh toán thẻ do Lemon Squeezy xử lý\./);
     // Claims: the LS markup promises nothing beyond what LS does (the page-wide sweep is tests/claims-safety.test.ts).
-    assert.doesNotMatch(card.slice(card.indexOf('data-lemonsqueezy=')), /guarantee|instant access|lifetime/i);
+    assert.doesNotMatch(card.slice(card.indexOf('data-lemonsqueezy='), card.indexOf('</div>', card.indexOf('data-lemonsqueezy='))), /guarantee|instant access|lifetime/i);
   } finally {
     _setLemonSqueezyCheckouts({});
     setServerLocation('/');

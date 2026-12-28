@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 
-// Product films (Jay, 27 Oct 2026): each product's film on its own page above the sample, a "Watch" link only on
-// /products, films 01–03 on /story-club; muted, no autoplay, nothing but the poster before play; EN · VI · 中文 picker.
+// Product films (Jay, 27 Oct 2026): each product's film on its own page, offered above the sample; films 01–03 on /story-club;
+// muted, no autoplay, nothing but the poster before play; EN · VI · 中文 picker. Since 28 Dec 2026 the pictures lead the page:
+// the film's poster opens the strip beside them, above the sample pages, and jumps to the player.
 
 test('films: every mapped film has its video, poster and one subtitle file per listed language, and nothing else', async () => {
   const { PRODUCTS } = await import('../src/i18n/content/products');
@@ -48,7 +49,7 @@ test('films: the picker starts on the page language, and falls back when a film 
 
 const videoTag = (html: string) => html.match(/<video\b[^>]*>/)?.[0] ?? '';
 
-test('films: the product page plays the film muted, on demand, above the sample, with the picker on the page language', async () => {
+test('films: the product page offers the film above the sample and plays it muted, on demand, with the picker on the page language', async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const [route, lang] of [['/products/teacher-pack-l1', 'en'], ['/vi/products/teacher-pack-l1', 'vi']] as const) {
     const html = await renderRoute(route);
@@ -65,8 +66,11 @@ test('films: the product page plays the film muted, on demand, above the sample,
     assert.match(html, /data-subtitle-lang="en"[\s\S]*data-subtitle-lang="vi"[\s\S]*data-subtitle-lang="zh"[^>]*>中文</, `${route}: EN · VI · 中文 buttons`);
     assert.match(html, /<track kind="subtitles" srcLang="zh" label="中文" src="\/videos\/teacher-pack-l1\/zh\.vtt"\/>/, `${route}: zh track`);
     assert.match(html, /aspect-video/, `${route}: box reserved, no shift`);
-    assert.ok(html.indexOf('data-product-video=') < html.indexOf('data-sample="teacher-pack-l1"'), `${route}: film above the sample`);
+    const watch = html.match(/<a class="[^"]*" href="#video" data-watch="teacher-pack-l1">[\s\S]*?<\/a>/);
+    assert.ok(watch && watch.index! < html.indexOf('data-sample="teacher-pack-l1"'), `${route}: the film is offered above the sample`);
+    assert.match(watch[0], /src="\/videos\/teacher-pack-l1\/poster\.webp"/, `${route}: with its own poster`);
     assert.match(html, /id="video"[^>]*data-product-video="teacher-pack-l1"/, `${route}: #video anchor`);
+    assert.equal(html.match(/<video\b/g)?.length, 1, `${route}: one player`);
   }
   // A product film without its own title shows the product's title.
   const baseline = await renderRoute('/vi/products/baseline');
@@ -74,22 +78,27 @@ test('films: the product page plays the film muted, on demand, above the sample,
   assert.match(videoTag(baseline), /aria-label="[^"]+"/, 'product film is labelled');
 });
 
-test('films: /products shows a Watch link to the product page, never a player; /story-club shows films 01–03', async () => {
+test('films: /products has no player and leads to every film, on its own page; /story-club shows films 01–03', async () => {
   const { renderRoute } = await import('../src/entry-server');
   const { PRODUCTS, IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const { isMovedToJurassicielts } = await import('../src/config/movedToJurassicielts');
-  for (const [route, label] of [['/products', 'Watch'], ['/vi/products', 'Xem video']] as const) {
-    const html = await renderRoute(route);
-    assert.doesNotMatch(html, /<video\b/, `${route}: stays light`);
-    const watch = [...html.matchAll(/<a href="([^"]+)"[^>]*data-watch="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
-    // IELTS migration P6: the IELTS cards (and their Watch links) left /products; their films stay on the IELTS pages.
-    assert.deepEqual(watch.map((m) => m[2]).sort(), PRODUCTS.filter((p) => p.live && p.video && p.section !== IELTS_MOVED_SECTION && !isMovedToJurassicielts(`/products/${p.id}`)).map((p) => p.id).sort(), route);
-    // The Baseline page moved to jurassicielts.com, which has no film: a Watch link there would play nothing.
-    assert.ok(!watch.some((m) => m[2] === 'baseline'), `${route}: no Watch link for the moved Baseline page`);
-    assert.ok(!watch.some((m) => PRODUCTS.find((p) => p.id === m[2])?.section === IELTS_MOVED_SECTION), `${route}: no IELTS Watch link`);
-    for (const m of watch) {
-      assert.equal(m[1], `${route === '/vi/products' ? '/vi' : ''}/products/${m[2]}#video`);
-      assert.match(m[0], new RegExp(label));
+  // IELTS migration P6: the IELTS cards left /products; their films stay on the IELTS pages. The Baseline page moved too.
+  const withFilm = PRODUCTS.filter((p) => p.live && p.video && p.section !== IELTS_MOVED_SECTION && !isMovedToJurassicielts(`/products/${p.id}`));
+  assert.ok(withFilm.length >= 25 && !withFilm.some((p) => p.id === 'baseline'), `${withFilm.length} films`);
+  for (const [prefix, label] of [['', 'Watch'], ['/vi', 'Xem video']] as const) {
+    const shop = await renderRoute(`${prefix}/products`);
+    assert.doesNotMatch(shop, /<video\b/, `${prefix}/products: stays light`);
+    // One card, one button (review finding 2, 28 Dec 2026): the Watch link moved from the card to the top of the page the card leads to.
+    assert.doesNotMatch(shop, /data-watch=/, `${prefix}/products: no second set of links`);
+    for (const p of withFilm) {
+      const path = `${prefix}/products/${p.id}`;
+      assert.match(shop, new RegExp(`<a href="${path}(?:\\?utm_source=products)?"`), `${path}: its card leads there`);
+      const page = await renderRoute(path);
+      assert.deepEqual([...page.matchAll(/data-product-video="([^"]+)"/g)].map((m) => m[1]), [p.id], `${path}: its own film, once`);
+      const watch = page.match(new RegExp(`<a [^>]*href="#video" data-watch="${p.id}"[^>]*>[\\s\\S]*?</a>`));
+      assert.ok(watch && watch.index! < page.indexOf(`data-sample="${p.id}"`), `${path}: the film is offered above the sample`);
+      assert.match(watch[0], new RegExp(label), path);
+      assert.match(page, new RegExp(`id="video"[^>]*data-product-video="${p.id}"`), `${path}: #video anchor`);
     }
   }
   for (const route of ['/story-club', '/vi/story-club']) {

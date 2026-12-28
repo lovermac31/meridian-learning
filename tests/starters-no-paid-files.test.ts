@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { statSync, existsSync } from 'node:fs';
+import { statSync, existsSync, readFileSync } from 'node:fs';
 import { STARTERS_IDS } from '../src/i18n/content/startersFlags';
 import { SAMPLE_PAGE_COUNTS } from '../src/i18n/content/samplePages';
 
@@ -28,6 +28,11 @@ const allowedStartersAsset = (file: string): string | null => {
     if (file === `public/samples/pages/${id}-text.json`) return 'sample text';
     if (new RegExp(`^public/samples/(?:small/)?${id}-p[123]\\.webp$`).test(file)) return 'sample thumbnail';
     if (new RegExp(`^public/images/products/(?:w/)?${id}(?:-400|-600)?\\.webp$`).test(file)) return 'product image';
+    // The cover: the first sample page again, so nothing new is public (28 Dec 2026).
+    const cover = file.match(new RegExp(`^public/images/products/covers/${id}(-300)?\\.webp$`));
+    if (cover) return readFileSync(file).equals(readFileSync(`public/samples/${cover[1] ? 'small/' : ''}${id}-p1.webp`)) ? 'product image' : 'the cover is not the first sample page';
+    // The picture people see when they share the product's link: its cover on the site's own ground, no inside page (28 Dec 2026).
+    if (file === `public/images/share/product-${id}.jpg`) return statSync(file).size <= 160_000 ? 'product image' : 'the share picture is too large to be a cover on a plain ground';
     if (file === `docs/qa/pay-everywhere/qr-fixtures/${id}.png`) return statSync(file).size <= 20_000 ? 'draft placeholder' : 'fixture is too large to be the no-QR placeholder';
     if (file === `public/audio/starters/${id}-clip.mp3` && id !== 'starters-practice-test-3') return statSync(file).size <= MAX_CLIP_BYTES ? 'example clip' : `clip is ${statSync(file).size} bytes: that is a full track, not an example clip`;
   }
