@@ -45,6 +45,7 @@ test('JSON-LD: a VideoObject per film with name, description, absolute poster + 
       assert.ok(video.name && video.description, `${path} ${slug}: name and description`);
       assert.deepEqual(video.thumbnailUrl, [`${SITE}/videos/${slug}/poster.webp`]);
       assert.equal(video.uploadDate, VIDEO_UPLOAD_DATE);
+      assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
       assert.equal(video.duration, isoDuration((videoMeta as Record<string, { seconds: number }>)[slug].seconds));
       assert.match(video.duration, /^PT(\d+M)?(\d+S)?$/);
       assert.equal(video['@id'], `${SITE}${path}#video-${slug}`);
