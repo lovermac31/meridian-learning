@@ -116,23 +116,23 @@ export const FILE_PRODUCTS: readonly DigitalProduct[] = [
     { label: 'Word Fossil Flashcards, Level 1', path: 'pr0j/2026-12-24/pack.pdf', downloadName: 'JE-Word-Fossil-Flashcards-Level-1.pdf' },
   ] },
   { id: 'thinking-cycle-set', prefix: 'PR0K', amount: 490_000, title: 'Thinking Cycle Manual Set', files: [
-    { label: 'Thinking Cycle Manual Set', path: 'thinking-cycle-set/v3/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Thinking-Cycle-Manual-Set.pdf' },
+    { label: 'Thinking Cycle Manual Set', path: 'thinking-cycle-set/v4/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Thinking-Cycle-Manual-Set.pdf' },
   ] },
   { id: 'thinking-cycle-posters', prefix: 'PR0L', amount: 149_000, title: 'Thinking Cycle Classroom Posters', files: [
     { label: 'A3 posters for printing', path: 'pr0l/2026-12-24/a3.pdf', downloadName: 'JE-Thinking-Cycle-Posters-A3.pdf' },
     { label: 'Guide with A4 posters', path: 'pr0l/2026-12-24/guide.pdf', downloadName: 'JE-Thinking-Cycle-Posters-Guide.pdf' },
   ] },
   { id: 'reasoning-assessment-kit', prefix: 'PR0M', amount: 390_000, title: 'Reasoning Assessment Kit, Levels 1–5', files: [
-    { label: 'Reasoning Assessment Kit, Levels 1–5', path: 'reasoning-assessment-kit/v3/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Reasoning-Assessment-Kit.pdf' },
+    { label: 'Reasoning Assessment Kit, Levels 1–5', path: 'reasoning-assessment-kit/v4/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Reasoning-Assessment-Kit.pdf' },
   ] },
   { id: 'teacher-training-course', prefix: 'PR0O', amount: 1_490_000, title: 'Teacher Training Course (train-the-trainer)', files: [
-    { label: 'Teacher Training Course (train-the-trainer)', path: 'teacher-training-course/v3/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Teacher-Training-Course.pdf' },
+    { label: 'Teacher Training Course (train-the-trainer)', path: 'teacher-training-course/v4/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Teacher-Training-Course.pdf' },
   ] },
   { id: 'pilot-class-kit', prefix: 'PR0P', amount: 690_000, title: 'Pilot Class Launch Kit', files: [
-    { label: 'Pilot Class Launch Kit', path: 'pilot-class-kit/v3/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Pilot-Class-Launch-Kit.pdf' },
+    { label: 'Pilot Class Launch Kit', path: 'pilot-class-kit/v4/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Pilot-Class-Launch-Kit.pdf' },
   ] },
   { id: 'curriculum-overview', prefix: 'PR0Q', amount: 290_000, title: 'Curriculum Overview for Schools, Levels 1–5', files: [
-    { label: 'Curriculum Overview for Schools, Levels 1–5', path: 'curriculum-overview/v3/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Curriculum-Overview.pdf' },
+    { label: 'Curriculum Overview for Schools, Levels 1–5', path: 'curriculum-overview/v4/pack.pdf', bucket: MASTERS, downloadName: 'Jurassic-Learning-Curriculum-Overview.pdf' },
   ] },
   { id: 'story-workbooks-l1', prefix: 'PR0Z', amount: 290_000, title: 'Storybook Workbooks, Level 1', files: [
     { label: 'Mina and the Midnight Drum', path: 'story-workbooks-l1/v1/book-01.pdf', bucket: MASTERS, downloadName: 'JE-L1-Mina-and-the-Midnight-Drum-Workbook.pdf' },
