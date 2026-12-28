@@ -93,7 +93,7 @@ test('AudienceFork first render ignores browser-only traffic signals (hydration 
 test('page components render their full body on the server (no window at render time)', () => {
   setServerLocation('/methodology');
   const methodology = renderToStaticMarkup(
-    createElement(MethodologyPage, { onBack: noop, onGetStarted: noop, onNavigate: noop }),
+    createElement(MethodologyPage, { onGetStarted: noop, onNavigate: noop }),
   );
   assert.ok(countWords(extractVisibleText(`<body>${methodology}</body>`)) > 1000);
 
@@ -101,10 +101,11 @@ test('page components render their full body on the server (no window at render 
   const framework = renderToStaticMarkup(
     createElement(FrameworkExperience, { onBack: noop, onGetStarted: noop }),
   );
-  assert.match(framework, /Kiến trúc sâu hơn phía sau Jurassic Learning/);
+  // A drawn Vietnamese title holds each word together with a fixed space (src/i18n/glue.ts). It is the same title.
+  assert.match(framework.replaceAll('\u00a0', ' '), /Kiến trúc sâu hơn phía sau Jurassic Learning/);
 
   setServerLocation('/vi/legal/privacy');
-  const privacy = renderToStaticMarkup(createElement(LegalPage, { onBack: noop }));
+  const privacy = renderToStaticMarkup(createElement(LegalPage));
   assert.ok(countVisibleWords(`<body>${privacy}</body>`) > 1000);
 
   setServerLocation('/');

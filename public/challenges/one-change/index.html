@@ -50,6 +50,26 @@ textarea{background:#fcfbf8;font-size:15px;min-height:140px}.status{color:#72523
 @media print{header label,.share,#lesson,#copy-fallback{display:none!important}.shell{display:block;box-shadow:none}.coach{background:#fff;color:var(--ink)}.coach .muted{color:#52635f}body{background:#fff}}
 
 .conversion{margin-top:28px;padding:24px;background:#f7f3e9;border:1px solid #decdae;border-radius:14px}.conversion h3{font:26px/1.25 Georgia,serif;margin:12px 0}.conversion p{font-size:14px;line-height:1.75}.conversion .primary{display:inline-block;text-decoration:none;font-size:14px}.conversion a:not(.primary){color:var(--orange)}.skip-link{position:absolute;left:12px;top:-100px;background:#fff;padding:12px;z-index:10}.skip-link:focus{top:12px}
+/* Living Story Atlas (27 Dec 2026): the main site's palette, headings and paper details on this page. Words, choices and links are unchanged. */
+@font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-vietnamese.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-latin.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif Fallback";src:local("Georgia");size-adjust:104%}
+:root{--ink:#14243a;--cream:#faf5e9;--orange:#a54508;--gold:#c6a15b;--line:#e3d6b8;--forest:#1e4d3b;--card:#fffdf8}
+body{background:var(--cream);font-family:"Aptos","Segoe UI","Helvetica Neue",Arial,sans-serif}
+h1,.coach h2,.bottom h2,.conversion h3{font-family:"Noto Serif","Noto Serif Fallback",Georgia,serif;font-weight:600;letter-spacing:0;text-wrap:balance}
+h1{color:var(--forest);font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.15}h1 em{font-style:normal;font-weight:600}
+.coach h2,.bottom h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.25}.bottom h2{color:var(--forest)}.conversion h3{font-size:1.4rem;line-height:1.3}
+.brand-text small,.label{letter-spacing:.12em;font-size:12px}.label{color:var(--orange)}
+.hero p,.steps p{color:#46525f}.tag{background:#e4eddf;color:#1f5e3f}
+.note{border-color:var(--line);background:var(--card)}.note p:first-child,.coach #model,.practice #transfer,blockquote{font-family:"Noto Serif","Noto Serif Fallback",Georgia,serif}
+.shell{background:var(--card);border-radius:24px;box-shadow:0 18px 44px -24px #14243a40}
+blockquote,.option:hover{background:var(--cream)}.option{border-radius:12px;background:var(--card)}.option .letter{background:#f3ead3}.option[aria-pressed=true]{background:#fdf1e4}
+.primary,.secondary{min-height:44px;border-radius:12px}.primary{box-shadow:none}.primary:hover{background:var(--forest)}header select{min-height:44px;background:var(--card)}
+.coach{background:var(--forest) url(/images/atlas/contours-forest.svg) 0 0/600px;color:#fffdf8}.coach .label,.coach a,.coach #lesson{color:#ead7a8}.coach .muted{color:#dbe6dc}.coach .secondary{border-color:#ffffff80}
+.coach blockquote{background:var(--cream);color:var(--ink)}.coach :focus-visible{outline-color:#ead7a8}
+.progress span{background:var(--card);color:#46525f;font-size:13px}.conversion{background:var(--cream);border-color:var(--gold)}.status{color:#7a3a0c}.disclaimer,.muted,.review,.counter{color:#55606e;font-size:13px}.coach .review{color:#dbe6dc}
+textarea{background:#fff}@media(max-width:760px){.progress span{font-size:12px}}
+@media print{.coach{background:#fff;color:var(--ink)}.coach .muted,.coach .label,.coach .review{color:#46525f}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to challenge</a>

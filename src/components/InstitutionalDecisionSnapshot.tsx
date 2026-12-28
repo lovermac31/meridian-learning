@@ -42,14 +42,14 @@ export const InstitutionalDecisionSnapshot = ({
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.55 }}
           className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-end"
         >
           <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-jurassic-accent">
+            <p className="mb-3 text-sm font-bold text-jurassic-accent">
               {decisionSnapshot.eyebrow}
             </p>
             <h2
@@ -69,7 +69,7 @@ export const InstitutionalDecisionSnapshot = ({
           {decisionSnapshot.cards.map((card, index) => (
             <motion.article
               key={card.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ delay: index * 0.05, duration: 0.45 }}
@@ -89,7 +89,7 @@ export const InstitutionalDecisionSnapshot = ({
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ delay: 0.12, duration: 0.5 }}
@@ -102,7 +102,7 @@ export const InstitutionalDecisionSnapshot = ({
                 trackCtaClick({ label: decisionSnapshot.primaryCta, type: 'primary', segment: 'institutional_snapshot' });
                 onAuditSprint();
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-jurassic-accent px-6 py-3 text-sm font-bold text-jurassic-dark shadow-premium transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+              className="atlas-button"
             >
               {decisionSnapshot.primaryCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ export const InstitutionalDecisionSnapshot = ({
                 trackCtaClick({ label: decisionSnapshot.secondaryCta, type: 'secondary', segment: 'institutional_snapshot' });
                 onDiscoveryCall();
               }}
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+              className="atlas-button-outline"
             >
               {decisionSnapshot.secondaryCta}
             </button>
@@ -125,7 +125,7 @@ export const InstitutionalDecisionSnapshot = ({
               trackCtaClick({ label: decisionSnapshot.overviewCta, type: 'low_friction', segment: 'institutional_snapshot' });
               onCurriculumOverview();
             }}
-            className="rounded-md text-left text-sm font-semibold text-white/65 underline underline-offset-4 transition-colors hover:text-white sm:text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+            className="rounded-md text-left text-sm font-semibold text-white/80 underline underline-offset-4 transition-colors hover:text-white sm:text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
           >
             {decisionSnapshot.overviewCta}
           </button>

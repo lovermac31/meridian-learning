@@ -1,0 +1,97 @@
+/* The assistant's window (BotUIChat.tsx): a parchment page under a forest title band, our words on cards, the visitor's
+   answers in forest, and the choices as one plain list (design review 28 Dec 2026, DR-7 and AC-5).
+   Every rule starts at the window's id, so it is stronger than the chat library's theme and than the older
+   .je-botui-shell rules in app/globals.css, and it touches nothing outside the window.
+   Contrast: ink on card 15.4:1, card on forest and forest on card 9.5:1. */
+#sa-botui-panel .botui_app_container {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* The window has one scroll box of its own (scrollRef), so the library's container never scrolls. */
+#sa-botui-panel .botui_container {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  background: none;
+}
+
+#sa-botui-panel .botui_message_list {
+  padding: 1.25rem 1.25rem 0;
+}
+
+#sa-botui-panel .botui_message {
+  min-height: 0;
+  margin: 0 0 0.75rem;
+}
+
+#sa-botui-panel .botui_message_content {
+  max-width: 94%;
+  overflow: visible;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-sb-border);
+  border-radius: 12px;
+  background: var(--color-sb-card);
+  box-shadow: none;
+  color: var(--color-sb-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+#sa-botui-panel .botui_message_content.human {
+  border-color: var(--color-sb-forest);
+  background: var(--color-sb-forest);
+  color: var(--color-sb-card);
+}
+
+#sa-botui-panel .botui_action_container {
+  padding: 0.25rem 1.25rem 1.25rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+}
+
+#sa-botui-panel .botui_action {
+  display: block;
+  padding: 0;
+}
+
+#sa-botui-panel .botui_button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-sb-forest);
+  border-radius: 12px;
+  background: var(--color-sb-card);
+  box-shadow: none;
+  color: var(--color-sb-forest);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: balance;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+#sa-botui-panel .botui_button:hover {
+  background: var(--color-sb-forest);
+  color: var(--color-sb-card);
+  transform: none;
+}
+
+#sa-botui-panel .botui_button:focus-visible {
+  outline: 3px solid var(--color-sb-amber-deep);
+  outline-offset: 2px;
+}
+
+#sa-botui-panel .loading_dot {
+  background-color: var(--color-sb-forest);
+}

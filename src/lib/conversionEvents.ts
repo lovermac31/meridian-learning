@@ -55,6 +55,8 @@ export function installConversionEvents(): () => void {
     try {
       const link = (event.target as HTMLElement | null)?.closest?.('a');
       if (!link) return;
+      // The phone bar presses the page's own button, and that press is the one to count. With a key held it is a plain link.
+      if (link.hasAttribute('data-bar-product') && !link.hasAttribute('data-offer-id') && !event.metaKey && !event.ctrlKey && !event.shiftKey) return;
       const result = classifyConversionLink(link.getAttribute('href'), { buyNow: link.getAttribute('data-buy-now') ?? undefined, cta: link.getAttribute('data-cta') ?? undefined }, window.location.pathname);
       if (result) trackConversion(result.name, result.params);
       const priced = pricedClick(link.getAttribute('data-offer-id'), link.getAttribute('data-lang'), source());

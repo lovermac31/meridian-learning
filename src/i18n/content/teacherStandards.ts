@@ -1,10 +1,9 @@
 export const teacherStandardsPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Teacher Quality and Delivery Standards',
     title: 'The curriculum is only as consistent as the teachers who deliver it.',
     body: 'Individual teacher talent is not a scalable quality model. When methodology lives inside people rather than inside a shared framework, programme quality becomes a function of staffing — not architecture. WorldWise Learning builds the structures that make delivery consistent, auditable, and improvable.',
-    primaryCta: 'Book a Discovery Call',
+    primaryCta: 'Book a Discovery Call on Zalo',
     secondaryCta: 'Request an Audit Sprint',
     badge: 'iPGCE · PGCE · Methodology Fidelity',
   },
@@ -126,7 +125,7 @@ export const teacherStandardsPageContent = {
       {
         role: 'School Leaders and Principals',
         headline: 'Teacher practice documentation that holds up to accreditation and regulatory review.',
-        body: 'MOET 2030 and international accreditation programmes increasingly require documented evidence of teacher quality — not just qualifications held, but observable practice standards applied. WorldWise Learning partnership provides the framework to produce that documentation, alongside the iPGCE baseline qualification pathway for teachers who need it.',
+        body: 'A WorldWise Learning partnership gives you the framework to document how teachers work in class, not only which qualifications they hold. It works alongside the iPGCE baseline qualification pathway for teachers who need it.',
         signals: [
           'iPGCE baseline qualification pathway for all teaching staff',
           'Observable practice standards aligned to MOET 2030 teacher benchmarks',
@@ -152,7 +151,7 @@ export const teacherStandardsPageContent = {
     eyebrow: 'The Next Step',
     title: 'If teacher quality is a structural problem, the solution is structural.',
     body: 'A Discovery Call is the most direct route to understanding how WorldWise Learning\'s teacher preparation and delivery governance framework would work in your specific institutional context — your team size, your current qualification baseline, and your timeline.',
-    primaryCta: 'Book a Discovery Call',
+    primaryCta: 'Book a Discovery Call on Zalo',
     auditCta: 'Request an Audit Sprint',
     overviewCta: 'Request a Curriculum Overview',
     note: 'WorldWise Learning teacher preparation programmes are available as standalone engagements or as part of a full curriculum partnership. The Discovery Call is how we scope the right entry point for your institution.',

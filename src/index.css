@@ -5,39 +5,81 @@
 @import "./components/search-insights.css";
 @import "./styles/products.css";
 @import "./styles/free-stories.css";
+@import "./styles/atlas.css";
+@import "./styles/atlas-shared.css";
 
 @theme {
+  /* One content width: 1,240px of page, with the side padding outside it (see .max-w-7xl in styles/atlas.css). */
+  --container-7xl: 1240px;
   --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Neuland-Inline", "Copperplate", "Copperplate Gothic Light", "Palatino Linotype", Georgia, serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  /* Living Story Atlas headings. Noto Serif is self-hosted with Vietnamese accents (@font-face in index.html).
+     Neuland stays on the brand wordmark only (.font-wordmark). */
+  --font-display: "Noto Serif", "Noto Serif Fallback", Georgia, serif;
+  --font-serif: "Noto Serif", "Noto Serif Fallback", Georgia, serif;
+  /* Body text is never set in a thin weight: it is hard to read, most of all light on green. */
+  --font-weight-light: 400;
 
-  --color-jurassic-dark: #101820;   /* Sleeker Dark */
-  --color-jurassic-accent: #F26419;
-  --color-jurassic-accent-ink: #9A3B08; /* AA small text on light and orange-tinted surfaces. */ /* Richer Orange */
-  --color-jurassic-gold: #D4AF37;   /* Added Gold */
-  --color-jurassic-soft: #F4F1EA;   /* Warm Ivory */
-  --color-jurassic-blue: #1C3F60;   /* Slate Blue */
-  --color-jurassic-teal: #6db3c8;   /* CEFR / Teacher Standards — teal accent */
-  --color-jurassic-green: #7ecb8e;  /* Teacher Standards — green accent */
-  --color-jurassic-ivory: #f8f7f4;  /* Light section backgrounds */
+  /* Atlas corners: 12 / 18 / 24. */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
 
-  /* Warm storybook tokens (10/10 overhaul, spec §3.1). Amber buttons carry ink
-     text, never white: white on #D97706 is 3.2:1, ink on #D97706 is 5.6:1. */
-  --color-sb-cream: #FAF7F2;        /* --bg-warm */
-  --color-sb-card: #FFFFFF;         /* --bg-card */
-  --color-sb-border: #E6DEC8;
+  /* Warm neutrals for the older text-gray-* utilities; each passes AA on parchment, paper and card. */
+  --color-gray-100: #EFE6D2;
+  --color-gray-200: #E3D6B8;
+  --color-gray-400: #6F6A5B;
+  --color-gray-500: #625F52;
+  --color-gray-600: #4C5249;
+  --color-gray-700: #38423B;
+  /* The other stock colours still named in older components: greens become forest, oranges and ambers the book amber, slates the warm greys. */
+  --color-slate-50: #FAF5E9;
+  --color-slate-500: #625F52;
+  --color-slate-600: #4C5249;
+  --color-slate-700: #38423B;
+  --color-emerald-50: #EDF3EC;
+  --color-emerald-200: #C5D8CB;
+  --color-emerald-400: #A9CDB6;
+  --color-emerald-500: #6FA585;
+  --color-emerald-700: #1E4D3B;
+  --color-emerald-800: #1E4D3B;
+  --color-emerald-900: #1E4D3B;
+  --color-emerald-950: #163B2D;
+  --color-orange-700: #A54508;
+  --color-amber-500: #C6A15B;
+  --color-amber-800: #7A4A06;
+  --color-yellow-800: #7A4A06;
+  --color-green-800: #1E4D3B;
+  --color-teal-800: #14524C;
+  --color-white: #FFFDF8; /* Paper, not screen white: every white surface and white label shares the atlas paper. */
+  --color-jurassic-dark: #14243A;   /* Sleeker Dark */
+  --color-jurassic-accent: #D98A3A;
+  --color-jurassic-accent-ink: #A54508; /* AA small text on light and orange-tinted surfaces. */ /* Richer Orange */
+  --color-jurassic-gold: #C6A15B;   /* Added Gold */
+  --color-jurassic-soft: #F5EFE0;   /* Warm Ivory */
+  --color-jurassic-blue: #1E4D3B;   /* Slate Blue */
+  --color-jurassic-teal: #C2DFD8;   /* CEFR / Teacher Standards — teal accent */
+  --color-jurassic-green: #CBE3C4;  /* Teacher Standards — green accent */
+  --color-jurassic-ivory: #FAF5E9;  /* Light section backgrounds */
+
+  /* Warm storybook tokens (10/10 overhaul, spec §3.1). Living Story Atlas palette
+     (27 Dec 2026): forest, parchment, ink, brass, amber. White text goes on amber-deep or forest, never on brass. */
+  --color-sb-cream: #FAF5E9;        /* --bg-warm */
+  --color-sb-card: #FFFDF8;         /* --bg-card */
+  --color-sb-border: #E3D6B8;
+  --color-sb-field: #A07F50;        /* form-field outline: 3.6:1 on the card, 3.4:1 on parchment */
   --color-sb-forest: #1E4D3B;       /* --brand-forest */
-  --color-sb-amber: #D97706;        /* --accent-amber */
-  --color-sb-amber-deep: #B45309;
-  --color-sb-sage: #E6F4EA;         /* --badge-sage background */
-  --color-sb-sage-ink: #137333;     /* --badge-sage text */
-  --color-sb-ink: #1C2526;          /* --text-ink */
-  --color-sb-slate: #4A5568;        /* --text-slate */
+  --color-sb-amber: #C6A15B;        /* --accent-amber */
+  --color-sb-brass-light: #E3C98F;  /* brass for small text on forest: 5.97:1 */
+  --color-sb-amber-deep: #A54508;
+  --color-sb-sage: #E4EDDF;         /* --badge-sage background */
+  --color-sb-sage-ink: #1F5E3F;     /* --badge-sage text */
+  --color-sb-ink: #14243A;          /* --text-ink */
+  --color-sb-slate: #465266;        /* --text-slate */
   --color-sb-teal: #0F766E;
   --shadow-warm: 0 10px 30px -10px rgba(30, 77, 59, 0.08);
 
-  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 50px -10px rgba(242, 100, 25, 0.3);
+  --shadow-premium: 0 1px 2px rgba(20, 36, 58, 0.06), 0 16px 34px -20px rgba(20, 36, 58, 0.32);
+  --shadow-glow: 0 0 50px -10px rgba(198, 161, 91, 0.3);
 }
 
 @layer utilities {
@@ -54,37 +96,14 @@
   }
   @media (hover: hover) {
     .glow-hover:hover {
-      box-shadow: 0 0 50px -10px rgba(242, 100, 25, 0.3);
+      box-shadow: 0 0 50px -10px rgba(198, 161, 91, 0.3);
       scale: 1.02;
     }
   }
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  /* Brand wordmark "JURASSIC LEARNING™" — one treatment site-wide, matching the young-learners page (.brand strong).
-     Explicit stack (not var(--font-display)) so the wordmark stays in the brand font on html[lang='vi'],
-     where --font-display falls back to Georgia for diacritics; the wordmark itself has none. */
-  .font-wordmark {
-    font-family: "Neuland-Inline", "Copperplate", "Copperplate Gothic Light", Georgia, serif;
-    font-weight: 400;
-    font-style: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: 1;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
-  }
-  .font-wordmark sup {
-    font-family: inherit;
-    font-size: 0.5em;
     font-weight: 600;
-    line-height: 0;
-    margin-left: 1px;
-    position: relative;
-    top: -0.55em;
-    vertical-align: baseline;
+    font-style: normal;
   }
 
   /* No `will-change: transform` here on purpose: it promotes the track to a
@@ -102,17 +121,17 @@
 
   /* Decorative section background overlays.
      Named utilities avoid long escaped arbitrary-value selectors in the CSS output. */
-  .bg-overlay-accent-hero    { background: radial-gradient(circle at 15% 30%, rgba(242, 100, 25, 0.08), transparent 50%); }
-  .bg-overlay-gold-accent    { background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%), radial-gradient(circle at bottom left, rgba(242, 100, 25, 0.08), transparent 35%); }
-  .bg-overlay-gold-accent-sm { background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.07), transparent 50%), radial-gradient(circle at bottom left, rgba(242, 100, 25, 0.05), transparent 40%); }
-  .bg-overlay-teal-gold      { background: radial-gradient(circle at top left, rgba(109, 179, 200, 0.12), transparent 40%), radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.08), transparent 35%); }
-  .bg-overlay-accent-dark    { background: radial-gradient(circle at top right, rgba(242, 100, 25, 0.18), transparent 34%), radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.08), transparent 30%); }
-  .bg-overlay-accent-gold    { background: radial-gradient(circle at top right, rgba(242, 100, 25, 0.10), transparent 40%), radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.07), transparent 35%); }
-  .bg-overlay-gold-center    { background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06), transparent 60%); }
-  .bg-overlay-gold-center-md { background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), transparent 60%); }
-  .bg-overlay-green-gold     { background: radial-gradient(circle at top right, rgba(126, 203, 142, 0.10), transparent 40%), radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.07), transparent 35%); }
-  .bg-overlay-green-gold-sm  { background: radial-gradient(circle at top right, rgba(126, 203, 142, 0.06), transparent 50%), radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.05), transparent 40%); }
-  .bg-overlay-gold-accent-tl { background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.10), transparent 40%), radial-gradient(circle at bottom right, rgba(242, 100, 25, 0.07), transparent 35%); }
+  .bg-overlay-accent-hero    { background: radial-gradient(circle at 15% 30%, rgba(198, 161, 91, 0.08), transparent 50%); }
+  .bg-overlay-gold-accent    { background: radial-gradient(circle at top right, rgba(198, 161, 91, 0.12), transparent 40%), radial-gradient(circle at bottom left, rgba(198, 161, 91, 0.08), transparent 35%); }
+  .bg-overlay-gold-accent-sm { background: radial-gradient(circle at top right, rgba(198, 161, 91, 0.07), transparent 50%), radial-gradient(circle at bottom left, rgba(198, 161, 91, 0.05), transparent 40%); }
+  .bg-overlay-teal-gold      { background: radial-gradient(circle at top left, rgba(109, 179, 200, 0.12), transparent 40%), radial-gradient(circle at bottom right, rgba(198, 161, 91, 0.08), transparent 35%); }
+  .bg-overlay-accent-dark    { background: radial-gradient(circle at top right, rgba(198, 161, 91, 0.18), transparent 34%), radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.08), transparent 30%); }
+  .bg-overlay-accent-gold    { background: radial-gradient(circle at top right, rgba(198, 161, 91, 0.10), transparent 40%), radial-gradient(circle at bottom left, rgba(198, 161, 91, 0.07), transparent 35%); }
+  .bg-overlay-gold-center    { background: radial-gradient(circle at center, rgba(198, 161, 91, 0.06), transparent 60%); }
+  .bg-overlay-gold-center-md { background: radial-gradient(circle at center, rgba(198, 161, 91, 0.08), transparent 60%); }
+  .bg-overlay-green-gold     { background: radial-gradient(circle at top right, rgba(126, 203, 142, 0.10), transparent 40%), radial-gradient(circle at bottom left, rgba(198, 161, 91, 0.07), transparent 35%); }
+  .bg-overlay-green-gold-sm  { background: radial-gradient(circle at top right, rgba(126, 203, 142, 0.06), transparent 50%), radial-gradient(circle at bottom left, rgba(198, 161, 91, 0.05), transparent 40%); }
+  .bg-overlay-gold-accent-tl { background: radial-gradient(circle at top left, rgba(198, 161, 91, 0.10), transparent 40%), radial-gradient(circle at bottom right, rgba(198, 161, 91, 0.07), transparent 35%); }
 }
 
 @keyframes je-logo-marquee {
@@ -127,26 +146,31 @@
 
 /* Spec §3.1 names, for plain CSS and the static pages that share them. */
 :root {
-  --bg-warm: #FAF7F2;
-  --bg-card: #FFFFFF;
+  --bg-warm: #FAF5E9;
+  --bg-card: #FFFDF8;
   --brand-forest: #1E4D3B;
-  --accent-amber: #D97706;
-  --badge-sage: #E6F4EA;
-  --text-ink: #1C2526;
-  --text-slate: #4A5568;
+  --accent-amber: #C6A15B;
+  --badge-sage: #E4EDDF;
+  --text-ink: #14243A;
+  --text-slate: #465266;
 }
 
 @layer base {
   body {
     @apply font-sans text-sb-ink bg-sb-cream;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
+    @apply font-serif;
+    font-weight: 600;
+    color: var(--atlas-heading, currentColor);
+  }
+  /* Headings are forest on every light ground. A dark band sets white text, and its headings follow that;
+     a light card inside a dark band goes back to forest. The adult template (.be, .cp-page) keeps its own colours. */
+  :root, .bg-white, .bg-sb-card, .bg-sb-cream, .text-sb-ink, .atlas-card { --atlas-heading: var(--color-sb-forest); --atlas-label: var(--color-sb-amber-deep); }
+  .text-white, .bg-sb-forest, .bg-jurassic-dark, .be, .cp-page { --atlas-heading: currentColor; --atlas-label: #ead7a8; }
+  h4, h5, h6 {
     @apply font-sans;
   }
-}
-
-html[lang='vi'] {
-  --font-display: Georgia, "Times New Roman", serif;
 }
 
 /* Smooth in-page anchors (master, 27 Oct 2026: a smooth path from home to /products); off for reduced motion. */
@@ -196,7 +220,7 @@ html[lang='vi'] {
   overflow-y: auto;
   padding-bottom: 0.5rem;
   background:
-    radial-gradient(circle at top, rgba(242, 100, 25, 0.08), transparent 38%),
+    radial-gradient(circle at top, rgba(198, 161, 91, 0.08), transparent 38%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
 }
 
@@ -217,8 +241,8 @@ html[lang='vi'] {
   line-height: 1.5;
   color: #f7f4ef;
   background:
-    linear-gradient(135deg, rgba(242, 100, 25, 0.94), rgba(212, 175, 55, 0.75));
-  box-shadow: 0 18px 35px rgba(242, 100, 25, 0.14);
+    linear-gradient(135deg, rgba(198, 161, 91, 0.94), rgba(198, 161, 91, 0.75));
+  box-shadow: 0 18px 35px rgba(198, 161, 91, 0.14);
 }
 
 .je-botui-shell .botui_message_content.human {
@@ -261,7 +285,7 @@ html[lang='vi'] {
 .je-botui-shell .botui_action textarea {
   margin: 0;
   border-radius: 0.95rem;
-  color: #101820;
+  color: #14243A;
   background: #f4f1ea;
 }
 
@@ -291,12 +315,6 @@ html[lang='vi'] {
   }
 }
 
-/* Keep Jurassic orange identity while meeting text contrast on solid interactive controls. */
-a.bg-jurassic-accent.text-white,
-button.bg-jurassic-accent.text-white {
-  background-color: #b94300;
-}
-
 /* EXEC-02 C2 (WCAG 2.4.11): focused or anchor-targeted controls scroll clear of the
    fixed bottom widget band (contact pill, assistant launcher). */
 html {
@@ -304,33 +322,56 @@ html {
 }
 
 /* REVENUE-P1-20261222: the persistent mobile price bar (MobilePriceBar, below 768 px). The page keeps its last
-   lines clear of the bar, and the fixed bottom controls (chat launcher, contact panel, language banner) sit above
-   it. The Zalo float also measures the bar, but its first measurement can run before the bar mounts, so it is
-   held above the bar here as well. */
+   lines clear of the bar, and the language banner sits above it. One bar holds everything a parent needs on a
+   phone: prices, the page's main action and Zalo. The Zalo button is docked in the bar's right end, and the
+   contact panel and assistant launchers stay on wider screens (contact is in the menu and the footer). */
 @media (max-width: 767.98px) {
   html.has-price-bar body {
     padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
   }
-  html.has-price-bar .je-botui-shell,
-  html.has-price-bar [data-contact-panel],
+  /* The body already keeps room for the bar: the footer adds none of its own here. */
+  html.has-price-bar footer.atlas-forest {
+    padding-bottom: 0;
+  }
   html.has-price-bar [data-vi-banner] {
     margin-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+  html.has-price-bar :is([data-contact-panel], .je-botui-shell) {
+    display: none;
   }
   /* The open phone menu covers the page; this bar sat over its language button. */
   html[data-je-menu-open] [data-mobile-price-bar] {
     display: none;
   }
   html.has-price-bar .zf {
-    bottom: max(calc(4rem + env(safe-area-inset-bottom)), var(--zf-lift, 0px));
+    right: 0.75rem;
+    bottom: calc(0.375rem + env(safe-area-inset-bottom));
+    z-index: 91;
+  }
+  html.has-price-bar .zf-d {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-sb-border);
+    box-shadow: none;
+  }
+  html.has-price-bar .zf-d svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  html.has-price-bar :is(.zf-r, .zf-p) {
+    display: none;
+  }
+  /* The page's own main button is on the screen: the bar would only repeat it. */
+  html.price-bar-away :is([data-mobile-price-bar], .zf) {
+    visibility: hidden;
+    transform: translateY(110%);
   }
 }
 
-/* Reading size on phones: `text-sm` paragraphs and lists are 14px, too small to
-   read comfortably, so they step up to 16px below Tailwind's `sm`. Labels, buttons
-   and `text-xs` captions keep their size. */
-@media (max-width: 639.98px) {
-  :is(p, li, dl, dd, ul, ol, blockquote).text-sm { font-size: 1rem; }
-}
+/* Reading size: `text-sm` paragraphs and lists are 14px, too small to read comfortably, so they
+   step up to 16px on every screen, and notes set in `text-xs` go from 12px to 14px. Labels and buttons keep their size. */
+:is(p, li, dl, dd, ul, ol, blockquote).text-sm { font-size: 1rem; }
+:is(p, li, dd):is(.text-xs, .text-xs *):not(.uppercase, .uppercase *, .font-mono, dt) { font-size: .875rem; line-height: 1.5; }
 
 /* Phonics publication hold (src/config/phonicsHold.ts): those files are redirected on the held hosts, so hide the
    pictures and sample players there instead of showing them broken. Other hosts are unaffected. */

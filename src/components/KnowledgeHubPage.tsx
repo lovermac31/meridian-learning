@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { ArrowLeft, ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { getKnowledgeContent, type KnowledgeEntry, type KnowledgeGroup } from '../i18n/content/knowledge';
 import { getCurrentLocale } from '../i18n/routing';
+import { AtlasImage } from './AtlasImage';
+import { HeroColumns } from './HeroPicture';
 import { RouteLink } from './RouteLink';
 
 type KnowledgeHubPageProps = {
-  onBack: () => void;
   onNavigate: (path: string) => void;
 };
 
@@ -24,7 +25,7 @@ const FOCUS_RING =
  * P0 = summaries + "read the full page" links to the still-live legacy routes.
  * Full content migration + chatbot wiring are later phases.
  */
-export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) {
+export function KnowledgeHubPage({ onNavigate }: KnowledgeHubPageProps) {
   const locale = getCurrentLocale();
   const content = getKnowledgeContent(locale);
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
@@ -99,9 +100,9 @@ export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) 
       <div
         key={entry.id}
         id={`kh-${entry.id}`}
-        className="scroll-mt-28 border-b border-jurassic-dark/10"
+        className="scroll-mt-28 border-b border-sb-border last:border-b-0"
       >
-        <h3>
+        <h3 className="text-lg font-semibold">
           <button
             type="button"
             aria-expanded={isOpen}
@@ -109,7 +110,7 @@ export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) 
             onClick={() => toggle(entry.id)}
             className={`flex w-full items-center justify-between gap-4 py-5 text-left ${FOCUS_RING} rounded-md`}
           >
-            <span className="text-lg font-semibold text-jurassic-dark">{entry.question}</span>
+            <span className="text-jurassic-dark">{entry.question}</span>
             <ChevronDown
               aria-hidden="true"
               className={`h-5 w-5 shrink-0 text-jurassic-accent-ink transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
@@ -121,7 +122,7 @@ export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) 
           hidden={!isOpen}
           className="pb-6 pr-8"
         >
-          <p className="text-base leading-relaxed text-jurassic-dark/70">{entry.summary}</p>
+          <p className="text-base leading-relaxed text-jurassic-dark/80">{entry.summary}</p>
           {entry.readMorePath ? (
             <RouteLink
               to={entry.readMorePath as string}
@@ -137,11 +138,11 @@ export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) 
   };
 
   const renderGroup = (group: KnowledgeGroup) => (
-    <section className="mb-14">
-      <p className="mb-4 text-xs font-bold uppercase tracking-widest text-jurassic-accent-ink">
+    <section>
+      <h2 className="mb-4 font-display text-2xl font-semibold text-sb-forest">
         {group.eyebrow}
-      </p>
-      <div className="rounded-2xl border border-jurassic-dark/10 bg-white px-6 shadow-sm">
+      </h2>
+      <div className="atlas-card px-5 sm:px-6">
         {group.entries.map(renderEntry)}
       </div>
     </section>
@@ -149,33 +150,38 @@ export function KnowledgeHubPage({ onBack, onNavigate }: KnowledgeHubPageProps) 
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-jurassic-ivory pt-32 pb-24 focus:outline-none">
-      <div className="mx-auto max-w-3xl px-6">
-        <button
-          type="button"
-          onClick={onBack}
-          className={`mb-10 inline-flex items-center gap-2 text-sm font-semibold text-jurassic-dark/70 transition hover:text-jurassic-dark ${FOCUS_RING} rounded-md`}
+      <div className="mx-auto max-w-7xl px-6">
+        <HeroColumns
+          picture={
+            <AtlasImage
+              plate
+              eager
+              slug="world-archive"
+              sizes="(min-width: 1280px) 424px, (min-width: 1024px) 336px, calc(100vw - 64px)"
+              className="aspect-[3/2] sm:max-lg:aspect-[16/9]"
+            />
+          }
         >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          Back to homepage
-        </button>
+          <p className="atlas-eyebrow mb-3">
+            {content.eyebrow}
+          </p>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-sb-forest sm:text-5xl">
+            {content.title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-jurassic-dark/80">
+            {content.intro}
+          </p>
 
-        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-jurassic-accent-ink">
-          {content.eyebrow}
-        </p>
-        <h1 className="font-display text-4xl font-bold tracking-tight text-jurassic-dark sm:text-5xl">
-          {content.title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-jurassic-dark/70">
-          {content.intro}
-        </p>
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-jurassic-accent/25 bg-jurassic-accent/5 px-4 py-2 text-sm font-medium text-jurassic-dark/75">
+            <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-jurassic-accent-ink" />
+            {content.askPrompt} — use the chat assistant in the corner.
+          </div>
+        </HeroColumns>
 
-        <div className="mb-12 mt-6 inline-flex items-center gap-2 rounded-full border border-jurassic-accent/25 bg-jurassic-accent/5 px-4 py-2 text-sm font-medium text-jurassic-dark/75">
-          <MessageCircle aria-hidden="true" className="h-4 w-4 text-jurassic-accent-ink" />
-          {content.askPrompt} — use the chat assistant in the corner.
+        <div className="mt-12 grid items-start gap-x-8 gap-y-12 lg:mt-16 lg:grid-cols-2">
+          {renderGroup(content.groups.schools)}
+          {renderGroup(content.groups.parents)}
         </div>
-
-        {renderGroup(content.groups.schools)}
-        {renderGroup(content.groups.parents)}
       </div>
     </main>
   );

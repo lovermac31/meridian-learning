@@ -125,18 +125,13 @@ test('(a) query strings and hashes survive localization', async () => {
   assert.equal(getLocalizedHref('/series/compare#level-3', 'vi'), '/vi/series/compare#level-3');
 });
 
-// Pre-existing, outside the navbar/footer: the Level 1-4 "demo material" links
-// on the series pages (SeriesSection / SeriesExperience /
-// SeriesComparisonExperience) deliberately open the "available soon" page.
-// Listed exactly so any other placeholder link still fails.
-const KNOWN_CONTENT_PLACEHOLDER_LINK = /^\/vi\/available-soon\?resource=je-level[1-4]-demo$/;
-
-test('(b) no link on a Vietnamese page points to a noindex placeholder or a missing /vi URL (pre-existing series demo links excepted)', async () => {
+// Since 28 Dec 2026 (design review, SC-7) the "Demo Material" links of the series pages open the sample pages of each
+// level's Teacher Pack, so no link to the "available soon" page is excepted here any more.
+test('(b) no link on a Vietnamese page points to a noindex placeholder or a missing /vi URL', async () => {
   const bad: string[] = [];
 
   for (const route of VI_SSR_ROUTES) {
     const html = await render(route);
-    const chromeHrefs = new Set(hrefsIn(chromeOf(html, route)));
     for (const href of hrefsIn(html).filter(isInternal)) {
       const path = pathOf(href);
       // The unlisted centre-licence page's language switch links its own noindex twin.
@@ -149,9 +144,7 @@ test('(b) no link on a Vietnamese page points to a noindex placeholder or a miss
       if (path.endsWith('/business-english/checkout')) continue;
       const isViPath = path === '/vi' || path.startsWith('/vi/');
       const isPlaceholder = NOINDEX_PLACEHOLDERS.has(path) || (isViPath && !INDEXABLE.has(path) && !REWRITE_SERVED_VI.has(path));
-      if (isPlaceholder && (chromeHrefs.has(href) || !KNOWN_CONTENT_PLACEHOLDER_LINK.test(href))) {
-        bad.push(`${route}: ${href}`);
-      }
+      if (isPlaceholder) bad.push(`${route}: ${href}`);
     }
   }
 

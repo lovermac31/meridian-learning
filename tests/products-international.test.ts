@@ -121,46 +121,51 @@ test('S1: the 13 digital cards take PayPal at the approved US$ prices; the Centr
     // Sold on jurassicielts.com (its page here redirects there); its long name predates the rename.
     if (p.id !== 'ielts-writing-task1-method') assert.ok(Buffer.byteLength(q.item_name) <= 127, `${p.id}: PayPal item name limit`);
     assert.equal(q.custom, `${p.id}|${p.id.toUpperCase()}`, `${p.id}: card id and code for matching`);
-    assert.equal(q.return, `https://jurassiclearning.com/products#${p.id}`);
+    assert.equal(q.return, `https://jurassiclearning.com/products/${p.id}`);
     assert.equal(q.cancel_return, q.return);
     assert.equal(q.rm, '1', 'no payment variables on the navigation-only return');
     const vi = new URL(productPaypalHref(p.id, null, 'vi'));
-    assert.equal(vi.searchParams.get('return'), `https://jurassiclearning.com/vi/products#${p.id}`);
+    assert.equal(vi.searchParams.get('return'), `https://jurassiclearning.com/vi/products/${p.id}`);
   }
   const fb = Object.fromEntries(new URL(productPaypalHref('teacher-pack-l1', 'fb-teachers')).searchParams);
   assert.equal(fb.custom, 'teacher-pack-l1|FBT');
   assert.match(fb.item_name, / code FBT \(Jurassic Learning\)$/);
 });
 
-test('S1: each PayPal card shows the US$ option after the VND order button, with Drive delivery within 24 hours (EN + VI)', async () => {
+test('S1: each PayPal product shows the US$ option on its own page after the VND order button, with Drive delivery within 24 hours (EN + VI)', async () => {
   for (const [route, pay, note] of [
     ['/products', 'Pay US$', 'Your files arrive by Google Drive within 24 hours'],
     ['/vi/products', 'Thanh toán US$', 'Tài liệu được gửi qua Google Drive trong vòng 24 giờ'],
   ] as const) {
-    const html = amp((await renderRoute(route)).replaceAll('<!-- -->', ''));
-    // IELTS migration P6: the IELTS PayPal cards left /products (their prices stay in the data above).
-    const onProducts = LIVE_USD.filter((id) => PRODUCTS.find((p) => p.id === id)!.section !== IELTS_MOVED_SECTION && expectedInLocale(id, route === '/vi/products' ? 'vi' : 'en'));
-    assert.deepEqual([...html.matchAll(/data-paypal="([^"]+)"/g)].map((m) => m[1]), onProducts, route);
-    for (const id of LIVE_USD.filter((entry) => !onProducts.includes(entry))) assert.ok(!html.includes(`data-paypal="${id}"`), `${route} ${id}: no IELTS (or held Starters Vietnamese) PayPal card on /products`);
-    for (const id of onProducts.filter((entry) => !entry.startsWith('phonics-'))) {
-      const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
-      assert.ok(card.indexOf(`data-cta="product-${id}"`) < card.indexOf(`data-paypal="${id}"`), `${route} ${id}: VND first`);
-      if (id.startsWith('story-workbooks-')) {
-        // Regional price (3 Nov 2026): the hub shows one line that leads to the product page, where the buyer picks a country.
-        assert.ok(card.includes(`data-regional-price="${id}"`) && /US\$(5|8) /.test(card.replace(/<[^>]+>/g, ' ') + ' ') || card.includes(`data-regional-price="${id}"`), `${route} ${id}: regional price line`);
-        assert.ok(!card.includes('paypal.com/cgi-bin/webscr'), `${route} ${id}: no fixed-price PayPal link on the hub`);
-      } else {
-      const link = card.match(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer"[^>]*data-paypal-link="[^"]+">([^<]+)</)!;
-      assert.ok(link[1].startsWith('https://www.paypal.com/cgi-bin/webscr?cmd=_xclick'), `${route} ${id}`);
-      assert.ok(link[2].startsWith(`${pay}${USD[id]} `), `${route} ${id}: ${link[2]}`);
-      assert.equal(new URL(link[1]).searchParams.get('return'), `https://jurassiclearning.com${route}#${id}`);
+    const locale = route === '/vi/products' ? 'vi' : 'en';
+    const mainOf = async (path: string) => {
+      const html = amp((await renderRoute(path)).replaceAll('<!-- -->', ''));
+      return html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    };
+    // The compact card (28 Dec 2026) has one button; its product's page, one click away, has every way to pay.
+    const hub = await mainOf(route);
+    assert.ok(!hub.includes('data-paypal=') && !hub.includes('paypal.com/cgi-bin/webscr'), `${route}: one button per card`);
+    for (const { id } of PRODUCTS.filter((p) => p.live && expectedInLocale(p.id, locale))) {
+      const page = await mainOf(`${route}/${id}`);
+      if (!LIVE_USD.includes(id)) {
+        assert.ok(!page.includes('data-paypal='), `${route}/${id}: no PayPal`); // the Centre Licence is one of them
+        continue;
       }
-      // Starters sets show their own approved delivery line (Zalo order, Drive folder, 24 hours), as on their product pages.
-      const promise = PRODUCTS.find((p) => p.id === id)!.deliveryLine?.[route === '/vi/products' ? 'vi' : 'en'] ?? note;
+      if (PRODUCTS.find((p) => p.id === id)!.section !== IELTS_MOVED_SECTION) assert.ok(hub.includes(`href="${route}/${id}"`), `${route} → ${id}`);
+      assert.equal([...page.matchAll(/data-paypal="([^"]+)"/g)].map((m) => m[1]).join(), id, `${route}/${id}: its own PayPal option, once`);
+      if (id.startsWith('phonics-')) continue;
+      assert.ok(page.indexOf(`data-cta="product-page-${id}"`) > 0 && page.indexOf(`data-cta="product-page-${id}"`) < page.indexOf(`data-paypal="${id}"`), `${route}/${id}: VND first`);
+      // Regional price (3 Nov 2026): the five Story Workbooks ask for the country beside the button.
+      assert.equal(page.includes(`data-regional-price="${id}"`), id.startsWith('story-workbooks-'), `${route}/${id}: regional price`);
+      const link = page.match(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer"[^>]*data-paypal-link="[^"]+">([^<]+)</)!;
+      assert.ok(link[1].startsWith('https://www.paypal.com/cgi-bin/webscr?cmd=_xclick'), `${route}/${id}`);
+      if (USD[id]) assert.ok(link[2].startsWith(`${pay}${USD[id]} `), `${route}/${id}: ${link[2]}`);
+      assert.equal(new URL(link[1]).searchParams.get('return'), `https://jurassiclearning.com${route}/${id}`);
+      // Starters sets show their own approved delivery line (Zalo order, Drive folder, 24 hours).
+      const promise = PRODUCTS.find((p) => p.id === id)!.deliveryLine?.[locale] ?? note;
       assert.match(promise, /Google Drive/); assert.match(promise, /24 (hours|giờ)/);
-      assert.ok(card.toLowerCase().includes(promise.toLowerCase()), `${route} ${id}: delivery promise (the card's payment line)`);
-      assert.equal([...card.matchAll(/data-cta="/g)].length, 1, `${route} ${id}: still one CTA`);
+      assert.ok(page.toLowerCase().includes(promise.toLowerCase()), `${route}/${id}: delivery promise`);
+      assert.equal([...page.matchAll(/data-cta="/g)].length, 1, `${route}/${id}: still one CTA`);
     }
-    assert.ok(!html.slice(html.indexOf('id="centre-licence"'), html.indexOf('</li>', html.indexOf('id="centre-licence"'))).includes('data-paypal='), `${route}: no PayPal on the Centre Licence`);
   }
 });

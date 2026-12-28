@@ -1,7 +1,8 @@
 import { GscEditorial } from './GscEditorial';
 import { motion } from 'motion/react';
-import { ArrowLeft, ChevronRight, ClipboardList, Leaf, LibraryBig, MessagesSquare } from 'lucide-react';
-import { type ThinkingCycleStageDetail } from '../lib/thinkingCycleContent';
+import { ChevronRight, ClipboardList, Leaf, LibraryBig, MessagesSquare } from 'lucide-react';
+import { stageHeading, type ThinkingCycleStageDetail } from '../lib/thinkingCycleContent';
+import { glue } from '../i18n/glue';
 import { getCurrentLocale } from '../i18n/routing';
 import {
   getLocalizedThinkingCycleStageByPath,
@@ -10,17 +11,18 @@ import {
 } from '../i18n/content/thinkingCycle';
 import { RouteLink } from './RouteLink';
 import { ProductCardLink } from './ProductCardLink';
+import { FrameworkClosing } from './FrameworkClosing';
+import { HeroColumns } from './HeroPicture';
+import { ThinkingCycleMap } from './ThinkingCycleMap';
 
 type ThinkingCycleExperienceProps = {
   stage: ThinkingCycleStageDetail;
-  onBack: () => void;
   onSelectStage: (path: string) => void;
   onCompareStages: () => void;
 };
 
 export const ThinkingCycleExperience = ({
   stage,
-  onBack,
   onSelectStage,
   onCompareStages,
 }: ThinkingCycleExperienceProps) => {
@@ -29,36 +31,27 @@ export const ThinkingCycleExperience = ({
   const localizedStages = getLocalizedThinkingCycleStages(locale);
   const pageContent = getThinkingCycleDetailPageContent(locale);
   return (
-    <main className="bg-white pt-32 pb-24">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-[#1c2c18]" />
-        <div className="absolute inset-0 bg-overlay-accent-dark" />
+    <main className="atlas-long bg-white">
+      <section className="relative overflow-hidden bg-jurassic-dark">
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 py-20">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {pageContent.hero.backCta}
-          </button>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-10 max-w-5xl"
-          >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.hero.eyebrow}</span>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              {localizedStage.title}
-            </h1>
-            <p className={`mt-4 text-lg font-semibold ${stage.accent}`}>{localizedStage.line}</p>
-            <div className="mt-6 space-y-4 text-lg text-white/72 leading-relaxed max-w-3xl">
-              {localizedStage.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </motion.div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-32 pb-20">
+          <HeroColumns wide picture={<ThinkingCycleMap locale={locale} steps={false} />}>
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <span className="atlas-eyebrow mb-4">{pageContent.hero.eyebrow}</span>
+              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                {glue(stageHeading(localizedStage.title))}
+              </h1>
+              <p className={`mt-4 text-lg font-semibold ${stage.accent}`}>{localizedStage.line}</p>
+              <div className="mt-6 space-y-4 text-lg text-white/80 leading-relaxed max-w-3xl">
+                {localizedStage.intro.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </motion.div>
+          </HeroColumns>
 
           <div className="mt-12 flex flex-wrap gap-3">
             {localizedStages.map((item) => (
@@ -68,11 +61,11 @@ export const ThinkingCycleExperience = ({
                 onNavigate={onSelectStage}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   item.slug === stage.slug
-                    ? 'border-jurassic-accent bg-jurassic-accent text-white'
+                    ? 'border-sb-amber-deep bg-sb-amber-deep text-white'
                     : 'border-white/15 bg-white/5 text-white/75 hover:bg-white/10'
                 }`}
               >
-                {item.title}
+                {stageHeading(item.title)}
               </RouteLink>
             ))}
             <RouteLink
@@ -87,11 +80,11 @@ export const ThinkingCycleExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-soft/20">
+      <section className="py-20 bg-jurassic-soft/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.glance.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.glance.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.glance.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.glance.title)}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
@@ -105,7 +98,7 @@ export const ThinkingCycleExperience = ({
                 key={item.label}
                 className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium"
               >
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
+                <p className="text-sm text-sb-slate font-bold mb-3">
                   {item.label}
                 </p>
                 <p className="text-lg font-semibold text-jurassic-dark leading-relaxed">{item.value}</p>
@@ -115,11 +108,11 @@ export const ThinkingCycleExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.studentExpectations.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.studentExpectations.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.studentExpectations.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.studentExpectations.title)}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
@@ -128,37 +121,37 @@ export const ThinkingCycleExperience = ({
                 key={item}
                 className="rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/15 p-6 shadow-premium"
               >
-                <p className="text-gray-700 leading-relaxed">{item}</p>
+                <p className="text-sb-slate leading-relaxed">{item}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-soft/25">
+      <section className="py-20 bg-jurassic-soft/25">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-8 items-start">
             <div>
-              <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.promptBank.eyebrow}</span>
-              <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-6">{pageContent.promptBank.title}</h2>
+              <span className="atlas-eyebrow mb-4">{pageContent.promptBank.eyebrow}</span>
+              <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-6">{glue(pageContent.promptBank.title)}</h2>
               <div className="space-y-4">
                 {localizedStage.promptBank.map((item) => (
                   <div key={item.type} className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium">
-                    <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{item.type}</p>
-                    <p className="text-gray-700 leading-relaxed">{item.summary}</p>
+                    <p className="text-sm text-sb-slate font-bold mb-2">{item.type}</p>
+                    <p className="text-sb-slate leading-relaxed">{item.summary}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.languageBank.eyebrow}</span>
-              <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-6">{pageContent.languageBank.title}</h2>
+              <span className="atlas-eyebrow mb-4">{pageContent.languageBank.eyebrow}</span>
+              <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-6">{glue(pageContent.languageBank.title)}</h2>
               <div className="space-y-4">
                 {localizedStage.languageBank.map((item) => (
                   <div key={item.function} className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium">
-                    <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{item.function}</p>
-                    <p className="text-gray-700 leading-relaxed">{item.frame}</p>
+                    <p className="text-sm text-sb-slate font-bold mb-2">{item.function}</p>
+                    <p className="text-sb-slate leading-relaxed">{item.frame}</p>
                   </div>
                 ))}
               </div>
@@ -167,11 +160,11 @@ export const ThinkingCycleExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.practicePrompts.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.practicePrompts.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.practicePrompts.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.practicePrompts.title)}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -179,27 +172,27 @@ export const ThinkingCycleExperience = ({
               <div key={item.levelBand} className="rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/15 p-6 shadow-premium">
                 <div className="flex items-center gap-3 mb-4">
                   <MessagesSquare className="w-4 h-4 text-jurassic-accent" />
-                  <p className="text-xs uppercase tracking-widest text-gray-600 font-bold">{item.levelBand}</p>
+                  <p className="text-sm text-sb-slate font-bold">{item.levelBand}</p>
                 </div>
-                <p className="text-gray-700 leading-relaxed">{item.prompt}</p>
+                <p className="text-sb-slate leading-relaxed">{item.prompt}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-dark text-white">
+      <section className="py-20 bg-jurassic-dark text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-8 items-start">
             <div>
-              <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.assessment.eyebrow}</span>
-              <h2 className="text-4xl font-bold tracking-tight mb-6">{pageContent.assessment.title}</h2>
+              <span className="atlas-eyebrow mb-4">{pageContent.assessment.eyebrow}</span>
+              <h2 className="text-4xl font-bold tracking-tight mb-6">{glue(pageContent.assessment.title)}</h2>
               <div className="space-y-4">
                 {localizedStage.assessmentSnapshot.map((item) => (
                   <div key={item} className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-premium">
                     <div className="flex items-center gap-3 mb-3">
                       <ClipboardList className="w-4 h-4 text-jurassic-accent" />
-                      <p className="text-xs uppercase tracking-widest text-white/55 font-bold">{pageContent.assessment.label}</p>
+                      <p className="text-sm text-white/80 font-bold">{pageContent.assessment.label}</p>
                     </div>
                     <p className="text-white/80 leading-relaxed">{item}</p>
                   </div>
@@ -211,7 +204,7 @@ export const ThinkingCycleExperience = ({
               <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium">
                 <div className="flex items-center gap-3 mb-4">
                   <LibraryBig className="w-5 h-5 text-jurassic-accent" />
-                  <p className="text-xs uppercase tracking-widest text-white/55 font-bold">{pageContent.architecture.eyebrow}</p>
+                  <p className="text-sm text-white/80 font-bold">{pageContent.architecture.eyebrow}</p>
                 </div>
                 <p className="text-white/80 leading-relaxed"><span className="text-white font-semibold">{pageContent.architecture.primaryActivity}:</span> {localizedStage.primaryActivity}</p>
                 <p className="mt-4 text-white/80 leading-relaxed"><span className="text-white font-semibold">{pageContent.architecture.teacherAction}:</span> {localizedStage.teacherAction}</p>
@@ -220,17 +213,29 @@ export const ThinkingCycleExperience = ({
               <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium">
                 <div className="flex items-center gap-3 mb-4">
                   <Leaf className="w-5 h-5 text-jurassic-accent" />
-                  <p className="text-xs uppercase tracking-widest text-white/55 font-bold">{pageContent.eco.eyebrow}</p>
+                  <p className="text-sm text-white/80 font-bold">{pageContent.eco.eyebrow}</p>
                 </div>
                 <p className="text-white/80 leading-relaxed">{localizedStage.ecoExtension}</p>
-                <p className="mt-4 text-white/65 leading-relaxed">{localizedStage.crossStageConnection}</p>
+                <p className="mt-4 text-white/80 leading-relaxed">{localizedStage.crossStageConnection}</p>
               </div>
             </div>
-            <ProductCardLink id="thinking-cycle-set" source="thinking-cycle" locale={locale} tone="dark" className="mt-10" />
           </div>
         </div>
       </section>
-    <GscEditorial />
+      <GscEditorial />
+
+      <FrameworkClosing
+        art="rex-expedition"
+        onNavigate={onSelectStage}
+        links={
+          <>
+            <RouteLink to="/thinking-cycle/compare" onNavigate={() => onCompareStages()} className="atlas-closing-link">
+              {pageContent.hero.compareAllStages}
+            </RouteLink>
+            <ProductCardLink id="thinking-cycle-set" source="thinking-cycle" locale={locale} tone="closing" />
+          </>
+        }
+      />
     </main>
   );
 };

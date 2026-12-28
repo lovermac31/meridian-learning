@@ -53,6 +53,8 @@ const OBSTACLES = '[data-privacy-controls], .je-botui-shell > button, [data-mobi
  *   routes) and lifts itself above whichever is there (--zf-lift), so it never covers them; it hides while the
  *   assistant panel is open (html[data-je-assistant-open], set by BotUIChat) and while a product sample is open
  *   (html[data-je-sample-open], set by SampleViewer), where it would cover the next-page arrow.
+ * - Below 768 px it does not float: src/index.css docks it in the right end of the phone bar (MobilePriceBar), and it
+ *   leaves with that bar while one of the page's own main buttons is on the screen.
  */
 export function ZaloFloat({ locale, hidden = false }: ZaloFloatProps) {
   const t = zaloFloatCopy[locale] ?? zaloFloatCopy.en;
@@ -104,10 +106,6 @@ export function ZaloFloat({ locale, hidden = false }: ZaloFloatProps) {
         lift = Math.max(lift, Math.ceil(window.innerHeight - box.top) + 8);
       }
       setLift(lift);
-      // Product heroes that carry their own buy/inquiry action: zalo-float.css keeps the float off phones until
-      // the parent has scrolled past that block.
-      const hero = document.querySelector('[data-phonics-first-screen], [data-one-to-one-first-screen]');
-      root.toggleAttribute('data-zf-past-hero', !!hero && hero.getBoundingClientRect().bottom <= 0);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(measure);

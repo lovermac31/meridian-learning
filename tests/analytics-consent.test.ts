@@ -13,7 +13,7 @@ test('consent defaults off, validates persisted input, cancels delayed loads and
   const scripts: unknown[] = [];
   const browser = Object.assign(new EventTarget(), {
     localStorage: { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value) },
-    location: { hostname: 'jurassiclearning.com' },
+    location: { hostname: 'jurassiclearning.com', href: 'https://jurassiclearning.com/products?age=4-7&utm_source=home-finder' },
     requestIdleCallback: (callback: () => void) => idle.push(callback),
     gtag: undefined as ((...args: unknown[]) => void) | undefined,
     dataLayer: [] as unknown[],
@@ -22,7 +22,7 @@ test('consent defaults off, validates persisted input, cancels delayed loads and
   Object.defineProperty(globalThis, 'window', { value: browser, configurable: true });
   Object.defineProperty(globalThis, 'navigator', { value: nav, configurable: true });
   Object.defineProperty(globalThis, 'document', { value: {
-    readyState: 'complete', cookie: '', createElement: () => ({}),
+    readyState: 'complete', cookie: '', referrer: 'https://jurassiclearning.com/products?age=4-7&level=2', createElement: () => ({}),
     head: { appendChild: (script: unknown) => scripts.push(script) }, getElementById: () => null,
   }, configurable: true });
   try {
@@ -41,6 +41,8 @@ test('consent defaults off, validates persisted input, cancels delayed loads and
     loadGa4(); assert.equal(idle.length, 1);
     saveAnalyticsConsent('rejected'); stopGa4(); idle.shift()!(); assert.equal(scripts.length, 0);
     saveAnalyticsConsent('accepted'); loadGa4(); idle.shift()!(); assert.equal(scripts.length, 1);
+    const config = (browser.dataLayer as ArrayLike<unknown>[]).map((entry) => Array.from(entry)).find((entry) => entry[0] === 'config');
+    assert.deepEqual(config?.[2], { page_location: 'https://jurassiclearning.com/products?utm_source=home-finder', page_referrer: 'https://jurassiclearning.com/products' }, 'an age or level chosen in the shop is in neither address GA4 gets');
     const events: unknown[] = []; browser.gtag = (...event) => events.push(event);
     ga4Event('cta', {}); assert.equal(events.length, 1);
     assert.deepEqual(consentBeforeSend({ type: 'pageview' }), { type: 'pageview' });

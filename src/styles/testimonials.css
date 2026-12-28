@@ -6,19 +6,19 @@
  * Tokens mirror young-learners-speaking_REBUILD.html.
  */
 .je-testimonials {
-  --t-ink: #15181d;
-  --t-indigo: #14143a;
-  --t-indigo-2: #1c1c4a;
-  --t-orange: #f57c00;
-  --t-orange-hover: #e06f00;
-  --t-amber: #f9a23b;
-  --t-paper: #ffffff;
-  --t-mist: #f4f5f7;
-  --t-line: #e7e9ee;
+  --t-ink: #14243a;
+  --t-indigo: #1e4d3b;
+  --t-indigo-2: #26614b;
+  --t-orange: #a54508;
+  --t-orange-hover: #1e4d3b;
+  --t-amber: #c6a15b;
+  --t-paper: #fffdf8;
+  --t-mist: #faf5e9;
+  --t-line: #e3d6b8;
   --t-slate: #3a3f47;
-  --t-muted: #8a909b;
-  --t-font-display: 'Lilita One', 'Avenir Next', system-ui, sans-serif;
-  --t-font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-muted: #55606e;
+  --t-font-display: 'Noto Serif', 'Noto Serif Fallback', Georgia, serif;
+  --t-font-body: 'Aptos', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 
   font-family: var(--t-font-body);
   color: var(--t-ink);
@@ -41,16 +41,14 @@
   border-radius: 16px;
 }
 .je-testimonials-empty .t-eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--t-orange);
   margin: 0 0 10px;
 }
 .je-testimonials-empty .t-title {
   font-family: var(--t-font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(1.4rem, 3.2vw, 2rem);
   line-height: 1.1;
   color: var(--t-indigo);
@@ -95,7 +93,7 @@
 }
 .je-testimonials-list-title {
   font-family: var(--t-font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.1;
   color: var(--t-indigo);

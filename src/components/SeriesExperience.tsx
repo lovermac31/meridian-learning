@@ -1,15 +1,20 @@
-import { GscEditorial } from './GscEditorial';
-import { motion } from 'motion/react';
-import { ArrowLeft, BookOpen, ChevronRight, ClipboardList, FileText, GraduationCap, Layers3, LibraryBig } from 'lucide-react';
+import { BookOpen, Check, ChevronRight, FileText } from 'lucide-react';
 import type { SeriesLevelDetail } from '../lib/seriesContent';
+import { STORIES_HREF } from '../i18n/content/homeAtlas';
+import { LEVEL_FAMILY, levelFamily } from '../i18n/content/levelFamily';
 import {
   getLocalizedSeriesLevelByPath,
   getLocalizedSeriesLevels,
   getSeriesDetailPageContent,
+  shownAgeBand,
 } from '../i18n/content/series';
-import { getCurrentLocale, localizeRouteTarget } from '../i18n/routing';
-import { RouteLink } from './RouteLink';
+import { getLocalizedHref } from '../i18n/localizedHref';
+import { getCurrentLocale } from '../i18n/routing';
+import { ClosingBand } from './ClosingBand';
+import { GscEditorial } from './GscEditorial';
 import { ProductCardLink } from './ProductCardLink';
+import { RouteLink } from './RouteLink';
+import { LevelFamily } from './series/LevelFamily';
 
 type SeriesExperienceProps = {
   level: SeriesLevelDetail;
@@ -19,254 +24,133 @@ type SeriesExperienceProps = {
   onViewSyllabus: () => void;
 };
 
-export const SeriesExperience = ({ level, onBack, onSelectLevel, onCompareLevels, onViewSyllabus }: SeriesExperienceProps) => {
+const LINK = 'inline-flex min-h-11 items-center gap-2 rounded font-bold text-sb-forest underline decoration-sb-amber underline-offset-4 hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber';
+const LABEL = 'text-base font-bold text-sb-slate';
+const TITLE = 'text-2xl font-semibold leading-snug text-sb-forest';
+
+/**
+ * A level page in two halves (Living Story Atlas, 27 Dec 2026): what the child reads first, then the curriculum facts
+ * teachers and schools need. `LevelFamily` is the first half; every curriculum fact below was on the page before.
+ * It closes like a book: with the world of the next level.
+ */
+export const SeriesExperience = ({ level, onSelectLevel, onCompareLevels, onViewSyllabus }: SeriesExperienceProps) => {
   const locale = getCurrentLocale();
   const localizedLevel = getLocalizedSeriesLevelByPath(level.path, locale) ?? level;
-  const localizedSeriesLevels = getLocalizedSeriesLevels(locale);
-  const pageContent = getSeriesDetailPageContent(locale);
-  const demoHref = level.demoMaterialPath.startsWith('/available-soon')
-    ? localizeRouteTarget(level.demoMaterialPath, locale)
-    : level.demoMaterialPath;
+  const { hero, sections } = getSeriesDetailPageContent(locale);
+  const family = levelFamily[locale];
+  const levels = getLocalizedSeriesLevels(locale);
+  const next = levels.find((item) => item.order === level.order + 1);
+  const compare = <RouteLink to="/series/compare" onNavigate={() => onCompareLevels()} className="atlas-closing-link">{family.next.compare}</RouteLink>;
+  const facts = [
+    [sections.glance.labels.ageBand, shownAgeBand(localizedLevel.ageBand, locale)],
+    [sections.glance.labels.cefrRange, localizedLevel.cefrRange],
+    [sections.glance.labels.lessonsPerYear, localizedLevel.lessonsPerYear],
+    [sections.glance.labels.coreTexts, localizedLevel.coreTexts],
+  ];
 
   return (
-    <main className="bg-white pt-32 pb-24">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-[#1c2c18]" />
-        <div className="absolute inset-0 bg-overlay-accent-dark" />
+    <main className="bg-sb-cream pt-20 sm:pt-[4.5rem]">
+      <LevelFamily level={localizedLevel} levels={levels} locale={locale} onSelectLevel={onSelectLevel} />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 py-20">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {pageContent.hero.backCta}
-          </button>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-10 max-w-4xl"
-          >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
-              {pageContent.hero.eyebrow}
-            </span>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              {localizedLevel.title}
-            </h1>
-            <p className="mt-4 text-jurassic-gold text-lg font-semibold">{localizedLevel.tagline}</p>
-            <div className="mt-6 space-y-4 text-lg text-white/72 leading-relaxed max-w-3xl">
-              {localizedLevel.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="mt-12 flex flex-wrap gap-3">
-            {localizedSeriesLevels.map((item) => (
-              <RouteLink
-                key={item.slug}
-                to={item.path}
-                onNavigate={onSelectLevel}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
-                  item.slug === localizedLevel.slug
-                    ? 'border-jurassic-accent bg-jurassic-accent text-white'
-                    : 'border-white/15 bg-white/5 text-white/75 hover:bg-white/10'
-                }`}
-              >
-                {item.levelName}
-              </RouteLink>
-            ))}
-            <a
-              href={demoHref}
-              download={
-                level.demoMaterialPath.startsWith('/available-soon')
-                  ? undefined
-                  : level.demoMaterialFileName
-              }
-              className="inline-flex items-center gap-2 rounded-full border border-jurassic-accent/40 bg-jurassic-accent/15 px-4 py-2 text-sm font-semibold text-white transition hover:bg-jurassic-accent/25"
-            >
-              <FileText className="w-4 h-4" />
-              {pageContent.hero.demoMaterial}
+      <section className="px-4 py-12 sm:px-6" aria-labelledby="level-teachers">
+        <div className="mx-auto max-w-[1240px]">
+          <h2 id="level-teachers" className="text-3xl font-semibold leading-tight text-sb-forest sm:text-4xl">{family.teachers}</h2>
+          <p className="mt-3 max-w-[75ch] text-lg leading-relaxed text-sb-slate">{family.teachersIntro}</p>
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            <a href={localizedLevel.demoMaterialPath} download={localizedLevel.demoMaterialFileName} className={LINK}>
+              <FileText aria-hidden="true" className="h-4 w-4" />{hero.demoMaterial}
             </a>
-            <RouteLink
-              to={level.syllabusRoutePath}
-              onNavigate={() => onViewSyllabus()}
-              className="inline-flex items-center gap-2 rounded-full border border-jurassic-gold/30 bg-jurassic-gold/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-jurassic-gold/20"
-            >
-              <BookOpen className="w-4 h-4" />
-              {pageContent.hero.viewSyllabus}
+            <RouteLink to={level.syllabusRoutePath} onNavigate={() => onViewSyllabus()} className={LINK}>
+              <BookOpen aria-hidden="true" className="h-4 w-4" />{hero.viewSyllabus}
             </RouteLink>
-            <RouteLink
-              to="/series/compare"
-              onNavigate={() => onCompareLevels()}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              {pageContent.hero.compareLevels}
-              <ChevronRight className="w-4 h-4" />
+            <RouteLink to="/series/compare" onNavigate={() => onCompareLevels()} className={LINK}>
+              {hero.compareLevels}<ChevronRight aria-hidden="true" className="h-4 w-4" />
             </RouteLink>
           </div>
-        </div>
-      </section>
 
-      <section className="py-24 bg-jurassic-soft/20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
-              {pageContent.sections.glance.eyebrow}
-            </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {pageContent.sections.glance.title}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
-            {[
-              { label: pageContent.sections.glance.labels.ageBand, value: localizedLevel.ageBand },
-              { label: pageContent.sections.glance.labels.cefrRange, value: localizedLevel.cefrRange },
-              { label: pageContent.sections.glance.labels.lessonsPerYear, value: localizedLevel.lessonsPerYear },
-              { label: pageContent.sections.glance.labels.coreTexts, value: localizedLevel.coreTexts },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-3xl bg-white border border-jurassic-soft/60 p-6 shadow-premium"
-              >
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
-                  {item.label}
-                </p>
-                <p className="text-lg font-semibold text-jurassic-dark leading-relaxed">{item.value}</p>
+          <h3 className={`mt-8 ${TITLE}`}>{sections.glance.title}</h3>
+          <dl className="atlas-card mt-4 grid divide-y divide-sb-border px-5 sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0 sm:py-5 lg:grid-cols-4">
+            {facts.map(([label, value]) => (
+              <div key={label} className="py-3 sm:py-2">
+                <dt className={LABEL}>{label}</dt>
+                <dd className="mt-1 text-lg font-bold leading-snug text-sb-ink">{value}</dd>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
-            <div className="rounded-3xl bg-jurassic-dark text-white p-8 shadow-premium">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-4">
-                {pageContent.sections.cognitiveFocus.label}
-              </p>
-              <h2 className="text-3xl font-bold leading-tight mb-5">{localizedLevel.cognitiveFocus}</h2>
-              <p className="text-white/68 leading-relaxed">{localizedLevel.cefrProgression}</p>
+          </dl>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <div className="atlas-card p-5 sm:p-6">
+              <p className={LABEL}>{sections.cognitiveFocus.label}</p>
+              <h4 className="mt-1 text-xl font-semibold leading-snug text-sb-forest">{localizedLevel.cognitiveFocus}</h4>
+              <p className="mt-2 leading-relaxed text-sb-slate">{localizedLevel.cefrProgression}</p>
             </div>
-
-            <div className="rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/20 p-8 shadow-premium">
-              <div className="w-12 h-12 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center mb-6">
-                <LibraryBig className="w-5 h-5" />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-4">
-                {pageContent.sections.textComplexity.label}
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-jurassic-dark mb-5">
-                {localizedLevel.textComplexity}
-              </h2>
-              <p className="text-gray-600 leading-relaxed">
-                {pageContent.sections.textComplexity.body.replace('{{title}}', localizedLevel.title)}
-              </p>
+            <div className="atlas-card p-5 sm:p-6">
+              <p className={LABEL}>{sections.textComplexity.label}</p>
+              <h4 className="mt-1 text-xl font-semibold leading-snug text-sb-forest">{localizedLevel.textComplexity}</h4>
+              <p className="mt-2 leading-relaxed text-sb-slate">{sections.textComplexity.body.replace('{{title}}', localizedLevel.title)}</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="py-24 bg-jurassic-soft/25">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
-              {pageContent.sections.competencies.eyebrow}
-            </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {pageContent.sections.competencies.title}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {localizedLevel.competencies.map((competency) => (
-              <div
-                key={competency.title}
-                className="rounded-3xl bg-white border border-jurassic-soft/60 p-7 shadow-premium"
-              >
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
-                  {competency.title}
-                </p>
-                <p className="text-gray-700 leading-relaxed">{competency.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
-              {pageContent.sections.assessment.eyebrow}
-            </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {pageContent.sections.assessment.title}
-            </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light max-w-3xl">
-              {localizedLevel.assessmentNote}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-5">
-            {localizedLevel.assessmentSnapshot.map((item) => (
-              <div
-                key={item}
-                className="rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/15 p-6 shadow-premium"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center mb-5">
-                  <ClipboardList className="w-5 h-5" />
-                </div>
-                <p className="text-gray-700 leading-relaxed">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-jurassic-dark text-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
-              {pageContent.sections.progression.eyebrow}
-            </span>
-            <h2 className="text-4xl font-bold tracking-tight mb-4">
-              {pageContent.sections.progression.title}
-            </h2>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
-                <Layers3 className="w-5 h-5" />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-3">
-                {pageContent.sections.progression.thisLevel}
-              </p>
-              <p className="text-lg text-white/80 leading-relaxed">{localizedLevel.progression.thisLevel}</p>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <h3 className={TITLE}>{sections.competencies.title}</h3>
+              <dl className="mt-3 divide-y divide-sb-border border-y border-sb-border">
+                {localizedLevel.competencies.map((competency) => (
+                  <div key={competency.title} className="py-4">
+                    <dt className="text-lg font-bold text-sb-ink">{competency.title}</dt>
+                    <dd className="mt-1 leading-relaxed text-sb-slate">{competency.description}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
-                <ChevronRight className="w-5 h-5" />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-3">
-                {pageContent.sections.progression.nextStage}
-              </p>
-              <h3 className="text-2xl font-bold mb-4">{localizedLevel.progression.nextStageTitle}</h3>
-              <p className="text-white/80 leading-relaxed">{localizedLevel.progression.nextStageSummary}</p>
+            <div>
+              <h3 className={TITLE}>{sections.assessment.title}</h3>
+              <p className="mt-3 leading-relaxed text-sb-slate">{localizedLevel.assessmentNote}</p>
+              <ul className="mt-4 space-y-3">
+                {localizedLevel.assessmentSnapshot.map((item) => (
+                  <li key={item} className="flex gap-3 leading-relaxed text-sb-ink"><Check aria-hidden="true" className="mt-1 h-5 w-5 flex-none text-sb-amber-deep" /><span>{item}</span></li>
+                ))}
+              </ul>
             </div>
           </div>
-          <ProductCardLink id={`teacher-pack-l${level.order}`} source="series" locale={locale} tone="dark" className="mt-10" />
+
+          <div className="mt-10 border-t border-sb-border pt-8">
+            <h3 className={TITLE}>{sections.progression.title}</h3>
+            <dl className="mt-4 grid gap-6 lg:grid-cols-2 lg:gap-12">
+              <div>
+                <dt className={LABEL}>{sections.progression.thisLevel}</dt>
+                <dd className="mt-1 leading-relaxed text-sb-ink">{localizedLevel.progression.thisLevel}</dd>
+              </div>
+              <div>
+                <dt className={LABEL}>{sections.progression.nextStage}</dt>
+                <dd className="mt-1 leading-relaxed text-sb-ink"><strong className="block text-lg leading-snug">{localizedLevel.progression.nextStageTitle}</strong> <span className="mt-1 block">{localizedLevel.progression.nextStageSummary}</span></dd>
+              </div>
+            </dl>
+            <ProductCardLink id={`teacher-pack-l${level.order}`} source="series" locale={locale} tone="closing" className="mt-4" />
+          </div>
         </div>
       </section>
-    <GscEditorial />
+
+      <GscEditorial />
+
+      {next ? (
+        <ClosingBand
+          art={LEVEL_FAMILY[next.order].art}
+          eyebrow={`${family.next.eyebrow} · ${shownAgeBand(next.ageBand, locale)}`}
+          title={next.title}
+          body={family.sentence[next.order]}
+          action={<RouteLink to={next.path} onNavigate={onSelectLevel} className="atlas-button">{family.next.see.replace('{n}', String(next.order))}</RouteLink>}
+          links={compare}
+        />
+      ) : (
+        <ClosingBand
+          art="world-archive"
+          eyebrow={family.last.eyebrow}
+          title={family.last.title}
+          body={family.last.body}
+          action={<a href={`${STORIES_HREF[locale]}#level-${level.order}`} className="atlas-button">{family.allStories.replace('{n}', String(level.order))}</a>}
+          links={<><a href={getLocalizedHref('/private-lessons', locale)} className="atlas-closing-link">{family.last.lessons}</a>{compare}</>}
+        />
+      )}
     </main>
   );
 };

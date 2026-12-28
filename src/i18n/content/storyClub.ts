@@ -8,7 +8,7 @@
  * are never recorded; Google Meet; GMT+7). The Vietnamese is AI-written and awaits Jay's read.
  */
 import type { Locale } from '../locales';
-import { STORY_CLUB_WAITING, storyClubOfferLine, storyClubScheduleLine } from '../../config/storyClubOffer';
+import { STORY_CLUB_WAITING } from '../../config/storyClubOffer';
 
 export const STORY_CLUB_ZALO = '/go/zalo/story-club';
 // The Student Academy story collections (W-1, Jay 27 Oct 2026): a quiet link under the price for parents who
@@ -26,7 +26,7 @@ type StoryClubCopy = {
   eyebrow: string;
   title: string;
   lead: string;
-  price: { heading: string; amount: string; unit: string; note: string; seats: string; schedule: string; starts: string; tryFree: string };
+  price: { heading: string; amount: string; unit: string; note: string; seats: string; schedule: string; tryFree: string };
   week: { heading: string; steps: Step[] };
   parents: { heading: string; items: string[] };
   // phonics: one line for children not reading yet (Phonics blueprint section 5, 15 Nov 2026).
@@ -41,16 +41,15 @@ const en: StoryClubCopy = {
   eyebrow: 'Ages 5–8 · Small group · Online',
   title: 'Story Club with Mr. Jay',
   lead:
-    'A small group of children meets Mr. Jay once a week for an original Jurassic Learning story, and Mr. Jay replies personally to one small piece of work from your child. The next dates are not set yet, so you can join the waiting list.',
+    'A small group of children meets Mr. Jay once a week for an original Jurassic Learning story, and Mr. Jay replies personally to one small piece of work from your child.',
   price: {
     heading: 'Price and next dates',
     amount: '590,000₫',
     unit: 'for 4 weeks',
     note: STORY_CLUB_WAITING.en.line,
     seats: 'Up to 6 children per group',
-    // Funnel audit fix 6 (2 Nov 2026): the day, time, length, place and the no-recording rule, from the product data.
-    schedule: '30 minutes on Google Meet · never recorded',
-    starts: `${storyClubScheduleLine('en')} ${storyClubOfferLine('en')}`,
+    // Funnel audit fix 6 (2 Nov 2026): the number of sessions, length, place and the no-recording rule, from the product data.
+    schedule: '4 sessions of 30 minutes on Google Meet · never recorded',
     tryFree: 'Or read a free story at home first',
   },
   week: {
@@ -110,10 +109,10 @@ const en: StoryClubCopy = {
       { q: 'What if my child misses a session?', a: 'The story and the task are sent on Zalo the same day, so your child can still do the task and get a reply.' },
       { q: 'Does my child need to speak English well?', a: 'No. Some words and simple sentences are enough. Mr. Jay keeps the language simple and uses pictures.' },
       { q: 'Is this the same as a 1-to-1 lesson?', a: 'No. Story Club is a small group with a personal reply each week. For a full lesson with only your child, see the 1-to-1 options.' },
-      { q: 'How long is a session?', a: '30 minutes on Google Meet, with a parent beside the child. The next dates are not set yet.' },
+      { q: 'How long is a session?', a: '30 minutes on Google Meet, with a parent beside the child.' },
       { q: 'Are sessions recorded?', a: 'No. Sessions are never recorded.' },
       { q: 'Can I get my money back?', a: 'Yes. You can ask for a full refund before the first paid session, within 24 hours of paying. If Mr. Jay cancels a session, you can have a replacement session or a refund of 147,500₫, the price of one session (25% of the original four-session price).' },
-      { q: 'How do I pay?', a: STORY_CLUB_WAITING.en.line },
+      { q: 'How do I pay?', a: `No payment is needed now. ${STORY_CLUB_WAITING.en.next}` },
     ],
   },
   closing: {
@@ -127,15 +126,14 @@ const vi: StoryClubCopy = {
   eyebrow: '5–8 tuổi · Nhóm nhỏ · Trực tuyến',
   title: 'Câu lạc bộ Truyện cùng thầy Jay',
   lead:
-    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic Learning sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé. Lịch học tiếp theo chưa được ấn định, bạn có thể đăng ký danh sách chờ.',
+    'Một nhóm nhỏ gặp thầy Jay mỗi tuần để cùng đọc một câu chuyện do Jurassic Learning sáng tác, và thầy Jay phản hồi riêng cho một bài nhỏ của bé.',
   price: {
     heading: 'Học phí và lịch học tiếp theo',
     amount: '590.000₫',
     unit: 'cho 4 tuần',
     note: STORY_CLUB_WAITING.vi.line,
     seats: 'Tối đa 6 bạn nhỏ mỗi nhóm',
-    schedule: '30 phút qua Google Meet · không bao giờ được ghi âm, ghi hình',
-    starts: `${storyClubScheduleLine('vi')} ${storyClubOfferLine('vi')}`,
+    schedule: '4 buổi, mỗi buổi 30 phút qua Google Meet · không bao giờ được ghi âm, ghi hình',
     tryFree: 'Hoặc đọc thử một truyện miễn phí ở nhà trước',
   },
   week: {
@@ -195,10 +193,10 @@ const vi: StoryClubCopy = {
       { q: 'Nếu con vắng một buổi thì sao?', a: 'Câu chuyện và bài nhỏ được gửi qua Zalo ngay trong ngày, nên con vẫn làm bài và nhận phản hồi.' },
       { q: 'Con có cần nói tiếng Anh giỏi không?', a: 'Không. Biết một số từ và câu đơn giản là đủ. Thầy Jay dùng ngôn ngữ đơn giản và nhiều tranh minh hoạ.' },
       { q: 'Câu lạc bộ có giống học 1 kèm 1 không?', a: 'Không. Câu lạc bộ là nhóm nhỏ, mỗi tuần con có phản hồi riêng. Nếu muốn buổi học chỉ riêng con, hãy xem các lựa chọn học 1 kèm 1.' },
-      { q: 'Một buổi học kéo dài bao lâu?', a: '30 phút qua Google Meet, có phụ huynh ngồi cạnh bé. Lịch học tiếp theo chưa được ấn định.' },
+      { q: 'Một buổi học kéo dài bao lâu?', a: '30 phút qua Google Meet, có phụ huynh ngồi cạnh bé.' },
       { q: 'Buổi học có được ghi âm không?', a: 'Không. Các buổi học không bao giờ được ghi âm, ghi hình.' },
       { q: 'Tôi có được hoàn tiền không?', a: 'Có. Bạn có thể yêu cầu hoàn tiền đầy đủ trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán. Nếu thầy Jay hủy một buổi, bạn có thể chọn học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% giá gốc của gói 4 buổi).' },
-      { q: 'Thanh toán như thế nào?', a: STORY_CLUB_WAITING.vi.line },
+      { q: 'Thanh toán như thế nào?', a: `Hiện chưa cần thanh toán. ${STORY_CLUB_WAITING.vi.next}` },
     ],
   },
   closing: {

@@ -15,11 +15,12 @@ import {
 } from "lucide-react";
 import {
   jeThemeCss,
-  JE_CTA_PRIMARY_LIGHT,
   JE_EYEBROW_DARK,
   JE_EYEBROW_LIGHT,
 } from "@/lib/jeTheme";
+import { ClosingBand } from "@/components/ClosingBand";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroColumns, HeroPage } from "@/components/HeroPicture";
 
 // Sprint 3A — page-level structured data.
 const EVIDENCE_WEBPAGE_LD = {
@@ -84,10 +85,16 @@ export default function EvidencePolicy() {
           aria-labelledby="evi-hero-heading"
           className="relative overflow-hidden bg-primary text-primary-foreground"
         >
-          <div className="hidden lg:block absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-          <div className="hidden lg:block absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-muted/15 blur-3xl pointer-events-none" />
-          <div className="container mx-auto max-w-4xl px-6 py-20 lg:py-24 relative">
-            <div className="text-center">
+          <div className="container mx-auto max-w-[calc(1240px+3rem)] px-6 py-20 lg:py-24 relative">
+            <HeroColumns
+              picture={
+                <HeroPage
+                  name="claim-evidence"
+                  alt="Workbook page with a table for the claim, the evidence, the interpretation and the warrant, and lines for the finished paragraph"
+                  book="A real page from the Level 2 Student Workbook"
+                />
+              }
+            >
               <Badge variant="outline" className={JE_EYEBROW_DARK}>
                 <ShieldCheck className="w-3 h-3" />
                 Claims policy
@@ -96,21 +103,18 @@ export default function EvidencePolicy() {
                 id="evi-hero-heading"
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
               >
-                Evidence, student progress,
-                <span className="block text-accent font-serif font-light italic mt-2 text-3xl md:text-4xl lg:text-5xl">
-                  and responsible claims.
-                </span>
+                Evidence, student progress, and responsible claims.
               </h1>
-              <p className="text-lg md:text-xl font-light leading-relaxed text-primary-foreground/80 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl leading-relaxed text-primary-foreground/80 max-w-2xl">
                 Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
                 tracks learning through visible student work, diagnostic
                 evidence, portfolio artifacts, and teacher-reviewed progress.
               </p>
-              <p className="mt-4 text-xs italic text-primary-foreground/55 max-w-xl mx-auto">
+              <p className="mt-4 text-sm text-primary-foreground/80 max-w-xl">
                 We do not promise scores. The teacher always has the final
                 word.
               </p>
-            </div>
+            </HeroColumns>
           </div>
         </section>
 
@@ -122,21 +126,21 @@ export default function EvidencePolicy() {
           <h2 id="evi-body-heading" className="sr-only">
             Evidence policy detail
           </h2>
-          <div className="container mx-auto max-w-5xl space-y-20 md:space-y-24">
+          <div className="container mx-auto max-w-[1240px] space-y-20 md:space-y-24">
             {/* What We Track */}
             <section aria-labelledby="evi-track-heading">
-              <div className="text-center mb-10">
+              <div className="mb-8 max-w-3xl">
                 <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
                   Visible learning evidence
                 </Badge>
                 <h2
                   id="evi-track-heading"
-                  className="text-3xl md:text-[2.25rem] font-bold text-primary leading-[1.2]"
+                  className="text-3xl font-bold text-primary leading-[1.2]"
                 >
                   What we track.
                 </h2>
               </div>
-              <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
                   { icon: PenTool, text: "Diagnostic writing samples" },
                   { icon: MessageSquare, text: "Speaking samples" },
@@ -155,7 +159,7 @@ export default function EvidencePolicy() {
                       <span className="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-accent/10 text-accent">
                         <item.icon className="w-4 h-4" />
                       </span>
-                      <span className="text-[13px] font-medium text-foreground/85 leading-snug">
+                      <span className="text-sm font-medium text-foreground/85 leading-snug">
                         {item.text}
                       </span>
                     </CardContent>
@@ -173,12 +177,12 @@ export default function EvidencePolicy() {
                       <ShieldAlert className="w-5 h-5" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-destructive/80 mb-1">
+                      <p className="atlas-eyebrow mb-1">
                         Public denial
                       </p>
                       <h2
                         id="evi-not-claim-heading"
-                        className="text-2xl md:text-[1.75rem] font-bold text-destructive leading-[1.2]"
+                        className="text-2xl font-bold text-destructive leading-[1.2]"
                       >
                         What we do not claim yet.
                       </h2>
@@ -204,12 +208,12 @@ export default function EvidencePolicy() {
                       <CheckCircle2 className="w-5 h-5" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/80 mb-1">
+                      <p className="atlas-eyebrow mb-1">
                         Responsible position
                       </p>
                       <h2
                         id="evi-responsibly-heading"
-                        className="text-2xl md:text-[1.75rem] font-bold text-primary leading-[1.2]"
+                        className="text-2xl font-bold text-primary leading-[1.2]"
                       >
                         What we can responsibly say.
                       </h2>
@@ -228,13 +232,13 @@ export default function EvidencePolicy() {
 
             {/* Future Evidence Roadmap */}
             <section aria-labelledby="evi-roadmap-heading">
-              <div className="text-center mb-10">
+              <div className="mb-8 max-w-3xl">
                 <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
                   Roadmap
                 </Badge>
                 <h2
                   id="evi-roadmap-heading"
-                  className="text-3xl md:text-[2.25rem] font-bold text-primary leading-[1.2]"
+                  className="text-3xl font-bold text-primary leading-[1.2]"
                 >
                   Future evidence roadmap.
                 </h2>
@@ -242,35 +246,21 @@ export default function EvidencePolicy() {
               <ProofRoadmap />
             </section>
 
-            {/* CTA — sample portfolio request */}
-            <section aria-labelledby="evi-cta-heading">
-              <Card className="border border-primary/10 bg-card">
-                <CardContent className="p-8 md:p-12 text-center">
-                  <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
-                    Sample portfolio
-                  </Badge>
-                  <h2
-                    id="evi-cta-heading"
-                    className="text-2xl md:text-[1.75rem] font-bold text-primary leading-[1.2] mb-3"
-                  >
-                    Want to see our progress?
-                  </h2>
-                  <p className="text-[15px] md:text-base text-foreground/75 max-w-xl mx-auto mb-7 leading-relaxed">
-                    We are actively building our portfolio of evidence. Reach
-                    out to see anonymized samples of student work and
-                    cognitive mapping.
-                  </p>
-                  <Link
-                    href="/book-diagnostic"
-                    className={JE_CTA_PRIMARY_LIGHT}
-                  >
-                    Request Sample Portfolio Evidence
-                  </Link>
-                </CardContent>
-              </Card>
-            </section>
           </div>
         </section>
+
+        {/* CTA: sample portfolio request */}
+        <ClosingBand
+          art="world-archive"
+          eyebrow="Sample portfolio"
+          title="Want to see our progress?"
+          body="We are actively building our portfolio of evidence. Reach out to see anonymized samples of student work and cognitive mapping."
+          action={
+            <Link href="/book-diagnostic" className="atlas-button">
+              Request Sample Portfolio Evidence
+            </Link>
+          }
+        />
       </div>
     </>
   );

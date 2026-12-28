@@ -108,12 +108,12 @@ export function OffersBand() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-6">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9b3a0d]">{offers.eyebrow}</p>
-            <h2 id="offers-band-title" className="mt-1 font-display text-2xl leading-tight text-jurassic-dark sm:text-[1.75rem]">
+            <p className="atlas-eyebrow">{offers.eyebrow}</p>
+            <h2 id="offers-band-title" className="mt-1 font-display text-2xl leading-tight text-sb-forest sm:text-[1.75rem]">
               {offers.title}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-snug text-jurassic-dark/70 md:text-right">{offers.paymentNote}</p>
+          <p className="max-w-md text-sm leading-snug text-jurassic-dark/80 md:text-right">{offers.paymentNote}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -122,10 +122,10 @@ export function OffersBand() {
               key={column.key}
               className="flex min-w-0 flex-col rounded-2xl border border-jurassic-dark/12 bg-jurassic-ivory/60 p-5"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-jurassic-dark/60">{column.eyebrow}</p>
-              <h3 className="mt-1 break-words font-serif text-lg leading-snug text-jurassic-dark">{column.title}</h3>
+              <p className="text-sm font-bold text-jurassic-dark/80">{column.eyebrow}</p>
+              <h3 className="mt-1 break-words font-serif text-lg leading-snug text-sb-forest">{column.title}</h3>
               {column.body ? (
-                <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/70">{column.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">{column.body}</p>
               ) : null}
               <ul className="mt-3 divide-y divide-jurassic-dark/10 border-t border-jurassic-dark/10">
                 {column.items.map((item) => (
@@ -139,7 +139,7 @@ export function OffersBand() {
                         <span className="block break-words font-semibold text-jurassic-dark group-hover:text-[#933402]">
                           {item.title}
                         </span>
-                        <span className="mt-0.5 block break-words text-xs leading-snug text-jurassic-dark/65">{item.meta}</span>
+                        <span className="mt-0.5 block break-words text-xs leading-snug text-jurassic-dark/80">{item.meta}</span>
                       </span>
                       <span className="inline-flex flex-none items-center gap-1 whitespace-nowrap pt-0.5 text-sm font-bold text-jurassic-dark">
                         {item.price ? shownPrice(item.price, locale) : item.action}

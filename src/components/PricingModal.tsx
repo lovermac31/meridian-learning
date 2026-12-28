@@ -29,7 +29,7 @@ type SubmitState =
   | { status: 'error'; message: string };
 
 const fieldClass =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-white/30 outline-none transition focus:border-jurassic-accent/60 focus:bg-white/[0.07]';
+  'w-full rounded-xl border border-white/50 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-white/30 outline-none transition focus:border-jurassic-accent/60 focus:bg-white/[0.07]';
 
 export function PricingModal({ isOpen, onClose }: PricingModalProps) {
   const locale = getCurrentLocale();
@@ -176,11 +176,11 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[480px] max-h-[calc(100vh-3rem)] overflow-y-auto rounded-3xl border border-white/10 bg-gradient-to-b from-[#0f1a26] to-[#131f2e] shadow-[0_32px_64px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)] scrollbar-thin"
+            className="relative w-full max-w-[480px] max-h-[calc(100vh-3rem)] overflow-y-auto rounded-3xl border border-white/10 bg-jurassic-dark shadow-[0_32px_64px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)] scrollbar-thin"
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 rounded-full bg-white/5 p-2 text-white/50 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
+              className="absolute top-4 right-4 z-10 rounded-full bg-white/5 p-2 text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
               aria-label={getUiString(locale, 'pricingModal.closeModal')}
             >
               <X className="w-4 h-4" />
@@ -213,17 +213,17 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
 function ModalHeader({ locale }: { locale: Locale }) {
   return (
     <div className="mb-6">
-      <span className="text-jurassic-accent font-bold uppercase tracking-[0.2em] text-[10px] mb-2 block">
+      <span className="atlas-eyebrow mb-2">
         {getUiString(locale, 'pricingModal.badge')}
       </span>
       <h2 className="text-2xl font-bold text-white tracking-tight">
         {getUiString(locale, 'pricingModal.title')}
       </h2>
-      <p className="mt-3 text-sm text-white/55 leading-relaxed">
+      <p className="mt-3 text-sm text-white/80 leading-relaxed">
         {getUiString(locale, 'pricingModal.intro')}
       </p>
       <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3">
-        <p className="text-xs text-white/40 leading-relaxed">
+        <p className="text-xs text-white/80 leading-relaxed">
           {getUiString(locale, 'pricingModal.auditNote')}
         </p>
       </div>
@@ -486,7 +486,7 @@ function RegistrationForm({
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs text-white/45 leading-relaxed cursor-pointer" htmlFor="pr-contactConsent">
+      <label className="flex items-start gap-2.5 text-xs text-white/80 leading-relaxed cursor-pointer" htmlFor="pr-contactConsent">
         <input
           id="pr-contactConsent"
           type="checkbox"
@@ -523,7 +523,7 @@ function RegistrationForm({
       <button
         type="submit"
         disabled={submitState.status === 'submitting'}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-jurassic-accent px-6 py-3.5 text-sm font-bold text-jurassic-dark shadow-[0_4px_16px_rgba(242,100,25,0.25)] transition hover:shadow-[0_4px_24px_rgba(242,100,25,0.35)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+        className="atlas-button w-full"
       >
         {submitState.status === 'submitting' ? (
           <>
@@ -535,7 +535,7 @@ function RegistrationForm({
         )}
       </button>
 
-      <p className="text-center text-[11px] text-white/30">
+      <p className="text-center text-xs text-white/80">
         {getUiString(locale, 'common.orEmail')}{' '}
         <a
           href="mailto:info@jurassiclearning.com"
@@ -555,12 +555,12 @@ function SuccessState({ onClose, locale }: { onClose: () => void; locale: Locale
       <h2 className="text-xl font-bold text-white mb-3">
         {getUiString(locale, 'pricingModal.successTitle')}
       </h2>
-      <p className="text-sm text-white/55 leading-relaxed max-w-sm">
+      <p className="text-sm text-white/80 leading-relaxed max-w-sm">
         {getUiString(locale, 'pricingModal.successBody')}
       </p>
       <button
         onClick={onClose}
-        className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-2.5 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
+        className="atlas-button-outline mt-8"
       >
         {getUiString(locale, 'common.close')}
       </button>
@@ -581,14 +581,14 @@ function ModalField({ label, fieldId, input, required, error }: ModalFieldProps)
     <div>
       <label
         htmlFor={fieldId}
-        className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.15em] text-white/35"
+        className="mb-1.5 block text-sm font-semibold text-white/80"
       >
         {label}
         {required ? <span className="text-jurassic-accent ml-0.5">*</span> : null}
       </label>
       {input}
       {error ? (
-        <p id={`${fieldId}-error`} className="mt-1 text-[11px] text-red-400">
+        <p id={`${fieldId}-error`} className="mt-1 text-xs text-red-400">
           {error}
         </p>
       ) : null}

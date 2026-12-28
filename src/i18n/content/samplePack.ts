@@ -4,8 +4,20 @@ import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
 
 // The one lead capture (website assessment, 27 Oct 2026, lead-capture spec): a free sample pack for a Zalo number or an
 // email. The offer and consent lines are the assessment's validated EN/VI copy; the form chrome is short and plain.
-// The pack is the existing view-only samples on /products (no PDF): a storybook (Story Club), an activity page
-// (Printable Pack) and a lesson plan (Level 1 Teacher Pack), plus the Live Speaking Baseline's sample report (master).
+// The pack is the existing view-only samples on /products (no PDF): a storybook (in the Printable Pack's sample), an
+// activity page (the take-home page in Story Club's sample) and a lesson plan (Level 1 Teacher Pack), plus the Live
+// Speaking Baseline's sample report (master).
+
+/**
+ * The page shown above each of the first three names on home: a small copy of one page of that same product's public
+ * sample, so the picture, its name and the link after the form always show the same thing (review AR-1, 28 Dec 2026).
+ */
+export const SAMPLE_PACK_PAGES = [
+  { id: 'printable-pack', image: '/images/sample-pack/storybook-page', page: 'printable-pack-l1-pg06' },
+  { id: 'story-club', image: '/images/sample-pack/activity-page', page: 'story-club-pg06' },
+  { id: 'teacher-pack-l1', image: '/images/sample-pack/lesson-plan-page', page: 'teacher-pack-l1-v2-pg07' },
+] as const;
+
 export type SamplePackCopy = {
   heading: string;
   name: string;
@@ -20,7 +32,8 @@ export type SamplePackCopy = {
   submit: string;
   sending: string;
   errors: { contact: string; phone: string; email: string; consent: string; failed: string };
-  thanks: { heading: string; items: { id: string; label: string }[]; next: string };
+  /** `picture` says what is on the page shown on home (SAMPLE_PACK_PAGES). */
+  thanks: { heading: string; items: { id: string; label: string; picture?: string }[]; next: string };
 };
 
 const en: SamplePackCopy = {
@@ -46,9 +59,9 @@ const en: SamplePackCopy = {
   thanks: {
     heading: 'Thank you. Here is your sample pack:',
     items: [
-      { id: 'story-club', label: 'Storybook' },
-      { id: 'printable-pack', label: 'Activity page' },
-      { id: 'teacher-pack-l1', label: 'Lesson plan' },
+      { id: 'printable-pack', label: 'Storybook', picture: 'Story page “The big drum”: Mina and her friend watch her aunt play a very big drum.' },
+      { id: 'story-club', label: 'Activity page', picture: 'Take-home page “Dot and the Egg in the Grass”: draw, write and speak.' },
+      { id: 'teacher-pack-l1', label: 'Lesson plan', picture: 'Teacher page “How to teach this book”: three short sessions and a two-week plan.' },
       { id: 'baseline', label: 'Sample speaking report' },
       // Phonics (15 Nov 2026, blueprint section 5): the Book 1 sample, the step before Level 1.
       { id: 'phonics-b1', label: 'Phonics Book 1 sample (ages 4–7)' },
@@ -58,7 +71,7 @@ const en: SamplePackCopy = {
 };
 
 const vi: SamplePackCopy = {
-  heading: 'Bộ mẫu miễn phí: 1 truyện, 1 trang bài tập và 1 giáo án.',
+  heading: 'Bộ mẫu miễn phí: 1 truyện, 1 trang bài tập và 1\u00a0giáo\u00a0án.',
   name: 'Tên của bạn (không bắt buộc)',
   phone: 'Số Zalo / điện thoại',
   email: 'Email (phương án thay thế)',
@@ -80,9 +93,9 @@ const vi: SamplePackCopy = {
   thanks: {
     heading: 'Cảm ơn bạn. Đây là bộ mẫu của bạn:',
     items: [
-      { id: 'story-club', label: 'Truyện' },
-      { id: 'printable-pack', label: 'Trang bài tập' },
-      { id: 'teacher-pack-l1', label: 'Giáo án' },
+      { id: 'printable-pack', label: 'Truyện', picture: 'Trang truyện “The big drum”: Mina và bạn xem dì đánh một chiếc trống rất to.' },
+      { id: 'story-club', label: 'Trang bài tập', picture: 'Trang bài tập làm ở nhà “Dot and the Egg in the Grass”: vẽ, viết và nói.' },
+      { id: 'teacher-pack-l1', label: 'Giáo án', picture: 'Trang dành cho giáo viên “How to teach this book”: ba buổi học ngắn và kế hoạch hai tuần.' },
       { id: 'baseline', label: 'Báo cáo Nói mẫu' },
       { id: 'phonics-b1', label: 'Bản mẫu Phonics Quyển 1 (bé 4–7 tuổi)' },
     ],

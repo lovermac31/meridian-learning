@@ -1,10 +1,9 @@
 export const discoveryPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Discovery Call',
     title: 'The conversation that shapes everything that follows.',
     body: 'A Discovery Call is a structured 45-minute session between your institutional leadership and the WorldWise Learning team. We use it to understand your programme, your constraints, and your goals — before recommending anything.',
-    primaryCta: 'Request a Discovery Call',
+    primaryCta: 'Request a Discovery Call on Zalo',
     secondaryCta: 'Request an Audit Sprint',
     badge: '45 Minutes · Structured',
   },
@@ -90,8 +89,8 @@ export const discoveryPageContent = {
   cta: {
     eyebrow: 'Request a Discovery Call',
     title: 'Start the conversation.',
-    body: 'Submit your enquiry and a member of the WorldWise Learning academic team will respond within two business days to confirm a session time. Please include your role and institutional context in the message field.',
-    primaryCta: 'Request a Discovery Call',
+    body: 'Write to us on Zalo or by email (info@jurassiclearning.com). Tell us your school, your role and your question. A member of the WorldWise Learning academic team will answer within two business days to agree a time.',
+    primaryCta: 'Request a Discovery Call on Zalo',
     auditCta: 'Request an Audit Sprint instead',
     pilotCta: 'View the Pilot Programme',
     worldwiseCta: 'View the WorldWise Framework',

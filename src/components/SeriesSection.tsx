@@ -3,7 +3,7 @@ import { TriceratopsIcon } from './Icons';
 import { ChevronRight, FileText } from 'lucide-react';
 import { getCurrentLocale, localizeRouteTarget } from '../i18n/routing';
 import { getHomeContent } from '../i18n/content/home';
-import { getLocalizedSeriesLevels } from '../i18n/content/series';
+import { getLocalizedSeriesLevels, shownAgeBand } from '../i18n/content/series';
 import { RouteLink } from './RouteLink';
 
 type SeriesSectionProps = {
@@ -21,7 +21,7 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
 
   const levels = getLocalizedSeriesLevels(locale).map((level) => ({
     name: level.title,
-    age: level.ageBand,
+    age: shownAgeBand(level.ageBand, locale),
     cefr: level.cefrRange,
     lessons: level.lessonsPerYear,
     texts: level.coreTexts,
@@ -44,11 +44,11 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div className="max-w-2xl">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span className="atlas-eyebrow mb-4">
               {homeContent.series.eyebrow}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-jurassic-dark">{homeContent.series.title}</h2>
-            <p className="text-gray-600 font-light leading-relaxed">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-sb-forest">{homeContent.series.title}</h2>
+            <p className="text-sb-slate font-light leading-relaxed">
               {homeContent.series.body}
             </p>
             <RouteLink
@@ -63,11 +63,11 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
           <div className="flex gap-4">
             <div className="bg-jurassic-soft/30 backdrop-blur-sm border border-jurassic-soft px-5 py-3 rounded-2xl text-center">
               <div className="text-3xl font-bold text-jurassic-dark">{homeContent.series.stats.lessonsValue}</div>
-              <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400">{homeContent.series.stats.lessonsLabel}</div>
+              <div className="text-sm font-bold text-gray-400">{homeContent.series.stats.lessonsLabel}</div>
             </div>
             <div className="bg-jurassic-soft/30 backdrop-blur-sm border border-jurassic-soft px-5 py-3 rounded-2xl text-center">
               <div className="text-3xl font-bold text-jurassic-dark">{homeContent.series.stats.textsValue}</div>
-              <div className="text-[10px] uppercase tracking-wider font-bold text-gray-400">{homeContent.series.stats.textsLabel}</div>
+              <div className="text-sm font-bold text-gray-400">{homeContent.series.stats.textsLabel}</div>
             </div>
           </div>
         </div>
@@ -76,11 +76,11 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
           {levels.map((level, i) => (
             <motion.div
               key={level.name}
-              initial={{ opacity: 0, x: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className={`group rounded-2xl border border-gray-100 border-l-4 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-premium ${level.color} flex flex-col justify-between gap-4 md:flex-row md:items-center`}
+              className={`group rounded-2xl border border-sb-border border-l-4 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-premium ${level.color} flex flex-col justify-between gap-4 md:flex-row md:items-center`}
             >
               <RouteLink
                 to={level.path}
@@ -91,7 +91,7 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
                   {i + 1}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xl font-bold text-jurassic-dark">{level.name}</h3>
+                  <h3 className="text-xl font-bold text-sb-forest">{level.name}</h3>
                   <p className="text-sm text-gray-400 font-medium">{homeContent.series.labels.age} {level.age} <span className="mx-1.5 text-jurassic-accent">•</span> CEFR {level.cefr}</p>
                   <p className="mt-1 text-xs text-gray-400 font-medium">
                     {level.lessons} <span className="mx-1.5 text-jurassic-accent">•</span> {level.texts}
@@ -100,7 +100,7 @@ export const SeriesSection = ({ onSelectLevel, onCompareLevels }: SeriesSectionP
               </RouteLink>
 
               <div className="md:w-1/3 shrink-0">
-                <p className="text-gray-700 text-sm font-medium leading-relaxed">
+                <p className="text-sb-slate text-sm font-medium leading-relaxed">
                   {level.focus}
                 </p>
               </div>

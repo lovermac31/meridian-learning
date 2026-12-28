@@ -1,10 +1,14 @@
 import { GscEditorial } from './GscEditorial';
+import { ContactChannelLinks } from './ContactChannelLinks';
+import { HeroColumns, HeroPicture } from './HeroPicture';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { Check, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { trackFormStart, trackFormSubmit, trackLowFrictionClick } from '../lib/analytics';
 import { getGetStartedContent } from '../i18n/content/getStarted';
+import { glue } from '../i18n/glue';
 import { getCurrentLocale } from '../i18n/routing';
+import { getLocalizedHref } from '../i18n/localizedHref';
 import { getUiString } from '../i18n/ui';
 import {
   decisionStageOptions,
@@ -19,10 +23,6 @@ import {
   validateGetStartedPayload,
 } from '../lib/getStartedSchema';
 
-type GetStartedPortalProps = {
-  onBack: () => void;
-};
-
 type SubmitState =
   | { status: 'idle' }
   | { status: 'submitting' }
@@ -30,11 +30,19 @@ type SubmitState =
   | { status: 'error'; message: string };
 
 const requiredFieldClass =
-  'w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-jurassic-dark shadow-sm outline-none transition focus:border-jurassic-accent';
+  'min-h-12 w-full rounded-xl border border-sb-field bg-white px-4 py-3 text-base text-sb-ink outline-none transition focus:border-sb-forest focus-visible:ring-2 focus-visible:ring-sb-forest';
 
-export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
+const FAMILY_LINK = 'font-semibold text-sb-forest underline decoration-sb-amber decoration-2 underline-offset-4 hover:text-sb-amber-deep';
+const FAMILY_LINK_ON_FOREST = 'font-semibold text-white underline decoration-sb-amber decoration-2 underline-offset-4 hover:text-[#ead7a8]';
+const FAMILY_WAY = {
+  en: { before: 'Looking for lessons or books for a child? See', lessons: 'private lessons', or: 'or', books: 'books and prices', write: 'A question about lessons, books or an order? Write to us:' },
+  vi: { before: 'Phụ huynh tìm lớp học hoặc sách cho con? Xem', lessons: 'lớp học 1 kèm 1', or: 'hoặc', books: 'sách và bảng giá', write: 'Bạn muốn hỏi về lớp học, sách hoặc đơn hàng? Hãy nhắn cho chúng tôi:' },
+};
+
+export const GetStartedPortal = () => {
   const locale = getCurrentLocale();
   const pageContent = getGetStartedContent(locale);
+  const family = FAMILY_WAY[locale === 'vi' ? 'vi' : 'en'];
   const [values, setValues] = useState<GetStartedFormValues>({
     ...initialGetStartedValues,
     startedAt: new Date().toISOString(),
@@ -42,6 +50,8 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
   const hasTrackedFormStart = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
   const isPilotAccessFlow = values.source === 'pilot-programme';
 
   const interestLabel = useMemo(
@@ -112,6 +122,14 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
     });
   }, []);
 
+  // A refused send puts the reader in the first wrong box; a send that fails at the server keeps them at its message.
+  useEffect(() => {
+    if (submitState.status !== 'error') return;
+    const target = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? errorRef.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center' });
+  }, [submitState]);
+
   const updateValue = <K extends keyof GetStartedFormValues>(key: K, value: GetStartedFormValues[K]) => {
     if (!hasTrackedFormStart.current) {
       hasTrackedFormStart.current = true;
@@ -167,134 +185,131 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
     } catch (error: any) {
       setSubmitState({
         status: 'error',
-        message: error?.message || getUiString(locale, 'getStarted.status.submitFailedShortly'),
+        // Only our own sentence is shown: a lost connection or a broken answer carries the browser's technical text.
+        message: (error?.name === 'Error' && error.message) || getUiString(locale, 'getStarted.status.submitFailedShortly'),
       });
     }
   };
 
   return (
-    <main className="min-h-screen bg-jurassic-soft/40 pt-32 pb-20">
-      <section className="max-w-7xl mx-auto px-6">
-        <button
-          onClick={onBack}
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-jurassic-dark/70 transition hover:text-jurassic-accent"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {getUiString(locale, 'common.backToMainSite')}
-        </button>
-
-        {/* Phase 2 — Audience framing + low-friction alternative */}
-        {locale !== 'vi' && (
-          <div className="mb-8 rounded-2xl border border-jurassic-accent/15 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-jurassic-dark mb-0.5">
-                This form is for institutional enquiries — schools, training centres, and organisations.
-              </p>
-              <p className="text-xs text-jurassic-dark/70">
-                Not a decision-maker yet? Request a Curriculum Overview first — no call required.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                trackLowFrictionClick('Request a Curriculum Overview');
-                window.location.href = '/get-started?interest=curriculum_overview&mode=overview';
-              }}
-              className="shrink-0 rounded-full border border-[#B45309]/40 px-5 py-2.5 text-sm font-semibold text-[#B45309] hover:bg-[#B45309] hover:text-white transition-all"
-            >
-              Request a Curriculum Overview
-            </button>
-          </div>
-        )}
-
-        {isPilotAccessFlow && (
-          <div className="mb-8 rounded-2xl border border-jurassic-gold/25 bg-jurassic-dark px-6 py-5 text-white shadow-premium">
-            <p className="text-xs font-bold uppercase tracking-widest text-jurassic-gold">
-              {pageContent.pilotAccess.title}
-            </p>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70">
-              {pageContent.pilotAccess.intro}
-            </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {pageContent.pilotAccess.panelItems.map((item) => (
-                <div key={item} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-semibold text-white/75">
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="min-w-0 rounded-3xl bg-jurassic-dark p-6 text-white shadow-premium sm:p-10"
-          >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
+    <main className="min-h-screen bg-sb-cream pb-20">
+      <section className="bg-jurassic-dark text-white">
+        <div className="mx-auto max-w-7xl px-6 pt-32 pb-16">
+          <HeroColumns picture={<HeroPicture slug="teacher-guided-dialogue" />}>
+            <span className="atlas-eyebrow mb-3">
               {pageContent.badge}
             </span>
-            <h1 className="text-4xl font-bold tracking-tight mb-6 break-words sm:text-5xl">{pageContent.title}</h1>
-            <p className="text-white/70 leading-relaxed font-light text-lg mb-8">
+            <h1 className="mb-5 text-[2rem] font-semibold leading-[1.15] break-words sm:text-[2.75rem]">{glue(pageContent.title)}</h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-white/90">
               {pageContent.intro}
             </p>
-
-            <div className="space-y-4 mb-10">
-              {[
-                pageContent.audienceCards[0],
-                pageContent.audienceCards[1],
-                pageContent.audienceCards[2],
-                pageContent.audienceCards[3],
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white/75"
-                >
-                  {item}
-                </div>
-              ))}
+            {/* Families and buyers do not need the school form: where to go, and the same five ways to write as in the menu. */}
+            <p className="mt-5 max-w-2xl leading-relaxed text-white/90" data-family-way>
+              {family.before}{' '}
+              <a href={getLocalizedHref('/private-lessons', locale)} className={FAMILY_LINK_ON_FOREST}>{family.lessons}</a>{' '}
+              {family.or}{' '}
+              <a href={getLocalizedHref('/products', locale)} className={FAMILY_LINK_ON_FOREST}>{family.books}</a>.
+            </p>
+            <div className="mt-5" data-contact-ways>
+              <p className="font-semibold text-white">{family.write}</p>
+              <ContactChannelLinks lang={locale === 'vi' ? 'vi' : 'en'} />
             </div>
+          </HeroColumns>
+        </div>
+      </section>
 
-            <div className="rounded-2xl border border-jurassic-accent/20 bg-jurassic-accent/10 p-5">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-jurassic-accent mt-0.5" />
+      <section className="mx-auto max-w-7xl px-6 pt-10 lg:pt-12">
+        {isPilotAccessFlow && (
+          <div className="atlas-card mb-8 px-6 py-5">
+            <p className="font-bold text-sb-amber-deep">
+              {pageContent.pilotAccess.title}
+            </p>
+            <p className="mt-2 max-w-3xl leading-relaxed text-sb-slate">
+              {pageContent.pilotAccess.intro}
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {pageContent.pilotAccess.panelItems.map((item) => (
+                <li key={item} className="rounded-xl border border-sb-border bg-sb-cream px-4 py-3 text-sm font-semibold text-sb-ink">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* On a phone the form comes before the notes. From 1024 px everything but the form shares the left column. */}
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div className={`contents lg:block lg:space-y-8 ${locale === 'vi' ? 'lg:sticky lg:top-24' : ''}`}>
+            {locale !== 'vi' ? (
+              <div className="atlas-card order-1 min-w-0 px-6 py-5">
+                <p className="font-semibold text-sb-ink">
+                  This form is for institutional enquiries — schools, training centres, and organisations.
+                </p>
+                <p className="mt-1 text-sb-slate">
+                  Not a decision-maker yet? Request a Curriculum Overview first — no call required.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackLowFrictionClick('Request a Curriculum Overview');
+                    window.location.href = '/get-started?interest=curriculum_overview&mode=overview';
+                  }}
+                  className="atlas-button-outline mt-4"
+                >
+                  Request a Curriculum Overview
+                </button>
+              </div>
+            ) : null}
+
+            <div className="order-3 min-w-0">
+              <ul className="mb-6 space-y-3 max-sm:hidden">
+                {pageContent.audienceCards.slice(0, 4).map((item) => (
+                  <li key={item} className="flex gap-3 text-base leading-relaxed text-sb-ink">
+                    <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-sb-amber-deep" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex items-start gap-3 sm:border-t sm:border-sb-border sm:pt-6">
+                <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-sb-amber-deep" />
                 <div>
-                  <p className="font-semibold text-white">{pageContent.professionalIntakeTitle}</p>
-                  <p className="text-sm text-white/65 leading-relaxed mt-1">
+                  <p className="font-semibold text-sb-ink">{pageContent.professionalIntakeTitle}</p>
+                  <p className="mt-1 text-base leading-relaxed text-sb-slate">
                     {pageContent.professionalIntakeBody}
                   </p>
                 </div>
               </div>
             </div>
-          </motion.div>
+            <GscEditorial className="order-4 max-w-[65ch] border-t border-sb-border pt-8 lg:pr-4" />
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="min-w-0 rounded-3xl border border-gray-200 bg-white p-6 shadow-premium sm:p-8"
+            className="order-2 min-w-0 rounded-3xl border border-sb-border bg-white p-6 shadow-warm sm:p-8"
           >
             {submitState.status === 'success' ? (
               <div className="flex min-h-[640px] flex-col justify-center text-center" role="status" aria-live="polite">
                 <CheckCircle2 className="w-16 h-16 text-jurassic-accent mx-auto mb-6" />
-                <h2 className="text-4xl font-bold text-jurassic-dark mb-4">{pageContent.successTitle}</h2>
-                <p className="text-gray-600 leading-relaxed max-w-xl mx-auto">
+                <h2 className="text-4xl font-bold text-sb-forest mb-4">{glue(pageContent.successTitle)}</h2>
+                <p className="text-sb-slate leading-relaxed max-w-xl mx-auto">
                   {(isPilotAccessFlow ? pageContent.pilotAccess.successBody : pageContent.successBody)
                     .replace('{{interest}}', interestLabel.toLowerCase())}
                 </p>
                 <div className="mt-8 rounded-2xl bg-jurassic-soft/40 px-6 py-5 text-left max-w-xl mx-auto">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
+                  <p className="text-sm font-bold text-gray-400">
                     {pageContent.submissionReference}
                   </p>
                   <p className="mt-2 text-lg font-semibold text-jurassic-dark">
                     {submitState.submissionId}
                   </p>
                 </div>
-                <p className="mt-8 text-sm text-gray-500">
+                <p className="mt-8 text-sm text-sb-slate">
                   {pageContent.urgentContact}{' '}
                   <a
                     href="mailto:info@jurassiclearning.com"
-                    className="font-semibold text-jurassic-accent-ink hover:underline"
+                    className={FAMILY_LINK}
                   >
                     info@jurassiclearning.com
                   </a>
@@ -302,12 +317,12 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-8" aria-describedby="get-started-status">
+              <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-8" aria-describedby="get-started-status">
                 <div>
-                  <h2 className="text-3xl font-bold text-jurassic-dark">
-                    {isPilotAccessFlow ? pageContent.pilotAccess.title : pageContent.formTitle}
+                  <h2 className="text-3xl font-bold text-sb-forest">
+                    {glue(isPilotAccessFlow ? pageContent.pilotAccess.title : pageContent.formTitle)}
                   </h2>
-                  <p className="text-gray-600 text-sm mt-2">
+                  <p className="text-sb-slate text-sm mt-2">
                     {isPilotAccessFlow ? pageContent.pilotAccess.intro : pageContent.formIntro}
                   </p>
                 </div>
@@ -374,6 +389,7 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                         className={requiredFieldClass}
                         value={values.roleTitle}
                         onChange={(e) => updateValue('roleTitle', e.target.value)}
+                        autoComplete="organization-title"
                       />
                     }
                   />
@@ -409,6 +425,7 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                         className={requiredFieldClass}
                         value={values.countryRegion}
                         onChange={(e) => updateValue('countryRegion', e.target.value)}
+                        autoComplete="country-name"
                       />
                     }
                   />
@@ -594,33 +611,33 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                 </div>
 
                 <div className="space-y-4 rounded-2xl bg-jurassic-soft/35 p-5">
-                  <label className="flex items-start gap-3 text-sm text-gray-700" htmlFor="contactConsent">
+                  <label className="flex items-start gap-3 text-base text-sb-ink" htmlFor="contactConsent">
                     <input
                       id="contactConsent"
                       type="checkbox"
                       checked={values.contactConsent}
                       onChange={(e) => updateValue('contactConsent', e.target.checked)}
-                      className="mt-1 accent-[var(--color-jurassic-accent)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-sb-forest"
                       aria-invalid={errors.contactConsent ? 'true' : 'false'}
                       aria-describedby={errors.contactConsent ? 'contactConsent-error' : undefined}
                     />
                     <span>
                       {getUiString(locale, 'getStarted.labels.contactConsent')}
                       {errors.contactConsent ? (
-                        <span id="contactConsent-error" className="block text-red-500 mt-1">
+                        <span id="contactConsent-error" className="mt-1 block text-red-700">
                           {errors.contactConsent}
                         </span>
                       ) : null}
                     </span>
                   </label>
 
-                  <label className="flex items-start gap-3 text-sm text-gray-700" htmlFor="newsletterOptIn">
+                  <label className="flex items-start gap-3 text-base text-sb-ink" htmlFor="newsletterOptIn">
                     <input
                       id="newsletterOptIn"
                       type="checkbox"
                       checked={values.newsletterOptIn}
                       onChange={(e) => updateValue('newsletterOptIn', e.target.checked)}
-                      className="mt-1 accent-[var(--color-jurassic-accent)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-sb-forest"
                     />
                     <span>{getUiString(locale, 'getStarted.labels.newsletterOptIn')}</span>
                   </label>
@@ -632,7 +649,7 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
 	                </div>
 
                 {submitState.status === 'error' ? (
-                  <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                  <div ref={errorRef} tabIndex={-1} className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 outline-none focus-visible:ring-2 focus-visible:ring-red-700" role="alert">
                     {submitState.message}
                   </div>
                 ) : null}
@@ -641,7 +658,7 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                   <button
                     type="submit"
                     disabled={submitState.status === 'submitting'}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-jurassic-accent px-8 py-4 font-bold text-jurassic-dark shadow-premium transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="atlas-button shrink-0 whitespace-nowrap"
                   >
                     {submitState.status === 'submitting' ? (
                       <>
@@ -654,7 +671,7 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
                         : getUiString(locale, 'common.submitEnquiry')
                     )}
                   </button>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-base text-sb-slate">
                     {getUiString(locale, 'common.emailDirect')}{' '}
                     <a href="mailto:info@jurassiclearning.com" className="font-semibold text-jurassic-accent-ink hover:underline">
                       info@jurassiclearning.com
@@ -667,7 +684,6 @@ export const GetStartedPortal = ({ onBack }: GetStartedPortalProps) => {
           </motion.div>
         </div>
       </section>
-    <GscEditorial />
     </main>
   );
 };
@@ -684,12 +700,12 @@ type FieldProps = {
 function Field({ label, fieldId, input, required, error, className }: FieldProps) {
   return (
     <div className={className}>
-      <label htmlFor={fieldId} className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-600">
-        {label} {required ? <span className="text-jurassic-accent">*</span> : null}
+      <label htmlFor={fieldId} className="mb-2 block text-base font-semibold text-sb-ink">
+        {label} {required ? <span className="text-sb-amber-deep">*</span> : null}
       </label>
       {input}
       {error ? (
-        <p id={`${fieldId}-error`} className="mt-2 text-sm text-red-500">
+        <p id={`${fieldId}-error`} className="mt-2 text-[0.9375rem] text-red-700">
           {error}
         </p>
       ) : null}

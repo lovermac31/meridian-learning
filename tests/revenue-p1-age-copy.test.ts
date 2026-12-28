@@ -43,7 +43,7 @@ test('REVENUE-P1: age limits are gone from sales and booking copy', () => {
 // Jay, 22 Dec 2026: 'NO "ADULTS 18+" on any of the websites! that is an order'. Labels and AI-app 18+ lines are gone.
 test('no 18+ label and no "app is 18 and over" line on the site', () => {
   const gone = ['Adults 18+', 'Người lớn 18+', 'for adults 18 and over', 'Under 18? Jurassic', 'người từ 18 tuổi', 'không dành cho học sinh dưới 18', 'Học sinh dưới 18 tuổi có dùng được'];
-  for (const file of ['src/i18n/content/overhaul.ts', 'src/content/seoPages.json', 'src/content/seoPagesMeta.json', 'src/components/IeltsAppEntrance.tsx', 'src/components/ProductsPage.tsx']) {
+  for (const file of ['src/i18n/content/overhaul.ts', 'src/content/seoPages.json', 'src/content/seoPagesMeta.json', 'src/components/IeltsAppEntrance.tsx', 'src/components/ProductsPage.tsx', 'src/components/catalogue/shopCopy.ts', 'src/components/catalogue/ShopCard.tsx', 'src/components/catalogue/ShopFinder.tsx', 'src/lib/shopCatalogue.ts', 'src/i18n/content/levelFamily.ts', 'src/components/series/LevelFamily.tsx']) {
     for (const needle of gone) assert.equal(count(read(file), needle), 0, `${file}: "${needle}"`);
   }
 });

@@ -98,9 +98,10 @@ test('band prices that live in this repo match the Young Learners checkout page'
 // Header wording Option A (Jay, 15 Nov 2026): Kids Academy · Speaking 9–18 · IELTS · Story Club · Books & Prices. IELTS is
 // one link to JurassicIELTS.com ("Move IELTS to jurassicielts.com"); Pricing (/#pricing-options) is no longer a door.
 test('header: family doors (private lessons, Story Club) in the visitor language, no IELTS door', () => {
-  for (const [path, start, lessons] of [
-    ['/', '/story-club', '/private-lessons'],
-    ['/vi', '/vi/story-club', '/vi/private-lessons'],
+  // The academy door opens a page in the visitor's language: only the stories page exists in Vietnamese.
+  for (const [path, start, lessons, academy] of [
+    ['/', '/story-club', '/private-lessons', '/student-academy'],
+    ['/vi', '/vi/story-club', '/vi/private-lessons', '/vi/student-academy/stories'],
   ] as const) {
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Navbar, {
@@ -111,7 +112,7 @@ test('header: family doors (private lessons, Story Club) in the visitor language
     for (const href of [start, lessons]) assert.ok(hrefs.includes(href), `${path}: ${href} in ${hrefs.join(' ')}`);
     // ADR-20261223-FAMILY-SITE: no IELTS and no Baseline in the family header.
     assert.doesNotMatch(html, /IELTS|Baseline|690[.,]000/i, `${path}: no IELTS in the header`);
-    assert.ok(hrefs.some((href) => href.endsWith('/student-academy')), `${path}: /student-academy`);
+    assert.ok(hrefs.includes(academy), `${path}: ${academy}`);
     assert.ok(!hrefs.some((href) => href.includes('#pricing-options')), `${path}: no Pricing door`);
     assert.doesNotMatch(html, /coming soon|sắp ra mắt/i, path);
   }

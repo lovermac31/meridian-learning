@@ -111,6 +111,12 @@ function absolutiseAssets(html) {
              .replace(/(,\s*)assets\//g, `$1${EN_PATH}assets/`);
 }
 
+/** Links that name their Vietnamese page in data-href-vi open it here; the English one is kept for the language switch. */
+function localiseViHrefs(html) {
+  return html.replace(/<a\b[^>]*\sdata-href-vi="([^"]+)"[^>]*>/g, (tag, vi) =>
+    tag.replace(/\shref="([^"]*)"/, (_, en) => ` href="${vi}" data-href-en="${en}"`));
+}
+
 /** 1-to-1 lesson checkout links open the Vietnamese checkout (mirrors lessonsHref in pageI18n.ts). */
 function localiseToolLinks(html) {
   return html.replaceAll('href="/tools/ielts-band-score-calculator"', 'href="/vi/cong-cu/tinh-diem-ielts"')
@@ -120,9 +126,7 @@ function localiseToolLinks(html) {
     // Header Products links (door beside the CTA, link row, menu panel) open the Vietnamese catalogue.
     .replaceAll('href="/products"', 'href="/vi/products"')
     // Header Story Club door (Option A, 15 Nov 2026): the Vietnamese Story Club page.
-    .replaceAll('href="/story-club"', 'href="/vi/story-club"')
-    // Header IELTS door (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"): the Vietnamese JurassicIELTS home page.
-    .replaceAll('href="https://jurassicielts.com/?utm_source=jurassiclearning&amp;utm_medium=header', 'href="https://jurassicielts.com/vi/?utm_source=jurassiclearning&amp;utm_medium=header');
+    .replaceAll('href="/story-club"', 'href="/vi/story-club"');
 }
 
 function localiseLessonLinks(html) {
@@ -144,7 +148,7 @@ function localiseBaselineLinks(html) {
 export function buildViPage(enHtml) {
   const body = localiseBody(enHtml);
   const attrs = localiseAttrs(body.html);
-  const html = absolutiseAssets(localiseToolLinks(localiseBaselineLinks(localiseLessonLinks(localiseHead(attrs.html)))));
+  const html = absolutiseAssets(localiseToolLinks(localiseBaselineLinks(localiseLessonLinks(localiseViHrefs(localiseHead(attrs.html))))));
   return { html, replaced: body.replaced, attrsReplaced: attrs.replaced };
 }
 

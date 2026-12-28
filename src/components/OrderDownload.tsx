@@ -94,7 +94,7 @@ export function DownloadAccess({ proof, ended = false }: { proof: OrderProof; en
       </> : <form onSubmit={event => void enter(event)} noValidate>
         <p>{typed ? 'If the order code and email address match a paid order, a six-number code is on its way to that address.' : 'We have sent a six-number code to your purchase email.'} It works for 10 minutes. If you cannot see it, check your spam folder.</p>
         <label htmlFor="order-otp" className="mt-4 block font-semibold">Your code</label>
-        <input ref={input} id="order-otp" name="otp" inputMode="numeric" autoComplete="one-time-code" maxLength={9} className="mt-1 w-44 rounded-xl border border-sb-border bg-white px-4 py-3 text-2xl tracking-widest" data-order-otp />
+        <input ref={input} id="order-otp" name="otp" inputMode="numeric" autoComplete="one-time-code" maxLength={9} className="mt-1 w-44 rounded-xl border border-sb-field bg-white px-4 py-3 text-2xl tracking-widest" data-order-otp />
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="submit" className="insights-button-primary" disabled={busy} aria-busy={busy} data-order-check-code>Open my files</button>
           <button type="button" className="insights-button-secondary" disabled={busy} onClick={() => void send()} data-order-resend>Send a new code</button>

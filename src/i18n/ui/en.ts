@@ -122,10 +122,10 @@ export const enUi = {
     // the full name in the drawer) to satisfy WCAG 2.5.3 Label in Name.
     optionAriaLabels: {
       en: 'EN – English',
-      vi: 'Tiếng Việt',
+      vi: 'VI – Tiếng Việt',
     },
     scaffoldNotice:
-      'Vietnamese routes are scaffolded and remain non-indexable until their content and metadata are fully localized and approved.',
+      'This page is not in English yet.',
   },
   localeScaffold: {
     badge: 'Vietnamese scaffold',
@@ -137,7 +137,6 @@ export const enUi = {
   },
   common: {
     backToHomepage: 'Back to homepage',
-    backToMainSite: 'Back to main site',
     submitting: 'Submitting',
     submitEnquiry: 'Submit enquiry',
     requestAccess: 'Request Access',

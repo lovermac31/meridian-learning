@@ -6,38 +6,48 @@
     <title>Page not found | Jurassic Learning™</title>
     <meta name="description" content="This page could not be found. Use the links to return to the Jurassic Learning™ home page, the products page or the contact page." />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#101820" />
+    <meta name="theme-color" content="#1E4D3B" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <style>
       @font-face{font-family:"Neuland-Inline";src:url("/fonts/neuland-inline.woff2") format("woff2"),url("/fonts/neuland-inline.woff") format("woff");font-weight:normal;font-style:normal;font-display:swap}
+      @font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-vietnamese.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9,U+20AB}
+      @font-face{font-family:"Noto Serif";src:url("/fonts/noto-serif-latin.woff2")format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
       *{box-sizing:border-box}
-      html,body{margin:0;background:#101820;color:rgba(255,255,255,.85);font-family:Aptos,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+      html,body{margin:0;background:#FAF5E9;color:#14243A;font-family:Aptos,"Segoe UI","Helvetica Neue",Arial,sans-serif}
       body{min-height:100vh;display:flex;flex-direction:column}
-      a{color:#D4AF37}
-      a:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
-      .brand{font-family:"Neuland-Inline",Copperplate,"Copperplate Gothic Light","Palatino Linotype",Georgia,serif;font-size:1.35rem;color:#fff;text-decoration:none}
-      header{border-bottom:1px solid rgba(212,175,55,.25);padding:1rem 1.5rem}
-      header .bar{max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem}
-      header nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.95rem}
-      header nav a{color:#F4F1EA;text-decoration:none;padding:.35rem 0}
-      header nav a:hover{color:#D4AF37}
-      main{flex:1;padding:4rem 1.5rem}
-      .wrap{max-width:44rem;margin:0 auto}
-      .eyebrow{margin:0 0 1rem;font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D4AF37}
-      h1{margin:0 0 1.25rem;font-family:"Neuland-Inline",Copperplate,"Copperplate Gothic Light","Palatino Linotype",Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;color:#fff}
-      p.lead{margin:0 0 2rem;max-width:36rem;font-size:1.1rem;line-height:1.7;font-weight:300;color:rgba(255,255,255,.75)}
+      a:focus-visible{outline:3px solid #A54508;outline-offset:3px;border-radius:6px}
+      main a:focus-visible,footer a:focus-visible{outline-color:#F0B878}
+      .brand{font-family:"Neuland-Inline",Copperplate,"Copperplate Gothic Light","Palatino Linotype",Georgia,serif;font-size:1.35rem;color:#1E4D3B;text-decoration:none}
+      header{border-bottom:1px solid #E3D6B8;padding:.75rem 1.5rem}
+      .bar{max-width:77.5rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem}
+      header .bar{justify-content:space-between}
+      header nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;font-size:1rem;font-weight:600}
+      header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+      header nav a{color:#1E4D3B;text-decoration:none}
+      header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+      main{flex:1;display:flex;align-items:center;padding:4rem 1.5rem;background:#1E4D3B url("/images/atlas/contours-forest.svg") center/900px auto;color:#F3ECDC}
+      .wrap{width:100%;max-width:77.5rem;margin:0 auto;display:grid;gap:2.5rem;align-items:center}
+      .plate{position:relative;margin:0;padding:8px;border-radius:24px;background:#FFFDF8;box-shadow:0 0 0 1px #C6A15B,0 24px 60px -24px rgb(0 0 0/.55)}
+      .plate img{display:block;width:100%;height:auto;border-radius:18px}
+      .plate figcaption{position:absolute;left:20px;bottom:20px;padding:.25rem .75rem;border-radius:999px;background:rgb(255 253 248/.95);color:#1E4D3B;font-size:.8rem;font-weight:700}
+      @media (min-width:60rem){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4rem}}
+      .eyebrow{margin:0 0 1rem;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F0B878}
+      h1{margin:0 0 1.25rem;font-family:"Noto Serif",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;color:#FFFDF8;text-wrap:balance}
+      p.lead{margin:0 0 2rem;max-width:36rem;font-size:1.125rem;line-height:1.7;color:#F3ECDC}
       .actions{display:flex;flex-wrap:wrap;gap:.75rem}
-      .btn{display:inline-block;min-height:44px;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid #F26419}
-      .btn.primary{background:#F26419;color:#101820}
-      .btn.primary:hover{filter:brightness(1.1)}
-      .btn.secondary{background:transparent;color:#F4F1EA;border-color:rgba(212,175,55,.6)}
-      .btn.secondary:hover{border-color:#D4AF37;color:#D4AF37}
-      footer{border-top:1px solid rgba(212,175,55,.25);padding:1.5rem;font-size:.85rem;color:rgba(255,255,255,.65)}
-      footer .bar{max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center}
-      footer a{color:#D4AF37}
+      .vi{margin:1.5rem 0 0;font-size:1rem;line-height:1.7;color:#F3ECDC}
+      .vi a{display:inline-flex;align-items:center;min-height:44px;color:#FFFDF8;font-weight:700;text-underline-offset:4px}
+      .btn{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.5rem;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid #A54508}
+      .btn.primary{background:#A54508;color:#FFFDF8}
+      .btn.primary:hover{background:#8A3906;border-color:#8A3906}
+      .btn.secondary{color:#FFFDF8;border-color:rgba(255,253,248,.55)}
+      .btn.secondary:hover{background:#FFFDF8;border-color:#FFFDF8;color:#1E4D3B}
+      footer{background:#163B2D;padding:.75rem 1.5rem;font-size:.95rem;color:#F3ECDC}
+      footer .brand{color:#FFFDF8}
+      footer a{color:#F3ECDC}
     </style>
   </head>
   <body>
@@ -53,6 +63,7 @@
     </header>
     <main>
       <div class="wrap">
+        <div>
         <p class="eyebrow">Error 404 · Page not found</p>
         <h1>We could not find that page.</h1>
         <p class="lead">The link may be out of date or mistyped. These pages will get you back on track.</p>
@@ -61,6 +72,12 @@
           <a class="btn secondary" href="/products">Products &amp; prices</a>
           <a class="btn secondary" href="/get-started">Contact</a>
         </div>
+        <p class="vi" lang="vi">Không tìm thấy trang này. <a href="/vi">Về trang chủ tiếng Việt</a></p>
+        </div>
+        <figure class="plate">
+          <img src="/images/atlas/rex-expedition-720.webp" srcset="/images/atlas/rex-expedition-480.webp 480w, /images/atlas/rex-expedition-720.webp 720w, /images/atlas/rex-expedition-1280.webp 1280w" sizes="(min-width: 80rem) 590px, (min-width: 60rem) 46vw, calc(100vw - 64px)" width="1280" height="853" alt="Professor Rex, a green dinosaur in an explorer hat, points at a fossil while three children look closely, draw it and wonder" loading="lazy" decoding="async" />
+          <figcaption>Illustration</figcaption>
+        </figure>
       </div>
     </main>
     <footer>

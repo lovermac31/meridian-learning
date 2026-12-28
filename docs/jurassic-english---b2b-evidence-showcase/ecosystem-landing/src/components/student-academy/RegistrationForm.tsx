@@ -10,7 +10,7 @@
  * Visual language:
  *   - Parchment surface, Jurassic deep-green primary, jurassic-accent orange CTA
  *   - Aptos sans body, Neuland-Inline display in the parent header (page level)
- *   - Rounded-2xl card, rounded-md inputs, rounded-full primary CTA
+ *   - The site's card (atlas-card), 12 px boxes, atlas-button
  *
  * Honeypot: invisible `website` field. Anti-spam: hidden `startedAt` ISO string.
  *
@@ -80,12 +80,12 @@ function validateRegistration(data: FormData): FieldErrors {
   return errors;
 }
 
-const fieldErrorClass = "mt-2 text-sm text-red-500";
+const fieldErrorClass = "mt-2 text-sm text-red-700";
 
 const baseInput =
-  "w-full rounded-md border border-primary/15 bg-white px-3.5 py-2.5 text-base text-foreground/90 placeholder:text-foreground/40 transition focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-jurassic-accent/40";
+  "min-h-11 w-full rounded-[12px] border border-sb-field bg-white px-3.5 py-2.5 text-base text-foreground/90 placeholder:text-foreground/70 transition focus:border-sb-amber-deep focus:outline-none focus:ring-2 focus:ring-sb-amber-deep";
 const baseLabel = "block text-sm font-semibold text-foreground/80 mb-1.5";
-const baseHelp = "mt-1 text-xs text-foreground/70";
+const baseHelp = "mt-1 text-sm text-foreground/75";
 
 export function RegistrationForm() {
   const formId = useId();
@@ -96,6 +96,22 @@ export function RegistrationForm() {
   const trackedStartedRef = useRef<boolean>(false);
   const [state, setState] = useState<SubmissionState>({ kind: "idle" });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const receivedRef = useRef<HTMLHeadingElement>(null);
+
+  // The answer to a send is always in sight and gets the focus: the box to correct (on a phone it is more than a screen above
+  // the button, AC-8), our message when the server could not take the form, or the thank-you, which is much shorter than the
+  // form and would otherwise stay above the screen. Only a send makes a new `state`, so correcting a box never moves the reader.
+  useEffect(() => {
+    if (state.kind !== "error" && state.kind !== "success") return;
+    const target =
+      state.kind === "success"
+        ? receivedRef.current
+        : formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? errorRef.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "center" });
+  }, [state]);
 
   // Clear a field's error as soon as the user edits it (mirrors /get-started).
   const clearFieldError = (event: React.ChangeEvent<HTMLFormElement>) => {
@@ -250,7 +266,7 @@ export function RegistrationForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-primary/10 bg-white p-8 shadow-sm"
+        className="atlas-card p-5 sm:p-8"
       >
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2
@@ -258,13 +274,13 @@ export function RegistrationForm() {
             aria-hidden="true"
           />
           <div>
-            <h2 className="text-xl font-semibold text-primary mb-1">
+            <h2 ref={receivedRef} tabIndex={-1} className="mb-1 text-xl text-primary outline-none">
               Diagnostic request received
             </h2>
-            <p className="text-sm text-foreground/70">{state.message}</p>
+            <p className="text-foreground/75">{state.message}</p>
           </div>
         </div>
-        <p className="mt-4 text-sm text-foreground/70">
+        <p className="mt-4 text-sm text-foreground/75">
           You can revisit the Kids Academy here:{" "}
           <a
             href={CANONICAL_URL}
@@ -277,7 +293,7 @@ export function RegistrationForm() {
             Re-uses the existing /interactive-demo#try-one-thinking-move
             anchor so the success state stays connected to the funnel
             without adding a new route or an upsell. */}
-        <p className="mt-2 text-sm text-foreground/70">
+        <p className="mt-2 text-sm text-foreground/75">
           Or try one thinking move while you wait:{" "}
           <a
             href="/interactive-demo#try-one-thinking-move"
@@ -292,6 +308,7 @@ export function RegistrationForm() {
 
   return (
     <form
+      ref={formRef}
       id={formId}
       onSubmit={handleSubmit}
       // Sprint 3C — bubble-listening for first focus (capture phase) and
@@ -303,7 +320,7 @@ export function RegistrationForm() {
         clearFieldError(event);
       }}
       noValidate
-      className="rounded-2xl border border-primary/10 bg-white/80 p-6 sm:p-8 shadow-sm backdrop-blur-sm"
+      className="atlas-card p-5 sm:p-8"
     >
       {/* Optional Google sign-in — hidden until Supabase Auth is configured */}
       {showGoogleButton ? (
@@ -312,11 +329,11 @@ export function RegistrationForm() {
             type="button"
             disabled
             aria-disabled="true"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-primary/15 bg-white px-4 py-2.5 text-sm font-semibold text-foreground/80 transition hover:bg-primary/5"
+            className="atlas-button-outline w-full"
           >
             Continue with Google
           </button>
-          <p className="mt-2 text-xs text-foreground/70 text-center">
+          <p className="mt-2 text-sm text-foreground/75 text-center">
             We will use the email and name from your Google profile. You will
             still complete the student details below.
           </p>
@@ -444,7 +461,7 @@ export function RegistrationForm() {
       </fieldset>
 
       <fieldset className="mt-8 space-y-5 pt-6 border-t border-primary/10">
-        <legend className="text-sm font-semibold text-foreground/70 uppercase tracking-[0.18em] mb-1">
+        <legend className="text-sm font-semibold text-foreground/75 mb-1">
           Student details
         </legend>
 
@@ -487,7 +504,7 @@ export function RegistrationForm() {
             type="text"
             maxLength={200}
             className={baseInput}
-            placeholder="e.g. CEFR A2 / Pre-intermediate / IELTS 4.5"
+            placeholder="e.g. A2 or IELTS 4.5"
           />
           <p className={baseHelp}>
             If you are not sure, leave this blank — the diagnostic identifies
@@ -523,7 +540,7 @@ export function RegistrationForm() {
             rows={4}
             maxLength={2000}
             className={`${baseInput} resize-y`}
-            placeholder="Anything that would help us understand your learner — strengths, struggles, neurodivergent profile, school context, language at home, etc."
+            placeholder="e.g. strengths, struggles, school, language at home"
           />
         </div>
 
@@ -557,14 +574,14 @@ export function RegistrationForm() {
       <div className="mt-8 pt-6 border-t border-primary/10">
         <label
           htmlFor={`${formId}-consent`}
-          className="flex items-start gap-3 text-sm text-foreground/80 cursor-pointer"
+          className="flex cursor-pointer items-start gap-3 py-1 text-base text-foreground/80"
         >
           <input
             id={`${formId}-consent`}
             name="consentContact"
             type="checkbox"
             required
-            className="mt-1 h-4 w-4 rounded border-primary/30 text-primary focus:ring-jurassic-accent/40"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded border-sb-field accent-sb-forest"
             aria-invalid={errors.consentContact ? "true" : "false"}
             aria-describedby={errors.consentContact ? `${formId}-consent-error` : undefined}
           />
@@ -574,11 +591,11 @@ export function RegistrationForm() {
           </span>
         </label>
         {errors.consentContact ? (
-          <p id={`${formId}-consent-error`} className={`${fieldErrorClass} pl-7`}>
+          <p id={`${formId}-consent-error`} className={`${fieldErrorClass} pl-8`}>
             {errors.consentContact}
           </p>
         ) : null}
-        <p className={`${baseHelp} pl-7`}>
+        <p className={`${baseHelp} pl-8`}>
           We will only use this information to follow up about your registration
           and the Student Thinking Diagnostic. No marketing lists.
         </p>
@@ -586,10 +603,12 @@ export function RegistrationForm() {
 
       {state.kind === "error" ? (
         <div
+          ref={errorRef}
+          tabIndex={-1}
           role="alert"
-          className="mt-6 rounded-md border border-red-200 bg-red-50 p-3 flex items-start gap-2 text-sm text-red-900"
+          className="mt-6 flex items-start gap-2 rounded-[12px] border border-red-200 bg-red-50 p-3 text-base text-red-900 outline-none focus-visible:ring-2 focus-visible:ring-red-700"
         >
-          <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
+          <AlertTriangle className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{state.message}</span>
         </div>
       ) : null}
@@ -598,7 +617,7 @@ export function RegistrationForm() {
         <button
           type="submit"
           disabled={state.kind === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B45309] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#1E4D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent/60 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="atlas-button"
         >
           {state.kind === "submitting" ? (
             <>
@@ -609,7 +628,7 @@ export function RegistrationForm() {
             "Send my request"
           )}
         </button>
-        <p className="text-xs text-foreground/70">
+        <p className="text-sm text-foreground/75">
           We will reply by email at{" "}
           <a
             href={`mailto:${SUPPORT_EMAIL}`}

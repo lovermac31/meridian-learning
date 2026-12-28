@@ -38,7 +38,7 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
             <Clock className="h-6 w-6 text-jurassic-gold" />
           </div>
 
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-jurassic-gold">
+          <p className="atlas-eyebrow mb-3">
             Pilot Portal
           </p>
 
@@ -46,14 +46,14 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
             This inquiry is awaiting internal review.
           </h1>
 
-          <p className="mt-5 text-base leading-relaxed text-white/65">
+          <p className="mt-5 text-base leading-relaxed text-white/80">
             This pilot portal link will become available after approval by the
             Jurassic Learning™ team.
           </p>
 
           <div className="mt-8 flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-jurassic-teal" />
-            <p className="text-sm leading-relaxed text-white/60">
+            <p className="text-sm leading-relaxed text-white/80">
               Have a question about this review? Contact{' '}
               <a
                 href="mailto:info@jurassiclearning.com"
@@ -68,7 +68,7 @@ export function PilotHoldingPage({ onBack }: PilotHoldingPageProps) {
           <button
             type="button"
             onClick={onBack}
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-jurassic-accent px-7 py-3 text-sm font-bold text-jurassic-dark shadow-premium transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+            className="atlas-button mt-8"
           >
             Visit jurassiclearning.com
             <ArrowRight className="h-4 w-4" />

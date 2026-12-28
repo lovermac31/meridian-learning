@@ -70,3 +70,30 @@ test('a tap while the page is still arriving starts the app only once the whole 
     assert.equal(started, 1, `${interaction}: starts exactly once after parsing`);
   }
 });
+
+test('the order address of a product hides the product page and starts the app as soon as the page is parsed; any other address does neither', () => {
+  const source = readFileSync('scripts/prerender-route-metadata.mjs', 'utf8');
+  const expression = source.match(/const bootstrap =([\s\S]*?);\n\n?  \/\/ Shipped as a file/)![1];
+  const bootstrap = runInNewContext(expression, { src: '/assets/main-test.js' }) as string;
+  for (const [pathname, search, order] of [
+    ['/products/mango-l2', '?checkout=1', true], ['/vi/products/mango-l2', '?utm_source=facebook&checkout=1', true], ['/products/mango-l2', '?checkout=1&utm_source=zalo', true],
+    ['/products/mango-l2', '', false], ['/products/mango-l2', '?checkout=10', false], ['/products/mango-l2', '?nocheckout=1', false], ['/products', '?checkout=1', false],
+  ] as const) {
+    const listeners: Record<string, () => void> = {};
+    let started = 0;
+    const script: { onerror?: () => void } = {};
+    const document = {
+      documentElement: { dataset: {} as Record<string, string> }, readyState: 'loading', head: { appendChild() { started++; } }, createElement: () => script,
+      querySelectorAll: () => [], querySelector: () => null, removeEventListener() {},
+      addEventListener: (name: string, fn: () => void) => { listeners[name] = fn; },
+    };
+    runInNewContext(bootstrap, { document, window: { location: { pathname, search } }, setTimeout() {}, requestAnimationFrame() {}, addEventListener() {} });
+    assert.equal('order' in document.documentElement.dataset, order, `${pathname}${search}: marked before the page is drawn`);
+    assert.equal(started, 0, `${pathname}${search}: never on a half-received page`);
+    document.readyState = 'interactive';
+    listeners.DOMContentLoaded();
+    assert.equal(started, order ? 1 : 0, `${pathname}${search}`);
+    script.onerror?.();
+    assert.equal('order' in document.documentElement.dataset, false, `${pathname}${search}: an app file that cannot be loaded shows the product page again`);
+  }
+});

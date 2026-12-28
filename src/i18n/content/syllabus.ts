@@ -206,14 +206,14 @@ const viSharedRubric = [
 const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   'level-1-foundation': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 1: Nền tảng — khởi đầu của một hành trình tư duy thật đặc biệt.',
+      'Chào mừng đến với Level 1: Nền tảng — khởi đầu của một hành trình tư duy thật đặc biệt.',
       'Ở cấp độ này, con bạn khám phá thế giới qua những sách tranh và truyện ngắn được tuyển chọn cẩn thận. Nhưng đây không phải những giờ kể chuyện thông thường. Mỗi cuốn sách trong chương trình Jurassic Learning™ đều được chọn vì nó đặt ra một câu hỏi thật: về công bằng, cảm xúc, cộng đồng, hay vị trí của con người trong thế giới tự nhiên.',
       'Ngay từ những buổi học đầu tiên, con sẽ được mời suy nghĩ thành lời, chia sẻ quan điểm, và dùng chính ngôn ngữ của văn bản để giải thích điều mình tin là đúng. Đến cuối năm, con không chỉ đọc truyện. Con sẽ phân tích, đánh giá lựa chọn của nhân vật, và viết những ý kiến có lý lẽ đầu tiên của mình.',
     ],
     levelAtAGlance: {
       ageRange: '4–8 tuổi',
       cefrRange: 'Pre-A1 → A1',
-      cefrProgression: 'Pre-A1 → A1 (khoảng 90–100 giờ học có hướng dẫn)',
+      cefrProgression: 'Pre-A1 → A1 (tổng cộng khoảng 90–100 giờ học có hướng dẫn, ở lớp và ở nhà)',
       cognitiveFocus: 'BICS — ngữ âm, từ vựng tần suất cao, ngôn ngữ gắn với ngữ cảnh',
       textComplexity: 'Sách tranh và truyện có cấu trúc dự đoán được',
       totalLessons: '40 bài học có cấu trúc mỗi năm học',
@@ -298,7 +298,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
         method: 'Tường thuật tăng trưởng cuối năm',
         frequency: 'Cuối năm học',
         detail:
-          '“Hành trình lập luận của em trong năm nay…” — giáo viên đọc tổng thể để hỗ trợ quyết định xếp lớp lên Cấp độ 2.',
+          '“Hành trình lập luận của em trong năm nay…” — giáo viên đọc tổng thể để hỗ trợ quyết định xếp lớp lên Level 2.',
       },
     ],
     reasoningRubric: [...viSharedRubric],
@@ -306,9 +306,9 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       'Ở cấp độ Nền tảng, học tập sinh thái bắt đầu bằng sự kinh ngạc. Những cuốn sách như Owl Moon mời trẻ chậm lại, quan sát thế giới sống và cảm nhận mối liên hệ cũng như trách nhiệm của mình. Trẻ bắt đầu một sổ tay thiên nhiên không chính thức — vẽ và ghi nhãn điều mình quan sát. Câu hỏi Phản tư sinh thái ở cấp độ này là: “Ta gọi tên các sự vật trong tự nhiên như thế nào? Vì sao việc gọi tên lại quan trọng?”',
     ecoStrandLabel: 'Thiên nhiên gần gũi, mùa trong năm và mối quan hệ giữa các loài vật',
     progressionFrom: 'Điểm bắt đầu của chương trình',
-    progressionTo: 'Cấp độ 2: Phát triển',
+    progressionTo: 'Level 2: Phát triển',
     readinessStatement:
-      'Học sinh sẵn sàng lên Cấp độ 2 khi có thể duy trì một cuộc trao đổi tập trung bằng cách dùng bằng chứng từ văn bản, viết độc lập một câu Claim + Evidence, và tạo được kết nối cá nhân trong phần Reflect. Mức sẵn sàng A1 được xác nhận qua rà soát portfolio cuối năm và đánh giá của giáo viên. Việc xếp lớp không bao giờ dựa trên một bài kiểm tra đơn lẻ.',
+      'Học sinh sẵn sàng lên Level 2 khi có thể duy trì một cuộc trao đổi tập trung bằng cách dùng bằng chứng từ văn bản, viết độc lập một câu Claim + Evidence, và tạo được kết nối cá nhân trong phần Reflect. Mức sẵn sàng A1 được xác nhận qua rà soát portfolio cuối năm và đánh giá của giáo viên. Việc xếp lớp không bao giờ dựa trên một bài kiểm tra đơn lẻ.',
     homeSupportTips: [
       'Đọc to cùng con 15 phút mỗi ngày — giọng đọc của người lớn giúp làm mẫu cho nhịp điệu, ngữ điệu và xây dựng khả năng nghe hiểu.',
       'Sau khi đọc, hãy hỏi: “Vì sao nhân vật lại làm như vậy?” chứ không chỉ “Điều gì đã xảy ra?”. Câu hỏi này nuôi dưỡng lập luận thay vì ghi nhớ.',
@@ -319,14 +319,14 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-2-development': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 2: Phát triển — nơi tư duy trở thành một thói quen có kỷ luật.',
+      'Chào mừng đến với Level 2: Phát triển — nơi tư duy trở thành một thói quen có kỷ luật.',
       'Ở cấp độ này, con bạn chuyển từ sách tranh sang truyện chương hồi: dài hơn, phong phú hơn và đầy những câu hỏi đạo đức không có đáp án đơn giản. Liệu có đúng khi im lặng khi ai đó bị đối xử bất công? Chúng ta có trách nhiệm gì với động vật và môi trường?',
       'Con sẽ học cách dùng bằng chứng văn bản để bảo vệ quan điểm, cấu trúc lập luận trong viết, và lắng nghe cẩn trọng các lập luận của bạn cùng lớp. Đến cuối năm, con sẽ viết được các đoạn văn lập luận hoàn chỉnh, dẫn dắt một cuộc thảo luận có cấu trúc, và kết nối văn học với đời sống của chính mình cũng như với thế giới sống quanh mình.',
     ],
     levelAtAGlance: {
       ageRange: '8–10 tuổi',
       cefrRange: 'A1 → A2',
-      cefrProgression: 'A1 → A2 (khoảng 180–200 giờ học có hướng dẫn)',
+      cefrProgression: 'A1 → A2 (tổng cộng khoảng 180–200 giờ học có hướng dẫn, ở lớp và ở nhà)',
       cognitiveFocus: 'Học tập gắn ngữ cảnh — học sinh mô tả thế giới của mình và bắt đầu đánh giá nó',
       textComplexity: 'Truyện chương hồi đầu cấp với các tình huống đạo đức rõ ràng',
       totalLessons: '40 bài học có cấu trúc mỗi năm học',
@@ -416,12 +416,12 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
     ],
     reasoningRubric: [...viSharedRubric],
     ecoThreadSummary:
-      'Cấp độ 2 là nơi lập luận sinh thái trở nên rõ ràng và có cấu trúc. Charlotte’s Web mời học sinh hỏi: “Chúng ta nợ gì đối với những sự sống không phải con người?” The Lorax buộc học sinh đánh giá quyết định của doanh nghiệp dưới góc nhìn hệ quả sinh thái. Câu hỏi Stewardship — “Một thành viên có trách nhiệm của hệ sinh thái này sẽ làm gì?” — được giới thiệu như một lời mời đối thoại chính thức. Học sinh cũng bắt đầu nhật ký quan sát thiên nhiên có cấu trúc.',
+      'Level 2 là nơi lập luận sinh thái trở nên rõ ràng và có cấu trúc. Charlotte’s Web mời học sinh hỏi: “Chúng ta nợ gì đối với những sự sống không phải con người?” The Lorax buộc học sinh đánh giá quyết định của doanh nghiệp dưới góc nhìn hệ quả sinh thái. Câu hỏi Stewardship — “Một thành viên có trách nhiệm của hệ sinh thái này sẽ làm gì?” — được giới thiệu như một lời mời đối thoại chính thức. Học sinh cũng bắt đầu nhật ký quan sát thiên nhiên có cấu trúc.',
     ecoStrandLabel: 'Hệ quả môi trường, môi trường sống và chuỗi thức ăn',
-    progressionFrom: 'Cấp độ 1: Nền tảng (hoặc điểm vào chương trình)',
-    progressionTo: 'Cấp độ 3: Mở rộng',
+    progressionFrom: 'Level 1: Nền tảng (hoặc điểm vào chương trình)',
+    progressionTo: 'Level 3: Mở rộng',
     readinessStatement:
-      'Học sinh sẵn sàng lên Cấp độ 3 khi có thể tự viết một đoạn văn Claim + Evidence + Warrant hoàn chỉnh, duy trì 5 phút thảo luận Socratic bằng bằng chứng văn bản, và viết phản tư cá nhân vượt khỏi mức tóm tắt để chạm tới đánh giá hoặc kết nối đạo đức. Mức sẵn sàng A2 được xác nhận qua rà soát portfolio và đánh giá của giáo viên.',
+      'Học sinh sẵn sàng lên Level 3 khi có thể tự viết một đoạn văn Claim + Evidence + Warrant hoàn chỉnh, duy trì 5 phút thảo luận Socratic bằng bằng chứng văn bản, và viết phản tư cá nhân vượt khỏi mức tóm tắt để chạm tới đánh giá hoặc kết nối đạo đức. Mức sẵn sàng A2 được xác nhận qua rà soát portfolio và đánh giá của giáo viên.',
     homeSupportTips: [
       'Khuyến khích con đọc độc lập một chương sách mỗi tuần rồi kể lại quyết định thú vị nhất của nhân vật — không chỉ điều gì đã xảy ra, mà là nhân vật đã chọn gì.',
       'Hãy hỏi: “Đó có phải là một quyết định công bằng không?” rồi tiếp tục: “Bằng chứng nào trong truyện ủng hộ quan điểm của con?”',
@@ -432,14 +432,14 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-3-expansion': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 3: Mở rộng — năm học mà văn học trở thành một lăng kính để nhìn thế giới.',
-      'Các nhà nghiên cứu gọi giai đoạn chuyển từ A2 sang B1 là “Literacy Pivot”: thời điểm tiếng Anh chuyển từ việc mô tả thế giới gần gũi sang năng lực lập luận về các ý niệm trừu tượng — công lý, ký ức, trách nhiệm tập thể, sự sống còn sinh thái. Đây là một trong những bước ngoặt quan trọng nhất trong sự phát triển trí tuệ của người học trẻ, và đó chính là công việc của Cấp độ 3.',
+      'Chào mừng đến với Level 3: Mở rộng — năm học mà văn học trở thành một lăng kính để nhìn thế giới.',
+      'Các nhà nghiên cứu gọi giai đoạn chuyển từ A2 sang B1 là “Literacy Pivot”: thời điểm tiếng Anh chuyển từ việc mô tả thế giới gần gũi sang năng lực lập luận về các ý niệm trừu tượng — công lý, ký ức, trách nhiệm tập thể, sự sống còn sinh thái. Đây là một trong những bước ngoặt quan trọng nhất trong sự phát triển trí tuệ của người học trẻ, và đó chính là công việc của Level 3.',
       'Ở cấp độ này, học sinh được kỳ vọng giữ đồng thời nhiều cách diễn giải cạnh tranh trong đầu — để có thể nói một cách trung thực về học thuật rằng: “Cả hai cách hiểu này đều có thể đúng, và đây là cách em cân nhắc chúng.” Chào mừng đến với Literacy Pivot.',
     ],
     levelAtAGlance: {
       ageRange: '10–12 tuổi',
       cefrRange: 'A2 → B1',
-      cefrProgression: 'A2 → B1 (khoảng 350–400 giờ học có hướng dẫn — Literacy Pivot)',
+      cefrProgression: 'A2 → B1 (tổng cộng khoảng 350–400 giờ học có hướng dẫn, ở lớp và ở nhà — Literacy Pivot)',
       cognitiveFocus:
         'Literacy Pivot (Cummins): tiếng Anh chuyển từ giao tiếp xã hội sang phương tiện của lập luận học thuật',
       textComplexity: 'Truyện chương hồi với kết thúc đa nghĩa',
@@ -454,7 +454,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       { theme: 'Sinh tồn, cô lập và đạo đức của mối quan hệ giữa con người và tự nhiên' },
     ],
     coreTextNote:
-      '6 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL, phối hợp cùng cộng đồng nhà trường. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo yêu cầu UNESCO ESD.',
+      '6 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL, phối hợp cùng cộng đồng nhà trường. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo định hướng giáo dục vì sự phát triển bền vững (ESD) của UNESCO.',
     termBreakdown: [
       {
         term: 'Học kỳ 1',
@@ -530,14 +530,14 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
     ],
     reasoningRubric: [...viSharedRubric],
     ecoThreadSummary:
-      'Cấp độ 3 giới thiệu khung lập luận sinh thái đầy đủ như một thành tố chính thức của chương trình. Tối thiểu hai học phần mỗi năm có kế hoạch bài học tích hợp sinh thái với một Câu hỏi Neo sinh thái. Học sinh vận dụng Jurassic Thinking Cycle™ vào các vấn đề tuyệt chủng, bảo tồn và xung đột giữa con người với tự nhiên. Câu hỏi Systems Thinking — “Nếu thay đổi điều này, còn điều gì khác sẽ đổi theo?” — mô hình hóa tư duy liên đới.',
+      'Level 3 giới thiệu khung lập luận sinh thái đầy đủ như một thành tố chính thức của chương trình. Tối thiểu hai học phần mỗi năm có kế hoạch bài học tích hợp sinh thái với một Câu hỏi Neo sinh thái. Học sinh vận dụng Jurassic Thinking Cycle™ vào các vấn đề tuyệt chủng, bảo tồn và xung đột giữa con người với tự nhiên. Câu hỏi Systems Thinking — “Nếu thay đổi điều này, còn điều gì khác sẽ đổi theo?” — mô hình hóa tư duy liên đới.',
     ecoStrandLabel: 'Tuyệt chủng, bảo tồn và xung đột giữa con người với tự nhiên',
-    progressionFrom: 'Cấp độ 2: Phát triển',
-    progressionTo: 'Cấp độ 4: Làm chủ',
+    progressionFrom: 'Level 2: Phát triển',
+    progressionTo: 'Level 4: Làm chủ',
     readinessStatement:
-      'Học sinh sẵn sàng lên Cấp độ 4 khi có thể độc lập viết một đoạn văn phân tích CEIW đầy đủ, dẫn dắt và duy trì tranh luận có cấu trúc bằng bằng chứng văn bản, và tạo ra một phản tư sinh thái cho thấy sự dấn thân đạo đức thật sự. Mức sẵn sàng B1 — Literacy Pivot chính thức — được xác nhận qua điều phối portfolio, đánh giá của giáo viên và tự đánh giá CEFR.',
+      'Học sinh sẵn sàng lên Level 4 khi có thể độc lập viết một đoạn văn phân tích CEIW đầy đủ, dẫn dắt và duy trì tranh luận có cấu trúc bằng bằng chứng văn bản, và tạo ra một phản tư sinh thái cho thấy sự dấn thân đạo đức thật sự. Mức sẵn sàng B1 — Literacy Pivot chính thức — được xác nhận qua điều phối portfolio, đánh giá của giáo viên và tự đánh giá CEFR.',
     homeSupportTips: [
-      'Trao đổi với con về những bất công trong đời sống thật — học sinh Cấp độ 3 đã sẵn sàng nối văn học với tin tức, lịch sử và các sự kiện cộng đồng.',
+      'Trao đổi với con về những bất công trong đời sống thật — học sinh Level 3 đã sẵn sàng nối văn học với tin tức, lịch sử và các sự kiện cộng đồng.',
       'Hãy hỏi: “Có thể còn một cách diễn giải khác về lựa chọn của nhân vật không?” — luyện tập việc giữ hai ý tưởng đối lập nhưng hợp lý trong cùng một lúc.',
       'Khuyến khích con duy trì nhật ký thiên nhiên hàng tuần: 5 phút quan sát ngoài trời với 3 ghi chép viết và một phác họa.',
       'Đọc một đoạn văn CEIW của con và hỏi: “Impact là gì — lập luận của con quan trọng vượt ra ngoài câu chuyện như thế nào?”',
@@ -546,14 +546,14 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-4-mastery': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 4: Làm chủ — trung tâm của chương trình Jurassic Learning™.',
+      'Chào mừng đến với Level 4: Làm chủ — trung tâm của chương trình Jurassic Learning™.',
       'Đây là năm học của những tiểu thuyết trọn vẹn, những cách diễn giải có tranh luận, và kiểu lập luận đạo đức chuẩn bị cho học sinh bước vào đời sống học thuật ở mức cao nhất. Giai đoạn chuyển B1–B2 — B2 Plateau — là chặng đòi hỏi nhận thức nhiều nhất trong sự phát triển ngôn ngữ. Khái niệm trừu tượng, hàm ý, mỉa mai và phân tích đa góc nhìn đều được làm sắc nét ở đây.',
-      'Ở Cấp độ 4, học sinh chuyển từ hiểu sang tranh luận. Các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện, và viết bằng độ chính xác của diễn ngôn học thuật. Trong mạch lập luận sinh thái, các em đi vào công lý khí hậu, hệ tri thức bản địa, và đạo đức của stewardship.',
+      'Ở Level 4, học sinh chuyển từ hiểu sang tranh luận. Các em xây dựng lập luận dựa trên bằng chứng, dự liệu phản biện, và viết bằng độ chính xác của diễn ngôn học thuật. Trong mạch lập luận sinh thái, các em đi vào công lý khí hậu, hệ tri thức bản địa, và đạo đức của stewardship.',
     ],
     levelAtAGlance: {
       ageRange: '13–15 tuổi',
       cefrRange: 'B1+ → B2',
-      cefrProgression: 'B1+ → B2 (cả chặng B1 đến B2 cần khoảng 500–600 giờ học có hướng dẫn — B2 Plateau)',
+      cefrProgression: 'B1+ → B2 (cả chặng B1 đến B2 cần khoảng 500–600 giờ học có hướng dẫn, ở lớp và ở nhà — B2 Plateau)',
       cognitiveFocus: 'B2 Plateau: khái niệm trừu tượng, hàm ý, mỉa mai và phân tích đa góc nhìn',
       textComplexity: 'Tiểu thuyết trọn vẹn với nhiều cách diễn giải có thể tranh luận',
       totalLessons: '40 bài học có cấu trúc mỗi năm học',
@@ -567,7 +567,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       { theme: 'Sinh tồn, tự lực và những đòi hỏi của thế giới tự nhiên' },
     ],
     coreTextNote:
-      '6 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL, phối hợp cùng cộng đồng nhà trường. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo yêu cầu UNESCO ESD.',
+      '6 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL, phối hợp cùng cộng đồng nhà trường. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo định hướng giáo dục vì sự phát triển bền vững (ESD) của UNESCO.',
     termBreakdown: [
       {
         term: 'Học kỳ 1',
@@ -599,7 +599,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
           'Bài luận tổng hợp nhiều văn bản: “Hai tiểu thuyết soi sáng cùng một câu hỏi đạo đức từ những góc nhìn nào?”',
           'Tường thuật tăng trưởng trong portfolio: “Hành trình lập luận của em trong năm nay”',
           'Rà soát mức sẵn sàng B2 CEFR',
-          'Chuẩn bị cho yêu cầu học thuật của Cấp độ 5 và các bối cảnh thi quốc tế',
+          'Chuẩn bị cho yêu cầu học thuật của Level 5 và các bối cảnh thi quốc tế',
         ],
       },
     ],
@@ -643,12 +643,12 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
     ],
     reasoningRubric: [...viSharedRubric],
     ecoThreadSummary:
-      'Cấp độ 4 tích hợp mạch lập luận sinh thái đòi hỏi cao nhất trong chương trình trung cấp. Công lý khí hậu được khung hóa như một vấn đề triết học đạo đức. Các hệ tri thức bản địa được giới thiệu như những khung sinh thái hợp lệ và nghiêm cẩn. Câu hỏi Temporal Extension — “Nơi này sẽ trông như thế nào sau 100 năm?” — là yêu cầu chính thức của ít nhất hai bài học tích hợp sinh thái.',
+      'Level 4 tích hợp mạch lập luận sinh thái đòi hỏi cao nhất trong chương trình trung cấp. Công lý khí hậu được khung hóa như một vấn đề triết học đạo đức. Các hệ tri thức bản địa được giới thiệu như những khung sinh thái hợp lệ và nghiêm cẩn. Câu hỏi Temporal Extension — “Nơi này sẽ trông như thế nào sau 100 năm?” — là yêu cầu chính thức của ít nhất hai bài học tích hợp sinh thái.',
     ecoStrandLabel: 'Công lý khí hậu, tri thức bản địa và đạo đức stewardship',
-    progressionFrom: 'Cấp độ 3: Mở rộng',
-    progressionTo: 'Cấp độ 5: Nâng cao',
+    progressionFrom: 'Level 3: Mở rộng',
+    progressionTo: 'Level 5: Nâng cao',
     readinessStatement:
-      'Học sinh sẵn sàng lên Cấp độ 5 khi thể hiện được bài viết phân tích nhiều đoạn ở trình độ cao với phản biện và tổng hợp, có thể so sánh liên văn bản giữa hai hay nhiều tiểu thuyết, và độc lập vận dụng lập luận sinh thái — bao gồm Indigenous Perspective và Temporal Extension. Mức sẵn sàng B2 được xác nhận qua điều phối portfolio, đánh giá của giáo viên và tự đánh giá CEFR.',
+      'Học sinh sẵn sàng lên Level 5 khi thể hiện được bài viết phân tích nhiều đoạn ở trình độ cao với phản biện và tổng hợp, có thể so sánh liên văn bản giữa hai hay nhiều tiểu thuyết, và độc lập vận dụng lập luận sinh thái — bao gồm Indigenous Perspective và Temporal Extension. Mức sẵn sàng B2 được xác nhận qua điều phối portfolio, đánh giá của giáo viên và tự đánh giá CEFR.',
     homeSupportTips: [
       'Hãy đối thoại với con như một người đồng hành trí tuệ — chia sẻ quan điểm của chính bạn về công lý, ký ức và trách nhiệm môi trường, đồng thời thật sự sẵn sàng bị thách thức.',
       'Cùng trao đổi về thời sự và hỏi: “Điều này kết nối thế nào với cuốn tiểu thuyết con vừa học?”',
@@ -659,14 +659,14 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
   },
   'level-5-advanced': {
     welcomeText: [
-      'Chào mừng đến với Cấp độ 5: Nâng cao — đỉnh cao của hành trình Jurassic Learning™.',
-      'Đây là cấp độ của năng lực ngôn ngữ học thuật đầy đủ (CALP): ngôn ngữ của tạp chí học thuật, bài luận đại học, lập luận pháp lý và tranh biện trí tuệ. Ở Cấp độ 5, học sinh đi vào phân tích liên văn bản — so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
-      'Năm học này chuẩn bị trực tiếp cho học sinh bước vào các kỳ thi quốc tế — IB English, Cambridge Advanced, AP Literature — cũng như những yêu cầu của bài viết học thuật ở bậc đại học. Với những học sinh bắt đầu từ Cấp độ 1, đây cũng là sự hoàn tất của một hành trình phi thường: từ câu chuyện đầu tiên tới tiếng nói học thuật trọn vẹn.',
+      'Chào mừng đến với Level 5: Nâng cao — đỉnh cao của hành trình Jurassic Learning™.',
+      'Đây là cấp độ của năng lực ngôn ngữ học thuật đầy đủ (CALP): ngôn ngữ của tạp chí học thuật, bài luận đại học, lập luận pháp lý và tranh biện trí tuệ. Ở Level 5, học sinh đi vào phân tích liên văn bản — so sánh cách các tác giả, thể loại và truyền thống văn hóa khác nhau tiếp cận cùng một câu hỏi triết học.',
+      'Năm học này chuẩn bị trực tiếp cho học sinh bước vào các kỳ thi quốc tế — IB English, Cambridge Advanced, AP Literature — cũng như những yêu cầu của bài viết học thuật ở bậc đại học. Với những học sinh bắt đầu từ Level 1, đây cũng là sự hoàn tất của một hành trình phi thường: từ câu chuyện đầu tiên tới tiếng nói học thuật trọn vẹn.',
     ],
     levelAtAGlance: {
       ageRange: '15+ tuổi',
       cefrRange: 'B2+ → C1',
-      cefrProgression: 'B2+ → C1 (cả chặng B2 đến C1 cần khoảng 700–800+ giờ học có hướng dẫn — CALP đầy đủ)',
+      cefrProgression: 'B2+ → C1 (cả chặng B2 đến C1 cần khoảng 700–800+ giờ học có hướng dẫn, ở lớp và ở nhà — CALP đầy đủ)',
       cognitiveFocus: 'CALP đầy đủ: sắc thái, hàm ý, tổng hợp học thuật và chuẩn diễn ngôn của IB HL / Cambridge Advanced',
       textComplexity: 'Đa thể loại — hồi ký, châm biếm, tiểu thuyết hậu thuộc địa, tiểu luận khoa học',
       totalLessons: '40 bài học có cấu trúc mỗi năm học',
@@ -681,7 +681,7 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
       { theme: 'Tri thức sinh thái bản địa, tính có đi có lại và “ngữ pháp của sinh mệnh”' },
     ],
     coreTextNote:
-      '5 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL nhằm bảo đảm đa dạng thể loại, phân tích liên văn bản và chiều sâu triết học sinh thái. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo yêu cầu UNESCO ESD.',
+      '5 nhan đề bổ sung được tuyển chọn theo bộ tiêu chí văn bản của WWL nhằm bảo đảm đa dạng thể loại, phân tích liên văn bản và chiều sâu triết học sinh thái. Tối thiểu 2 học phần tích hợp sinh thái mỗi năm theo định hướng giáo dục vì sự phát triển bền vững (ESD) của UNESCO.',
     termBreakdown: [
       {
         term: 'Học kỳ 1',
@@ -757,18 +757,18 @@ const viSyllabusOverlays: Record<string, SyllabusOverlay> = {
     ],
     reasoningRubric: [...viSharedRubric],
     ecoThreadSummary:
-      'Ở Cấp độ 5, lập luận sinh thái đạt tới phạm vi triết học đầy đủ. The Overstory buộc người học hình dung lại mối quan hệ giữa ý thức con người và thế giới sống. Braiding Sweetgrass được tiếp cận như một mô hình lập luận khoa học và đạo đức bản địa, vừa thách thức vừa mở rộng truyền thống phân tích phương Tây. Phê bình chính sách trở thành một nhiệm vụ đánh giá chính thức: “Khủng hoảng sinh thái này đòi hỏi những thay đổi hệ thống nào, và ai phải gánh chịu chi phí?”',
+      'Ở Level 5, lập luận sinh thái đạt tới phạm vi triết học đầy đủ. The Overstory buộc người học hình dung lại mối quan hệ giữa ý thức con người và thế giới sống. Braiding Sweetgrass được tiếp cận như một mô hình lập luận khoa học và đạo đức bản địa, vừa thách thức vừa mở rộng truyền thống phân tích phương Tây. Phê bình chính sách trở thành một nhiệm vụ đánh giá chính thức: “Khủng hoảng sinh thái này đòi hỏi những thay đổi hệ thống nào, và ai phải gánh chịu chi phí?”',
     ecoStrandLabel: 'Tư duy hệ thống, triết học sinh thái và phê bình chính sách',
-    progressionFrom: 'Cấp độ 4: Làm chủ',
+    progressionFrom: 'Level 4: Làm chủ',
     progressionTo: 'Đại học / Các kỳ thi quốc tế (IB HL, Cambridge C1 Advanced, AP Literature)',
     readinessStatement:
-      'Những học sinh hoàn tất Cấp độ 5 với portfolio ở trình độ Nâng cao và năng lực CEFR C1 được chứng minh sẽ sẵn sàng đầy đủ cho các kỳ thi tiếng Anh quốc tế. WWL Growth Narrative portfolio cũng cung cấp bằng chứng về sự phát triển lập luận bền vững cho hồ sơ đại học và học bổng.',
+      'Những học sinh hoàn tất Level 5 với portfolio ở trình độ Nâng cao và năng lực CEFR C1 được chứng minh sẽ sẵn sàng đầy đủ cho các kỳ thi tiếng Anh quốc tế. WWL Growth Narrative portfolio cũng cung cấp bằng chứng về sự phát triển lập luận bền vững cho hồ sơ đại học và học bổng.',
     homeSupportTips: [
       'Hãy đối thoại với thanh thiếu niên như một người trưởng thành trí tuệ — chia sẻ bài báo, tin tức quốc tế và phim tài liệu có kết nối trực tiếp với các văn bản các em đang học.',
       'Trao đổi về triết học sinh thái tại nhà: “Con có nghĩ rừng cũng có quyền không? Kimmerer sẽ trả lời thế nào?”',
-      'Khuyến khích việc đọc tiếng Anh từ nhiều nguồn tin quốc tế — lập luận ở Cấp độ 5 đòi hỏi năng lực đọc hiểu thông tin đa góc nhìn.',
+      'Khuyến khích việc đọc tiếng Anh từ nhiều nguồn tin quốc tế — lập luận ở Level 5 đòi hỏi năng lực đọc hiểu thông tin đa góc nhìn.',
       'Yêu cầu con chia sẻ và thực sự bảo vệ một phản biện mà mình đã viết — hãy đáp lại như thể bạn là phía đối lập trong một cuộc tranh biện chính thức.',
-      'Nếu con đã đi cùng Jurassic Learning™ từ Cấp độ 1, hãy dành thời gian ghi nhận một hành trình trí tuệ phi thường — từ những câu đầu tiên tới các bài luận học thuật.',
+      'Nếu con đã đi cùng Jurassic Learning™ từ Level 1, hãy dành thời gian ghi nhận một hành trình trí tuệ phi thường — từ những câu đầu tiên tới các bài luận học thuật.',
     ],
   },
 };

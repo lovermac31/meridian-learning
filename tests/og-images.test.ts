@@ -41,7 +41,7 @@ test('share images and social cards match 1200×630 assets', () => {
     assert.equal(metadata.twitter.card, 'summary_large_image', route);
     assert.equal(metadata.twitter.image, metadata.og.image, route);
     const pathname = new URL(metadata.og.image).pathname;
-    assert.match(pathname, /^\/images\/og\/[a-z-]+\.jpg$/, route);
+    assert.match(pathname, /^\/images\/share\/[a-z0-9-]+\.jpg$/, route);
     const file = `public${pathname}`;
     assert.deepEqual(jpegDimensions(readFileSync(file)), [1200, 630], route);
     assert.ok(statSync(file).size < 200_000, `${route}: ${file} must be under 200 KB`);

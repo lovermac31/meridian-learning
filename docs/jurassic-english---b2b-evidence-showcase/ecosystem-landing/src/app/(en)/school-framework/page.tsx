@@ -28,6 +28,9 @@ import {
   JE_EYEBROW_LIGHT,
 } from "@/lib/jeTheme";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosingBand } from "@/components/ClosingBand";
+import { HeroColumns, HeroPicture } from "@/components/HeroPicture";
+import { SchoolProof } from "@/components/SchoolProof";
 
 // Sprint 3A — page-level structured data.
 const SCHOOL_FRAMEWORK_WEBPAGE_LD = {
@@ -93,10 +96,15 @@ export default function SchoolFramework() {
           aria-labelledby="sf-hero-heading"
           className="relative overflow-hidden bg-primary text-primary-foreground"
         >
-          <div className="hidden lg:block absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-          <div className="hidden lg:block absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-muted/15 blur-3xl pointer-events-none" />
-          <div className="container mx-auto max-w-5xl px-6 py-20 lg:py-24 relative">
-            <div className="text-center">
+          <div className="container mx-auto max-w-[calc(1240px+3rem)] px-6 py-20 lg:py-24 relative">
+            <HeroColumns
+              picture={
+                <HeroPicture
+                  name="small-reading-circle"
+                  alt="Drawing of a small reading circle: a teacher and five children sit on a rug with open picture books while one child explains an idea"
+                />
+              }
+            >
               <Badge variant="outline" className={JE_EYEBROW_DARK}>
                 <Building2 className="w-3 h-3" />
                 Schools &amp; centers
@@ -106,20 +114,31 @@ export default function SchoolFramework() {
                 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5 text-primary-foreground"
               >
                 Jurassic Learning
-                <span className="align-super text-base text-accent">™</span>{" "}
+                <span className="ml-0.5 align-super text-base text-accent">™</span>{" "}
                 School Framework
-                <span className="block text-accent font-serif font-light italic mt-2 text-2xl md:text-3xl lg:text-4xl">
-                  A coherent literature-based English curriculum.
+                <span className="mt-3 block text-[length:var(--title-card)] font-normal leading-snug text-accent">
+                  A coherent literature-based{" "}
+                  <br className="sm:hidden" />
+                  English curriculum.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl font-light leading-relaxed text-primary-foreground/75 mb-2 max-w-2xl mx-auto">
-                Designed for institutions that need curriculum coherence,
-                teacher consistency, visible student progress, and a premium
-                academic English pathway.
+              <p className="text-lg md:text-xl leading-relaxed text-primary-foreground/80 mb-2 max-w-2xl">
+                For schools that want one clear plan, steady teaching and progress they can see. The goal is a strong path in academic English.
               </p>
-            </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="https://jurassiclearning.com/discovery" className={JE_CTA_PRIMARY_DARK}>
+                  Book a Discovery Call
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </a>
+                <a href="#real-pages" className={JE_CTA_GLASS_DARK}>
+                  See a real lesson plan
+                </a>
+              </div>
+            </HeroColumns>
           </div>
         </section>
+
+        <SchoolProof locale="en" source="school-framework" base="https://jurassiclearning.com" width="max-w-[1240px]" />
 
         {/* Body */}
         <section
@@ -129,16 +148,16 @@ export default function SchoolFramework() {
           <h2 id="sf-body-heading" className="sr-only">
             School framework detail
           </h2>
-          <div className="container mx-auto max-w-5xl space-y-20 md:space-y-24">
+          <div className="container mx-auto max-w-[1240px] space-y-20 md:space-y-24">
             {/* The Institutional Problem */}
             <section aria-labelledby="sf-problem-heading">
-              <div className="text-center mb-10">
+              <div className="mb-8 max-w-3xl">
                 <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
                   Why schools come to us
                 </Badge>
                 <h2
                   id="sf-problem-heading"
-                  className="text-3xl md:text-[2.25rem] font-bold text-primary leading-[1.2]"
+                  className="text-3xl font-bold text-primary leading-[1.2]"
                 >
                   The institutional problem.
                 </h2>
@@ -151,7 +170,7 @@ export default function SchoolFramework() {
                   },
                   {
                     title: "Inconsistent delivery",
-                    desc: "Heavy reliance on individual teacher interpretation and varying quality.",
+                    desc: "Too much depends on each teacher, so quality varies.",
                   },
                   {
                     title: "Unclear evidence",
@@ -166,7 +185,7 @@ export default function SchoolFramework() {
                       <span className="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-destructive/10 text-destructive mb-4">
                         <AlertTriangle className="w-4 h-4" />
                       </span>
-                      <h3 className="font-bold text-destructive mb-2 text-base">
+                      <h3 className="font-bold text-destructive mb-2 text-lg">
                         {item.title}
                       </h3>
                       <p className="text-sm text-foreground/75 leading-relaxed">
@@ -178,7 +197,7 @@ export default function SchoolFramework() {
               </div>
               <div className="mt-8">
                 <ThisIsForBlock
-                  isFor="Schools and centers seeking curriculum coherence and teacher implementation support."
+                  isFor="Schools and centers that want one clear plan and support for their teachers."
                   isNotFor="A single-student tutoring package."
                 />
               </div>
@@ -190,18 +209,18 @@ export default function SchoolFramework() {
               aria-labelledby="sf-overview-heading"
             >
               <div className="rounded-2xl bg-primary text-primary-foreground p-8 md:p-12">
-                <div className="text-center mb-10">
+                <div className="mb-8 max-w-3xl">
                   <Badge variant="outline" className={JE_EYEBROW_DARK}>
                     What you get
                   </Badge>
                   <h2
                     id="sf-overview-heading"
-                    className="text-3xl md:text-[2.25rem] font-bold leading-[1.2] text-primary-foreground"
+                    className="text-3xl font-bold leading-[1.2] text-primary-foreground"
                   >
                     What the framework provides.
                   </h2>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-x-12 gap-y-4 max-w-3xl mx-auto">
+                <div className="grid sm:grid-cols-2 gap-x-12 gap-y-4 max-w-3xl">
                   {[
                     "Level 1–5 curriculum map",
                     "Teacher training",
@@ -223,13 +242,13 @@ export default function SchoolFramework() {
 
             {/* Center & School Benefits */}
             <section aria-labelledby="sf-benefits-heading">
-              <div className="text-center mb-10">
+              <div className="mb-8 max-w-3xl">
                 <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
                   Two audiences
                 </Badge>
                 <h2
                   id="sf-benefits-heading"
-                  className="text-3xl md:text-[2.25rem] font-bold text-primary leading-[1.2]"
+                  className="text-3xl font-bold text-primary leading-[1.2]"
                 >
                   Center and school benefits.
                 </h2>
@@ -241,7 +260,7 @@ export default function SchoolFramework() {
                       <span className="inline-flex w-10 h-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
                         <Building2 className="w-5 h-5" />
                       </span>
-                      <h3 className="text-xl md:text-2xl font-bold text-primary">
+                      <h3 className="text-2xl font-bold text-primary">
                         Center benefits
                       </h3>
                     </div>
@@ -273,7 +292,7 @@ export default function SchoolFramework() {
                       <span className="inline-flex w-10 h-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
                         <GraduationCap className="w-5 h-5" />
                       </span>
-                      <h3 className="text-xl md:text-2xl font-bold text-primary">
+                      <h3 className="text-2xl font-bold text-primary">
                         School benefits
                       </h3>
                     </div>
@@ -341,21 +360,19 @@ export default function SchoolFramework() {
           aria-labelledby="sf-institutional-pathway-heading"
           className="py-16 md:py-20 px-6 bg-background"
         >
-          <div className="container mx-auto max-w-5xl">
-            <div className="text-center mb-10">
+          <div className="container mx-auto max-w-[1240px]">
+            <div className="mb-8 max-w-3xl">
               <Badge variant="outline" className={JE_EYEBROW_LIGHT}>
                 Institutional pathway
               </Badge>
               <h2
                 id="sf-institutional-pathway-heading"
-                className="text-3xl md:text-[2.25rem] font-bold text-primary leading-[1.2]"
+                className="text-3xl font-bold text-primary leading-[1.2]"
               >
                 Where to go next.
               </h2>
-              <p className="mt-3 text-base text-foreground/70 max-w-2xl mx-auto leading-relaxed">
-                Routes for school leaders, academic directors, and centre
-                owners exploring curriculum alignment, methodology, and
-                licensing.
+              <p className="mt-3 text-base text-foreground/75 max-w-2xl leading-relaxed">
+                For school leaders, academic directors and centre owners. See how the lessons fit your school, how we teach, and how licensing works.
               </p>
             </div>
 
@@ -408,13 +425,13 @@ export default function SchoolFramework() {
                     <span className="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-accent/10 text-accent mb-4">
                       <Icon aria-hidden="true" className="w-4 h-4" />
                     </span>
-                    <span className="text-[15px] font-semibold text-primary leading-snug mb-2">
+                    <span className="font-heading text-lg md:text-xl font-semibold text-primary leading-snug mb-2">
                       {item.title}
                     </span>
-                    <span className="text-[13px] text-foreground/70 leading-snug">
+                    <span className="text-sm text-foreground/75 leading-snug">
                       {item.desc}
                     </span>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#B45309]">
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sb-amber-deep">
                       Open
                       <ArrowRight aria-hidden="true" className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
                     </span>
@@ -425,44 +442,25 @@ export default function SchoolFramework() {
           </div>
         </section>
 
-        {/*
-          Sprint 1 school-facing B2B CTA — preserved verbatim. Headline +
-          body + both link destinations are unchanged. Visual layout now
-          aligns with the JE theme + premium CTA recipes.
-        */}
-        <section
-          aria-labelledby="school-cta-heading"
-          className="py-16 md:py-20 px-6 bg-primary text-primary-foreground"
-        >
-          <div className="container mx-auto max-w-3xl text-center">
-            <Badge variant="outline" className={JE_EYEBROW_DARK}>
-              Ready to take the next step?
-            </Badge>
-            <h2
-              id="school-cta-heading"
-              className="text-3xl md:text-[2.25rem] font-bold leading-[1.2] mb-3 text-primary-foreground"
-            >
-              Want to explore this framework for your school?
-            </h2>
-            <p className="text-base md:text-lg font-light text-primary-foreground/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Review the framework, then contact Jurassic Learning<span className="align-super text-xs text-accent">™</span>{" "}
-              to discuss curriculum alignment, teacher training, or a school
-              pilot.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href="https://jurassiclearning.com/get-started"
-                className={JE_CTA_PRIMARY_DARK}
-              >
-                Get Started
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
-              <Link href="/evidence" className={JE_CTA_GLASS_DARK}>
-                View the Evidence Policy
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* The closing. Its words and both addresses are the Sprint 1 school block's, unchanged. */}
+        <ClosingBand
+          art="teacher-resource-desk"
+          eyebrow="Ready to take the next step?"
+          title="Want to explore this framework for your school?"
+          body={
+            <>
+              Review the framework, then contact Jurassic Learning<span className="align-super text-xs">™</span>{" "}
+              to discuss curriculum alignment, teacher training, or a school pilot.
+            </>
+          }
+          action={
+            <a href="https://jurassiclearning.com/get-started" className="atlas-button">
+              Get Started
+              <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
+            </a>
+          }
+          links={<Link href="/evidence" className="atlas-closing-link">View the Evidence Policy</Link>}
+        />
       </div>
     </>
   );

@@ -1,10 +1,11 @@
 "use client";
 
 import "@botui/react/default-theme";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import "./BotUIChat.css";
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
 import { createBot, type BotuiInterface } from "botui";
-import { BotUI, BotUIAction, BotUIMessageList } from "@botui/react";
-import { MessageSquareMore, Sparkles, X } from "lucide-react";
+import { BotUI, BotUIAction, BotUIMessageList, useBotUIAction } from "@botui/react";
+import { MessageSquareMore, X } from "lucide-react";
 import { track as vercelTrack } from "@vercel/analytics";
 import {
   getSaBotIntentResponse,
@@ -19,6 +20,8 @@ import {
   isSaBotDestinationAllowed,
   type SaBotDestination,
 } from "@/lib/saBotRoutes";
+import { OPEN_ACADEMY_CHAT } from "@/lib/openAcademyChat";
+import { EDGE_TAB, EDGE_TAB_WORD } from "./edgeTab";
 
 type BotUIChatProps = {
   currentPathname: string;
@@ -47,6 +50,33 @@ function sendTelemetry(
   }
 }
 
+// Keeps the conversation in sight inside the panel's scroll box (the library's own scrolling moves the whole page):
+// the visitor's last answer at the top, what follows it below, and the focused first choice always in sight.
+// The same helper as the main site's src/components/BotUIChat.tsx.
+function FollowConversation({ box }: { box: RefObject<HTMLDivElement | null> }) {
+  const action = useBotUIAction();
+  useEffect(() => {
+    // The library puts the new messages and choices on the page one render after the action changes.
+    const frame = window.requestAnimationFrame(() => {
+      const el = box.current;
+      if (!el) return;
+      const answer = [...el.querySelectorAll(".botui_message_content.human")].pop();
+      const choice = el.querySelector<HTMLElement>(".botui_button");
+      // It also reuses the pressed button for the next choices, or drops it: start again at the first one.
+      if (answer) choice?.focus({ preventScroll: true });
+      const offset = el.scrollTop - el.getBoundingClientRect().top;
+      const top = Math.max(
+        answer ? answer.getBoundingClientRect().top + offset - 12 : 0,
+        choice ? choice.getBoundingClientRect().bottom + offset + 12 - el.clientHeight : 0,
+      );
+      const smooth = answer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [action, box]);
+  return null;
+}
+
 export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   const [bot, setBot] = useState<BotuiInterface>(() => createSaBot());
   const [isOpen, setIsOpen] = useState(false);
@@ -68,6 +98,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const headingId = useId();
   const subtitleId = useId();
 
@@ -83,6 +114,18 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
     firstIntentSelectedRef.current = false;
     setBot(createSaBot());
   };
+
+  // The round button and the page's own "Ask our assistant" (AskGuideButton.tsx) open the same panel and count the same.
+  const openPanel = () => {
+    // Sprint 3C — spec-named open event.
+    sendTelemetry("botui_opened");
+    setIsOpen(true);
+  };
+
+  useEffect(() => {
+    window.addEventListener(OPEN_ACADEMY_CHAT, openPanel);
+    return () => window.removeEventListener(OPEN_ACADEMY_CHAT, openPanel);
+  }, []);
 
   const closePanel = (trackCloseWithoutAction = true) => {
     if (trackCloseWithoutAction && !hasMeaningfulActionRef.current) {
@@ -307,7 +350,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   }, [isOpen, currentPathname]);
 
   return (
-    <div className="je-botui-shell pointer-events-none fixed inset-x-4 bottom-4 z-[70] flex flex-col items-end sm:inset-x-auto sm:right-6 lg:bottom-6">
+    <div className="je-botui-shell pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[70] flex flex-col items-end sm:inset-x-auto sm:right-6 md:bottom-6 md:max-[1440px]:right-9 [html:has([data-site-menu][open])_&]:hidden">
       {isOpen ? (
         <section
           id={CHAT_PANEL_ID}
@@ -316,24 +359,21 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
           aria-labelledby={headingId}
           aria-describedby={subtitleId}
           aria-modal="true"
-          className="pointer-events-auto ml-auto mb-3 w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#121b26] to-primary shadow-[0_30px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          // The height leaves room for the site header and, from 1,440 px, for the round button below the panel.
+          // Between 768 and 1,439 px the panel opens beside the two tabs, so it never lies on them.
+          // Its colours and the look of the conversation stand in BotUIChat.css.
+          className="pointer-events-auto ml-auto flex max-h-[calc(100dvh-7rem)] w-full max-w-[26rem] flex-col overflow-hidden rounded-[24px] border border-sb-forest bg-sb-cream text-sb-ink shadow-[0_28px_64px_-16px_rgba(20,36,58,0.5)] min-[1440px]:mb-3 min-[1440px]:[@media(min-height:37.5rem)]:max-h-[calc(100dvh-11rem)]"
         >
-          <div className="border-b border-white/10 px-5 py-4">
+          <div className="shrink-0 bg-sb-forest px-5 py-4 text-white">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-jurassic-accent/40 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-jurassic-accent">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Academy Guide
-                </div>
-                <h2
-                  id={headingId}
-                  className="text-lg font-semibold tracking-tight text-white"
-                >
+                <h2 id={headingId} className="text-xl leading-tight text-white max-md:[@media(max-height:40rem)]:mt-2">
                   Kids Academy Assistant
                 </h2>
+                {/* On a low phone screen the title is enough: the room goes to the conversation. */}
                 <p
                   id={subtitleId}
-                  className="mt-1 text-sm leading-relaxed text-white/60"
+                  className="mt-1.5 text-sm leading-relaxed text-[#f3ecdc] max-md:[@media(max-height:40rem)]:hidden"
                 >
                   {panelSummary}
                 </p>
@@ -343,19 +383,25 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => closePanel()}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                className="-mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/35 text-white transition-colors hover:bg-white hover:text-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3C98F] focus-visible:ring-offset-2 focus-visible:ring-offset-sb-forest"
                 aria-label="Close the Kids Academy assistant"
               >
-                <X className="h-4 w-4" />
+                <X aria-hidden="true" className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="je-botui-frame h-[28rem] max-h-[70vh]">
-            <BotUI bot={bot}>
-              <BotUIMessageList />
-              <BotUIAction />
-            </BotUI>
+          {/* One scroll box, so the title and Close stay in sight in any window. */}
+          <div ref={scrollRef} className="min-h-0 overflow-y-auto overscroll-contain">
+            <div className="je-botui-frame">
+              <BotUI bot={bot}>
+                <FollowConversation box={scrollRef} />
+                <div role="log" aria-labelledby={headingId}>
+                  <BotUIMessageList bringIntoView={false} />
+                </div>
+                <BotUIAction bringIntoView={false} />
+              </BotUI>
+            </div>
           </div>
         </section>
       ) : null}
@@ -364,34 +410,23 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
         ref={launcherRef}
         type="button"
         hidden={!compactLauncher && !isOpen}
-        onClick={() => {
-          // Sprint 3C — spec-named open event.
-          sendTelemetry("botui_opened");
-          setIsOpen(true);
-        }}
+        onClick={() => (isOpen ? closePanel() : openPanel())}
         aria-expanded={isOpen}
         aria-controls={CHAT_PANEL_ID}
         aria-haspopup="dialog"
-        // Sprint 3C — aria-label removed. The visible text spans inside
-        // the button now serve as the accessible name, satisfying
-        // WCAG 2.5.3 "Label in Name" (Lighthouse
-        // label-content-name-mismatch). aria-haspopup="dialog" + the
-        // visible "How can I help you today?" copy provide enough
-        // semantics for screen-reader users.
-        className={`pointer-events-auto ml-auto inline-flex items-center gap-3 rounded-full border border-jurassic-accent/40 bg-primary/95 p-2 text-left text-primary-foreground ${compactLauncher ? "" : "sm:px-4 sm:py-3"} shadow-[0_18px_45px_rgba(0,0,0,0.38)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-jurassic-accent/60 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
+        // Below 1,440 px it is a slim tab in the page margin, under the Contact tab (edgeTab.ts). Below 768 px the phone
+        // bar stands here (MobilePriceBar.tsx) and "Ask our assistant" in the page opens the panel.
+        className={`pointer-events-auto inline-flex items-center transition max-md:hidden ${EDGE_TAB} max-[1440px]:fixed max-[1440px]:bottom-6 max-[1440px]:right-0 min-[1440px]:ml-auto min-[1440px]:rounded-full min-[1440px]:border min-[1440px]:border-jurassic-accent/40 min-[1440px]:bg-primary min-[1440px]:p-2 min-[1440px]:text-primary-foreground min-[1440px]:shadow-[0_14px_32px_-10px_rgba(20,36,58,0.5)] min-[1440px]:hover:border-jurassic-accent/60 min-[1440px]:hover:bg-primary min-[1440px]:focus-visible:outline-none min-[1440px]:focus-visible:ring-2 min-[1440px]:focus-visible:ring-jurassic-accent min-[1440px]:focus-visible:ring-offset-2 min-[1440px]:focus-visible:ring-offset-background`}
       >
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-jurassic-accent text-white shadow-[0_12px_24px_rgba(242,100,25,0.25)]">
-          <MessageSquareMore className="h-5 w-5" />
+        <span className="inline-flex items-center justify-center min-[1440px]:h-10 min-[1440px]:w-10 min-[1440px]:rounded-full min-[1440px]:bg-jurassic-accent min-[1440px]:text-white">
+          {isOpen ? <X aria-hidden="true" className="h-3.5 w-3.5 min-[1440px]:h-5 min-[1440px]:w-5" /> : <MessageSquareMore aria-hidden="true" className="h-3.5 w-3.5 min-[1440px]:h-5 min-[1440px]:w-5" />}
         </span>
-        {/* Below sm the launcher is a compact round button (text kept as the
-            accessible name via sr-only) so it never covers page CTAs. */}
-        <span className={`sr-only min-w-0 ${compactLauncher ? "" : "sm:not-sr-only"}`}>
-          <span className="block text-sm font-semibold tracking-tight">
-            How can I help you today?
-          </span>
-          <span className="block text-xs leading-relaxed text-primary-foreground/60">
-            Pathway, diagnostic, evidence, or learner support
-          </span>
+        <span aria-hidden="true" className={`${EDGE_TAB_WORD} min-[1440px]:hidden`}>Assistant</span>
+        {/* The full name is read out. */}
+        <span className="sr-only">
+          {isOpen
+            ? "Close the Kids Academy assistant"
+            : "Open the Kids Academy assistant: pathway, diagnostic, evidence, or learner support"}
         </span>
       </button>
     </div>

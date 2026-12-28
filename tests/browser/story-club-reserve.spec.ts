@@ -6,6 +6,7 @@ import { paymentAmount } from '../../src/config/payment';
 import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING, storyClubPriceAt } from '../../src/config/storyClubOffer';
 import { PRODUCTS } from '../../src/i18n/content/products';
 import { expectedInLocale } from '../helpers/starters-locale';
+import { shopFacts } from '../../src/lib/shopCatalogue';
 
 // Synthetic form responses below override this guard; every other API or
 // third-party request is blocked, even if a local backend happens to be running.
@@ -30,21 +31,35 @@ test('products keep named controls, labelled sample forms and a contained mobile
   for (const locale of ['en', 'vi']) for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(locale === 'vi' ? '/vi/products' : '/products');
-    await expect(page.locator('[data-category-tile="families"]')).toHaveAttribute('aria-pressed', 'false');
+    const shown = PRODUCTS.filter((p) => p.live && p.section !== 'ielts' && expectedInLocale(p.id, locale as 'en' | 'vi'));
+    const forTeachers = shown.filter((p) => shopFacts(p.id).audiences.includes('teachers')).length;
+    const teachers = page.locator('[data-shop-filter="for"] [data-value="teachers"]');
+    await expect(teachers).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('[data-products-count]')).toHaveAttribute('data-products-count', String(shown.length));
     await expect(page.locator('.products-page li[id]')).toHaveCount(PRODUCTS.filter((p) => p.live && p.section !== 'ielts' && expectedInLocale(p.id, locale as 'en' | 'vi')).length); // one card per live non-IELTS product, read from the data (37 on 17 Nov 2026 with Thinking Expeditions Level 1, #355). 16 Nov 2026: + The Wind, the Sun and the Yellow Coat (#350), 35 -> 36. IELTS migration P6 (15 Nov 2026): the 14 IELTS cards moved to jurassicielts.com, 49 -> 35; + Phonics Books 1 and 2 (15 Nov 2026); + Mango single workbook (11 Nov 2026); + IELTS Diagnostic Mock (9 Nov 2026); 35 plus the five Story Workbooks, IELTS Reading and Listening (3 Nov 2026) and the three IELTS bundles (5 Nov 2026)
     await checkAccessibility(page);
     if (width === 375) {
       await mkdir(resolve('docs/qa/site-quality'), { recursive: true });
       await page.screenshot({ path: resolve('docs/qa/site-quality', `375-products-${locale}.png`), fullPage: true });
     }
-    // The segment filter narrows the catalogue to one section and the count line follows; pressing again shows all.
-    await page.locator('[data-category-tile="teachers"]').click();
-    await expect(page.locator('[data-category-tile="teachers"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#families')).toBeHidden();
-    await expect(page.locator('#teachers li[id]')).toHaveCount(15);
-    await expect(page.locator('[data-products-count]')).toHaveAttribute('data-products-count', '15');
-    await page.locator('[data-products-show-all]').click();
+    // The finder narrows the catalogue to one kind of reader, the count line follows and the choice is in the address; "Clear all" shows everything.
+    if (width === 375) await page.locator('.shop-filters-toggle').click();
+    await teachers.click();
+    await expect(teachers).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/[?&]for=teachers\b/);
+    await expect(page.locator('#families')).toHaveCount(0);
+    await expect(page.locator('[data-shop-results] li[id]')).toHaveCount(forTeachers);
+    await expect(page.locator('[data-products-count]')).toHaveAttribute('data-products-count', String(forTeachers));
+    await checkAccessibility(page);
+    if (width === 375) {
+      await page.keyboard.press('Escape'); // closes the panel and gives the focus back to "Filters"
+      await expect(page.locator('.shop-filters-toggle')).toBeFocused();
+      await expect(page.locator('.shop-filters-toggle')).toHaveAttribute('aria-expanded', 'false');
+    }
+    await page.locator('[data-shop-clear]').first().click();
     await expect(page.locator('#families')).toBeVisible();
+    await expect(page.locator('[data-products-count]')).toHaveAttribute('data-products-count', String(shown.length));
+    await expect(page).not.toHaveURL(/for=/);
     await checkAccessibility(page);
     const opener = page.locator('[data-sample-open="story-club"]');
     await opener.click();

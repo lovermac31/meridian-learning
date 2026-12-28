@@ -44,7 +44,7 @@ export type StoryClubTryItCopy = {
 
 export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
   en: {
-    heroLine: `${STORY_CLUB_NEXT_DATE_PENDING.en} 30 minutes · Google Meet · never recorded`,
+    heroLine: `${STORY_CLUB_NEXT_DATE_PENDING.en} 30\u00a0minutes · Google\u00a0Meet · never recorded`,
     tryIt: {
       heading: 'How a Story Club session works',
       facts: [
@@ -83,7 +83,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
     },
   },
   vi: {
-    heroLine: `${STORY_CLUB_NEXT_DATE_PENDING.vi} 30 phút · Google Meet · không bao giờ ghi âm, ghi hình`,
+    heroLine: `${STORY_CLUB_NEXT_DATE_PENDING.vi} 30\u00a0phút · Google\u00a0Meet · không bao giờ ghi âm, ghi\u00a0hình`,
     tryIt: {
       heading: 'Một buổi Câu lạc bộ Truyện diễn ra thế nào',
       facts: [
@@ -94,7 +94,7 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Quy định', value: 'Buổi học không được ghi âm, ghi hình.' },
         { label: 'Câu hỏi', value: 'Nhắn chúng tôi qua Zalo. Hiện chưa cần thanh toán.' },
       ],
-      cta: 'Nhắn thầy Jay qua Zalo để hỏi về chỗ',
+      cta: 'Nhắn thầy Jay qua Zalo để hỏi còn chỗ không',
       note: 'Bạn có thể hỏi thầy Jay qua Zalo trước khi thanh toán.',
     },
     paid: {
@@ -104,14 +104,14 @@ export const storyClubTryItContent: Record<Locale, StoryClubTryItCopy> = {
         { label: 'Khi nào', value: `${storyClubScheduleLine('vi')} 30 phút qua Google Meet.`, live: 'schedule', suffix: ' 30 phút qua Google Meet.' },
         { label: 'Dành cho ai', value: `Bé 5–8 tuổi, tối đa ${STORY_CLUB_MAX_CHILDREN} bé mỗi nhóm.` },
         { label: 'Trước khi thanh toán', value: 'Hiện chưa cần thanh toán. Hãy đăng ký danh sách chờ, chúng tôi sẽ báo cho bạn khi có lịch.' },
-        { label: 'Nội dung', value: 'Nghe kể chuyện, thực hành nói và phản hồi riêng từ thầy Jay. Chúng tôi không hứa trước điểm thi hay kết quả.' },
+        { label: 'Nội dung', value: 'Nghe kể chuyện, thực hành nói và phản hồi riêng từ thầy Jay. Chúng tôi không cam kết điểm thi hay kết quả.' },
       ],
     },
     refund: {
       heading: 'Hoàn tiền và buổi học bị hủy',
       points: [
         'Hoàn tiền đầy đủ nếu bạn yêu cầu trước buổi học có phí đầu tiên, trong vòng 24 giờ kể từ khi thanh toán.',
-        'Nếu thầy Jay hủy một buổi, bạn có thể chọn học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% giá gốc của gói 4 buổi).',
+        'Nếu thầy Jay hủy một buổi, bạn có thể chọn học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% học phí gói 4 buổi).',
       ],
     },
     summary: {

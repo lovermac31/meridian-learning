@@ -1,11 +1,10 @@
 export const worldwisePageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Institutional Curriculum Architecture',
     title: 'The Curriculum OS for English Education Institutions.',
     body: 'WorldWise Learning provides the structural foundation that makes high-quality English instruction consistent, scalable, and auditable — for schools, training centres, and institutional partners.',
     primaryCta: 'Request an Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
   },
   proposition: {
     eyebrow: 'What WorldWise Learning Provides',
@@ -100,7 +99,7 @@ export const worldwisePageContent = {
     title: 'The entry point is always a curriculum review.',
     body: 'We do not begin with pricing. We begin with understanding your programme. The Curriculum Coherence Audit is the fastest way to establish where you are and what the right next step looks like.',
     primaryCta: 'Request an Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     pilotCta: 'View the Pilot Programme',
     overviewCta: 'Request a Curriculum Overview',
     siteCta: 'Visit the WorldWise Learning website',

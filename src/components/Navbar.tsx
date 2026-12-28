@@ -1,27 +1,50 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useIsPresent } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { getOverhaulContent, PRODUCTS_NEW_HIGHLIGHT, PRODUCTS_NEW_HREF } from '../i18n/content/overhaul';
 import { getLocalizedHref } from '../i18n/localizedHref';
 import { getCurrentLocale } from '../i18n/routing';
-import { headerCta } from '../lib/headerCta';
+import { headerCta, isProductPath } from '../lib/headerCta';
 import { getCurrentPathname } from '../lib/ssrLocation';
 import { getUiString } from '../i18n/ui';
 import { trackCtaClick } from '../lib/analytics';
 import { catalogueLang, catalogueOffer, offerData, pricingHref, PRICING_LABEL } from '../lib/catalogue';
 import { PricingMenu } from './PricingMenu';
+import { ContactChannelLinks } from './ContactChannelLinks';
+import { contactCopy } from './GlobalContactPanel';
 import { MobilePriceBar } from './MobilePriceBar';
 
 const ROOT_MOBILE_NAV_ID = 'root-mobile-nav';
+const MENU_NAME = { en: 'Site navigation', vi: 'Menu điều hướng' } as const;
 // A header door. Option A (15 Nov 2026): `aria` overrides the accessible name (IELTS · JurassicIELTS.com).
 type NavLink = { key: string; label: string; desc: string; href: string; kind: 'route' | 'native'; short?: string; aria?: string };
 
 // Light storybook header (10/10 overhaul). Two-line door links: age + what it is.
 const NAV_LINK =
-  'whitespace-nowrap rounded-xl px-0.5 py-1.5 text-[0.95rem] font-semibold text-sb-forest transition hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
+  'whitespace-nowrap rounded-xl px-0.5 py-1.5 text-[0.95rem] font-semibold xl:max-[1439px]:text-[0.9rem] text-sb-forest transition hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
 // White text only on #B45309 (5.0:1) or forest #1E4D3B (9.4:1), never on #D97706.
 const NAV_CTA =
   'inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-sb-amber-deep px-4 py-2 text-[13px] font-bold text-white shadow-warm transition hover:bg-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
+
+// On one product's page the only filled button is that product's own: the header button keeps its words, as an outline.
+const NAV_CTA_QUIET = NAV_CTA
+  .replace('bg-sb-amber-deep', 'border-2 border-sb-forest bg-transparent')
+  .replace('text-white shadow-warm', 'text-sb-forest hover:text-white');
+
+// The round menu button, and the Close button inside the open menu that takes its place.
+const MENU_BUTTON =
+  'inline-flex h-11 w-11 items-center justify-center rounded-full border border-sb-border bg-white text-sb-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream';
+
+// First inside the menu window, so a screen reader finds a way out there. It lies exactly on the header's menu button and
+// covers it (same row, same side gap), and it leaves at once while the menu fades out. The covered button stays visible to
+// the browser, because the focus goes back to it on closing: with reduced motion a hidden one would refuse the focus.
+function MenuClose({ label, onClose }: { label: string; onClose: () => void }) {
+  return useIsPresent() ? (
+    <button type="button" onClick={onClose} aria-label={label} className={`${MENU_BUTTON} absolute -top-[58px] right-3 min-[360px]:right-4 sm:right-6`} data-testid="drawer-close">
+      <X aria-hidden="true" />
+    </button>
+  ) : null;
+}
 
 // The desktop row drops a bracketed suffix (e.g. "Products & prices" shows "Products"): the header
 // is width-capped, and the full label pushes Pricing under the language switch at every width
@@ -105,17 +128,18 @@ export const Navbar = ({
         return;
       }
       if (e.key === 'Tab') {
+        // The menu moves the focus itself, round and round: Safari's Tab key passes over links and buttons, and would put
+        // the focus on a box of the page behind the menu.
         const focusables = getFocusables();
         if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        const active = document.activeElement;
-        if (e.shiftKey && active === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && active === last) {
-          e.preventDefault();
-          first.focus();
+        e.preventDefault();
+        const step = e.shiftKey ? focusables.length - 1 : 1;
+        let at = focusables.indexOf(document.activeElement as HTMLElement);
+        if (at < 0 && e.shiftKey) at = 0;
+        for (let tried = 0; tried < focusables.length; tried += 1) {
+          at = (at + step) % focusables.length;
+          focusables[at].focus();
+          if (document.activeElement === focusables[at]) break; // a hidden one refuses the focus
         }
       }
     };
@@ -136,7 +160,14 @@ export const Navbar = ({
     );
     document.addEventListener('keydown', onKey);
 
+    // From 1280 px the menu is not drawn (`xl:hidden`). A tablet turned on its side, or a page zoomed out, would keep the
+    // page from scrolling with nothing in sight to close, so the menu closes there.
+    const wide = window.matchMedia('(min-width: 80rem)');
+    const onWide = () => { if (wide.matches) setIsMobileMenuOpen(false); };
+    wide.addEventListener('change', onWide);
+
     return () => {
+      wide.removeEventListener('change', onWide);
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(mousedownTimerId);
       document.removeEventListener('keydown', onKey);
@@ -159,12 +190,15 @@ export const Navbar = ({
   const navItems: NavLink[] = (overhaul.nav.items as readonly NavLink[]).map((item) =>
     PRODUCTS_NEW_HIGHLIGHT && item.key === 'products' ? { ...item, href: PRODUCTS_NEW_HREF, kind: 'native' as const } : item);
   const productsItem = navItems.find((item) => item.key === 'products');
+  const teachersItem = navItems.find((item) => item.key === 'teachers');
   // The header button is the page's own next step (website assessment, 27 Oct 2026): the free sample pack on parent
   // pages, the Live Speaking Baseline booking page on IELTS pages (US$ on country pages). See lib/headerCta.
   const cta = headerCta(getCurrentPathname(), locale, overhaul.nav);
   // Phonics Book 1 pages (12 Dec 2026): below 2xl the sample-pack link stays in the menu only, so the page's own actions lead.
   const menuOnlySample = cta.kind === 'sample' && /^(\/vi)?\/products\/phonics-b1\/?$/.test(getCurrentPathname());
   const bookHref = cta.href;
+  // Phones: the bottom bar carries this button, and leaves while the page shows its own, so the header does not repeat it.
+  const ctaOnPhones = cta.kind === 'business';
   // REVENUE-P1-20261222: priced header links carry data-offer-id and data-lang (catalogue.ts).
   const lang = catalogueLang(locale);
   const ctaData = cta.offerId ? offerData(catalogueOffer(cta.offerId), lang) : { 'data-lang': lang };
@@ -181,7 +215,7 @@ export const Navbar = ({
       /* Measurement must not block navigation. */
     }
   };
-  const NEW_BADGE = 'ml-1.5 inline-block rounded-full bg-sb-amber-deep px-1.5 align-[1px] text-[11px] font-bold leading-4 text-white';
+  const NEW_BADGE = 'ml-1.5 inline-block rounded-full bg-sb-amber-deep px-1.5 align-[1px] text-xs font-bold leading-4 text-white';
 
   const handleNavItemClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -199,9 +233,9 @@ export const Navbar = ({
     if (cta.kind === 'business') return;
     try {
       trackCtaClick({
-        label: `header_${cta.kind === 'sample' ? 'sample_pack' : cta.kind === 'lesson' ? 'book_private_lesson' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
+        label: `header_${cta.kind === 'sample' ? 'sample_pack' : cta.kind === 'lesson' ? 'book_private_lesson' : cta.kind === 'teacher' ? 'teacher_packs' : cta.kind === 'school' ? 'discovery_call' : 'book_baseline'}${placement === 'desktop' ? '' : '_mobile'}_click`,
         type: 'primary',
-        segment: 'parent_student',
+        segment: cta.kind === 'teacher' || cta.kind === 'school' ? 'institutional' : 'parent_student',
       });
     } catch {
       /* Measurement must not block navigation. */
@@ -215,24 +249,27 @@ export const Navbar = ({
     <nav className={`fixed top-0 w-full z-50 border-b transition-shadow duration-300 bg-sb-cream/95 backdrop-blur-md ${isSolidNav ? 'border-sb-border shadow-warm' : 'border-transparent'}`}>
       {/* Two balanced clusters on one 72px row: [logo + doors] … [language + CTA]. */}
       <div className="max-w-[1600px] mx-auto h-[72px] px-3 min-[360px]:px-4 sm:px-6 flex flex-nowrap justify-between items-center gap-1.5 sm:gap-3">
-        <div className="flex min-w-0 flex-nowrap items-center gap-4 2xl:gap-4">
+        <div className="flex min-w-0 flex-nowrap items-center gap-4 xl:max-[1439px]:gap-3">
         {/* Below 480px the wordmark wraps to two lines (min-content width) so the Products link and Baseline CTA never cover it; the row stays one 72px line.
-            At 430px the one-line wordmark touched Products (EN) and overlapped it (VI, wider CTA), so the wrap runs to 479px. */}
-        <button
-          type="button"
-          onClick={() => {
+            At 430px the one-line wordmark touched Products (EN) and overlapped it (VI, wider CTA), so the wrap runs to 479px. From 640 to 767px the
+            language switch and the CTA join the row and covered it (EN and VI, 28 Dec 2026), so it wraps there too. */}
+        <a
+          href={getLocalizedHref('/', locale)}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
             setIsMobileMenuOpen(false);
             onNavigateHome();
           }}
-          className="shrink-0 whitespace-nowrap max-[479px]:w-min max-[479px]:whitespace-normal rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+          className="shrink-0 whitespace-nowrap max-[479px]:w-min max-[479px]:whitespace-normal sm:max-md:w-min sm:max-md:whitespace-normal inline-block min-h-11 content-center rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
           dir="ltr"
           aria-label={getUiString(locale, 'navbar.brandAriaLabel')}
         >
           Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
-        </button>
+        </a>
 
         {/* Show the full link row only when the logo, links, language control and CTA fit. */}
-        <div className="hidden 2xl:flex flex-nowrap items-center gap-2 2xl:gap-3">
+        <div className="hidden flex-nowrap items-center gap-3 xl:flex min-[1440px]:gap-5">
           {navItems.map((item) => (
             <a
               key={item.key}
@@ -250,17 +287,24 @@ export const Navbar = ({
           ))}
         </div>
         </div>
-        <div className="flex shrink-0 flex-nowrap items-center gap-1 sm:gap-3">
-          <div className="hidden 2xl:block">{languageSwitcher}</div>
-          {/* REVENUE-P1-20261222: Pricing dropdown from 768 px; phones get Pricing in the bottom bar and the menu. */}
-          <PricingMenu lang={lang} className="hidden md:block" />
+        <div className="flex shrink-0 flex-nowrap items-center gap-1 sm:gap-2 lg:gap-3 xl:max-[1439px]:gap-1.5">
+          {/* EN | VI is in the bar at every width (blueprint, 27 Dec 2026). A page whose own action must stay in the phone
+              header (Business English, no bottom bar) keeps the switch in the menu there. */}
+          <div className={`group/lang shrink-0${ctaOnPhones ? ' max-sm:hidden' : ''}`} data-compact="">{languageSwitcher}</div>
+          {teachersItem ? (
+            <a href={getLocalizedHref(teachersItem.href, locale)} className={`${NAV_LINK} hidden min-h-11 items-center px-1 lg:inline-flex xl:hidden`} data-testid="header-teachers-link">
+              {teachersItem.label}
+            </a>
+          ) : null}
+          {/* REVENUE-P1-20261222: Pricing dropdown; narrower screens get Pricing in the menu, and phones in the bottom bar too. */}
+          <PricingMenu lang={lang} className="hidden lg:block" />
           {productsItem ? (
             // Products stays one tap away at every width (4 Nov 2026, owner: "click, click, sales"): beside the
-            // CTA on phones, tablets and laptops; the full link row takes over from 2xl.
+            // CTA on phones and tablets; the full link row takes over from 1280 px.
             <a
               href={getLocalizedHref(productsItem.href, locale)}
               onClick={(event) => handleNavItemClick(event, productsItem)}
-              className={`${NAV_LINK} inline-flex min-h-11 min-w-11 items-center justify-center px-1 max-[639px]:text-sm sm:px-2 2xl:hidden`}
+              className={`${NAV_LINK} inline-flex min-h-11 min-w-11 items-center justify-center px-0 max-[639px]:text-sm max-[374px]:w-min max-[374px]:whitespace-normal max-[374px]:text-center max-[374px]:leading-[1.15] sm:px-2 xl:hidden`}
               data-testid="header-products-link"
             >
               {/* Below 768 px the short label (Jay, 15 Nov 2026: "Short label: Products"), so it clears the logo at 360 px.
@@ -273,50 +317,53 @@ export const Navbar = ({
             href={bookHref}
             onClick={() => handleBookClick('desktop')}
             {...ctaData}
-            className={`${NAV_CTA} px-2.5 min-[360px]:px-3 sm:px-5 max-[639px]:max-w-[6.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]${menuOnlySample ? ' max-2xl:hidden' : ''}`}
+            className={`${isProductPath(getCurrentPathname()) ? NAV_CTA_QUIET : NAV_CTA} px-2 min-[375px]:px-3 sm:px-5 max-[639px]:max-w-[7.25rem] max-[374px]:max-w-[6.5rem] max-[339px]:max-w-[5.5rem] max-[639px]:whitespace-normal max-[639px]:text-center max-[639px]:text-xs max-[639px]:leading-[1.15]${menuOnlySample ? ' max-2xl:hidden' : ctaOnPhones ? '' : ' max-sm:hidden'}`}
           >
             {/* Below 640px the label may wrap to two lines so the Products link keeps its place in the bar. */}
-            {/* The full price-specific label from 1280 px; the short one (still with its price) below, so Pricing fits. */}
-            <span className="hidden xl:inline">{bookLabel}</span>
-            <span className="xl:hidden">{cta.mobileLabel}</span>
+            {/* The full price-specific label from 1440 px; the short one (still with its price) below, so Pricing fits. */}
+            <span className="hidden min-[1440px]:inline">{bookLabel}</span>
+            <span className="min-[1440px]:hidden">{cta.mobileLabel}</span>
             <ArrowRight aria-hidden="true" className="hidden h-4 w-4 sm:block" />
           </a>
           <button
             ref={triggerRef}
             type="button"
-            className="relative 2xl:hidden shrink-0 text-sb-forest inline-flex h-11 w-11 items-center justify-center rounded-full border border-sb-border bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+            className={`${MENU_BUTTON} relative shrink-0 xl:hidden`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={
-              isMobileMenuOpen
-                ? getUiString(locale, 'navbar.closeMenu')
-                : PRODUCTS_NEW_HIGHLIGHT
-                  ? `${getUiString(locale, 'navbar.openMenu')} · ${newInProducts}`
-                  : getUiString(locale, 'navbar.openMenu')
+              PRODUCTS_NEW_HIGHLIGHT
+                ? `${getUiString(locale, 'navbar.openMenu')} · ${newInProducts}`
+                : getUiString(locale, 'navbar.openMenu')
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls={ROOT_MOBILE_NAV_ID}
           >
-            {isMobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            {/* Below 2xl the menu row is hidden, so an 8 px amber dot says there is something new inside (Phonics launch). */}
+            <Menu aria-hidden="true" />
+            {/* Below 1280 px the link row is hidden, so an 8 px amber dot says there is something new inside (Phonics launch). */}
             {PRODUCTS_NEW_HIGHLIGHT && !isMobileMenuOpen ? <span className="pointer-events-none absolute right-1 top-1 h-2 w-2 rounded-full bg-sb-amber-deep ring-2 ring-white" aria-hidden="true" data-testid="menu-new-dot" /> : null}
           </button>
         </div>
       </div>
 
       {/* Mobile drawer: id, role="dialog", aria-modal; the effect above wires
-          Escape, click-outside, scroll lock, focus trap and focus restore. */}
+          Escape, click-outside, scroll lock, focus trap and focus restore.
+          The window itself does not scroll, only its list, so the Close button can stand up in the header row. */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <div
             ref={drawerRef}
             id={ROOT_MOBILE_NAV_ID}
             role="dialog"
             aria-modal="true"
-            aria-label="Site navigation"
+            aria-label={MENU_NAME[lang]}
+            className="absolute top-full left-0 w-full xl:hidden"
+          >
+          <MenuClose label={getUiString(locale, 'navbar.closeMenu')} onClose={() => setIsMobileMenuOpen(false)} />
+          <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain bg-sb-cream border-b border-sb-border py-5 px-5 flex flex-col gap-3 2xl:hidden shadow-warm"
+            className="max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain bg-sb-cream border-b border-sb-border py-5 px-5 flex flex-col gap-3 shadow-warm"
           >
             <a
               href={bookHref}
@@ -355,20 +402,26 @@ export const Navbar = ({
                   {item.label}
                   {badgeFor(item.key) ? <>{' '}<span className={NEW_BADGE}>{badgeFor(item.key)}</span></> : null}
                 </span>
-                {item.desc ? <span className="block text-sm text-sb-ink">{item.desc}</span> : null}
+                {item.desc ? <span className="block text-sm text-balance text-sb-ink">{item.desc}</span> : null}
               </a>
             ))}
+            {/* On phones the round launchers stay out of the way of the buttons, so every contact channel is one tap away here. */}
+            <nav aria-label={contactCopy[lang].nav} className="border-t border-sb-border pt-4" data-testid="drawer-contact">
+              <p className="text-base font-bold text-sb-forest">{contactCopy[lang].launcher}</p>
+              <ContactChannelLinks lang={lang} />
+            </nav>
             {languageSwitcher ? (
               <div className="border-t border-sb-border pt-4">
                 {languageSwitcher}
               </div>
             ) : null}
           </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </nav>
     {/* Outside <nav>: its backdrop-filter would make the nav the containing block of a fixed child. */}
-    <MobilePriceBar lang={lang} cta={cta} />
+    <MobilePriceBar lang={lang} cta={cta} pathname={getCurrentPathname()} />
     </>
   );
 };

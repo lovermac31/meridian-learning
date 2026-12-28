@@ -110,11 +110,11 @@
 | `/story-club` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=story-club` | Play the free Story Quest game together |
 | `/vi/story-club` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-story-club` | Đọc miễn phí Truyện 1 của mỗi cấp độ |
 | `/vi/story-club` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-story-club` | Chơi Story Quest miễn phí cùng con |
-| `/student-academy` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Review Story Club for ages 5–8 · 590,000₫ |
+| `/student-academy` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Join the Story Club waiting list · ages 5–8 |
 | `/student-academy` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Read Story 1 of each level for free |
-| `/student-academy/stories` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy-stories` | Review Story Club for ages 5–8 · 590,000₫ |
+| `/student-academy/stories` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy-stories` | Join the Story Club waiting list · ages 5–8 |
 | `/student-academy/stories` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy-stories` | Play the free Story Quest game together |
-| `/vi/student-academy/stories` | `/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-student-academy-stories` | Xem Story Club cho bé 5–8 tuổi · 590.000₫ |
+| `/vi/student-academy/stories` | `/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-student-academy-stories` | Đăng ký danh sách chờ Story Club · bé 5–8 tuổi |
 | `/vi/student-academy/stories` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-student-academy-stories` | Chơi Story Quest miễn phí cùng con |
 | `/insights/ielts-scams-fake-certificates-philippines` | `https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassiclearning&utm_medium=internal&utm_content=insights-ielts-scams-fake-certificates-philippines` | See the live Speaking Baseline with Mr. Jay |
 | `/insights/ielts-scams-fake-certificates-philippines` | `https://jurassicielts.com/solutions/speaking-ladder/?utm_source=jurassiclearning&utm_medium=internal&utm_content=insights-ielts-scams-fake-certificates-philippines` | Browse IELTS Speaking practice materials |

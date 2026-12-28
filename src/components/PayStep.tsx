@@ -91,7 +91,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
 
   return <div data-pay-step={productId} data-pay-state={state ?? undefined}>
     <h3 className="mt-5 text-xl font-bold">{vi ? 'Hướng dẫn thanh toán' : 'Payment instructions'}</h3>
-    <p className="mt-2 text-2xl font-bold" data-payment-amount>{paymentAmount(amount, locale)}</p>
+    <p className="mt-2 text-2xl font-bold" data-money-for={productId} data-payment-amount>{paymentAmount(amount, locale)}</p>
     <p className="mt-2">{vi ? 'Nội dung chuyển khoản' : 'Transfer memo'}: <strong data-transfer-memo>{memo}</strong></p>
     {/* A generic account QR has no order amount or memo; never substitute it for a priced checkout. On a final state the QR and
         every second-pay control go: the thank-you (or the Zalo step) replaces them. */}

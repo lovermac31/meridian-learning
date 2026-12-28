@@ -93,15 +93,17 @@ test('fix 2: /go/zalo stores utm_medium and utm_campaign; /api/event accepts the
 
 test('fix 6: /story-club and /vi/story-club state the length, Google Meet and never recorded, in the hero and by the price', async () => {
   const { renderRoute } = await import('../src/entry-server');
+  // The page draws fixed spaces so that no line on a phone starts with "·"; the words are compared without them.
+  const plain = (text: string) => text.replaceAll('\u00a0', ' ');
   for (const [route, line] of [
     ['/story-club', '30 minutes on Google Meet · never recorded'],
     ['/vi/story-club', '30 phút qua Google Meet · không bao giờ được ghi âm, ghi hình'],
   ] as const) {
-    const html = (await renderRoute(route)).replaceAll('&#x27;', '’');
+    const html = plain((await renderRoute(route)).replaceAll('&#x27;', '’'));
     assert.equal((html.match(/data-story-club-schedule/g) ?? []).length, 2, `${route}: hero and price card`);
     assert.ok(html.includes(line), `${route}: ${line}`);
     // 4 Nov 2026: the hero line now states the first session (2 Dec 2026: no free try-it); the price card keeps the paid-round schedule line above.
-    assert.ok(html.includes(storyClubTryItContent[route === '/vi/story-club' ? 'vi' : 'en'].heroLine), `${route}: hero states the first session`);
+    assert.ok(html.includes(plain(storyClubTryItContent[route === '/vi/story-club' ? 'vi' : 'en'].heroLine)), `${route}: hero states the first session`);
   }
   // 23 Dec 2026: no day or time is stated until the next dates are set. The product entry keeps 30 minutes, Google Meet, up to 6, ages 5–8.
   const storyClub = PRODUCTS.find((p) => p.id === 'story-club')!;

@@ -181,9 +181,10 @@ function applyProductsLinks(lang: Lang): void {
   document.querySelectorAll<HTMLAnchorElement>('a[data-story-club-link]').forEach((a) => {
     a.setAttribute('href', lang === 'vi' ? '/vi/story-club' : '/story-club');
   });
-  // Header IELTS door: JurassicIELTS.com in the page language (mirrored in prerender-yl-vi.mjs).
-  document.querySelectorAll<HTMLAnchorElement>('a[data-ielts-link]').forEach((a) => {
-    a.setAttribute('href', lang === 'vi' ? 'https://jurassicielts.com/vi/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move' : 'https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=header&utm_campaign=ielts-move');
+  // Every other link with a Vietnamese page of its own names it in data-href-vi (mirrored in prerender-yl-vi.mjs).
+  document.querySelectorAll<HTMLAnchorElement>('a[data-href-vi]').forEach((a) => {
+    a.dataset.hrefEn ??= a.getAttribute('href') ?? '';
+    a.setAttribute('href', lang === 'vi' ? a.dataset.hrefVi! : a.dataset.hrefEn);
   });
 }
 

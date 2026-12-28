@@ -100,7 +100,7 @@ export const studentLevels: StudentLevel[] = [
   {
     id: "level-2",
     level: "Level 2",
-    title: "Early Reasoner",
+    title: "Development",
     cefr: "A1 / A2",
     focus: "Stories to Evidence",
     outcomes: [
@@ -112,7 +112,7 @@ export const studentLevels: StudentLevel[] = [
   {
     id: "level-3",
     level: "Level 3",
-    title: "Developing Analyst",
+    title: "Expansion",
     cefr: "A2 / B1",
     focus: "From Opinion to Interpretation",
     outcomes: [
@@ -124,7 +124,7 @@ export const studentLevels: StudentLevel[] = [
   {
     id: "level-4",
     level: "Level 4",
-    title: "Academic Builder",
+    title: "Mastery",
     cefr: "B1 / B2",
     focus: "Interpretation to Argument",
     outcomes: [
@@ -136,7 +136,7 @@ export const studentLevels: StudentLevel[] = [
   {
     id: "level-5",
     level: "Level 5",
-    title: "Advanced Thinker",
+    title: "Advanced",
     cefr: "B2 / C1",
     focus: "Systems, Counter-warrants, Exam Transfer",
     outcomes: [
@@ -452,7 +452,7 @@ export const academyPathways: AcademyPathway[] = [
   {
     id: "levels-1-3",
     name: "Levels 1–3 Placement",
-    audience: "Foundation through Developing Analyst",
+    audience: "Foundation to Expansion",
     description:
       "Story-based reasoning, claim + evidence, and early interpretation.",
     ctaText: "Try the demo",
@@ -461,7 +461,7 @@ export const academyPathways: AcademyPathway[] = [
   {
     id: "level-4",
     name: "Level 4 Placement",
-    audience: "Academic Builder",
+    audience: "Mastery",
     description:
       "Full CEIW writing with named warrants. Optional early Academic Thinker exposure.",
     ctaText: "See the pathway",
@@ -470,7 +470,7 @@ export const academyPathways: AcademyPathway[] = [
   {
     id: "level-5",
     name: "Level 5 Placement",
-    audience: "Advanced Thinker",
+    audience: "Advanced",
     description:
       "Counter-warrants, Impact, and exam transfer. May route to the Academic Thinker Program.",
     ctaText: "Book diagnostic",

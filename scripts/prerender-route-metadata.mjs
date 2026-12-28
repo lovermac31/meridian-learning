@@ -66,15 +66,15 @@ function buildRouteFallback(pathname, metadata, locale) {
   const frameworkLabel = locale === 'vi' ? 'Khung chương trình' : 'Framework';
   const getStartedLabel = locale === 'vi' ? 'Bắt đầu' : 'Get Started';
 
-  return `      <main data-prerendered-route-path="${escapeAttribute(pathname)}" style="min-height:100vh;background:#101820;color:rgba(255,255,255,0.85);font-family:Aptos,'Segoe UI','Helvetica Neue',Arial,sans-serif;padding:3rem 1.5rem;box-sizing:border-box;">
+  return `      <main data-prerendered-route-path="${escapeAttribute(pathname)}" style="min-height:100vh;background:#FAF5E9;color:#14243A;font-family:Aptos,'Segoe UI','Helvetica Neue',Arial,sans-serif;padding:3rem 1.5rem;box-sizing:border-box;">
         <div style="max-width:48rem;margin:0 auto;">
-          <p style="margin:0 0 1rem;font-size:0.75rem;font-weight:600;color:#F26419;text-transform:uppercase;letter-spacing:0.2em;">${escapeHtml(brandLabel)}</p>
-          <h1 style="margin:0 0 1.25rem;font-family:'Neuland-Inline',Copperplate,'Copperplate Gothic Light','Palatino Linotype',Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,3.8rem);color:#ffffff;line-height:1.05;">${escapeHtml(metadata.title)}</h1>
-          <p style="margin:0 0 1.75rem;max-width:42rem;font-weight:300;line-height:1.7;color:rgba(255,255,255,0.74);">${escapeHtml(metadata.description)}</p>
+          <p style="margin:0 0 1rem;font-size:0.75rem;font-weight:600;color:#A54508;text-transform:uppercase;letter-spacing:0.2em;">${escapeHtml(brandLabel)}</p>
+          <h1 style="margin:0 0 1.25rem;font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,3.8rem);color:#1E4D3B;line-height:1.05;">${escapeHtml(metadata.title)}</h1>
+          <p style="margin:0 0 1.75rem;max-width:42rem;font-weight:300;line-height:1.7;color:#465266;">${escapeHtml(metadata.description)}</p>
           <nav aria-label="${escapeAttribute(navLabel)}" style="display:flex;flex-wrap:wrap;gap:1rem;line-height:1.6;">
-            <a href="${escapeAttribute(homePath)}" style="color:#F26419;">${escapeHtml(homeLabel)}</a>
-            <a href="${escapeAttribute(frameworkPath)}" style="color:#F26419;">${escapeHtml(frameworkLabel)}</a>
-            <a href="${escapeAttribute(getStartedPath)}" style="color:#F26419;">${escapeHtml(getStartedLabel)}</a>
+            <a href="${escapeAttribute(homePath)}" style="color:#A54508;">${escapeHtml(homeLabel)}</a>
+            <a href="${escapeAttribute(frameworkPath)}" style="color:#A54508;">${escapeHtml(frameworkLabel)}</a>
+            <a href="${escapeAttribute(getStartedPath)}" style="color:#A54508;">${escapeHtml(getStartedLabel)}</a>
           </nav>
         </div>
       </main>`;
@@ -91,10 +91,10 @@ function replaceRouteContent(html, rootElement) {
   );
 }
 
-/** The operator screens and the buyer's order page have no brand header, so the wordmark font is never used there. */
-const NO_WORDMARK_ROUTES = new Set(['/internal/pilot-requests', '/internal/digital-orders', '/my-order']);
-const dropUnusedWordmarkFont = (html, pathname) => NO_WORDMARK_ROUTES.has(pathname)
-  ? html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="\/fonts\/neuland-inline\.woff2")[^>]*>\s*/g, '')
+/** The operator screens and the buyer's order page have no brand header and plain headings: neither brand font is used there. */
+const NO_BRAND_FONT_ROUTES = new Set(['/internal/pilot-requests', '/internal/digital-orders', '/my-order']);
+const dropUnusedBrandFonts = (html, pathname) => NO_BRAND_FONT_ROUTES.has(pathname)
+  ? html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="font")(?=[^>]*href="\/fonts\/(?:neuland-inline|noto-serif-latin)\.woff2")[^>]*>\s*/g, '')
   : html;
 
 /** Client-only routes: static fallback inside #root, replaced by createRoot. */
@@ -142,19 +142,6 @@ function assertStaticMarkup(pathname, ssrHtml) {
 
 const HERO_PRELOAD_ROUTES = new Set(['/', '/vi']);
 
-/**
- * Perf (27 Oct): the compass backdrop of the insights/products hero is the LCP
- * element on most routes. Its <picture> shows the 640 file up to 640 px wide and
- * the 960 file above, so the preloads carry the same media queries: exactly one
- * file downloads. (The template used to preload one srcset for every route, which
- * on phones fetched the 960 file at high priority and then the 640 file as well.)
- */
-const COMPASS_BACKDROP = '/images/hero-compass-bg-640.webp';
-const COMPASS_PRELOADS = [
-  '<link rel="preload" as="image" href="/images/hero-compass-bg-640.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />',
-  '<link rel="preload" as="image" href="/images/hero-compass-bg-960.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />',
-];
-
 function injectServerRenderedRoute(html, pathname, ssrHtml) {
   assertStaticMarkup(pathname, ssrHtml);
   const { headTags, body } = splitLeadingHeadTags(ssrHtml);
@@ -183,14 +170,6 @@ function injectServerRenderedRoute(html, pathname, ssrHtml) {
       );
       newHeadTags = newHeadTags.filter((tag) => !heroPreloads.includes(tag));
     }
-  }
-
-  if (body.includes(COMPASS_BACKDROP)) {
-    newHeadTags = newHeadTags.filter((tag) => !tag.includes('/images/hero-compass-bg-'));
-    output = output.replace(
-      /(<meta name="viewport"[^>]*\/>)/,
-      (match) => `${match}\n    ${COMPASS_PRELOADS.join('\n    ')}`,
-    );
   }
 
   if (newHeadTags.length > 0) {
@@ -239,9 +218,13 @@ function deferAppScriptUntilHeroPaint(html, pathname) {
   // run the browser's native GET to the same URL — the visitor's email in the
   // query string and no lead sent. They are held too and re-submitted 1.6 s
   // after hydration (/api/sample-pack rejects a submit < 1.5 s after the form mounts).
+  // A product's order address (?checkout=1): the prepared page is the product's, and a buyer saw it for a moment before the app drew the
+  // order page. The mark hides it (src/styles/checkout-page.css), and the app starts as soon as the page is parsed: no picture
+  // of the product page is worth waiting for there. The app takes the mark away again (ProductPage.tsx, HolidaySetPage.tsx); so does an app file that cannot be loaded.
   const bootstrap =
-    `(function(){var d=false,w=false,h=false,q=[],fq=[];function go(){if(document.readyState==='loading'){w=true;return}if(d)return;d=true;var s=document.createElement('script');` +
-    `s.type='module';s.crossOrigin='anonymous';s.src=${JSON.stringify(src)};document.head.appendChild(s)}` +
+    `(function(){var d=false,w=false,h=false,q=[],fq=[],o=(function(l){return !!l&&l.pathname.indexOf('/products/')>-1&&/[?&]checkout=1(&|$)/.test(l.search)})(window.location);` +
+    `if(o)document.documentElement.dataset.order='';function go(){if(document.readyState==='loading'){w=true;return}if(d)return;d=true;var s=document.createElement('script');` +
+    `s.type='module';s.crossOrigin='anonymous';s.src=${JSON.stringify(src)};s.onerror=function(){delete document.documentElement.dataset.order};document.head.appendChild(s)}` +
     `function T(){return document.querySelectorAll('#root button[type="button"]')}` +
     `function K(b){return [b.id,b.getAttribute('aria-label')||'',b.getAttribute('name')||'',b.textContent.trim()].join('|')}` +
     `function tap(e){if(h)return;var b=e.target&&e.target.closest&&e.target.closest('#root button[type="button"]');` +
@@ -256,7 +239,7 @@ function deferAppScriptUntilHeroPaint(html, pathname) {
     `function hero(){return document.querySelector('#root img[fetchpriority="high"]')}` +
     `function next(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}` +
     `function start(){var i=hero();if(!i||!i.decode){next();return}i.decode().then(next,next)}` +
-    `function boot(){if(w){go();return}setTimeout(go,3000);var P=window.PerformanceObserver,t=P&&P.supportedEntryTypes;` +
+    `function boot(){if(w||o){go();return}setTimeout(go,3000);var P=window.PerformanceObserver,t=P&&P.supportedEntryTypes;` +
     `if(t&&t.indexOf('largest-contentful-paint')>-1){var f=false;new P(function(l,o){var i=hero();` +
     `if(!i||l.getEntries().some(function(e){return e.element===i})){o.disconnect();setTimeout(go,0)}else if(!f){f=true;start()}})` +
     `.observe({type:'largest-contentful-paint',buffered:true});return}` +
@@ -490,9 +473,9 @@ async function main() {
     const { html: withMetadata, metadata, locale } = injectMetadata(baseHtml, route);
     let html;
     if (CLIENT_ONLY_ROUTES.has(route)) {
-      html = injectRouteFallback(dropUnusedWordmarkFont(withMetadata, route), route, metadata, locale);
+      html = injectRouteFallback(dropUnusedBrandFonts(withMetadata, route), route, metadata, locale);
     } else {
-      html = injectServerRenderedRoute(dropUnusedWordmarkFont(withMetadata, route), route, await renderRoute(route));
+      html = injectServerRenderedRoute(dropUnusedBrandFonts(withMetadata, route), route, await renderRoute(route));
       serverRendered += 1;
     }
     await writeRouteHtml(route, html);

@@ -1,8 +1,6 @@
 import { CrawlResources } from './CrawlResources';
 import { motion } from 'motion/react';
 import {
-  ArrowLeft,
-  ArrowRight,
   BookOpenCheck,
   ClipboardList,
   Leaf,
@@ -11,9 +9,14 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { getFrameworkContent, getFrameworkPageContent } from '../i18n/content/framework';
+import { glue } from '../i18n/glue';
 import { getCurrentLocale } from '../i18n/routing';
 import { WorldWiseLink } from './WorldWiseLink';
+import { HeroColumns } from './HeroPicture';
+import { ThinkingCycleMap } from './ThinkingCycleMap';
 import { ProductCardLink } from './ProductCardLink';
+import { PageContents } from './PageContents';
+import { ClosingBand } from './ClosingBand';
 
 type FrameworkExperienceProps = {
   onBack: () => void;
@@ -44,54 +47,30 @@ export const FrameworkExperience = ({
   } = frameworkContent;
 
   return (
-    <main className="bg-white pb-24">
-      {/* Top editorial banner (overhaul): illustration, not a photo; page text below is unchanged. */}
-      <section className="bg-sb-cream px-6 pb-8 pt-24">
-        <figure className="relative mx-auto max-w-6xl">
-          <img
-            src="/images/overhaul/thinking-cycle-storybook-map.webp"
-            alt="Illustrated explorer journal map of the 4-Step Thinking Cycle: Analyze, Evaluate, Justify, Reflect"
-            width={1400}
-            height={788}
-            loading="eager"
-            decoding="async"
-            className="aspect-[21/9] w-full rounded-[1.5rem] border border-sb-border object-cover"
-          />
-          <figcaption className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-sb-forest">Illustration</figcaption>
-        </figure>
-        <p className="mx-auto mt-3 max-w-6xl text-sm text-sb-slate">
-          {institutionalLabel}{' '}
-          <WorldWiseLink className="font-bold text-sb-forest underline underline-offset-4 hover:text-sb-amber-deep">WorldWise Learning</WorldWiseLink>
-        </p>
-      </section>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-[#1c2c18]" />
-        <div className="absolute inset-0 bg-overlay-accent-dark" />
+    <main className="atlas-long bg-white">
+      <section className="relative overflow-hidden bg-jurassic-dark">
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-16 pb-20">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {frameworkPageContent.hero.backCta}
-          </button>
-
+        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-32 pb-20">
+          <HeroColumns wide picture={<ThinkingCycleMap locale={locale} />}>
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-10 max-w-4xl"
           >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span className="atlas-eyebrow mb-4">
               {frameworkPageContent.hero.eyebrow}
             </span>
             <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              {frameworkPageContent.hero.title}
+              {glue(frameworkPageContent.hero.title)}
             </h1>
-            <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-3xl">
+            <p className="mt-6 text-lg text-white/80 leading-relaxed max-w-3xl">
               {frameworkPageContent.hero.body}
             </p>
+            <p className="mt-8 text-sm text-white/80">
+              {institutionalLabel}{' '}
+              <WorldWiseLink className="font-bold text-white underline underline-offset-4 hover:text-jurassic-accent">WorldWise Learning</WorldWiseLink>
+            </p>
           </motion.div>
+          </HeroColumns>
 
           <div className="mt-14 grid md:grid-cols-3 gap-5">
             {frameworkPageContent.hero.highlights.map((item) => (
@@ -106,16 +85,29 @@ export const FrameworkExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-soft/25">
+      <PageContents
+        locale={locale === 'vi' ? 'vi' : 'en'}
+        items={[
+          ['core-model', frameworkPageContent.sections.coreModel.eyebrow],
+          ['research-base', frameworkPageContent.sections.researchBase.eyebrow],
+          ['instructional-standards', frameworkPageContent.sections.instructionalStandards.eyebrow],
+          ['ecocentric-extension', frameworkPageContent.sections.ecocentricExtension.eyebrow],
+          ['governance', frameworkPageContent.sections.governance.eyebrow],
+          ['scalability', frameworkPageContent.sections.scalability.eyebrow],
+          ['next-step', frameworkPageContent.sections.nextStep.eyebrow],
+        ]}
+      />
+
+      <section className="py-20 bg-jurassic-soft/25">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span id="core-model" className="atlas-eyebrow mb-4">
               {frameworkPageContent.sections.coreModel.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {frameworkPageContent.sections.coreModel.title}
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">
+              {glue(frameworkPageContent.sections.coreModel.title)}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">
+            <p className="text-lg text-sb-slate leading-relaxed font-light">
               {frameworkPageContent.sections.coreModel.body}
             </p>
           </div>
@@ -126,27 +118,27 @@ export const FrameworkExperience = ({
                 key={item.layer}
                 className="rounded-3xl bg-white border border-jurassic-soft/60 p-7 shadow-premium"
               >
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
+                <p className="text-sm text-sb-slate font-bold mb-3">
                   {item.layer}
                 </p>
-                <h3 className="text-2xl font-bold text-jurassic-dark mb-3">{item.question}</h3>
-                <p className="text-gray-600 leading-relaxed">{item.locus}</p>
+                <h3 className="text-2xl font-bold text-sb-forest mb-3">{glue(item.question)}</h3>
+                <p className="text-sb-slate leading-relaxed">{item.locus}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span id="research-base" className="atlas-eyebrow mb-4">
               {frameworkPageContent.sections.researchBase.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {frameworkPageContent.sections.researchBase.title}
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">
+              {glue(frameworkPageContent.sections.researchBase.title)}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">
+            <p className="text-lg text-sb-slate leading-relaxed font-light">
               {frameworkPageContent.sections.researchBase.body}
             </p>
           </div>
@@ -160,20 +152,20 @@ export const FrameworkExperience = ({
                 <div className="w-11 h-11 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center mb-5">
                   <Microscope className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{domain.title}</h3>
-                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{domain.description}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{glue(domain.title)}</h3>
+                <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{domain.description}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-12 rounded-3xl bg-jurassic-dark text-white p-8 md:p-10 shadow-premium">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-jurassic-accent">
+              <div className="w-11 h-11 shrink-0 rounded-2xl bg-white/10 flex items-center justify-center text-jurassic-accent">
                 <BookOpenCheck className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-2xl font-bold">{frameworkPageContent.sections.researchBase.practiceTitle}</h3>
-                <p className="text-white/60 text-sm">
+                <h3 className="text-2xl font-bold">{glue(frameworkPageContent.sections.researchBase.practiceTitle)}</h3>
+                <p className="text-white/80 text-sm">
                   {frameworkPageContent.sections.researchBase.practiceBody}
                 </p>
               </div>
@@ -190,16 +182,16 @@ export const FrameworkExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-soft/30">
+      <section className="py-20 bg-jurassic-soft/30">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span id="instructional-standards" className="atlas-eyebrow mb-4">
               {frameworkPageContent.sections.instructionalStandards.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {frameworkPageContent.sections.instructionalStandards.title}
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">
+              {glue(frameworkPageContent.sections.instructionalStandards.title)}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">
+            <p className="text-lg text-sb-slate leading-relaxed font-light">
               {frameworkPageContent.sections.instructionalStandards.body}
             </p>
           </div>
@@ -213,25 +205,25 @@ export const FrameworkExperience = ({
                 <div className="w-11 h-11 rounded-2xl bg-jurassic-soft/45 text-jurassic-accent flex items-center justify-center mb-5">
                   <ClipboardList className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{item.title}</h3>
-                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{item.description}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{glue(item.title)}</h3>
+                <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start">
             <div>
-              <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+              <span id="ecocentric-extension" className="atlas-eyebrow mb-4">
                 {frameworkPageContent.sections.ecocentricExtension.eyebrow}
               </span>
-              <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-5">
-                {frameworkPageContent.sections.ecocentricExtension.title}
+              <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-5">
+                {glue(frameworkPageContent.sections.ecocentricExtension.title)}
               </h2>
-              <div className="space-y-5 text-lg text-gray-600 leading-relaxed font-light">
+              <div className="space-y-5 text-lg text-sb-slate leading-relaxed font-light">
                 <p>{frameworkEcocentricExtension.intro}</p>
                 <p>{frameworkEcocentricExtension.metaphor}</p>
                 <p>{frameworkEcocentricExtension.reflectionRule}</p>
@@ -242,7 +234,7 @@ export const FrameworkExperience = ({
               <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
                 <Leaf className="w-5 h-5" />
               </div>
-              <h3 className="text-2xl font-bold mb-4">{frameworkPageContent.sections.ecocentricExtension.practiceTitle}</h3>
+              <h3 className="text-2xl font-bold mb-4">{glue(frameworkPageContent.sections.ecocentricExtension.practiceTitle)}</h3>
               <div className="space-y-4">
                 {frameworkEcocentricExtension.reflectionTypes.map((item) => (
                   <div key={item} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-white/75">
@@ -254,12 +246,12 @@ export const FrameworkExperience = ({
           </div>
 
           <div className="mt-10 rounded-3xl border border-jurassic-soft/60 bg-jurassic-soft/15 p-8 shadow-premium">
-            <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-4">
+            <p className="text-sm text-sb-slate font-bold mb-4">
               {frameworkPageContent.sections.ecocentricExtension.criteriaLabel}
             </p>
             <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-4">
               {frameworkEcocentricExtension.textCriteria.map((item) => (
-                <div key={item} className="rounded-2xl bg-white border border-jurassic-soft/50 px-4 py-4 text-sm font-medium text-gray-700">
+                <div key={item} className="rounded-2xl bg-white border border-jurassic-soft/50 px-4 py-4 text-sm font-medium text-sb-slate">
                   {item}
                 </div>
               ))}
@@ -268,16 +260,16 @@ export const FrameworkExperience = ({
         </div>
       </section>
 
-      <section className="py-24 bg-jurassic-soft/25">
+      <section className="py-20 bg-jurassic-soft/25">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span id="governance" className="atlas-eyebrow mb-4">
               {frameworkPageContent.sections.governance.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {frameworkPageContent.sections.governance.title}
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">
+              {glue(frameworkPageContent.sections.governance.title)}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">
+            <p className="text-lg text-sb-slate leading-relaxed font-light">
               {frameworkPageContent.sections.governance.body}
             </p>
           </div>
@@ -291,27 +283,27 @@ export const FrameworkExperience = ({
                 <div className="w-11 h-11 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center mb-5">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">
+                <p className="text-sm text-sb-slate font-bold mb-2">
                   {item.cadence}
                 </p>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{item.title}</h3>
-                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{item.description}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{glue(item.title)}</h3>
+                <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-sb-amber-deep font-bold uppercase tracking-widest text-xs mb-4 block">
+            <span id="scalability" className="atlas-eyebrow mb-4">
               {frameworkPageContent.sections.scalability.eyebrow}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {frameworkPageContent.sections.scalability.title}
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">
+              {glue(frameworkPageContent.sections.scalability.title)}
             </h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">
+            <p className="text-lg text-sb-slate leading-relaxed font-light">
               {frameworkPageContent.sections.scalability.body}
             </p>
           </div>
@@ -325,47 +317,36 @@ export const FrameworkExperience = ({
                 <div className="w-11 h-11 rounded-2xl bg-white text-jurassic-accent flex items-center justify-center mb-5 border border-jurassic-soft/50">
                   <Scaling className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{item.title}</h3>
-                <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{item.description}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{glue(item.title)}</h3>
+                <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="rounded-[2rem] bg-jurassic-dark text-white shadow-premium p-10 md:p-14">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
-              {frameworkPageContent.sections.nextStep.eyebrow}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-5">
-              {frameworkPageContent.sections.nextStep.title}
-            </h2>
-            <p className="text-white/70 text-lg leading-relaxed max-w-3xl">
-              {frameworkPageContent.sections.nextStep.body}
-            </p>
+      <CrawlResources context="framework" />
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={onGetStarted}
-                className="inline-flex items-center justify-center gap-2 bg-jurassic-accent text-jurassic-dark px-6 py-3 rounded-full font-bold shadow-premium"
-              >
-                {frameworkPageContent.sections.nextStep.primaryCta}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={onBack}
-                className="inline-flex items-center justify-center gap-2 border border-white/15 text-white/80 px-6 py-3 rounded-full font-semibold hover:text-white hover:border-white/30 transition"
-              >
-                {frameworkPageContent.sections.nextStep.secondaryCta}
-              </button>
-            </div>
-            <ProductCardLink id="curriculum-overview" source="framework" locale={locale} tone="dark" className="mt-8" />
-          </div>
-        </div>
-      </section>
-    <CrawlResources context="framework" />
+      <ClosingBand
+        art="world-archive"
+        eyebrow={frameworkPageContent.sections.nextStep.eyebrow}
+        eyebrowId="next-step"
+        title={frameworkPageContent.sections.nextStep.title}
+        body={frameworkPageContent.sections.nextStep.body}
+        action={
+          <button type="button" onClick={onGetStarted} className="atlas-button">
+            {frameworkPageContent.sections.nextStep.primaryCta}
+          </button>
+        }
+        links={
+          <>
+            <ProductCardLink id="curriculum-overview" source="framework" locale={locale} tone="closing" />
+            <button type="button" onClick={onBack} className="atlas-closing-link">
+              {frameworkPageContent.sections.nextStep.secondaryCta}
+            </button>
+          </>
+        }
+      />
     </main>
   );
 };

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { CheckoutPage, StoryClubReservePage } from '../src/components/StoryClubReservePage';
 import { StoryClubPage } from '../src/components/StoryClubPage';
 import { PAID_OFFERS, paidOffer, paymentAmount, paymentHref } from '../src/config/payment';
-import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_WAITING } from '../src/config/storyClubOffer';
+import { STORY_CLUB_ENROLMENT_OPEN, STORY_CLUB_NEXT_DATE_PENDING, STORY_CLUB_WAITING } from '../src/config/storyClubOffer';
 import { STORY_CLUB_PRICE_VND } from '../src/config/storyClubReserve';
 import { getExpectedPublicIndexableRoutes } from '../src/lib/routeMetadata';
 import { classifyConversionLink } from '../src/lib/conversionEvents';
@@ -86,7 +86,7 @@ test('the summary states the decided facts: dates, free try-it, 4 weeks, cap 6, 
   assert.match(enText, /A parent sits beside the child/);
   assert.match(enText, /a replacement session or a refund of 147,500₫, the price of one session \(25% of the original four-session price\)/);
   const vi = JSON.stringify(storyClubTryItContent.vi);
-  for (const needle of ['Ngày học tiếp theo sẽ được thông báo', 'sáng ngày học', 'hỏi về chỗ', '590.000₫', 'học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% giá gốc của gói 4 buổi)', '24 giờ', 'không hứa trước', 'không được ghi âm', 'ngồi cạnh bé']) {
+  for (const needle of ['Ngày học tiếp theo sẽ được thông báo', 'sáng ngày học', 'hỏi còn chỗ không', '590.000₫', 'học bù hoặc được hoàn lại 147.500₫, bằng học phí một buổi (25% học phí gói 4 buổi)', '24 giờ', 'không cam kết điểm thi hay kết quả', 'không được ghi âm', 'ngồi cạnh bé']) {
     assert.ok(vi.includes(needle), `VI: ${needle}`);
   }
   assert.equal(STORY_CLUB_MAX_CHILDREN, 6);
@@ -99,20 +99,30 @@ test('the summary states the decided facts: dates, free try-it, 4 weeks, cap 6, 
   assert.doesNotMatch(enText + JSON.stringify(storyClubContent.en), /guarantee|official IELTS|band \d/i);
 });
 
-test('/story-club leads with the waiting list; the price and refund rule follow, and nothing links to a payment page', () => {
+test('/story-club shows the club first, then the price, then the small print; nothing links to a payment page', () => {
   for (const locale of LOCALES) {
-    const html = clean(renderToStaticMarkup(createElement(StoryClubPage, { locale })));
+    // The page draws fixed spaces (whole Vietnamese words, no line that starts with "·"); the words are compared without them.
+    const plain = (text: string) => text.replaceAll('\u00a0', ' ');
+    const html = plain(clean(renderToStaticMarkup(createElement(StoryClubPage, { locale }))));
     const c = storyClubContent[locale];
-    const tryItCard = html.indexOf('data-story-club-try-it-card');
     const heroEnd = html.indexOf('</header>');
-    const price = html.indexOf('id="paid-round"');
-    const refund = html.indexOf('data-story-club-refund');
     const firstZalo = html.indexOf(STORY_CLUB_WAITING_HREF);
     assert.ok(firstZalo > -1 && firstZalo < heroEnd, `${locale}: the first action in the hero is the waiting list`);
-    assert.ok(html.slice(0, heroEnd).includes(storyClubTryItContent[locale].heroLine), `${locale}: hero states the free try-it`);
-    assert.ok(heroEnd < tryItCard && tryItCard < price && price < refund, `${locale}: order is hero, try-it, paid round, refund`);
-    assert.ok(html.includes(addSecondCurrency(c.price.starts, { vi: locale === 'vi' })), `${locale}: the paid round states its start`);
-    for (const point of storyClubTryItContent[locale].refund.points) assert.ok(html.includes(point), `${locale}: refund point shown`);
+    assert.ok(html.slice(0, heroEnd).includes(plain(storyClubTryItContent[locale].heroLine)), `${locale}: the hero says that no date is set yet`);
+    assert.ok(html.slice(0, heroEnd).includes('href="#paid-round"'), `${locale}: the hero has the short way to the price`);
+    const marks = ['</header>', 'id="story-week"', 'data-story-club-try-it-card', 'data-story-videos', 'id="paid-round"', 'id="story-parents"', 'id="story-fit"', 'id="story-join"', 'data-story-club-refund', 'id="story-faq"', 'class="atlas-closing"'];
+    const places = marks.map((mark) => html.indexOf(mark));
+    assert.ok(places.every((at, i) => at > -1 && (i === 0 || at > places[i - 1])), `${locale}: order is ${marks.join(', ')} (found at ${places.join(', ')})`);
+    // Said once: the price on its card, and "no date yet" near the top and at the button (AR-12, 28 Dec 2026).
+    const times = (text: string) => html.split(plain(text)).length - 1;
+    assert.equal(times(c.price.amount), 1, `${locale}: the price stands once`);
+    assert.equal(times(STORY_CLUB_NEXT_DATE_PENDING[locale]), 1, `${locale}: near the top, once`);
+    assert.equal(times(STORY_CLUB_WAITING[locale].line), 1, `${locale}: at the button, once`);
+    assert.equal(times(locale === 'vi' ? 'chưa được ấn định' : 'not set yet'), 1, `${locale}: and in no other sentence`);
+    assert.ok(html.includes(locale === 'vi' ? '4 buổi, mỗi buổi 30 phút' : '4 sessions of 30 minutes'), `${locale}: what the price covers`);
+    // The three films on this page never name a day, so no line has to correct them (the product film does; its page keeps the note).
+    assert.doesNotMatch(html, /Saturday|thứ Bảy/i);
+    for (const point of storyClubTryItContent[locale].refund.points) assert.ok(html.includes(plain(point)), `${locale}: refund point shown`);
     assert.ok(!html.includes(paymentHref('story-club', locale)), `${locale}: no reserve link while enrolment is closed`);
   }
 });

@@ -69,7 +69,8 @@ test('One Change challenge: Products link follows the page language', async ({ p
   await expect(page.locator('#products-link')).toHaveAttribute('href', '/products');
   await page.selectOption('#language', 'vi');
   await expect(page.locator('#products-link')).toHaveAttribute('href', '/vi/products');
-  await expect(page.locator('#products-link')).toHaveText('Sản phẩm');
+  // Header wording Option A (owner, 15 Nov 2026) renamed this link; the page has read "Sách & Bảng giá" since then.
+  await expect(page.locator('#products-link')).toHaveText('Sách & Bảng giá');
 });
 
 // React error #418: prerendered markup and the first client render must match.
@@ -90,10 +91,11 @@ for (const path of ['/', '/vi', '/products', '/vi/products']) {
   });
 }
 
-test('phone country list is filled in after hydration and keeps Vietnam selected', async ({ page }) => {
+test('phone country list is complete once a visitor reaches for it and keeps Vietnam selected', async ({ page }) => {
   await page.goto('/products');
   const select = page.locator('select[id$="-phone-country"]').first();
   await select.scrollIntoViewIfNeeded();
+  await select.focus();
   await expect.poll(() => select.locator('option').count()).toBeGreaterThan(200);
   await expect(select).toHaveValue('VN');
 });

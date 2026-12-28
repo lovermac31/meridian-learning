@@ -43,7 +43,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Copy column */}
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-jurassic-soft border border-jurassic-dark/10 text-jurassic-dark/70 text-[11px] font-semibold uppercase tracking-[0.12em] mb-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-jurassic-soft border border-jurassic-dark/10 text-jurassic-dark/80 text-sm font-semibold mb-5">
               <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-jurassic-accent" />
               Kids Academy
             </div>
@@ -56,7 +56,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
                 With the books your child deserves.
               </span>
             </h2>
-            <p className="text-lg text-jurassic-dark/70 font-light leading-relaxed mb-8 max-w-xl">
+            <p className="text-lg text-jurassic-dark/80 font-light leading-relaxed mb-8 max-w-xl">
               Jurassic Learning<span className="align-super text-xs text-jurassic-accent">™</span>{' '}
               Kids Academy is a five-level academic English program built
               around authentic literature, regulated thinking, and visible
@@ -68,7 +68,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
             <a
               href="/book-diagnostic"
               onClick={handleNavClick('/book-diagnostic')}
-              className="inline-flex items-center justify-center bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full text-sm font-bold transition-all duration-500 shadow-[0_15px_30px_-12px_rgba(242,100,25,0.3)] hover:shadow-[0_20px_40px_-12px_rgba(242,100,25,0.4)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="atlas-button"
             >
               Book a Student Thinking Diagnostic
               <ArrowRight aria-hidden="true" className="w-4 h-4 ml-2" />
@@ -77,7 +77,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
             {/* Phase 9 — secondary links to the production-live Student
                 Academy and the playable Phase 4 micro-demo. Replaces the
                 stale "Full Student Academy page coming soon" copy. */}
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-jurassic-dark/65">
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-jurassic-dark/80">
               <a
                 href="/student-academy"
                 onClick={handleNavClick('/student-academy')}
@@ -94,7 +94,7 @@ export function StudentAcademyMural({ onNavigate }: StudentAcademyMuralProps) {
                 Try one thinking move
               </a>
             </p>
-            <p className="mt-2 text-sm italic text-jurassic-dark/55">
+            <p className="mt-2 text-sm italic text-jurassic-dark/80">
               No score guarantees — just a clear, evidence-led plan.
             </p>
           </div>

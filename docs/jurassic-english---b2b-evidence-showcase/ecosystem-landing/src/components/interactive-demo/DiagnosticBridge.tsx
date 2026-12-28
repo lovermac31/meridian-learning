@@ -15,11 +15,11 @@ import { ArrowRight, BookOpen, Compass, Target } from "lucide-react";
 // primary CTA. No claims-risk language. Server-rendered (no client state).
 
 const JE_CTA_PRIMARY_LIGHT =
-  "inline-flex items-center justify-center bg-[#B45309] text-white px-6 py-3 rounded-full text-sm font-bold transition-all duration-500 shadow-[0_15px_30px_-12px_rgba(242,100,25,0.3)] hover:shadow-[0_20px_40px_-12px_rgba(242,100,25,0.4)]";
+  "atlas-button";
 const JE_CTA_OUTLINE_LIGHT =
-  "inline-flex items-center justify-center bg-white border border-primary/15 text-primary px-6 py-3 rounded-full text-sm font-bold hover:bg-primary/5 transition-colors";
+  "atlas-button-outline";
 const JE_EYEBROW_LIGHT =
-  "bg-[#F8F7F4] border border-foreground/10 text-foreground/70 mb-3 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-3 min-h-0 items-baseline justify-start gap-[0.6rem] rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-sb-amber-deep [&>svg]:hidden";
 
 const proofPoints = [
   {
@@ -42,7 +42,7 @@ export function DiagnosticBridge() {
       aria-labelledby="diagnostic-bridge-heading"
       className="py-14 md:py-16 px-6 bg-background"
     >
-      <div className="container mx-auto max-w-5xl">
+      <div className="container mx-auto max-w-[1240px]">
         <Card className="bg-white border border-primary/10 overflow-hidden">
           <CardContent className="p-6 md:p-10">
             <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-10 items-center">
@@ -53,7 +53,7 @@ export function DiagnosticBridge() {
                 </Badge>
                 <h2
                   id="diagnostic-bridge-heading"
-                  className="text-2xl md:text-3xl font-bold text-primary leading-[1.2] mb-4"
+                  className="text-3xl font-bold text-primary leading-[1.2] mb-4"
                 >
                   The demo shows the pathway. The diagnostic finds the starting
                   point.
@@ -64,7 +64,7 @@ export function DiagnosticBridge() {
                   current reading, reasoning, speaking, and writing needs
                   before recommending a starting level.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:[&>a]:whitespace-nowrap gap-3">
                   <Link
                     href="/book-diagnostic"
                     className={JE_CTA_PRIMARY_LIGHT}
@@ -78,8 +78,8 @@ export function DiagnosticBridge() {
               </div>
 
               {/* Right column — proof points */}
-              <div className="rounded-2xl bg-[#F4F1EA] border border-primary/5 p-5 md:p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/75 mb-4">
+              <div className="rounded-2xl bg-sb-cream border border-primary/5 p-5 md:p-6">
+                <p className="text-sm font-semibold text-foreground/75 mb-4">
                   What the diagnostic looks at
                 </p>
                 <ul className="space-y-3">
@@ -103,7 +103,7 @@ export function DiagnosticBridge() {
                     );
                   })}
                 </ul>
-                <p className="mt-5 inline-flex items-center gap-1.5 text-[12px] text-foreground/75 italic">
+                <p className="mt-5 inline-flex items-center gap-1.5 text-sm text-foreground/75">
                   <ArrowRight className="w-3 h-3" />
                   Reviewed by your child&rsquo;s teacher.
                 </p>

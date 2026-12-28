@@ -1,86 +1,84 @@
 /* Scoped to the editorial and market template; other routes keep their own styling. */
 .insights-page { background: var(--color-jurassic-ivory); color: var(--color-jurassic-dark); overflow-wrap: anywhere; }
 .insights-page a:focus-visible { outline: 3px solid var(--color-jurassic-accent); outline-offset: 4px; border-radius: 3px; }
-.insights-hero { position: relative; isolation: isolate; overflow: hidden; color: white; background: var(--color-jurassic-dark); }
-.insights-compass { position: absolute; inset: 0; pointer-events: none; z-index: -2; }
-.insights-compass img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.insights-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 120% at 100% 0%, rgb(15 56 77 / .91), rgb(10 25 35 / .98) 70%); }
-.insights-hero-inner { max-width: 1120px; margin-inline: auto; padding: clamp(7rem, 10vw, 8rem) 1.25rem 4.5rem; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr); gap: 2.5rem; align-items: center; }
+.insights-hero { position: relative; isolation: isolate; overflow: hidden; color: white; background: var(--color-sb-forest); --atlas-heading: currentColor; --atlas-label: #ead7a8; }
+.insights-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--atlas-clear), url('/images/atlas/contours-forest.svg') 0 0 / 600px, var(--color-sb-forest); }
+.insights-hero-inner { max-width: calc(1240px + 2 * var(--page-side)); margin-inline: auto; padding: clamp(7rem, 10vw, 8rem) var(--page-side) 4.5rem; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr); gap: 2.5rem; align-items: center; }
 .insights-hero-inner:has(> div:only-child) { grid-template-columns: minmax(0, 1fr); }
-.insights-eyebrow { color: #ffe3cf; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
-.insights-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: .65rem 0 1.2rem; }
-.insights-title-native { font-weight: 800; }
+.insights-hero-inner:has(> .insights-portrait) { grid-template-columns: minmax(0, 1fr) auto; }
+.insights-portrait { width: clamp(6rem, 22vw, 18.75rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 2px solid var(--color-sb-amber); }
+@media (max-width: 639px) { .insights-hero-inner:has(> .insights-portrait) { grid-template-columns: minmax(0, 1fr); } .insights-portrait { grid-row: 1; width: 7rem; } }
+.insights-hero-art { width: 100%; max-width: 440px; justify-self: end; }
+.insights-title { margin: .65rem 0 1.2rem; }
+.insights-title, .insights-title-native { font-weight: 600; }
 .insights-lead { color: #e4e8eb; font-size: 1.075rem; line-height: 1.75; max-width: 68ch; }
 .insights-lead a { color: white; text-decoration: underline; text-decoration-color: var(--color-jurassic-accent); text-underline-offset: 4px; }
+/* A quiet second way on beside the hero's button, for example to the price further down. */
+.insights-hero-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .7rem; color: #fffdf8; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.insights-hero-link:hover { text-decoration-thickness: 2px; }
 .insights-language { display: inline-flex; flex-wrap: wrap; border: 1px solid #ffffff66; border-radius: 999px; margin-top: 1.5rem; padding: .2rem; gap: .2rem; }
 .insights-language a { color: white; text-decoration: none; padding: .65rem 1rem; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
-.insights-language .current { background: var(--color-jurassic-accent); color: var(--color-jurassic-dark); font-weight: 700; }
-.insights-teacher { background: var(--color-jurassic-soft); color: var(--color-jurassic-dark); border-top: 4px solid var(--color-jurassic-gold); border-radius: 1.25rem; padding: 1.4rem; box-shadow: var(--shadow-premium); min-width: 0; }
+.insights-language .current { background: #fffdf8; color: var(--color-sb-forest); font-weight: 700; }
+.insights-teacher { border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: var(--shadow-warm); color: var(--color-jurassic-dark); padding: 1.4rem; min-width: 0; }
 .insights-teacher-row { display: flex; align-items: center; gap: .9rem; }
 .insights-teacher-row img { width: 76px; height: 76px; border-radius: .875rem; object-fit: cover; flex: none; }
 .insights-teacher-row strong { display: block; font-size: 1.25rem; margin-top: .35rem; }
 .insights-badge { display: inline-block; border-radius: 999px; padding: .2rem .7rem; background: #fce3d5; color: #8d3508; font-size: .75rem; font-weight: 800; }
-.insights-button-primary, .insights-button-secondary { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; text-wrap: balance; border-radius: 999px; padding: .7rem 1rem; font-weight: 700; text-decoration: none; margin-top: .7rem; line-height: 1.35; }
-.insights-button-primary { background: var(--color-jurassic-accent); color: var(--color-jurassic-dark); }
-.insights-button-secondary { border: 2px solid var(--color-jurassic-dark); color: var(--color-jurassic-dark); }
-.insights-content { max-width: 768px; margin-inline: auto; padding: 3rem 1.25rem 5rem; line-height: 1.8; }
+/* The site's two buttons (src/styles/atlas.css); on these pages they fill the line. */
+.insights-button-primary, .insights-button-secondary { display: flex; margin-top: .7rem; }
+.insights-content { max-width: 768px; margin-inline: auto; padding: 3rem var(--page-side) 5rem; line-height: 1.8; }
+/* The two lists of articles use the full page width; each article keeps the narrow reading column. */
+.insights-index { max-width: calc(1240px + 2 * var(--page-side)); }
+.insights-content.insights-index article > p:first-child { margin: 0; }
+.insights-content.insights-index article h2 { margin: .35rem 0 .6rem; font-size: var(--title-card); }
 .insights-content nav { font-size: .9rem; margin-bottom: 1.5rem; }
-.insights-content article h2 { font-size: clamp(1.5rem, 2.5vw, 1.85rem); font-weight: 800; line-height: 1.3; margin: 2.5rem 0 1rem; }
-.insights-content article h2::after { content: ''; display: block; width: 3.5rem; height: .25rem; margin-top: .55rem; border-radius: 99px; background: var(--color-jurassic-accent); }
-.insights-content article h3 { font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 .4rem; }
+.insights-content article h2 { font-size: var(--title-section); font-weight: 600; line-height: 1.25; margin: 3rem 0 1rem; }
+.insights-content :is(h2, h3), .ielts-tool-content :is(h2, h3) { color: var(--color-sb-forest); }
+.insights-content article h3 { font-size: var(--title-small); font-weight: 600; margin: 1.5rem 0 .4rem; }
 .insights-content article p, .insights-content article ul, .insights-content article ol { margin: 1rem 0; }
 .insights-content article ul { list-style: disc; padding-inline-start: 1.5rem; }
 .insights-content article ol { list-style: decimal; padding-inline-start: 1.5rem; }
 .insights-content article li { margin: .5rem 0; }
 /* Text links only: button-style links (Tailwind bg-* classes or the insights button classes) keep their own colours. */
-.insights-content a:not([class*="bg-"]):not(.insights-button-primary):not(.insights-button-secondary):not(.insights-paypal-option) { color: var(--color-jurassic-blue); text-decoration: underline; text-decoration-color: var(--color-jurassic-accent); text-underline-offset: 4px; }
-.insights-content aside, .insights-content blockquote { margin: 1.5rem 0 2rem; padding: 1.4rem 1.6rem; background: white; border: 1px solid #e6e1d6; border-inline-start: 6px solid var(--color-jurassic-gold); border-radius: 1.125rem; box-shadow: 0 10px 30px -18px #10182059; }
+.insights-content a:not([class*="bg-"], [class*="-button"], .insights-paypal-option) { color: var(--color-jurassic-blue); text-decoration: underline; text-decoration-color: var(--color-jurassic-accent); text-underline-offset: 4px; }
+.insights-content aside { margin: 1.5rem 0 2rem; padding: 1.4rem 1.6rem; border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: var(--shadow-warm); }
+.insights-content blockquote { margin: 1.5rem 0 2rem; padding: .4rem 0 .4rem 1.4rem; border-inline-start: 3px solid var(--color-sb-amber); }
 .insights-content aside h2:first-child { margin-top: 0; }
-.insights-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #e6e1d6; border-radius: .875rem; margin: 1.5rem 0; }
+.insights-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--color-sb-border); border-radius: 12px; margin: 1.5rem 0; }
 .insights-table-scroll:focus-visible { outline: 3px solid var(--color-jurassic-accent); outline-offset: 3px; }
 .insights-table-hint { display: none; }
-.insights-table-scroll table { border-collapse: separate; border-spacing: 0; min-width: 600px; width: 100%; background: white; font-size: .94rem; }
-.insights-table-scroll th, .insights-table-scroll td { min-width: 180px; text-align: start; vertical-align: top; padding: .8rem .9rem; border-top: 1px solid #e6e1d6; }
-.insights-table-scroll thead th { background: var(--color-jurassic-dark); color: white; border-top: 0; }
-.insights-table-scroll tbody tr:nth-child(even) > * { background: #fbfaf7; }
-.insights-content details { border-bottom: 1px solid #ddd6c8; padding: .75rem 0; }
-.insights-content summary { cursor: pointer; min-height: 44px; font-weight: 700; }
-.insights-closing { background: var(--color-jurassic-dark); padding: 2.5rem 1.25rem; }
-.insights-closing > div { max-width: 768px; margin-inline: auto; }
-.insights-closing p { color: white; font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
-.insights-closing-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.insights-table-scroll table { border-collapse: separate; border-spacing: 0; min-width: 600px; width: 100%; background: var(--color-sb-card); font-size: 1rem; }
+.insights-table-scroll th, .insights-table-scroll td { min-width: 180px; text-align: start; vertical-align: top; padding: .8rem .9rem; border-top: 1px solid var(--color-sb-border); }
+.insights-table-scroll thead th { background: var(--color-sb-forest); color: white; border-top: 0; }
+.insights-table-scroll tbody tr:nth-child(even) > * { background: var(--color-sb-cream); }
+.insights-content details:not(.atlas-questions details) { border-bottom: 1px solid #ddd6c8; padding: .75rem 0; }
+.insights-content summary:not(.atlas-questions summary) { cursor: pointer; min-height: 44px; font-weight: 700; }
+/* An article's questions take the site's one question style (.atlas-questions in atlas.css). */
+.insights-content .atlas-questions :is(h3, p) { margin: 0; }
+.insights-content .atlas-questions h3 { font: inherit; color: inherit; }
 .insights-cta-note { margin-top: .8rem; font-size: .875rem; line-height: 1.5; color: #3d4a52; }
-.insights-closing .insights-cta-note { color: #e4e8eb; margin-bottom: 0; font-size: .875rem; font-weight: 400; }
-.insights-closing a { margin: 0; flex: 1 1 220px; }
-/* The booking request leads on its own row; the two no-payment routes share the next. */
-.insights-closing-actions .insights-button-primary { flex-basis: 100%; }
-.insights-closing .insights-button-secondary { color: white; border-color: white; }
-.insights-hero .insights-button-secondary { color: white; border-color: white; }
+/* The teacher card is cream even inside the dark hero, so its buttons keep dark ink. */
 .insights-page[lang="ar"] { font-family: 'Noto Kufi Arabic', sans-serif; }
 .insights-page[lang="ar"] h1, .insights-page[lang="ar"] h2, .insights-page[lang="ar"] h3 { font-family: Tajawal, sans-serif; }
 .insights-page[lang="ur"] { font-family: 'Noto Nastaliq Urdu', serif; }
 .insights-page[lang="ur"] h1, .insights-page[lang="ur"] h2, .insights-page[lang="ur"] h3 { font-family: 'Noto Kufi Arabic', sans-serif; }
 .insights-page[lang="bn"] { font-family: 'Noto Sans Bengali', sans-serif; }
 .insights-page[lang="th"] { font-family: 'Noto Sans Thai', sans-serif; }
-@media (max-width: 820px) { .insights-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+@media (max-width: 820px) { .insights-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .insights-hero-art { max-width: 560px; justify-self: start; } }
 @media (max-width: 640px) { .insights-table-hint { display: block; color: var(--color-jurassic-dark); font-size: .875rem; font-weight: 700; margin-bottom: -.75rem !important; } }
 @media (prefers-reduced-motion: reduce) { .insights-page *, .insights-page *::before, .insights-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 /* IELTS tools share the editorial template while keeping their controls distinct. */
-.ielts-tools-page .ielts-tool-card { border: 1px solid #e6e1d6; border-inline-start: 6px solid var(--color-jurassic-gold); box-shadow: 0 10px 30px -18px #10182059; line-height: 1.7; }
+.ielts-tools-page .ielts-tool-card { border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: var(--shadow-warm); line-height: 1.7; }
 .ielts-tools-page .ielts-tool-card h2 { line-height: 1.3; }
-.ielts-tools-page .ielts-tool-content a { color: #104761; text-decoration: underline; text-underline-offset: 3px; }
-.ielts-tools-page .ielts-tool-content a.insights-button-primary { color: var(--color-jurassic-dark); text-decoration: none; }
-.ielts-tools-page .ielts-tool-input { border-color: #52646c; color: var(--color-jurassic-dark); background: white; }
-.ielts-tools-page .ielts-tool-button-primary { color: var(--color-jurassic-dark); background: var(--color-jurassic-accent); }
-.ielts-tools-page .ielts-tool-button-secondary { color: var(--color-jurassic-dark); background: white; border: 2px solid var(--color-jurassic-dark); }
+.ielts-tools-page .ielts-tool-content a:not([class*="-button"]) { color: var(--color-sb-forest); text-decoration: underline; text-underline-offset: 3px; }
+.ielts-tools-page .ielts-tool-input { border-color: var(--color-sb-field); color: var(--color-jurassic-dark); background-color: var(--color-sb-card); }
 .ielts-tools-page :is(button, input, select, a):focus-visible { outline: 3px solid #ad4208; outline-offset: 3px; }
+.ielts-tools-page .insights-hero :is(button, a):focus-visible { outline-color: #e3c98f; }
 .ielts-tools-page button:not(:disabled) { cursor: pointer; }
-.ielts-tools-page .insights-closing a { color: var(--color-jurassic-dark); text-decoration: none; }
 /* PayPal panel: light card under the key facts, one row per offer with its USD price. */
-.insights-paypal { margin: 1.5rem 0 2.5rem; padding: 1.4rem 1.6rem; background: white; border: 1px solid #e6e1d6; border-top: 4px solid var(--color-jurassic-gold); border-radius: 1.125rem; box-shadow: 0 10px 30px -18px #10182059; }
+.insights-paypal { margin: 1.5rem 0 2.5rem; padding: 1.4rem 1.6rem; border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: var(--shadow-warm); }
 .insights-paypal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.insights-content article .insights-paypal-head h2 { margin: 0; font-size: 1.3rem; }
-.insights-content article .insights-paypal-head h2::after { display: none; }
+.insights-content article .insights-paypal-head h2 { margin: 0; font-size: var(--title-card); }
 .insights-paypal-head img { height: 32px; width: auto; flex: none; }
 .insights-paypal-options { display: grid; gap: .75rem; margin-top: 1.1rem; }
 @media (min-width: 640px) { .insights-paypal-options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -91,22 +89,21 @@
 .insights-paypal-option strong { font-size: 1.35rem; }
 .insights-content .insights-paypal-note { margin: 1rem 0 0; font-size: .9rem; line-height: 1.6; color: #3d4a52; }
 .insights-cta-note .insights-paypal-link { font-weight: 700; color: var(--color-jurassic-blue); text-decoration: underline; text-decoration-color: var(--color-jurassic-accent); text-underline-offset: 3px; }
-.insights-closing .insights-cta-note .insights-paypal-link { color: white; }
 /* /story-club */
-.story-club-page .story-check { color: #137333; }
-.story-club-page .story-minus { color: #b45309; }
-.story-club-page .story-cta .insights-button-primary { color: var(--color-jurassic-dark); text-decoration: none; }
-.story-club-page details summary::marker { color: #b45309; }
-/* Hero secondary action (the paid round) sits on the dark green hero: white text and border, never dark on dark. */
-.story-club-page .insights-hero .story-hero-secondary { color: #fff; border-color: #fff; }
-.story-club-page .insights-hero .story-hero-secondary:hover { background: rgb(255 255 255 / .12); }
+.insights-page { display: flow-root; }
+@media (min-width: 640px) { .story-club-page .insights-button-primary { width: fit-content; min-width: min(18rem, 100%); } }
+.story-club-page .story-check { color: var(--color-sb-forest); }
+.story-club-page .story-minus { color: var(--color-sb-amber-deep); }
 /* Unlisted centre-licence page */
+/* This page's own bar stands in the flow, so its opening needs no room for a fixed one. */
+.centre-licence-page .insights-hero-inner { padding-top: clamp(3rem, 5vw, 4.5rem); }
 .centre-licence-page .centre-lesson-sheet { border-left: 6px solid var(--color-jurassic-accent); }
-.centre-licence-page .centre-lesson-time { display: inline-block; min-width: 6.5rem; color: #8a5a00; }
+/* Time and stage name sit in two columns, so a long name wraps under itself, not under the time. */
+.centre-licence-page .centre-lesson-phase > p:first-child { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); column-gap: .5rem; }
+.centre-licence-page .centre-lesson-time { color: #8a5a00; }
 .centre-licence-page .centre-lesson-script { border-left: 3px solid #d9cdb4; padding-left: .9rem; font-style: italic; color: #26343d; }
 .centre-licence-page .centre-lesson-script span { font-style: normal; color: #5b6770; }
 .centre-licence-page .centre-lesson-tier { background: #f7f2e6; }
-.centre-licence-page .centre-hero-cta .insights-button-primary { color: var(--color-jurassic-dark); text-decoration: none; }
 .centre-licence-page .centre-hero-cta p { color: #e4e8eb; }
 /* Country pages: the research sections fold under their first heading (website assessment, 27 Oct 2026, fix 8). */
 .insights-content details.insights-fold { padding: 0; }
@@ -115,31 +112,26 @@
 .insights-fold > summary h2 { display: inline; }
 .insights-fold > summary::after { content: "+"; margin-inline-start: .5rem; font-weight: 700; color: var(--color-jurassic-dark); }
 .insights-fold[open] > summary::after { content: "−"; }
-/* IELTS app entrance card (adult IELTS pages only, 2 Nov 2026): a fixed-shape white card under the hero; the image's
+/* IELTS app entrance card (adult IELTS pages only, 2 Nov 2026): a fixed-shape card under the hero; the image's
    width/height attributes reserve its box, so the card never shifts the article below it. */
-.ielts-app-entrance { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem; background: #fff; border: 1px solid #e6e1d6; border-radius: 1.125rem; box-shadow: 0 10px 30px -18px #10182059; color: var(--color-jurassic-dark); }
+.ielts-app-entrance { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 1240px; margin: 1.5rem auto 0; padding: 1.1rem; border: 1px solid var(--color-sb-border); border-radius: 18px; background: var(--color-sb-card); box-shadow: var(--shadow-warm); color: var(--color-jurassic-dark); }
 .insights-page .ielts-app-entrance, .ielts-tools-page .ielts-app-entrance { margin-left: 1.25rem; margin-right: 1.25rem; }
 @media (min-width: 1170px) { .insights-page .ielts-app-entrance, .ielts-tools-page .ielts-app-entrance { margin-left: auto; margin-right: auto; } }
 .ielts-app-entrance-image { display: block; width: 100%; height: auto; aspect-ratio: 640 / 400; border: 1px solid #e6e1d6; border-radius: .75rem; object-fit: cover; opacity: .92; filter: saturate(.7); }
-.ielts-app-entrance-pill { display: inline-block; border-radius: 999px; padding: .2rem .7rem; background: #E6F4EA; color: #137333; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.ielts-app-entrance-title { margin-top: .5rem; font-size: 1.25rem; line-height: 1.3; font-weight: 800; }
+.ielts-app-entrance-pill { display: inline-block; border-radius: 999px; padding: .2rem .7rem; background: #E6F4EA; color: #137333; font-size: .75rem; font-weight: 800; }
+.ielts-app-entrance-title { margin-top: .5rem; font-size: var(--title-small); line-height: 1.3; font-weight: 600; }
 .ielts-app-entrance-text { margin-top: .4rem; font-size: .95rem; line-height: 1.6; color: #3d4a52; }
 .ielts-app-entrance-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .9rem; }
 .insights-page .ielts-app-entrance-link, .ielts-tools-page .ielts-app-entrance-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-jurassic-blue); text-decoration: underline; text-decoration-color: var(--color-jurassic-accent); text-underline-offset: 4px; }
-.ielts-app-entrance a.inline-flex { color: var(--color-jurassic-dark); text-decoration: none; }
 @media (min-width: 720px) { .ielts-app-entrance { grid-template-columns: 220px minmax(0, 1fr); align-items: center; } }
 .ielts-app-entrance-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
 /* First-screen banner (home above the hero, /products above the segment tiles): one row, one button, no image. */
 .ielts-app-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1rem; padding: .55rem 1rem; background: var(--color-sb-forest, #1E4D3B); color: #fff; font-size: .9rem; line-height: 1.4; }
 .ielts-app-banner-text { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 0; }
-.ielts-app-banner-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: #F26419; color: #101820; font-weight: 800; text-decoration: none; }
-.ielts-app-banner-cta:hover { background: #ffe3cf; }
+.ielts-app-banner-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; background: var(--color-sb-amber-deep); color: #fffdf8; font-weight: 700; text-decoration: none; }
+.ielts-app-banner-cta:hover { background: #fffdf8; color: var(--color-sb-forest); }
 
-/* Phonics Book 1 and 1-to-1: no floating Zalo button over the first phone screen (the hero has its own action). */
-@media (max-width: 767px) {
-  body:has([data-phonics-first-screen], [data-one-to-one-first-screen]) .zf:not([data-zf-past-hero]) { visibility: hidden; }
-}
 
 @media (max-width: 639.98px) {
-  .insights-cta-note, .insights-closing .insights-cta-note { font-size: 1rem; }
+  .insights-cta-note { font-size: 1rem; }
 }

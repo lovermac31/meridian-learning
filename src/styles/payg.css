@@ -45,6 +45,6 @@ dialog.payg :focus-visible{outline:3px solid #14213D;outline-offset:2px}
   dialog.payg .payg-assure{margin-top:2px;font-size:12px;line-height:1.35}
   dialog.payg .payg-actions{margin-top:6px;gap:6px}
   dialog.payg .payg-cta,dialog.payg .payg-later{min-height:44px;padding:4px 10px;font-size:13.5px}
-  dialog.payg .payg-closes{margin-top:4px;font-size:11.5px;line-height:1.35}
+  dialog.payg .payg-closes{margin-top:4px;font-size:12px;line-height:1.35}
 }
 @media (max-width:359px){dialog.payg .payg-assure{display:none}}

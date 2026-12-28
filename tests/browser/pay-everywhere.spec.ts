@@ -163,6 +163,7 @@ test('reserve checkout accepts a selected non-Vietnam country and submits E.164'
   await expect(page.locator('[data-payment-qr]')).toBeVisible();
   await expect(page.locator('[data-reserve-form]')).toHaveCount(0);
   await page.locator('[data-open-contact-form]').click();
+  await page.locator('#reserve-phone-country').focus();
   await page.locator('#reserve-phone-country').selectOption('US');
   await page.locator('#reserve-phone').fill('4155552671');
   await expect(page.locator('[name="phone"]')).toHaveValue('+14155552671');

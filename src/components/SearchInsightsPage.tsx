@@ -1,4 +1,5 @@
-import { AssetNextStep } from './AssetNextStep';
+import { AssetLinks, AssetNextStep } from './AssetNextStep';
+import { ClosingBand } from './ClosingBand';
 import { isMovedToJurassicielts, movedHref, rewriteMovedLinks } from '../config/movedToJurassicielts';
 import { useEffect } from 'react';
 import { getPublishedInsightArticles, getInsightArticleBySlug, INSIGHTS_BASE_PATH } from '../lib/insightsContent';
@@ -13,6 +14,8 @@ const FOUNDER_PAGES = new Set(['/about/nathaniel-jay-adams', '/vi/ve-thay-jay-ad
 import marketPricing from '../content/marketPricing.json';
 import { PAYPAL_LOGO, PAYPAL_PAYEE_NAME } from '../lib/paypal';
 import { NO_PAYPAL_MARKETS, checkoutHref, marketFromPath } from '../lib/marketCheckout';
+import { foldQuestions } from '../lib/foldQuestions';
+import { glue } from '../i18n/glue';
 
 const sources = <ul className="list-disc pl-6"><li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" rel="noopener noreferrer">IELTS Academic Speaking test format</a></li><li><a href="https://ielts.org/cdn/ielts-guides/ielts-speaking-key-assessment-criteria.pdf" rel="noopener noreferrer">IELTS Speaking key assessment criteria</a></li></ul>;
 
@@ -143,6 +146,8 @@ export function prepareSeoContent(page: SeoPage) {
   const hint = (chrome[page.locale] ?? chrome.en).scroll;
   html = html.replace(/(<table\b[\s\S]*?<\/table>)/g, `<div class="insights-table-wrap"><p class="insights-table-hint">${hint}</p><div class="insights-table-scroll" tabindex="0" role="region" aria-label="${hint}">$1</div></div>`);
   if (isInternationalMarketPath(page.path) && marketFromPath(page.path)) html = foldResearch(html);
+  html = foldQuestions(html, (page.faq ?? []).map((item) => item.question));
+  if (page.locale === 'vi') html = html.replace(/<h[23]\b[^>]*>[\s\S]*?<\/h[23]>/g, (heading) => glue(heading));
   if (page.locale === 'ar' || page.locale === 'ur') {
     html = isolateRtlText(html);
     intro = isolateRtlText(intro);
@@ -151,11 +156,15 @@ export function prepareSeoContent(page: SeoPage) {
 }
 
 function CtaNote({ locale, paypal, hub }: { locale: string; paypal?: boolean; hub?: boolean }) {
+  return <p className="insights-cta-note">{ctaNote(locale, paypal, hub)}</p>;
+}
+
+function ctaNote(locale: string, paypal?: boolean, hub?: boolean) {
   if (paypal) {
     // The buttons are the checkout itself, so the note says how it works (the PayPal panel's own note).
     const copy = payCopy[locale];
     const rtl = locale === 'ar' || locale === 'ur';
-    return <p className="insights-cta-note">{rtl ? <span dangerouslySetInnerHTML={{ __html: rtlSafe(copy.note) }} /> : copy.note}</p>;
+    return rtl ? <span dangerouslySetInnerHTML={{ __html: rtlSafe(copy.note) }} /> : copy.note;
   }
   // Hubs list every market, and most of them take PayPal, so they don't say USD payment is unavailable.
   const c = chrome[locale] ?? chrome.en;
@@ -163,7 +172,7 @@ function CtaNote({ locale, paypal, hub }: { locale: string; paypal?: boolean; hu
   // In RTL text the address is isolated whole; the Latin-run rule would split it at the @.
   const email = 'info@jurassiclearning.com';
   const rtlNote = note.split(email).map(isolateRtlText).join(`<bdi dir="ltr">${email}</bdi>`);
-  return <p className="insights-cta-note">{locale === 'ar' || locale === 'ur' ? <span dangerouslySetInnerHTML={{ __html: rtlNote }} /> : note}</p>;
+  return locale === 'ar' || locale === 'ur' ? <span dangerouslySetInnerHTML={{ __html: rtlNote }} /> : note;
 }
 
 // PayPal (the Jurassic English business account, shown on PayPal as WorldWiseLearning) takes USD from
@@ -234,43 +243,78 @@ function PayPalPanel({ market, locale }: { market: string; locale: string }) {
   </section>;
 }
 
-// Closing band: the booking request again for readers who reach the end, plus the two
-// routes that need no payment today (the AI Speaking explainer and a free tool).
-function ClosingBand({ locale, ctas, paypal, hub }: { locale: string; ctas: Array<{ href: string; label: string }>; paypal?: boolean; hub?: boolean }) {
+// The closing of a country page: the booking request again for readers who reach the end, plus the routes that need no
+// payment today (the AI Speaking explainer, a free tool and the page's two next steps).
+function MarketClosing({ pathname, locale, ctas, paypal, hub }: { pathname: string; locale: string; ctas: Array<{ href: string; label: string }>; paypal?: boolean; hub?: boolean }) {
   const copy = chrome[locale] ?? chrome.en;
   const rtl = locale === 'ar' || locale === 'ur';
-  const links = [
-    { ...ctas[0], className: 'insights-button-primary' },
-    { href: '/ai-speaking', label: copy.ai, className: 'insights-button-secondary' },
-    { href: movedHref(locale === 'vi' ? '/vi/cong-cu/tinh-diem-ielts' : '/tools/ielts-band-score-calculator'), label: copy.tools, className: 'insights-button-secondary' },
-  ];
-  return <div className="insights-closing" dir={rtl ? 'rtl' : 'ltr'}><div>
-    <p>{copy.closing}</p>
-    <div className="insights-closing-actions">{links.map(link => <a key={link.href} className={link.className} href={link.href}>{rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(link.label) }} /> : link.label}</a>)}</div>
-    <CtaNote locale={locale} paypal={paypal} hub={hub} />
-  </div></div>;
+  const text = (label: string) => rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(label) }} /> : label;
+  return (
+    <ClosingBand
+      art="teen-explorer"
+      title={copy.closing}
+      action={<a className="atlas-button" href={ctas[0].href}>{text(ctas[0].label)}</a>}
+      links={
+        <>
+          <a className="atlas-closing-link" href="/ai-speaking">{text(copy.ai)}</a>
+          <a className="atlas-closing-link" href={movedHref(locale === 'vi' ? '/vi/cong-cu/tinh-diem-ielts' : '/tools/ielts-band-score-calculator')}>{text(copy.tools)}</a>
+          <AssetLinks pathname={pathname} />
+        </>
+      }
+      note={ctaNote(locale, paypal, hub)}
+      attributes={{ dir: rtl ? 'rtl' : 'ltr' }}
+    />
+  );
 }
 
-function HeroBand({ eyebrow, title, intro, locale, alternate, market, ctas, paypal, hub, sampleMarket }: {
+// Mr. Jay's own page ends with a "Next step" part. The shared closing shows it: its first sentence is the title, its first
+// link the amber button, its second link the quiet one, and the rest the small note. Every word and address stays the page's own.
+export function founderNextStep(html: string) {
+  const start = html.lastIndexOf('<h2');
+  const [heading, ...rest] = html.slice(start).split('</h2>');
+  const section = rest.join('</h2>');
+  const links = [...section.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  if (start < 0 || links.length !== 2) return undefined;
+  const words = (part: string) => part.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.]+/, '').trim();
+  const lead = words(section.slice(0, links[0].index));
+  const title = lead.match(/^.+?[.?!](?=\s|$)/)?.[0] ?? lead;
+  return {
+    before: html.slice(0, start),
+    eyebrow: words(heading),
+    title,
+    body: lead.slice(title.length).trim(),
+    links: links.map(([, href, label]) => ({ href, label: label[0].toUpperCase() + label.slice(1) })),
+    note: section.slice(links[1].index! + links[1][0].length).split('</p>').map(words).filter(Boolean).join('. ').replace(/([.?!])\. /g, '$1 '),
+  };
+}
+
+// "Request … · from US$29", with the đồng added beside it later, never fits one line: the name stands on the first line, the price on the second.
+function nameOverPrice(label: string) {
+  const at = label.indexOf(' · from ');
+  return at < 0 ? label : <span className="text-center">{label.slice(0, at)}<span className="sr-only">,</span> <span className="block">{label.slice(at + 3)}</span></span>;
+}
+
+function HeroBand({ eyebrow, title, intro, locale, alternate, market, ctas, paypal, hub, sampleMarket, portrait }: {
   eyebrow: string; title: string; intro: string; locale: string;
   alternate?: { path: string; locale: string }; market?: boolean;
-  ctas?: Array<{ href: string; label: string }>; paypal?: boolean; hub?: boolean; sampleMarket?: string;
+  ctas?: Array<{ href: string; label: string }>; paypal?: boolean; hub?: boolean; sampleMarket?: string; portrait?: boolean;
 }) {
   const rtl = locale === 'ar' || locale === 'ur';
   return <header className="insights-hero" dir={rtl ? 'rtl' : 'ltr'}>
-    <picture className="insights-compass" aria-hidden="true"><source media="(max-width: 640px)" srcSet="/images/hero-compass-bg-640.webp" /><img src="/images/hero-compass-bg-960.webp" width="960" height="960" alt="" fetchPriority="high" /></picture>
     <div className="insights-hero-inner">
       <div className="min-w-0">
-        <p className="insights-eyebrow">{eyebrow}</p>
-        <h1 className={`insights-title ${['ar', 'ur', 'bn', 'th', 'vi'].includes(locale) ? 'insights-title-native' : 'font-display'}`}>{rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(title) }} /> : title}</h1>
+        {/* The site's label is a little spaced out; the letters of these four scripts are joined or stacked and must stay together. */}
+        <p className={`atlas-eyebrow flex ${['ar', 'ur', 'bn', 'th'].includes(locale) ? 'tracking-normal' : ''}`}>{eyebrow}</p>
+        <h1 className={`insights-title ${['ar', 'ur', 'bn', 'th', 'vi'].includes(locale) ? 'insights-title-native' : 'font-display'}`}>{rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(title) }} /> : glue(title)}</h1>
         {intro && <div className="insights-lead" dangerouslySetInnerHTML={{ __html: intro }} />}
         {alternate && <div className="insights-language" role="group" aria-label={(chrome[locale] ?? chrome.en).language}>
           {[{ path: '', locale }, alternate].map((option, index) => <a key={option.locale} href={index === 0 ? undefined : option.path} aria-current={index === 0 ? 'true' : undefined} lang={option.locale} className={index === 0 ? 'current' : ''}>{languageLabels[option.locale] ?? option.locale}</a>)}
         </div>}
       </div>
+      {portrait && <img className="insights-portrait" src="/images/mr-jay-portrait-360.webp" srcSet="/images/mr-jay-portrait-360.webp 360w, /images/mr-jay-portrait.webp 960w" sizes="(min-width: 1024px) 300px, 128px" width="360" height="360" alt={locale === 'vi' ? 'Ảnh thầy Jay Adams' : 'Photo of Mr. Jay Adams'} decoding="async" />}
       {market && <div className="insights-teacher">
         <div className="insights-teacher-row"><img src="/images/mr-jay-portrait.webp" width="76" height="76" alt="Mr. Jay Adams" loading="lazy" /><div><span className="insights-badge">CELTA</span><strong>Mr. Jay Adams</strong></div></div>
-        {ctas?.map((cta, index) => <a key={cta.href} className={index === 0 ? 'insights-button-primary' : 'insights-button-secondary'} href={cta.href}>{rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(cta.label) }} /> : cta.label}</a>)}
+        {ctas?.map((cta, index) => <a key={cta.href} className={index === 0 ? 'insights-button-primary' : 'insights-button-secondary'} href={cta.href}>{rtl ? <span dangerouslySetInnerHTML={{ __html: isolateRtlText(cta.label) }} /> : nameOverPrice(cta.label)}</a>)}
         {ctas?.length ? <CtaNote locale={locale} paypal={paypal} hub={hub} /> : null}
         {sampleMarket ? <SampleLink market={sampleMarket} locale={locale} /> : null}
       </div>}
@@ -296,31 +340,41 @@ export function SearchInsightsPage({ pathname, onNavigate }: { pathname: string;
     // The PayPal panel sits right after the key-facts box, where the payment line is.
     const factsEnd = payMarket ? html.indexOf('</aside>') + '</aside>'.length : -1;
     const founderFactsEnd = FOUNDER_PAGES.has(seoPage.path) ? html.indexOf('</blockquote>') + '</blockquote>'.length : -1;
+    const founderNext = founderFactsEnd > 0 ? founderNextStep(html) : undefined;
     const marketKey = marketFromPath(seoPage.path);
-    const eyebrow = market ? (marketKey ? (countryNames[seoPage.locale] ?? countryNames.en)[marketKey] ?? countryNames.en[marketKey] : (chrome[seoPage.locale] ?? chrome.en).resources) : (seoPage.path.includes('/insights/') ? (chrome[seoPage.locale] ?? chrome.en).resources : 'Jurassic Learning · People');
+    const eyebrow = market ? (marketKey ? (countryNames[seoPage.locale] ?? countryNames.en)[marketKey] ?? countryNames.en[marketKey] : (chrome[seoPage.locale] ?? chrome.en).resources) : (seoPage.path.includes('/insights/') ? (chrome[seoPage.locale] ?? chrome.en).resources : seoPage.locale === 'vi' ? 'Jurassic Learning · Đội ngũ' : 'Jurassic Learning · People');
     return <main id="main-content" className="insights-page" lang={seoPage.locale} dir={['ar', 'ur'].includes(seoPage.locale) ? 'rtl' : 'ltr'}>
-      <HeroBand eyebrow={eyebrow} title={seoPage.h1} intro={intro} locale={seoPage.locale} alternate={alternate} market={market} ctas={ctas} paypal={!!payMarket} hub={market && !marketKey} sampleMarket={market && marketKey && !payMarket ? marketKey : undefined} />
+      <HeroBand eyebrow={eyebrow} title={seoPage.h1} intro={intro} locale={seoPage.locale} alternate={alternate} market={market} portrait={FOUNDER_PAGES.has(seoPage.path)} ctas={ctas} paypal={!!payMarket} hub={market && !marketKey} sampleMarket={market && marketKey && !payMarket ? marketKey : undefined} />
       {/* The IELTS app entrance (2 Nov 2026) on the adult IELTS pages: country pages and the insights articles, not the people pages. */}
       {market ? <IeltsAppEntrance placement="country" locale={seoPage.locale} /> : seoPage.path.includes('/insights/') && !seoPage.answer ? <IeltsAppEntrance placement="insights" locale={seoPage.locale} /> : null}
-      <div className="insights-content">{seoPage.hub ? <nav aria-label="Breadcrumb" data-answer-breadcrumb><a href="/">Home</a> / <a href={movedHref('/ielts-speaking-online')}>IELTS Speaking online</a> / <a href={movedHref(seoPage.hub.path)}>{seoPage.hub.name}</a> / {seoPage.h1}</nav> : <nav aria-label="Breadcrumb"><a href={movedHref(seoPage.locale === 'vi' ? '/vi/insights' : '/insights')}>{(chrome[seoPage.locale] ?? chrome.en).resources}</a></nav>}{founderFactsEnd > 0 ? <article><div dangerouslySetInnerHTML={{ __html: html.slice(0, founderFactsEnd) }} /><FounderFilmLink locale={seoPage.locale === 'vi' ? 'vi' : 'en'} variant="card" /><div dangerouslySetInnerHTML={{ __html: html.slice(founderFactsEnd) }} /></article> : payMarket && factsEnd > 0 ? <article><div dangerouslySetInnerHTML={{ __html: html.slice(0, factsEnd) }} /><PayPalPanel market={payMarket} locale={seoPage.locale} /><div dangerouslySetInnerHTML={{ __html: html.slice(factsEnd) }} /></article> : <article dangerouslySetInnerHTML={{ __html: html }} />}</div>
-      {market && <ClosingBand locale={seoPage.locale} ctas={ctas} paypal={!!payMarket} hub={!marketKey} />}
+      <div className="insights-content">{seoPage.hub ? <nav aria-label="Breadcrumb" data-answer-breadcrumb><a href="/">Home</a> / <a href={movedHref('/ielts-speaking-online')}>IELTS Speaking online</a> / <a href={movedHref(seoPage.hub.path)}>{seoPage.hub.name}</a> / {seoPage.h1}</nav> : <nav aria-label="Breadcrumb"><a href={movedHref(seoPage.locale === 'vi' ? '/vi/insights' : '/insights')}>{(chrome[seoPage.locale] ?? chrome.en).resources}</a></nav>}{founderFactsEnd > 0 ? <article><div dangerouslySetInnerHTML={{ __html: html.slice(0, founderFactsEnd) }} /><FounderFilmLink locale={seoPage.locale === 'vi' ? 'vi' : 'en'} variant="card" /><div dangerouslySetInnerHTML={{ __html: (founderNext?.before ?? html).slice(founderFactsEnd) }} /></article> : payMarket && factsEnd > 0 ? <article><div dangerouslySetInnerHTML={{ __html: html.slice(0, factsEnd) }} /><PayPalPanel market={payMarket} locale={seoPage.locale} /><div dangerouslySetInnerHTML={{ __html: html.slice(factsEnd) }} /></article> : <article dangerouslySetInnerHTML={{ __html: html }} />}</div>
     {seoPage.answer ? <IeltsAppEntrance placement="insights" locale={seoPage.locale} content={seoPage.path.split('/').at(-1)} /> : null}
     {seoPage.answer ? <p className="insights-content" data-live-check-link="">{seoPage.locale === 'vi' ? <>Muốn có người nghe bạn nói? <a href="https://jurassicielts.com/vi/solutions/live-speaking-check/">Kiểm tra Nói trực tiếp 30 phút · 250.000₫</a>, hoặc <a href="/ai-speaking/vi/baseline">Đánh giá Nói trực tiếp</a>.</> : <>Want a person to listen? <a href="https://jurassicielts.com/solutions/live-speaking-check/">30-minute Live Speaking Check · 250,000₫</a>, or the <a href="/ai-speaking/baseline">Live Speaking Baseline</a>.</>}</p> : null}
-    <AssetNextStep pathname={pathname} /></main>;
+    {market ? <MarketClosing pathname={pathname} locale={seoPage.locale} ctas={ctas} paypal={!!payMarket} hub={!marketKey} />
+      : founderNext ? <ClosingBand
+        art="private-lesson-online" // a child at a laptop: no picture of another teacher beside Mr. Jay's name
+        eyebrow={founderNext.eyebrow}
+        title={founderNext.title}
+        body={founderNext.body}
+        action={<a className="atlas-button" href={founderNext.links[0].href}><span>{glue(founderNext.links[0].label)}</span></a>}
+        links={<a className="atlas-closing-link" href={founderNext.links[1].href}>{glue(founderNext.links[1].label)}</a>}
+        note={founderNext.note}
+      />
+      : <AssetNextStep pathname={pathname} />}</main>;
   }
-  if (pathname === '/vi/insights') return <div className="insights-page"><HeroBand eyebrow="Tài liệu học tập" title="Tài liệu luyện IELTS Speaking" intro="Các bài hướng dẫn này giúp bạn xem lại câu trả lời Speaking của chính mình, hiểu một nhận xét dựa trên bằng chứng nào và chọn một việc để luyện tiếp. Bạn có thể đọc theo mục tiêu hiện tại: tìm điểm nghẽn giữa band 6 và band 7, luyện với các nhóm chủ đề forecast, tự kiểm tra tại nhà, hoặc hiểu giới hạn của phản hồi từ AI." locale="vi" /><IeltsAppEntrance placement="insights" locale="vi" /><main id="main-content" lang="vi" className="insights-content"><p className="mt-4">Mỗi bài phân biệt giữa việc luyện tập và kết quả thi IELTS. Các ví dụ dùng để minh họa cách suy nghĩ, không phải kết quả của học viên hay lời hứa tăng band. Nếu bạn muốn đánh giá cách mình thực sự nói, hãy ghi âm một câu trả lời, nghe lại theo bốn tiêu chí công khai và tìm phản hồi từ một người có thể nghe bạn trực tiếp.</p><div className="mt-8 space-y-6">{seoPages.filter(page => page.locale === 'vi' && page.path.startsWith('/vi/insights/') && !isMovedToJurassicielts(page.path)).map(page => <article key={page.path} className="rounded-lg border p-5"><h2 className="text-xl font-semibold"><a className="text-emerald-800 underline" href={page.path}>{page.h1}</a></h2><p className="mt-2">{page.description}</p></article>)}</div><p className="mt-8">Jurassic Learning™ là đơn vị độc lập, không liên kết với British Council, IDP hay Cambridge University Press &amp; Assessment. Điểm ước tính khi luyện tập không phải điểm IELTS chính thức. Hãy dùng những bài viết này để chọn câu hỏi mới, thử cách trả lời của riêng bạn và so sánh hai lần luyện trước khi quyết định bước tiếp theo.</p><AssetNextStep pathname={pathname} /></main></div>;
-  if (pathname === '/about/nathaniel-jay-adams') return <main id="main-content" className="mx-auto max-w-3xl px-6 py-16"><p className="text-sm font-bold uppercase tracking-widest text-orange-700">Jurassic Learning · People</p><h1 className="mt-3 text-4xl font-bold">Nathaniel Jay Adams</h1><p className="mt-2 text-xl text-slate-700">Publicly known to learners as Mr. Jay Adams.</p><p className="mt-8">The public pages of Jurassic Learning and WorldWise Learning describe two distinct areas of work. Jurassic Learning identifies Nathaniel Jay Adams as its Founder and Lead Coach. WorldWise Learning identifies him as Founder and AI Systems Architect. These descriptions are attributed to each organization’s own public site.</p><h2 className="mt-8 text-2xl font-semibold">Jurassic Learning</h2><p>Jurassic Learning supports learners with academic English, critical thinking and IELTS-style Speaking practice. Its practice guidance connects evidence from a learner’s response with one focused next step. Typed feedback does not assess pronunciation, and practice estimates are not official IELTS scores.</p><p><a href={movedHref('/ai-speaking')}>Explore Jurassic AI Speaking</a> · <a href={movedHref('/insights')}>Read IELTS Speaking learning resources</a> · <a href="https://jurassiclearning.com/">Visit Jurassic Learning</a></p><h2 className="mt-8 text-2xl font-semibold">WorldWise Learning</h2><p>WorldWise Learning is the institutional practice. It describes consulting, faculty development and education technology work, including bounded AI learning pilots that are scoped with each institution. Its public site describes proposed work and a demonstration; it does not claim a deployment at a named university.</p><p><a href="https://www.worldwiselearning.app/">Visit WorldWise Learning</a></p><h2 className="mt-8 text-2xl font-semibold">Working approach and availability</h2><p>The learner-facing work emphasizes response evidence, guided practice, an independent attempt and a practical follow-up. University projects begin with requirements, governance and security review; scope and deliverables are agreed individually. Current online lesson options and availability appear in the booking flow.</p><p className="mt-8"><a href="/get-started">Contact Jurassic Learning</a> · <a href="https://www.worldwiselearning.app/#contact">Contact WorldWise Learning</a></p><AssetNextStep pathname={pathname} /></main>;
+  if (pathname === '/vi/insights') return <div className="insights-page"><HeroBand eyebrow="Tài liệu học tập" title="Tài liệu luyện IELTS Speaking" intro="Các bài hướng dẫn này giúp bạn xem lại câu trả lời Speaking của chính mình, hiểu một nhận xét dựa trên bằng chứng nào và chọn một việc để luyện tiếp. Bạn có thể đọc theo mục tiêu hiện tại: tìm điểm nghẽn giữa band 6 và band 7, luyện với các nhóm chủ đề forecast, tự kiểm tra tại nhà, hoặc hiểu giới hạn của phản hồi từ AI." locale="vi" /><IeltsAppEntrance placement="insights" locale="vi" /><main id="main-content" lang="vi" className="insights-content insights-index"><p className="mt-4 max-w-3xl">Mỗi bài phân biệt giữa việc luyện tập và kết quả thi IELTS. Các ví dụ dùng để minh họa cách suy nghĩ, không phải kết quả của học viên hay lời hứa tăng band. Nếu bạn muốn đánh giá cách mình thực sự nói, hãy ghi âm một câu trả lời, nghe lại theo bốn tiêu chí công khai và tìm phản hồi từ một người có thể nghe bạn trực tiếp. Bốn tiêu chí đó là: độ trôi chảy và mạch lạc, vốn từ vựng, ngữ pháp đa dạng và chính xác, và phát âm.</p><div className="mt-8 space-y-6">{seoPages.filter(page => page.locale === 'vi' && page.path.startsWith('/vi/insights/') && !isMovedToJurassicielts(page.path)).map(page => <article key={page.path} className="atlas-card p-5 sm:p-6"><h2 className="text-xl font-semibold"><a className="text-sb-forest underline" href={page.path}>{page.h1}</a></h2><p className="mt-2">{page.description}</p></article>)}</div><p className="mt-8">Jurassic Learning™ là đơn vị độc lập, không liên kết với British Council, IDP hay Cambridge University Press &amp; Assessment. Điểm ước tính khi luyện tập không phải điểm IELTS chính thức. Hãy dùng những bài viết này để chọn câu hỏi mới, thử cách trả lời của riêng bạn và so sánh hai lần luyện trước khi quyết định bước tiếp theo.</p></main><AssetNextStep pathname={pathname} /></div>;
+  if (pathname === '/about/nathaniel-jay-adams') return <main id="main-content" className="mx-auto max-w-3xl px-6 py-16"><p className="atlas-eyebrow">Jurassic Learning · People</p><h1 className="mt-3 text-4xl font-bold">Nathaniel Jay Adams</h1><p className="mt-2 text-xl text-sb-slate">Publicly known to learners as Mr. Jay Adams.</p><p className="mt-8">The public pages of Jurassic Learning and WorldWise Learning describe two distinct areas of work. Jurassic Learning identifies Nathaniel Jay Adams as its Founder and Lead Coach. WorldWise Learning identifies him as Founder and AI Systems Architect. These descriptions are attributed to each organization’s own public site.</p><h2 className="mt-8 text-2xl font-semibold">Jurassic Learning</h2><p>Jurassic Learning supports learners with academic English, critical thinking and IELTS-style Speaking practice. Its practice guidance connects evidence from a learner’s response with one focused next step. Typed feedback does not assess pronunciation, and practice estimates are not official IELTS scores.</p><p><a href={movedHref('/ai-speaking')}>Explore Jurassic AI Speaking</a> · <a href={movedHref('/insights')}>Read IELTS Speaking learning resources</a> · <a href="https://jurassiclearning.com/">Visit Jurassic Learning</a></p><h2 className="mt-8 text-2xl font-semibold">WorldWise Learning</h2><p>WorldWise Learning is the institutional practice. It describes consulting, faculty development and education technology work, including bounded AI learning pilots that are scoped with each institution. Its public site describes proposed work and a demonstration; it does not claim a deployment at a named university.</p><p><a href="https://www.worldwiselearning.app/">Visit WorldWise Learning</a></p><h2 className="mt-8 text-2xl font-semibold">Working approach and availability</h2><p>The learner-facing work emphasizes response evidence, guided practice, an independent attempt and a practical follow-up. University projects begin with requirements, governance and security review; scope and deliverables are agreed individually. Current online lesson options and availability appear in the booking flow.</p><p className="mt-8"><a href="/get-started">Contact Jurassic Learning</a> · <a href="https://www.worldwiselearning.app/#contact">Contact WorldWise Learning</a></p></main>;
   const slug = pathname.replace(/^\/insights\/?/, '');
   const article = slug ? getInsightArticleBySlug(slug) : undefined;
   const articles = getPublishedInsightArticles();
   const link = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => { e.preventDefault(); onNavigate(path); };
-  if (!article) return <div className="insights-page"><HeroBand eyebrow="Jurassic Learning · Learning resources" title="Practical answers for better English learning" intro="Evidence-led guidance on IELTS Speaking practice, useful feedback and one-to-one learning. Examples are illustrative and are not learner results." locale="en" /><IeltsAppEntrance placement="insights" locale="en" /><main id="main-content" className="insights-content"><p className="mt-4 max-w-3xl">Use these short guides to distinguish what a practice response actually shows from what still needs spoken or teacher review. Each article links observations to a clear next step and identifies the limits of the evidence.</p><p className="mt-4"><a className="text-emerald-800 underline" href={movedHref('/ielts-speaking-online')}>IELTS Speaking online (outside Vietnam)</a></p><div className="mt-10 grid gap-5 md:grid-cols-2">{articles.map((item) => <article key={item.slug} className="min-w-0 rounded-lg border p-5 sm:p-6"><p className="text-sm font-semibold text-orange-700">{item.section}</p><h2 className="mt-2 text-xl font-semibold leading-snug"><a className="break-words text-emerald-800 underline underline-offset-4 hover:text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={movedHref(`${INSIGHTS_BASE_PATH}/${item.slug}`)} onClick={isMovedToJurassicielts(`${INSIGHTS_BASE_PATH}/${item.slug}`) ? undefined : (e) => link(e, `${INSIGHTS_BASE_PATH}/${item.slug}`)}>{item.title}</a></h2><p className="mt-3">{item.deck}</p></article>)}</div>{seoPages.some(page => page.answer && page.locale === 'en' && !isMovedToJurassicielts(page.path)) ? <section className="mt-10" aria-labelledby="answer-pages-heading" data-answer-pages><h2 id="answer-pages-heading" className="text-2xl font-semibold">Hand-checked answers for test-takers</h2><p className="mt-2 max-w-3xl">Each page is built from official IDP, British Council, IELTS and UK government pages, with the sources and the date we checked them.</p><ul className="mt-4 space-y-2">{seoPages.filter(page => page.answer && page.locale === 'en' && !isMovedToJurassicielts(page.path)).map(page => <li key={page.path}><a className="text-emerald-800 underline underline-offset-4" href={page.path}>{page.h1}</a></li>)}</ul></section> : null}<p className="mt-8 text-sm">The guidance refers to the public IELTS Speaking format and assessment criteria. It is independent preparation material and does not represent IELTS endorsement.</p><AssetNextStep pathname={pathname} /></main></div>;
+  if (!article) return <div className="insights-page"><HeroBand eyebrow="Jurassic Learning · Learning resources" title="Practical answers for better English learning" intro="Evidence-led guidance on IELTS Speaking practice, useful feedback and one-to-one learning. Examples are illustrative and are not learner results." locale="en" /><IeltsAppEntrance placement="insights" locale="en" /><main id="main-content" className="insights-content insights-index"><p className="mt-4 max-w-3xl">Use these short guides to distinguish what a practice response actually shows from what still needs spoken or teacher review. Each article links observations to a clear next step and identifies the limits of the evidence.</p><p className="mt-4"><a className="text-sb-forest underline" href={movedHref('/ielts-speaking-online')}>IELTS Speaking online (outside Vietnam)</a></p><div className="mt-10 grid gap-5 md:grid-cols-2">{articles.map((item) => <article key={item.slug} className="atlas-card min-w-0 p-5 sm:p-6"><p className="atlas-eyebrow">{item.section}</p><h2 className="mt-2 text-xl font-semibold leading-snug"><a className="break-words text-sb-forest underline underline-offset-4 hover:text-sb-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={movedHref(`${INSIGHTS_BASE_PATH}/${item.slug}`)} onClick={isMovedToJurassicielts(`${INSIGHTS_BASE_PATH}/${item.slug}`) ? undefined : (e) => link(e, `${INSIGHTS_BASE_PATH}/${item.slug}`)}>{item.title}</a></h2><p className="mt-3">{item.deck}</p></article>)}</div>{seoPages.some(page => page.answer && page.locale === 'en' && !isMovedToJurassicielts(page.path)) ? <section className="mt-10" aria-labelledby="answer-pages-heading" data-answer-pages><h2 id="answer-pages-heading" className="text-2xl font-semibold">Hand-checked answers for test-takers</h2><p className="mt-2 max-w-3xl">Each page is built from official IDP, British Council, IELTS and UK government pages, with the sources and the date we checked them.</p><ul className="mt-4 space-y-2">{seoPages.filter(page => page.answer && page.locale === 'en' && !isMovedToJurassicielts(page.path)).map(page => <li key={page.path}><a className="text-sb-forest underline underline-offset-4" href={page.path}>{page.h1}</a></li>)}</ul></section> : null}<p className="mt-8 text-sm">The guidance refers to the public IELTS Speaking format and assessment criteria. It is independent preparation material and does not represent IELTS endorsement.</p></main><AssetNextStep pathname={pathname} /></div>;
   const related = articles.filter((item) => item.slug !== article.slug && !isMovedToJurassicielts(`${INSIGHTS_BASE_PATH}/${item.slug}`));
-  return <div className="insights-page"><HeroBand eyebrow={article.section} title={article.title} intro={article.deck} locale="en" /><IeltsAppEntrance placement="insights" locale="en" /><main id="main-content" className="insights-content"><nav aria-label="Breadcrumb" className="text-sm"><a href="/insights" onClick={(e) => link(e, '/insights')}>Learning resources</a> / {article.section}</nav><article className="mt-8"><p className="mt-4 text-sm text-slate-600">Published {article.datePublished} · Jurassic Learning™ editorial team</p>
-    <div className="mt-8 max-w-none text-base leading-7 sm:mt-10 [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:leading-snug sm:[&_h2]:text-2xl [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-2 [&_a]:text-emerald-800 [&_a]:underline [&_a]:underline-offset-4 [&_a]:break-words [&_a:hover]:text-emerald-950 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
+  return <div className="insights-page"><HeroBand eyebrow={article.section} title={article.title} intro={article.deck} locale="en" /><IeltsAppEntrance placement="insights" locale="en" /><main id="main-content" className="insights-content"><nav aria-label="Breadcrumb" className="text-sm"><a href="/insights" onClick={(e) => link(e, '/insights')}>Learning resources</a> / {article.section}</nav><article className="mt-8"><p className="mt-4 text-sm text-sb-slate">Published {article.datePublished} · Jurassic Learning™ editorial team</p>
+    <div className="mt-8 max-w-none text-base leading-7 sm:mt-10 [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:leading-snug [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-2 [&_a]:text-sb-forest [&_a]:underline [&_a]:underline-offset-4 [&_a]:break-words [&_a:hover]:text-sb-forest [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
       {Object.hasOwn(articleBodies, article.slug) ? articleBodies[article.slug] : <p>This article body is not available.</p>}
     </div>
     {article.slug !== 'online-ielts-speaking-coaching' && <OneChangeInvitation placement="insights" />}
-    <aside className="mt-10 border-t pt-6"><h2 className="text-xl font-semibold">Related guidance</h2><ul className="mt-3 list-disc space-y-3 pl-6">{related.map((item) => <li key={item.slug}><a className="break-words text-emerald-800 hover:text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={`/insights/${item.slug}`} onClick={(e) => link(e, `/insights/${item.slug}`)}>{item.title}</a></li>)}</ul></aside>
-  </article><AssetNextStep pathname={pathname} /></main></div>;
+    <aside className="mt-10 border-t border-sb-border pt-6"><h2 className="text-2xl font-semibold">Related guidance</h2><ul className="mt-3 list-disc space-y-3 pl-6">{related.map((item) => <li key={item.slug}><a className="break-words text-sb-forest hover:text-sb-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={`/insights/${item.slug}`} onClick={(e) => link(e, `/insights/${item.slug}`)}>{item.title}</a></li>)}</ul></aside>
+  </article></main><AssetNextStep pathname={pathname} /></div>;
 }

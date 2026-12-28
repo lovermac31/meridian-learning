@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { PRODUCTS } from '../src/i18n/content/products';
 import { PAID_OFFERS } from '../src/config/payment';
 import { FREE_STORIES, PENDING_PDF, freeStoriesContent, freeStoryHref } from '../src/i18n/content/freeStories';
+import { STORIES_HREF } from '../src/i18n/content/homeAtlas';
+import { freeStoryHref as libraryBookHref } from '../src/i18n/content/levelFamily';
 import { resolveRouteMetadata, getPrivateOrNonIndexableRoutes, getExpectedPublicIndexableRoutes } from '../src/lib/routeMetadata';
 
 // Free stories page (draft, brief WW-20261115-RL6C).
@@ -31,13 +33,40 @@ test('EN and VI render the seven cards, the free line, pending PDFs, links to ex
     assert.equal([...main.matchAll(/data-free-story="/g)].length, 7, route);
     assert.equal([...main.matchAll(/data-pending-pdf="/g)].length, 7, `${route}: PDFs pending`);
     assert.ok(main.includes(freeStoriesContent[locale].freeLine));
-    assert.ok(main.includes(freeStoriesContent[locale].teen), `${route}: 14+ label`);
+    assert.ok(main.includes(freeStoriesContent[locale].teen), `${route}: teen label`);
     assert.ok(!main.includes('PENDING_PDF'), `${route}: placeholder never shown as a link`);
     assert.doesNotMatch(main, /data-buy-now|data-price|data-portal-buy|paypal|VietQR|\d{1,3}(\.\d{3})+\s?₫|US\$|Buy now|Mua ngay|Order on Zalo|Đặt mua/i, `${route}: no buy button or price`);
     for (const s of FREE_STORIES) assert.ok(main.includes(`href="${freeStoryHref(s.fullBookPath, locale)}"`), `${route}: ${s.id} full-book link`);
     assert.equal([...main.matchAll(/data-free-story-club="/g)].length, 4, `${route}: Story Club on the four Level 1 cards`);
-    for (const m of main.matchAll(/href="([^"]+)"/g)) if (m[1].includes('#') && !m[1].startsWith('#')) assert.match(m[1].split('#')[0], /utm_source=/);
+    const library = new Set(FREE_STORIES.map((s) => libraryBookHref(s.libraryId, locale)));
+    for (const m of main.matchAll(/href="([^"]+)"/g)) if (m[1].includes('#') && !m[1].startsWith('#') && !library.has(m[1])) assert.match(m[1].split('#')[0], /utm_source=/);
   }
+});
+
+// Design review, 28 Dec 2026, BK-4: the page hid the gift. Every story is whole and free in the online library today.
+test('each card has an upright cover and opens its own whole story in the library, and the page says so', async () => {
+  const { renderRoute } = await import('../src/entry-server');
+  const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-');
+  assert.deepEqual(FREE_STORIES.map((s) => s.libraryId), FREE_STORIES.map((s) => slug(s.title)), 'the library names a book by its title');
+  for (const [route, locale] of [['/free-stories', 'en'], ['/vi/free-stories', 'vi']] as const) {
+    const html = amp(await renderRoute(route));
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const c = freeStoriesContent[locale];
+    const cards = main.split('data-free-story="').slice(1);
+    FREE_STORIES.forEach((s, index) => {
+      const card = cards[index];
+      assert.ok(card.startsWith(`${s.id}"`), `${route}: same order as the list`);
+      assert.equal([...card.matchAll(/class="book-cover is-untitled"/g)].length, 1, `${s.id}: one cover`);
+      assert.equal(card.split('</li>')[0].split(`${s.title}</`).length - 1, 2, `${s.id}: the title once to see, once in the link for a screen reader`);
+      const link = card.match(/<a class="atlas-button[^"]*" href="([^"]+)" data-free-story-read="([^"]+)">/);
+      assert.deepEqual([link?.[1], link?.[2]], [`https://books.jurassiclearning.com/book.html${locale === 'vi' ? '?lang=vi' : ''}#${s.libraryId}`, s.id]);
+      assert.ok(card.includes(`<span>${c.read}<span class="sr-only">`), `${s.id}: "${c.read}"`);
+    });
+    assert.ok(main.includes(c.note), `${route}: whole stories are free in the library`);
+    assert.deepEqual([...main.matchAll(/data-free-stories="(\w+)"/g)].map(([, id]) => id), ['younger', 'older'], `${route}: four and three books, so both rows are full`);
+    assert.ok(main.slice(main.indexOf('atlas-closing')).includes(`href="${STORIES_HREF[locale]}"`), `${route}: the page ends with the way to all free stories`);
+  }
+  assert.doesNotMatch(freeStoriesContent.en.note + freeStoriesContent.en.lead, /included in the paid workbooks|samples/i);
 });
 
 test('preview copy identifies pending PDFs and labels the paid workbook destinations in both locales', async () => {
@@ -45,13 +74,13 @@ test('preview copy identifies pending PDFs and labels the paid workbook destinat
   const cases = [
     {
       route: '/free-stories',
-      lead: 'Browse the free story samples below. Each card shows whether its PDF is available.',
+      lead: 'Open a story and read it now, free, in our online library. A free PDF of each one is being prepared.',
       description: 'Preview free Jurassic Learning story samples and check PDF availability.',
       paidLabel: 'View paid workbook',
     },
     {
       route: '/vi/free-stories',
-      lead: 'Xem các bản đọc thử miễn phí bên dưới. Mỗi mục cho biết bản PDF đã có hay chưa.',
+      lead: 'Mở một truyện và đọc ngay, miễn phí, trong thư viện trực tuyến của chúng tôi. Bản PDF miễn phí của từng truyện đang được chuẩn bị.',
       description: 'Xem trước các bản đọc thử miễn phí của Jurassic Learning và kiểm tra bản PDF đã có hay chưa.',
       paidLabel: 'Xem sách bài tập trả phí',
     },

@@ -10,6 +10,6 @@
 @source "../components/PrivacyControls.tsx";
 
 @theme {
-  --color-jurassic-dark: #101820;
-  --color-jurassic-accent: #F26419;
+  --color-jurassic-dark: #1E4D3B;
+  --color-jurassic-accent: #A54508;
 }

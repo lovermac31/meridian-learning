@@ -12,7 +12,7 @@ import type { SchoolDemoField } from '../lib/schoolDemoRequestSchema';
 export const SCHOOL_DEMO_PATH = '/schools/demo-request';
 
 const FIELD =
-  'mt-1 block w-full min-h-11 rounded-xl border border-sb-border bg-white px-3 py-2 text-base text-sb-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber';
+  'mt-1 block w-full min-h-11 rounded-xl border border-sb-field bg-white px-3 py-2 text-base text-sb-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber';
 const LABEL = 'block text-sm font-bold text-sb-forest';
 
 const GRADES: Array<{ id: string; label: string }> = [
@@ -237,7 +237,7 @@ export function SchoolDemoRequestPage() {
                 <label className={LABEL}>
                   Referrer code (optional)
                   <input className={FIELD} name="referrerCode" type="text" maxLength={16} autoCapitalize="characters" value={referrer} onChange={(event) => setReferrer(event.target.value)} />
-                  <span className="mt-1 block text-xs font-normal text-sb-slate">If someone from Jurassic Learning gave you a code, it is filled in for you. Leave it empty if you have none.</span>
+                  <span className="mt-1 block text-sm font-normal text-sb-slate">If someone from Jurassic Learning gave you a code, it is filled in for you. Leave it empty if you have none.</span>
                 </label>
               </fieldset>
 
@@ -258,7 +258,7 @@ export function SchoolDemoRequestPage() {
               <button
                 type="submit"
                 disabled={status === 'sending' || startedAt === ''}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-sb-forest px-6 py-3 text-base font-bold text-white disabled:opacity-60"
+                className="atlas-button"
                 data-cta="school-demo-submit"
               >
                 {status === 'sending' ? 'Sending…' : 'Request the demo'}

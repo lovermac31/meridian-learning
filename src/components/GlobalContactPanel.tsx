@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Mail, MessageCircle, X } from 'lucide-react';
 import { getCurrentLocale } from '../i18n/routing';
 import { getCurrentPathname } from '../lib/ssrLocation';
@@ -76,6 +76,16 @@ export const channelGlyph: Record<Channel, ReactNode> = {
 };
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-4 focus-visible:ring-offset-jurassic-dark';
 
+/** The Tab key goes round inside an open window. The focus is moved here, because Safari's own Tab key passes over buttons and
+    links, and because after a press on the window's text the browser would go on from the page behind it. */
+const keepTabInside = (event: KeyboardEvent, box: HTMLElement | null) => {
+  const stops = [...(box?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [])];
+  if (event.key !== 'Tab' || !stops.length) return;
+  event.preventDefault();
+  const at = stops.indexOf(document.activeElement as HTMLElement);
+  stops[event.shiftKey ? (at > 0 ? at : stops.length) - 1 : (at + 1) % stops.length].focus();
+};
+
 export const GlobalContactPanel = () => {
   const t = contactCopy[getCurrentLocale() === 'vi' ? 'vi' : 'en'];
   const onProductsPage = /^(?:\/vi)?\/products(?:\/|$)/.test(getCurrentPathname());
@@ -114,13 +124,18 @@ export const GlobalContactPanel = () => {
 
   useEffect(() => {
     if (!active) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close(); else keepTabInside(event, dialogRef.current); };
     document.addEventListener('keydown', onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialogRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previous; };
   }, [active]);
+
+  const closeList = () => {
+    setExpanded(false);
+    requestAnimationFrame(() => toggleRef.current?.focus());
+  };
 
   // The contact rail expands in place on the left; it does not take over the
   // page or lock scrolling. Escape and outside click return to the launcher.
@@ -132,20 +147,16 @@ export const GlobalContactPanel = () => {
       menuDialogRef.current?.querySelector<HTMLElement>('[data-contact-first]')?.focus();
     }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setExpanded(false);
-        requestAnimationFrame(() => toggleRef.current?.focus());
-      } else if (compactViewport && event.key === 'Tab' && menuDialogRef.current) {
-        const stops = [...menuDialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled])')];
-        if (event.shiftKey && document.activeElement === stops[0]) { event.preventDefault(); stops.at(-1)?.focus(); }
-        else if (!event.shiftKey && document.activeElement === stops.at(-1)) { event.preventDefault(); stops[0]?.focus(); }
-      }
+      if (event.key === 'Escape') closeList();
+      else if (compactViewport) keepTabInside(event, menuDialogRef.current);
     };
     const onPointerDown = (event: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) setExpanded(false);
     };
     document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onPointerDown);
+    // Below 1440 px the channels stand in a window of their own, outside this nav: closing on every press "outside" took
+    // the window away before a mouse or a finger could press Zalo, WhatsApp and the others. Its backdrop and its Close button close it.
+    if (!compactViewport) document.addEventListener('pointerdown', onPointerDown);
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointerDown); };
   }, [expanded, active, compactViewport]);
 
@@ -161,18 +172,6 @@ export const GlobalContactPanel = () => {
     return () => window.removeEventListener('scroll', sync);
   }, []);
 
-  const trapFocusWithin = (event: ReactKeyboardEvent<HTMLElement>, container: HTMLElement | null) => {
-    if (event.key !== 'Tab' || !container) return;
-    const focusable = [...container.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  };
-
-  const trapFocus = (event: ReactKeyboardEvent<HTMLElement>) => trapFocusWithin(event, dialogRef.current);
-
   const launch = (channel: Channel, trigger: HTMLElement) => {
     triggerRef.current = trigger;
     setActive(channel);
@@ -186,21 +185,24 @@ export const GlobalContactPanel = () => {
     {/* The left-side launcher reveals the contact stack in place at every viewport size. */}
     {/* On phones the round launcher covered card text on /products, where every card has its own Zalo button
         (website assessment, 27 Oct 2026): it is hidden there below 640px. */}
-    <nav ref={navRef} hidden={!revealed && !expanded && !active} data-contact-panel="" className={`${onProductsPage ? 'max-sm:hidden ' : ''}fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-[80] flex flex-col items-start gap-2 min-[1440px]:bottom-20 min-[1440px]:left-5 min-[1440px]:items-center`} aria-label={t.nav}>
+    {/* The button comes before its list, so the Tab key goes from the button into the list; the column is reversed to
+        keep the list above the button. */}
+    <nav ref={navRef} hidden={!revealed && !expanded && !active} data-contact-panel="" className={`${onProductsPage ? 'max-sm:hidden ' : ''}fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-[80] flex flex-col-reverse items-start gap-2 min-[1440px]:bottom-20 min-[1440px]:left-5 min-[1440px]:items-center`} aria-label={t.nav}>
+      <button ref={toggleRef} type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} aria-controls={compactViewport ? 'contact-channel-dialog' : 'contact-channel-list'} aria-label={expanded ? t.closeList : t.openList} className={`inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-jurassic-dark px-4 text-sm font-semibold text-white shadow-2xl transition hover:brightness-125 max-[1535px]:w-11 max-[1535px]:justify-center max-[1535px]:gap-0 max-[1535px]:px-0 ${focusRing}`}>
+        {expanded ? <X aria-hidden="true" className="h-4 w-4" /> : <MessageCircle aria-hidden="true" className="h-4 w-4" />}
+        <span className="max-[1535px]:sr-only">{t.launcher}</span>
+      </button>
       <ul id="contact-channel-list" hidden={!expanded || compactViewport} className="m-0 list-none flex flex-col items-center gap-2 rounded-full border border-white/10 bg-jurassic-dark/90 p-1.5 shadow-xl backdrop-blur">
         {channelOrder.map((channel) => <li key={channel}>
           <button data-contact-first={channel === channelOrder[0] ? '' : undefined} type="button" onClick={(event) => launch(channel, event.currentTarget)} className={`grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110 ${channelStyle[channel]} ${focusRing}`} aria-label={t.channels[channel].button} title={t.channels[channel].label}>{channelGlyph[channel]}</button>
         </li>)}
       </ul>
-      <button ref={toggleRef} type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} aria-controls={compactViewport ? 'contact-channel-dialog' : 'contact-channel-list'} aria-label={expanded ? t.closeList : t.openList} className={`inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-jurassic-dark px-4 text-sm font-semibold text-white shadow-2xl transition hover:brightness-125 max-[1100px]:w-11 max-[1100px]:justify-center max-[1100px]:gap-0 max-[1100px]:px-0 ${focusRing}`}>
-        {expanded ? <X aria-hidden="true" className="h-4 w-4" /> : <MessageCircle aria-hidden="true" className="h-4 w-4" />}
-        <span className="max-[1100px]:sr-only">{t.launcher}</span>
-      </button>
     </nav>
-    {expanded && compactViewport && <div className="fixed inset-0 z-[150] grid place-items-center bg-black/65 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { setExpanded(false); toggleRef.current?.focus(); } }}>
-      <section id="contact-channel-dialog" ref={menuDialogRef} className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-auto overscroll-contain rounded-2xl border border-white/20 bg-jurassic-dark p-5 text-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="contact-menu-title" aria-describedby="contact-menu-description">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-jurassic-accent">{t.kicker}</p>
-        <h2 id="contact-menu-title" className="mt-2 text-xl font-semibold normal-case tracking-normal">{t.nav}</h2>
+    {expanded && compactViewport && <div className="fixed inset-0 z-[150] grid place-items-center bg-black/65 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeList(); }}>
+      <section id="contact-channel-dialog" ref={menuDialogRef} className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-auto overscroll-contain rounded-2xl border border-white/20 bg-jurassic-dark p-5 text-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="contact-menu-title" aria-describedby="contact-menu-description">
+        <button type="button" onClick={closeList} className="absolute right-4 top-4 grid min-h-11 min-w-11 place-items-center rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent" aria-label={t.close}><X aria-hidden="true" className="h-5 w-5" /></button>
+        <p className="pr-10 text-sm font-semibold text-jurassic-accent">{t.kicker}</p>
+        <h2 id="contact-menu-title" className="mt-2 pr-10 text-xl font-semibold normal-case tracking-normal">{t.nav}</h2>
         <p id="contact-menu-description" className="mt-1 text-sm leading-6 text-white/70">{t.menuDescription}</p>
         <ul className="mt-5 grid list-none grid-cols-2 gap-3 p-0">
           {channelOrder.map((channel, index) => <li key={channel}><button data-contact-first={index === 0 ? '' : undefined} type="button" onClick={(event) => launch(channel, event.currentTarget)} className={`flex min-h-[76px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.12] ${focusRing}`}>
@@ -210,9 +212,9 @@ export const GlobalContactPanel = () => {
       </section>
     </div>}
     {active && detail && <div className="fixed inset-0 z-[200] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
-      <section ref={dialogRef} onKeyDown={trapFocus} className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-auto overscroll-contain rounded-2xl border border-white/20 bg-jurassic-dark p-6 text-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-describedby="contact-modal-description">
+      <section ref={dialogRef} className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-auto overscroll-contain rounded-2xl border border-white/20 bg-jurassic-dark p-6 text-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-describedby="contact-modal-description">
         <button type="button" data-autofocus="" onClick={close} className="absolute right-4 top-4 grid min-h-11 min-w-11 place-items-center rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent" aria-label={t.close}><X aria-hidden="true" className="h-5 w-5" /></button>
-        <p className="pr-10 text-xs font-semibold uppercase tracking-[0.2em] text-jurassic-accent">{t.kicker}</p>
+        <p className="pr-10 text-sm font-semibold text-jurassic-accent">{t.kicker}</p>
         <h2 id="contact-modal-title" className="mt-2 text-2xl font-semibold normal-case tracking-normal">{detail.label}</h2>
         <p id="contact-modal-description" className="mt-2 text-sm leading-6 text-white/70">{detail.description}</p>
         <div className="mt-5 flex flex-col gap-3">
