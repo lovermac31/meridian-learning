@@ -295,7 +295,7 @@ export function ProductPage({ product, locale }: { product: Product; locale: Loc
                 <a href={related.category === 'phonics' || related.category === 'practice-tests' ? productHref(productPath(related.id), locale) : getLocalizedHref(productPath(related.id), locale)} className="font-bold underline underline-offset-4">
                   {related[locale].title}
                 </a>
-                <p className="mt-1 text-sm">{shownPrice(related.price, locale)} · {related[locale].unit}</p>
+                <p className="mt-1 text-sm" data-price={related.id}>{shownPrice(related.price, locale)} · {related[locale].unit}</p>
               </li>
             ))}
           </ul>

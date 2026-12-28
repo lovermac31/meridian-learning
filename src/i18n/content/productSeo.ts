@@ -119,7 +119,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫ (≈ US$26).',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
@@ -131,7 +131,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
@@ -143,7 +143,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫ (≈ US$26).',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
