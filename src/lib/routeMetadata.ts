@@ -1,5 +1,6 @@
 import { ieltsCalculatorFaqs } from './ieltsToolsFaq';
 import { legalDocuments } from './legalContent';
+import { atlasArt } from './atlasArt';
 import { getSeriesLevelByPath, seriesLevels } from './seriesContent';
 import { getSyllabusByRoutePath, syllabusData } from './syllabusContent';
 import { getThinkingCycleStageByPath, thinkingCycleStages } from './thinkingCycleContent';
@@ -10,7 +11,7 @@ import {
 import { getPublicContentGroup, isPublicContentReleased } from '../i18n/content';
 import { getOverhaulContent } from '../i18n/content/overhaul';
 import { getLocalizedPathname, getLocalizablePublicPaths, resolveLocalizedRoute } from '../i18n/routing';
-import { getLocalizedSeriesLevelByPath } from '../i18n/content/series';
+import { getLocalizedSeriesLevelByPath, shownAgeBand } from '../i18n/content/series';
 import { getLocalizedSyllabusByRoutePath } from '../i18n/content/syllabus';
 import { getLocalizedThinkingCycleStageByPath } from '../i18n/content/thinkingCycle';
 import { getLocalizedLegalDocument } from '../i18n/content/legal';
@@ -18,6 +19,7 @@ import { getPublishedInsightArticles, INSIGHTS_BASE_PATH } from './insightsConte
 import marketPricing from '../content/marketPricing.json';
 import { PAGE_PRODUCTS, PRODUCT_PAGE_PATHS, PRODUCT_SEO, productFaq, productPath } from '../i18n/content/productSeo';
 import { HOLIDAY_SETS, holidaySetPath } from '../config/holidaySets';
+import { isHeldPhonicsPage } from '../config/phonicsHold';
 import { holidayPageSeo } from '../i18n/content/holidaySets';
 import { createVideoJsonLd, productPageVideo, storyClubVideos, videoId } from './videoSeo';
 import { getZhPreviewPage, zhPreviewPaths } from '../i18n/content/zhPreview';
@@ -36,6 +38,9 @@ import {
   type JsonLd,
 } from './structuredData';
 
+// Indexable pages also allow full snippets and large image and video previews (search and AI answer features).
+const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
 const SITE_URL = 'https://jurassiclearning.com';
 
 // Google documents ProfilePage.dateModified as a DateTime. Our content
@@ -46,20 +51,100 @@ const toProfileDateTime = (date: string): string =>
   date.includes('T') ? date : `${date}T00:00:00+07:00`;
 const DEFAULT_OG_IMAGE_WIDTH = 1200;
 const DEFAULT_OG_IMAGE_HEIGHT = 630;
+
+// The share picture: what Zalo, Facebook and chat apps show for a link. scripts/atlas/make-share-pictures.mjs draws
+// public/images/share/<name>.jpg from pictures already on the site, without words, so one serves every language.
+// A product shows itself. Any other page shows the scene or photo that stands on it; the first rule that fits wins.
+const SHARE_PICTURES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^\/products$/, 'shop'],
+  [/^\/series\/level-1-/, 'world-mistwood'],
+  [/^\/series\/level-2-/, 'world-whispering'],
+  [/^\/series\/level-3-/, 'world-archive'],
+  [/^\/series\/level-4-/, 'world-cloudpeak'],
+  [/^\/series\/level-5-/, 'teen-explorer'],
+  [/^\/series\/compare$/, 'levels'],
+  [/^\/story-club(?:\/|$)/, 'story-club-online'],
+  [/^\/(?:about\/nathaniel-jay-adams|ve-thay-jay-adams|private-lessons|live-speaking-check|mock-report-pass|ielts-speaking-online|business-english|companies)(?:\/|$)/, 'mr-jay'],
+  [/^\/(?:insights|tools|cong-cu|worldwise)(?:\/|$)/, 'teen-explorer'],
+  [/^\/(?:framework|methodology|thinking-cycle)(?:\/|$)/, 'method'],
+  [/^\/get-started$/, 'teacher-guided-dialogue'],
+  [/^\/(?:audit-sprint|teacher-standards)$/, 'teacher-resource-desk'],
+  [/^\/(?:pilot-programme|centres|schools|external)(?:\/|$)/, 'small-reading-circle'],
+  [/^\/cefr-alignment$/, 'world-cloudpeak'],
+  [/^\/knowledge$/, 'world-archive'],
+  [/^\/discovery$/, 'rex-expedition'],
+];
 const shareImageFor = (url: string): string => {
-  const path = new URL(url, SITE_URL).pathname.replace(/^\/vi(?=\/|$)/, '') || '/';
-  if (path.startsWith('/products/')) {
-    if (path === '/products/one-to-one') return 'one-to-one';
-    if (path === '/products/story-club') return 'story-club';
-    if (path === '/products/printable-pack') return 'printable-pack';
-    if (path.startsWith('/products/story-workbooks')) return 'story-workbooks';
-    return 'products';
-  }
-  if (path === '/products') return 'products';
-  if (path.startsWith('/series/')) return 'series';
-  if (path === '/story-club' || path === '/story-club/reserve') return 'story-club';
-  if (path === '/ve-thay-jay-adams') return 'jay-adams';
-  return 'home';
+  const path = new URL(url, SITE_URL).pathname.replace(/^\/(?:vi|en|es|pt|id|ms|th|ar|ur|bn|zh-han[st])(?=\/|$)/, '') || '/';
+  if (isHeldPhonicsPage(path)) return 'family-read-together';
+  if (path.startsWith('/products/')) return `product-${path.slice('/products/'.length)}`;
+  return SHARE_PICTURES.find(([pattern]) => pattern.test(path))?.[1] ?? 'home';
+};
+
+// What each picture shows, in the language of the page; {n} is the level or number at the end of its name.
+// A scene that is not in this list keeps the sentence it has on the pages (atlasArt.generated.json).
+const SHARE_ALT: Record<string, Record<string, string>> = {
+  shop: { en: 'Five story workbooks on a shelf, The Song They Took Out in front', vi: 'Năm cuốn sách truyện bài tập trên kệ, phía trước là cuốn The Song They Took Out' },
+  levels: { en: 'Five drawings side by side: a lighthouse, a wood, a library, an observatory and a boy at his desk', vi: 'Năm bức tranh đặt cạnh nhau: ngọn hải đăng, khu rừng, thư viện, đài quan sát và một bạn học sinh bên bàn học' },
+  method: { en: 'A girl reads a book of maps, stops to think, then explains her idea to an adult', vi: 'Một bạn học sinh đọc cuốn sách có bản đồ, dừng lại suy nghĩ rồi giải thích ý tưởng cho người lớn' },
+  'mr-jay': {
+    en: 'Photo of Mr. Jay Adams in glasses and a dark blue suit, smiling',
+    vi: 'Ảnh thầy Jay Adams đeo kính, mặc vest xanh đậm và mỉm cười',
+    es: 'Foto de Mr. Jay Adams, sonriente, con gafas y traje azul oscuro',
+    'pt-BR': 'Foto de Mr. Jay Adams sorrindo, de óculos e terno azul-escuro',
+    id: 'Foto Mr. Jay Adams tersenyum, berkacamata dan mengenakan jas biru tua',
+    ms: 'Gambar Mr. Jay Adams tersenyum, berkaca mata dan memakai sut biru tua',
+    th: 'ภาพถ่าย Mr. Jay Adams ยิ้ม สวมแว่นตาและชุดสูทสีน้ำเงินเข้ม',
+    ar: 'صورة Mr. Jay Adams مبتسمًا، يرتدي نظارة وبدلة زرقاء داكنة',
+    ur: 'Mr. Jay Adams کی تصویر: مسکراتے ہوئے، عینک اور گہرے نیلے سوٹ میں',
+    bn: 'Mr. Jay Adams-এর ছবি: চশমা ও গাঢ় নীল স্যুট পরে হাসছেন',
+  },
+  'teen-explorer': { 'zh-Hans': '一名少年坐在书桌前，看着一本带地图的画册并做笔记', 'zh-Hant': '一名少年坐在書桌前，看著一本附地圖的圖畫書並做筆記' },
+  'story-club': { en: 'A laptop open at a picture of a green dinosaur, beside story books, a soft toy dinosaur and a mug', vi: 'Máy tính xách tay đang mở hình chú khủng long xanh, bên cạnh là sách truyện, khủng long nhồi bông và chiếc cốc' },
+  baseline: { en: 'A clipboard with a bar chart, beside headphones, an hourglass and a toy dinosaur', vi: 'Bảng kẹp giấy có biểu đồ cột, bên cạnh là tai nghe, đồng hồ cát và khủng long đồ chơi' },
+  'one-to-one': { en: 'A microphone, a stack of story books, a stopwatch, a toy dinosaur and an open notebook', vi: 'Micro, chồng sách truyện, đồng hồ bấm giờ, khủng long đồ chơi và cuốn sổ đang mở' },
+  'printable-pack': { en: 'A dinosaur story book with printed cards, a colouring page, stickers and a certificate', vi: 'Cuốn truyện khủng long cùng thẻ hình, trang tô màu, nhãn dán và giấy khen' },
+  'parent-pack': { en: 'A woman and a child read a dinosaur book together', vi: 'Một phụ nữ và một bạn nhỏ cùng đọc cuốn sách về khủng long' },
+  'holiday-reading-challenge': { en: 'A wall chart with gold stars, a stack of books, a straw hat and a small backpack', vi: 'Bảng treo tường gắn sao vàng, chồng sách, mũ rơm và chiếc ba lô nhỏ' },
+  'thinking-expeditions': { en: 'The cover of Thinking Expeditions, Level {n}: two children and a small green dinosaur explore together', vi: 'Bìa Thinking Expeditions, Level {n}: hai bạn nhỏ và chú khủng long xanh cùng khám phá' },
+  'story-workbooks': { en: 'The Level {n} story workbooks side by side: three covers and the spines of the other books', vi: 'Bộ sách truyện bài tập Level {n} xếp cạnh nhau: ba bìa sách và gáy của những cuốn còn lại' },
+  'rr-l1-wind-sun-yellow-coat': { en: 'The cover of The Wind, the Sun and the Yellow Coat: a girl in a red cap rides a bicycle', vi: 'Bìa The Wind, the Sun and the Yellow Coat: bạn nhỏ đội mũ đỏ đạp xe' },
+  mango: { en: 'The cover of Mango, the Market Cat: a boy reads at a market, an orange cat beside him', vi: 'Bìa Mango, the Market Cat: bạn nhỏ đọc sách ở chợ, bên cạnh là chú mèo cam' },
+  'starters-practice-test': { en: 'The cover of Starters Practice Test {n}: happy children in a park', vi: 'Bìa Starters Practice Test {n}: các bạn nhỏ vui vẻ trong công viên' },
+  'starters-practice-tests-pack': { en: 'The covers of Starters Practice Tests 1, 2 and 3', vi: 'Bìa ba cuốn Starters Practice Test 1, 2 và 3' },
+  'teacher-pack': { en: 'A Level {n} book with a dinosaur on the cover and a fan of picture cards', vi: 'Cuốn sách Level {n} có hình khủng long trên bìa và những tấm thẻ hình xòe ra' },
+  'teacher-bundle': { en: 'Five dinosaur books in five colours, tied with a gold ribbon', vi: 'Năm cuốn sách khủng long năm màu, buộc ruy băng vàng' },
+  'student-workbook': { en: 'The Level {n} workbook, open at drawings of fossils, and a magnifying glass', vi: 'Sách bài tập Level {n} đang mở trang vẽ hóa thạch, bên cạnh là kính lúp' },
+  'word-fossil-flashcards': { en: 'A green tin of fossil cards, a magnifying glass and a brush', vi: 'Hộp thẻ hình hóa thạch màu xanh, kính lúp và chiếc cọ' },
+  'thinking-cycle-set': { en: 'Four dinosaur books, four cards and a small easel with four signs', vi: 'Bốn cuốn sách khủng long, bốn tấm thẻ và chiếc giá nhỏ có bốn biểu tượng' },
+  'thinking-cycle-posters': { en: 'Four posters on a wall: an eye, a question mark, a light bulb and a pencil', vi: 'Bốn tấm poster trên tường: con mắt, dấu hỏi, bóng đèn và bút chì' },
+  'reasoning-assessment-kit': { en: 'Five coloured folders, a clipboard with a table, picture cards and star stickers', vi: 'Năm bìa hồ sơ năm màu, bảng kẹp giấy, thẻ hình và nhãn dán ngôi sao' },
+  'centre-licence': { en: 'A classroom with green chairs, wooden tables and shelves of books', vi: 'Lớp học có ghế xanh, bàn gỗ và các kệ sách' },
+  'teacher-training-course': { en: 'A meeting table with green folders in front of a screen with a circle diagram', vi: 'Bàn họp với các bìa hồ sơ xanh trước màn hình có sơ đồ vòng tròn' },
+  'pilot-class-kit': { en: 'An open box with a dinosaur book and picture cards, beside a calendar', vi: 'Chiếc hộp mở có sách khủng long và thẻ hình, bên cạnh là tờ lịch' },
+  'curriculum-overview': { en: 'An illustrated map with a path through five numbered places, and a compass', vi: 'Bản đồ minh họa có lối đi qua năm điểm đánh số, bên cạnh là la bàn' },
+  'ielts-speaking-ladder': { en: 'A small ladder with five speech bubbles, headphones and a notebook', vi: 'Chiếc thang nhỏ có năm bong bóng lời thoại, tai nghe và cuốn sổ' },
+  'ielts-one-to-one-starter': { en: 'A laptop with two speech bubbles on the screen, a microphone and two cups', vi: 'Máy tính xách tay hiện hai bong bóng lời thoại, micro và hai chiếc cốc' },
+  'ielts-cue-card-bank': { en: 'A fan of cards, a small clock and a phone that is recording', vi: 'Những tấm thẻ xòe ra, đồng hồ nhỏ và điện thoại đang ghi âm' },
+  'writing-baseline': { en: 'An open folder with a lined page and coloured bars, a magnifying glass and a pen', vi: 'Bìa hồ sơ đang mở có trang kẻ dòng và các thanh màu, kính lúp và bút' },
+  'ielts-writing-ladder-task2': { en: 'A clipboard with a lined page, a clock and a small ladder of cards', vi: 'Bảng kẹp giấy có trang kẻ dòng, đồng hồ và chiếc thang nhỏ gắn thẻ' },
+  'ielts-writing-task1-method': { en: 'Three sheets with a line chart, a map and lines for writing, and a clock', vi: 'Ba tờ giấy có biểu đồ đường, bản đồ và các dòng kẻ, bên cạnh là đồng hồ' },
+  'ielts-essay-bank-task2': { en: 'An open ring binder with coloured tabs, a clock and a pen', vi: 'Bìa còng đang mở có nhãn chia trang nhiều màu, đồng hồ và bút' },
+  'ielts-writing-teacher-pack': { en: 'A clipboard with a ticked list, a table on a small stand and a red pen', vi: 'Bảng kẹp giấy có danh sách đã đánh dấu, bảng ô trên giá nhỏ và bút đỏ' },
+  'ielts-reading-ladder': { en: 'An open book under a magnifying glass, a clock and five picture cards', vi: 'Cuốn sách mở dưới kính lúp, đồng hồ và năm tấm thẻ hình' },
+  'ielts-listening-profiler': { en: 'A microphone, headphones, an hourglass, a clipboard and picture cards', vi: 'Micro, tai nghe, đồng hồ cát, bảng kẹp giấy và các thẻ hình' },
+  'ielts-diagnostic-mock': { en: 'A book under a magnifying glass, a clock, picture cards and a green notebook', vi: 'Cuốn sách dưới kính lúp, đồng hồ, các thẻ hình và cuốn sổ xanh' },
+  'ielts-writing-band-up': { en: 'Three writing packs: a clipboard with a lined page, an open ring binder and sheets with a chart and a map', vi: 'Ba bộ luyện viết: bảng kẹp giấy, bìa còng đang mở và các tờ có biểu đồ, bản đồ' },
+  'ielts-speaking-band-up': { en: 'Three speaking packs: a small ladder with speech bubbles, a fan of cards and a laptop', vi: 'Ba bộ luyện nói: chiếc thang nhỏ có bong bóng lời thoại, những tấm thẻ xòe ra và máy tính xách tay' },
+  'ielts-four-skill-kit': { en: 'Four packs, for speaking, writing, reading and listening', vi: 'Bốn bộ tài liệu, cho kỹ năng nói, viết, đọc và nghe' },
+  'holiday-reading-set': { en: 'A wall chart with gold stars and a stack of books, a woman and a child reading, and a tin of fossil cards', vi: 'Bảng treo tường gắn sao vàng và chồng sách, một phụ nữ đọc sách cùng bạn nhỏ, và hộp thẻ hình hóa thạch' },
+  'teacher-starter-set': { en: 'Dinosaur books with a small easel, a Level 1 book with picture cards, and five coloured folders', vi: 'Sách khủng long cùng chiếc giá nhỏ, sách Level 1 cùng thẻ hình và năm bìa hồ sơ năm màu' },
+};
+const shareAltFor = (name: string, locale: string): string => {
+  const [, key, number = ''] = name.match(/^(?:product-)?(.+?)(?:-l?(\d))?$/)!;
+  const own = SHARE_ALT[key];
+  const text = own?.[locale] ?? atlasArt(name === 'home' ? 'home-hero-mobile' : name, locale)?.alt ?? own?.en ?? '';
+  return text.replace('{n}', number);
 };
 const SITE_NAME = 'Jurassic Learning™';
 
@@ -372,7 +457,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
   '/series/compare': {
     title: 'Compare Curriculum Levels | Jurassic Learning™',
     description:
-      'Compare all five Jurassic Learning™ curriculum levels — ages 4–14+, Pre-A1 to C1 — by age band, CEFR range, text complexity, and reasoning expectations.',
+      'Compare all five Jurassic Learning™ curriculum levels — ages 4–15+, Pre-A1 to C1 — by age band, CEFR range, text complexity, and reasoning expectations.',
     canonicalPath: '/series/compare',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -491,13 +576,13 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
   '/companies': {
     title: 'Business and Technical English for Teams | Jurassic Learning',
     description:
-      "AI-assisted business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi), measured in CEFR/IELTS gains. Book a scoping call.",
+      "Business and technical English for Vietnam's tech and export teams (Ho Chi Minh City & Hanoi), measured in CEFR/IELTS gains. Book a scoping call.",
     canonicalPath: '/companies',
     jsonLd: [
       createServiceJsonLd({
         name: 'Business & Technical English for Tech Teams',
         description:
-          'AI-assisted business and technical English training for tech and export employers in Vietnam, delivered as coached cohorts with CEFR/IELTS-aligned placement and measured readiness outcomes.',
+          'Business and technical English training for tech and export employers in Vietnam, delivered as coached cohorts with CEFR/IELTS-aligned placement and measured readiness outcomes.',
         url: `${SITE_URL}/companies`,
         serviceType: 'Corporate English training',
         areaServed: 'Ho Chi Minh City, Hanoi, and online',
@@ -640,6 +725,12 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
     description: 'A 30-minute one-to-one IELTS Speaking check with Mr. Jay Adams, plus a short written summary. 250,000₫; counts toward the Baseline if you book within 14 days.',
     canonicalPath: '/live-speaking-check',
   },
+  '/official-announcement': {
+    title: "We've moved to Jurassic Learning | Official announcement",
+    description: 'Our educational platform has transitioned to Jurassic Learning. Our courses, learning resources and educational services continue under our new official website.',
+    canonicalPath: '/official-announcement',
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Official announcement', path: '/official-announcement' }],
+  },
   '/mock-report-pass': {
     title: 'Payment step | Jurassic Learning™',
     description: 'Payment step for a jurassicielts.com purchase. This page is not intended for search indexing.',
@@ -727,22 +818,15 @@ export function fitMetaDescription(text: string): string {
   }
   const window = text.slice(0, META_DESCRIPTION_MAX + 1);
   let cut = -1;
-  for (const match of window.matchAll(/(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\bNo)[.!?](?=\s|$)/g)) {
-    cut = (match.index ?? -1) + 1;
+  for (const match of window.matchAll(/[.!?](?=\s|$)/g)) {
+    const at = match.index ?? -1;
+    if (!/\b(?:Mrs?|Dr|No)$/.test(window.slice(0, at))) cut = at + 1;
   }
   if (cut >= META_DESCRIPTION_MIN_SENTENCE && cut <= META_DESCRIPTION_MAX) {
     return text.slice(0, cut);
   }
   const lastSpace = text.lastIndexOf(' ', META_DESCRIPTION_MAX - 2);
   return `${text.slice(0, lastSpace).replace(/[\s,;:—–-]+$/, '')}…`;
-}
-
-function localizeAgeBand(ageBand: string, locale: Locale) {
-  if (locale !== 'vi') {
-    return ageBand;
-  }
-
-  return ageBand.replace(/\s*years?$/i, ' tuổi');
 }
 
 function createMetadata({
@@ -767,8 +851,7 @@ function createMetadata({
   const socialDescription = normalizeDescription(ogDescription ?? normalizedDescription);
   const socialUrl = ogUrl ?? canonical ?? SITE_URL;
   const shareName = shareImageFor(socialUrl);
-  const shareImage = `${SITE_URL}/images/og/${shareName}.jpg`;
-  const shareAlt = `Jurassic Learning ${shareName.replaceAll('-', ' ')} artwork and logo`;
+  const shareImage = `${SITE_URL}/images/share/${shareName}.jpg`;
 
   return {
     htmlLang: locale in { en: 1, vi: 1 } ? getLocaleDefinition(locale as Locale).htmlLang : locale,
@@ -785,7 +868,7 @@ function createMetadata({
       image: shareImage,
       imageWidth: DEFAULT_OG_IMAGE_WIDTH,
       imageHeight: DEFAULT_OG_IMAGE_HEIGHT,
-      imageAlt: shareAlt,
+      imageAlt: shareAltFor(shareName, locale),
       type: 'website',
       siteName: SITE_NAME,
       locale: ({ es: 'es_ES', 'pt-BR': 'pt_BR', id: 'id_ID', ms: 'ms_MY', th: 'th_TH', ar: 'ar_AR', ur: 'ur_PK', bn: 'bn_BD', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' } as Record<string, string>)[locale] ?? getLocaleDefinition(locale as Locale).ogLocale,
@@ -833,7 +916,7 @@ function resolveStaticRoute(pathname: string, locale: Locale): RouteMetadata | n
   const canonical = shouldIndex
     ? toAbsoluteUrl(getCanonicalPath(route.canonicalPath, locale))
     : undefined;
-  const robots = shouldIndex ? 'index, follow' : 'noindex, nofollow';
+  const robots = shouldIndex ? INDEX_ROBOTS : 'noindex, nofollow';
   // Phase 14 — when a route declares its own `jsonLd` (e.g. Service
   // schema for /audit-sprint, /discovery), merge with the auto-generated
   // BreadcrumbList rather than replacing it. The home route ('/') passes
@@ -878,9 +961,9 @@ const seriesLevelSeoDescriptions: Record<string, string> = {
   'level-3-expansion':
     'Jurassic Learning™ Level 3 develops the Literacy Pivot for ages 10–12, using complex chapter books to build academic reasoning and CEIW writing. Supports A2 to B1 CEFR progression.',
   'level-4-mastery':
-    'Jurassic Learning™ Level 4 develops novel analysis and academic argumentation for ages 12–14 through contested texts and multi-paragraph essays. Supports B1 to B2 CEFR progression.',
+    'Jurassic Learning™ Level 4 develops novel analysis and academic argumentation for ages 13–15 through contested texts and multi-paragraph essays. Supports B1+ to B2 CEFR progression.',
   'level-5-advanced':
-    'Jurassic Learning™ Level 5 builds full academic language proficiency for ages 14+ through intertextual analysis and research essays. Supports B2 to C1 CEFR and IB/Cambridge preparation.',
+    'Jurassic Learning™ Level 5 builds full academic language proficiency for ages 15+ through intertextual analysis and research essays. Supports B2+ to C1 CEFR and IB/Cambridge preparation.',
 };
 
 const viSeriesLevelSeoDescriptions: Record<string, string> = {
@@ -891,10 +974,13 @@ const viSeriesLevelSeoDescriptions: Record<string, string> = {
   'level-3-expansion':
     'Jurassic Learning™ Cấp độ 3 phát triển Literacy Pivot cho 10–12, dùng văn bản phức hợp để xây dựng lập luận học thuật và viết CEIW. CEFR từ A2 đến B1.',
   'level-4-mastery':
-    'Jurassic Learning™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho 12–14 qua văn bản đa nghĩa và bài luận nhiều đoạn. CEFR từ B1 đến B2.',
+    'Jurassic Learning™ Cấp độ 4 phát triển phân tích tiểu thuyết và lập luận học thuật cho 13–15 tuổi qua văn bản đa nghĩa và bài luận nhiều đoạn. CEFR từ B1+ đến B2.',
   'level-5-advanced':
-    'Jurassic Learning™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho 14+ qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2 đến C1 và chuẩn bị cho IB/Cambridge.',
+    'Jurassic Learning™ Cấp độ 5 phát triển năng lực ngôn ngữ học thuật đầy đủ cho 15+ tuổi qua phân tích liên văn bản và bài luận nghiên cứu. Hỗ trợ CEFR từ B2+ đến C1 và chuẩn bị cho IB/Cambridge.',
 };
+
+/** The pages say "Level 3"; the Vietnamese search titles keep the words they have been found with since they went live. */
+const searchLevelTitle = (title: string) => title.replace(/^Level (?=\d)/, 'Cấp độ ');
 
 function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | null {
   const level = getSeriesLevelByPath(pathname);
@@ -906,12 +992,12 @@ function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | n
 
   const title =
     locale === 'vi'
-      ? `${localizedLevel.title}, ${localizeAgeBand(localizedLevel.ageBand, locale)} | Jurassic Learning™`
+      ? `${searchLevelTitle(localizedLevel.title)}, ${shownAgeBand(localizedLevel.ageBand, locale)} | Jurassic Learning™`
       : `${localizedLevel.title} — Ages ${localizedLevel.ageBand} | Jurassic Learning™`;
   const description =
     locale === 'vi'
       ? viSeriesLevelSeoDescriptions[level.slug] ??
-        `${localizedLevel.title} là chương trình văn học Jurassic Learning™ cho độ tuổi ${localizeAgeBand(localizedLevel.ageBand, locale)}, hỗ trợ người học ${localizedLevel.cefrRange} thông qua lập luận có cấu trúc và diễn đạt học thuật.`
+        `${searchLevelTitle(localizedLevel.title)} là chương trình văn học Jurassic Learning™ cho độ tuổi ${shownAgeBand(localizedLevel.ageBand, locale)}, hỗ trợ người học ${localizedLevel.cefrRange} thông qua lập luận có cấu trúc và diễn đạt học thuật.`
       : seriesLevelSeoDescriptions[level.slug] ??
         `${localizedLevel.title} is the Jurassic Learning™ literature curriculum for ages ${localizedLevel.ageBand}, supporting ${localizedLevel.cefrRange} learners through structured reasoning and academic expression.`;
 
@@ -939,7 +1025,7 @@ function resolveSeriesRoute(pathname: string, locale: Locale): RouteMetadata | n
     title,
     description,
     canonical: canonicalUrl,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(level.path, locale),
     jsonLd: isReleasedLocale ? [...(breadcrumb ?? []), course] : undefined,
     ogUrl: toAbsoluteUrl(getCanonicalPath(level.path, locale)),
@@ -969,7 +1055,7 @@ function resolveThinkingCycleRoute(pathname: string, locale: Locale): RouteMetad
     title,
     description,
     canonical: isReleasedLocale ? toAbsoluteUrl(getCanonicalPath(stage.path, locale)) : undefined,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(stage.path, locale),
     jsonLd: isReleasedLocale ? createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -998,11 +1084,11 @@ function resolveSyllabusRoute(pathname: string, locale: Locale): RouteMetadata |
 
   const title =
     locale === 'vi'
-      ? `Đề cương ${localizedLevel.title}, ${localizeAgeBand(localizedLevel.ageBand, locale).replace(/\s*tuổi$/, '')} | Jurassic Learning™`
+      ? `Đề cương ${searchLevelTitle(localizedLevel.title)}, ${shownAgeBand(localizedLevel.ageBand, locale).replace(/\s*tuổi$/, '')} | Jurassic Learning™`
       : `${localizedLevel.title} Syllabus, Ages ${localizedLevel.ageBand.replace(/\s*years?$/i, '')} | Jurassic Learning`;
   const description =
     locale === 'vi'
-      ? `Đề cương ${localizedLevel.title} cho ${localizeAgeBand(localizedLevel.ageBand, locale)}: văn bản cốt lõi, học kỳ, đánh giá, tư duy sinh thái và CEFR ${localizedLevel.cefrRange}. Xem nội dung từng học kỳ.`
+      ? `Đề cương ${searchLevelTitle(localizedLevel.title)} cho ${shownAgeBand(localizedLevel.ageBand, locale)}: văn bản cốt lõi, học kỳ, đánh giá, tư duy sinh thái và CEFR ${localizedLevel.cefrRange}. Xem nội dung từng học kỳ.`
       : `Full ${localizedLevel.title} syllabus for ages ${localizedLevel.ageBand}: core texts, terms, assessment, eco-reasoning and CEFR ${localizedLevel.cefrRange}. See what each term covers.`;
   const isReleasedLocale = isPublicContentReleased(pathname, locale);
   const canonicalUrl = isReleasedLocale
@@ -1013,7 +1099,7 @@ function resolveSyllabusRoute(pathname: string, locale: Locale): RouteMetadata |
     title,
     description,
     canonical: canonicalUrl,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(pathname, locale),
     jsonLd: isReleasedLocale ? [...(createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -1083,7 +1169,7 @@ function resolveLegalRoute(pathname: string, locale: Locale): RouteMetadata | nu
     title: `${document.title} | Jurassic Learning™`,
     description,
     canonical: isReleasedLocale ? toAbsoluteUrl(getCanonicalPath(pathname, locale)) : undefined,
-    robots: isReleasedLocale ? 'index, follow' : 'noindex, nofollow',
+    robots: isReleasedLocale ? INDEX_ROBOTS : 'noindex, nofollow',
     alternates: createAlternates(pathname, locale),
     jsonLd: isReleasedLocale ? createBreadcrumbs([
       { name: locale === 'vi' ? 'Trang chủ' : 'Home', path: '/' },
@@ -1195,7 +1281,7 @@ function resolveRouteMetadataBase(pathname: string): RouteMetadata {
         createBreadcrumbJsonLd(isHub ? [{ name: 'Home', path: '/' }, { name: seoPage.h1, path: seoPage.path }] : [{ name: 'Home', path: '/' }, { name: 'IELTS Speaking online', path: hubPath }, { name: seoPage.h1, path: seoPage.path }]),
       ];
       const alternates = getInternationalAlternates(seoPage.path);
-      return createMetadata({ title: seoPage.title, description: seoPage.description, canonical, robots: 'index, follow', locale: seoPage.locale as Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn', alternates, jsonLd, ogUrl: canonical });
+      return createMetadata({ title: seoPage.title, description: seoPage.description, canonical, robots: INDEX_ROBOTS, locale: seoPage.locale as Locale | 'es' | 'pt-BR' | 'id' | 'ms' | 'th' | 'ar' | 'ur' | 'bn', alternates, jsonLd, ogUrl: canonical });
     }
     const enPath = seoPage.locale === 'en' ? seoPage.path : seoPage.alternatePath;
     const viPath = seoPage.locale === 'vi' ? seoPage.path : seoPage.alternatePath;
@@ -1238,7 +1324,7 @@ function resolveRouteMetadataBase(pathname: string): RouteMetadata {
       { name: seoPage.h1, path: seoPage.path },
     ]));
     return createMetadata({ title: seoPage.title, description: seoPage.description, canonical,
-      robots: 'index, follow', locale: seoPage.locale as Locale, jsonLd, ogUrl: canonical,
+      robots: INDEX_ROBOTS, locale: seoPage.locale as Locale, jsonLd, ogUrl: canonical,
       // A real translation gets the full pair. An English-only page (alternatePath === path) declares only its
       // own address plus x-default, the same as every other English-only page (e.g. /methodology): a true
       // self-reference, never a link to a page that does not exist.
@@ -1305,7 +1391,6 @@ const REWRITE_SERVED_ROUTES = [
   // Family Rewards (ecosystem app, FAMILY_REWARDS_ENABLED=1 in production).
   '/student-academy/referrals',
   '/school-framework',
-  '/digital-reasoning-engine',
   '/interactive-demo',
   '/evidence',
   '/book-diagnostic',
@@ -1315,8 +1400,11 @@ export function getRewriteServedRoutes(): string[] {
   return [...REWRITE_SERVED_ROUTES];
 }
 
+/** The Vietnamese academy page has its own rewrite in `vercel.json`; it is not part of the English list above. */
+const REWRITE_SERVED_VI_ROUTES: readonly string[] = ['/vi/student-academy/stories'];
+
 export function isRewriteServedRoute(pathname: string): boolean {
-  return (REWRITE_SERVED_ROUTES as readonly string[]).includes(pathname);
+  return (REWRITE_SERVED_ROUTES as readonly string[]).includes(pathname) || REWRITE_SERVED_VI_ROUTES.includes(pathname);
 }
 
 export function getPrerenderRoutes(): string[] {
@@ -1397,6 +1485,7 @@ export function getExpectedPublicIndexableRoutes(): string[] {
       )),
     ),
     // English-only resources until translated copy receives its own review.
+    '/official-announcement',
     ...[INSIGHTS_BASE_PATH, '/vi/insights', ...getPublishedInsightArticles().map((article) => `${INSIGHTS_BASE_PATH}/${article.slug}`)],
     ...seoPagePaths,
     // Rewrite-served routes are listed AFTER the locale fanout because

@@ -1,7 +1,11 @@
+import { AtlasImage } from './AtlasImage';
 import { IeltsAppEntrance } from './IeltsAppEntrance';
-import { AssetNextStep } from './AssetNextStep';
+import { AssetLinks } from './AssetNextStep';
+import { ClosingBand } from './ClosingBand';
+import { FRAMED, PictureFrame } from './PictureFrame';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Locale } from '../i18n/locales';
+import { glue } from '../i18n/glue';
 import { AVERAGE_FRACTIONS, calculateOverallBand, isValidBand, minimumBandForTarget, roundAverage } from '../lib/ieltsBand';
 import { ieltsCalculatorFaqs } from '../lib/ieltsToolsFaq';
 
@@ -115,24 +119,40 @@ const topics = [
 
 const pageClass = 'insights-page ielts-tools-page min-h-screen';
 const cardClass = 'ielts-tool-card rounded-2xl bg-white p-6 shadow-sm';
-const buttonClass = 'ielts-tool-button-primary inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 font-bold disabled:opacity-50';
-const secondaryButtonClass = 'ielts-tool-button-secondary inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 font-bold';
+const buttonClass = 'atlas-button';
+const secondaryButtonClass = 'atlas-button-outline';
 const inputClass = 'ielts-tool-input mt-2 block min-h-12 w-full rounded-xl border p-3';
 
-export function ToolHero({ locale, title, lead, eyebrow, counterpart, children }: { locale: Locale; title: string; lead: string; eyebrow: string; counterpart: string; children?: ReactNode }) {
+/** `art` is an atlas picture slug (src/lib/atlasArt.ts): beside the text on wide screens, under it on a phone.
+    `counterpart` is the same page in the other language; pages under the site header leave it out, because the header has the switch. */
+export function ToolHero({ locale, title, lead, eyebrow, counterpart, art, children }: { locale: Locale; title: string; lead: string; eyebrow: string; counterpart?: string; art?: string; children?: ReactNode }) {
   return <header className="insights-hero">
-    <picture className="insights-compass" aria-hidden="true"><source media="(max-width: 640px)" srcSet="/images/hero-compass-bg-640.webp" /><img src="/images/hero-compass-bg-960.webp" width="960" height="960" alt="" fetchPriority="high" /></picture>
     <div className="insights-hero-inner"><div>
-      <p className="insights-eyebrow">{eyebrow}</p><h1 className={`insights-title ${locale === 'vi' ? 'insights-title-native' : 'font-display'}`}>{title}</h1><p className="insights-lead">{lead}</p>
+      <p className="atlas-eyebrow flex">{eyebrow}</p><h1 className={`insights-title ${locale === 'vi' ? 'insights-title-native' : 'font-display'}`}>{glue(title)}</h1><p className="insights-lead">{lead}</p>
       {children}
-      <div className="insights-language" role="group" aria-label={locale === 'vi' ? 'Ngôn ngữ' : 'Language'}>
+      {counterpart && <div className="insights-language" role="group" aria-label={locale === 'vi' ? 'Ngôn ngữ' : 'Language'}>
         <a className={locale === 'en' ? 'current' : ''} aria-current={locale === 'en' ? 'page' : undefined} href={locale === 'en' ? undefined : counterpart} lang="en">English</a>
         <a className={locale === 'vi' ? 'current' : ''} aria-current={locale === 'vi' ? 'page' : undefined} href={locale === 'vi' ? undefined : counterpart} lang="vi">Tiếng Việt</a>
-      </div>
-    </div></div>
+      </div>}
+    </div>{art ? <figure className="insights-hero-art relative">
+      <PictureFrame><AtlasImage slug={art} sizes="(min-width: 1120px) 422px, (min-width: 821px) 34vw, (min-width: 601px) 542px, calc(100vw - 58px)" className={`${FRAMED} aspect-[4/3]`} /></PictureFrame>
+      <figcaption className="absolute left-5 top-5 rounded-full bg-sb-card/95 px-3 py-1 text-xs font-bold text-sb-forest">{locale === 'vi' ? 'Tranh minh hoạ' : 'Illustration'}</figcaption>
+    </figure> : null}</div>
   </header>;
 }
 
+
+/** The closing of a tool page: the measured baseline, with the page's two next steps beside it. */
+function ToolClosing({ locale, label, pathname }: { locale: Locale; label: string; pathname: string }) {
+  return (
+    <ClosingBand
+      art="teen-explorer"
+      title={label}
+      action={<a className="atlas-button" href={locale === 'vi' ? '/ai-speaking/vi/baseline' : '/ai-speaking/baseline'}>{label}</a>}
+      links={<AssetLinks pathname={pathname} />}
+    />
+  );
+}
 
 const SKILLS = ['Listening', 'Reading', 'Writing', 'Speaking'] as const;
 const fmt = (locale: Locale, value: number, digits = 1) => value.toFixed(digits).replace('.', locale === 'vi' ? ',' : '.');
@@ -163,11 +183,11 @@ function RoundingTable({ locale }: { locale: Locale }) {
   const c = copy[locale];
   return <section className={cardClass} aria-labelledby="rounding-title">
     <h2 id="rounding-title" className="mb-3 text-2xl font-bold">{c.roundingTitle}</h2><p className="mb-4">{c.roundingIntro}</p>
-    <table className="w-full border-collapse text-left"><thead><tr><th scope="col" className="border-b p-2">{c.averageCol}</th><th scope="col" className="border-b p-2">{c.roundsCol}</th></tr></thead>
-      <tbody>{AVERAGE_FRACTIONS.map((fraction) => <tr key={fraction}><td className="border-b p-2 tabular-nums">{fmt(locale, 6 + fraction, 3)}</td><td className="border-b p-2 font-semibold tabular-nums">{fmt(locale, roundAverage(6 + fraction))}</td></tr>)}</tbody></table>
+    <table className="w-full border-collapse text-left"><thead><tr><th scope="col" className="border-b border-sb-border p-2">{c.averageCol}</th><th scope="col" className="border-b border-sb-border p-2">{c.roundsCol}</th></tr></thead>
+      <tbody>{AVERAGE_FRACTIONS.map((fraction) => <tr key={fraction}><td className="border-b border-sb-border p-2 tabular-nums">{fmt(locale, 6 + fraction, 3)}</td><td className="border-b border-sb-border p-2 font-semibold tabular-nums">{fmt(locale, roundAverage(6 + fraction))}</td></tr>)}</tbody></table>
     <h3 className="mt-6 mb-3 text-xl font-bold">{c.examplesTitle}</h3>
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={c.examplesTitle}><table className="w-full min-w-[32rem] border-collapse text-left"><thead><tr>{c.examplesCols.map((col) => <th key={col} scope="col" className="border-b p-2">{col}</th>)}</tr></thead>
-      <tbody>{EXAMPLES.map((row) => { const average = row.reduce((a, b) => a + b, 0) / 4; return <tr key={row.join('-')}>{row.map((band, i) => <td key={i} className="border-b p-2 tabular-nums">{fmt(locale, band)}</td>)}<td className="border-b p-2 tabular-nums">{fmt(locale, average, 3)}</td><td className="border-b p-2 font-semibold tabular-nums">{fmt(locale, calculateOverallBand([...row]))}</td></tr>; })}</tbody></table></div>
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={c.examplesTitle}><table className="w-full min-w-[32rem] border-collapse text-left"><thead><tr>{c.examplesCols.map((col) => <th key={col} scope="col" className="border-b border-sb-border p-2">{col}</th>)}</tr></thead>
+      <tbody>{EXAMPLES.map((row) => { const average = row.reduce((a, b) => a + b, 0) / 4; return <tr key={row.join('-')}>{row.map((band, i) => <td key={i} className="border-b border-sb-border p-2 tabular-nums">{fmt(locale, band)}</td>)}<td className="border-b border-sb-border p-2 tabular-nums">{fmt(locale, average, 3)}</td><td className="border-b border-sb-border p-2 font-semibold tabular-nums">{fmt(locale, calculateOverallBand([...row]))}</td></tr>; })}</tbody></table></div>
   </section>;
 }
 
@@ -197,11 +217,11 @@ export function IeltsBandCalculatorPage({ locale }: { locale: Locale }) {
         {/* Verified 14 Oct 2026: ielts.org test-taker-performance-data-2024-2025.xlsx, Academic by nationality, Vietnam Speaking 5.61 vs Overall 6.20 (widest gap of 40). */}
         <p>{c.speakingData}</p><a className="mt-4 inline-block font-semibold underline" href={locale === 'vi' ? '/ai-speaking/vi/baseline' : '/ai-speaking/baseline'}>{c.baseline}</a>
       </section>
-      <section className={cardClass}><h2 className="mb-4 text-2xl font-bold">{c.faqTitle}</h2>{ieltsCalculatorFaqs[locale].map(([question, answer]) => <div key={question} className="mb-4"><h3 className="font-semibold">{question}</h3><p>{answer}</p></div>)}</section>
+      <section className={cardClass}><h2 className="mb-4 text-2xl font-bold">{c.faqTitle}</h2><div className="atlas-questions">{ieltsCalculatorFaqs[locale].map(([question, answer], index) => <details key={question} open={index === 0}><summary><h3>{question}</h3></summary><p>{answer}</p></details>)}</div></section>
       <p className="text-sm">{c.independent}</p>
     </div>
-    <div className="insights-closing"><div><p>{c.baseline}</p><div className="insights-closing-actions"><a className="insights-button-primary" href={locale === 'vi' ? '/ai-speaking/vi/baseline' : '/ai-speaking/baseline'}>{c.baseline}</a></div></div></div>
-  <AssetNextStep pathname={locale === 'vi' ? '/vi/cong-cu/tinh-diem-ielts' : '/tools/ielts-band-score-calculator'} /></main>;
+    <ToolClosing locale={locale} label={c.baseline} pathname={locale === 'vi' ? calculatorVi : calculatorEn} />
+  </main>;
 }
 
 export function IeltsSpeakingTimerPage({ locale }: { locale: Locale }) {
@@ -282,7 +302,7 @@ export function IeltsSpeakingTimerPage({ locale }: { locale: Locale }) {
     <section className={cardClass}><h2 className="text-xl font-bold">{c.record}</h2><p className="my-3">{c.privacy}</p><button type="button" className={buttonClass} onClick={recording ? stopRecording : () => void startRecording()}>{recording ? c.stop : c.record}</button>{recording && <p role="status" className="mt-3">{c.recording}</p>}{micError && <p role="alert" className="mt-3 text-red-800">{c.micError}</p>}{playback && <div className="mt-4"><label className="block" htmlFor="timer-playback">{c.playback}</label><audio id="timer-playback" controls src={playback} /></div>}</section>
     <div className="flex flex-wrap gap-6"><a className="font-semibold underline" href={locale === 'vi' ? '/ai-speaking/vi' : '/ai-speaking'}>{c.practice}</a><a className="font-semibold underline" href={locale === 'vi' ? '/ai-speaking/vi/baseline' : '/ai-speaking/baseline'}>{c.measured}</a></div>
     <p className="text-sm">{c.timerNotOfficial} {c.independent}</p>
-  </div><div className="insights-closing"><div><p>{c.measured}</p><div className="insights-closing-actions"><a className="insights-button-primary" href={locale === 'vi' ? '/ai-speaking/vi/baseline' : '/ai-speaking/baseline'}>{c.measured}</a></div></div></div><AssetNextStep pathname={locale === 'vi' ? '/vi/cong-cu/dong-ho-ielts-speaking-part-2' : '/tools/ielts-speaking-part-2-timer'} /></main>;
+  </div><ToolClosing locale={locale} label={c.measured} pathname={locale === 'vi' ? timerVi : timerEn} /></main>;
 }
 
 export { copy as ieltsToolsCopy, calculatorEn, calculatorVi, timerEn, timerVi };

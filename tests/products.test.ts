@@ -1,3 +1,4 @@
+import { PHONICS_SHOWN, withoutHeldPhonics } from '../src/config/phonicsHold';
 import { shownPrice } from '../src/lib/shownPrice';
 import { expectedInLocale } from './helpers/starters-locale';
 import { DRAFT_HIDDEN_PRODUCT_IDS, isDraftHiddenSampleAsset } from './helpers/draft-hidden-products';
@@ -56,10 +57,15 @@ test('the products hub is released, indexable and paired EN/VI', () => {
   for (const route of [EN, VI]) {
     assert.ok(routes.includes(route), route);
     const m = resolveRouteMetadata(route);
-    assert.equal(m.robots, 'index, follow');
+    assert.equal(m.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.equal(m.alternates?.find((a) => a.hrefLang === 'vi')?.href, `https://jurassiclearning.com${VI}`);
   }
 });
+
+const FAMILIES_FIRST = [
+  'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5',
+  'one-to-one', 'printable-pack', 'thinking-expeditions-l1', 'starters-practice-test-1', 'story-club',
+];
 
 test('sections in order, each card with its price and exactly one CTA', async () => {
   const { renderRoute } = await import('../src/entry-server');
@@ -84,7 +90,10 @@ test('sections in order, each card with its price and exactly one CTA', async ()
       }
       // The Starters products are on /vi too since the native Vietnamese read (27 Nov 2026, startersFlags.ts).
       const shown = cards.filter(([id]) => expectedInLocale(id, route === VI ? 'vi' : 'en'));
-      assert.deepEqual(ids, shown.map(([id]) => id), `${route} ${section}`);
+      // The families' list opens on the story books, then the featured five (28 Dec 2026); every other card keeps the data's order.
+      const listed = shown.map(([id]) => id);
+      const first = section === 'families' ? FAMILIES_FIRST.filter((id) => listed.includes(id)) : [];
+      assert.deepEqual(ids, [...first, ...listed.filter((id) => !first.includes(id))], `${route} ${section}`);
       for (const [id, price] of shown) {
         const card = block.slice(block.indexOf(`id="${id}"`), block.indexOf('</li>', block.indexOf(`id="${id}"`)));
         if (PAUSED.has(id)) {
@@ -109,7 +118,20 @@ test('every link carries utm_source=products before any #anchor, in the page lan
     const main = amp(mainOf(await renderRoute(route)));
     const ctas = Object.fromEntries([...main.matchAll(/href="([^"]+)"[^>]*data-cta="product-([^"]+)"/g)].map((m) => [m[2], m[1]]));
     for (const [id, href] of Object.entries(expected[route])) assert.equal(ctas[id], href, `${route} ${id}`);
-    for (const id of ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', ...SHOWN.teachers.map(([cardId]) => cardId).filter((cardId) => !PAUSED.has(cardId)), ...SHOWN.centres.map(([cardId]) => cardId)]) assert.equal(ctas[id], PRODUCTS_ZALO, `${route} ${id}`);
+    // The card's one button is "Buy now" (28 Dec 2026). The order by Zalo message, with the order code, stands on the product's own page.
+    const prefix = route === VI ? '/vi' : '';
+    for (const id of ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', ...SHOWN.teachers.map(([cardId]) => cardId).filter((cardId) => !PAUSED.has(cardId)), ...SHOWN.centres.map(([cardId]) => cardId)]) {
+      assert.equal(ctas[id], `${prefix}/products/${id}?checkout=1`, `${route} ${id}: Buy now`);
+      const own = amp(mainOf(await renderRoute(`${prefix}/products/${id}`))).replaceAll('<!-- -->', '');
+      assert.ok(own.includes(`href="/go/zalo/${id}?utm_source=products" data-cta="product-page-${id}"`), `${route} ${id}: Zalo order on its own page`);
+      assert.match(own, new RegExp(`data-order-code="${id}">[^<]*<strong>[^<]+</strong>`), `${route} ${id}: order code on its own page`);
+    }
+    assert.match(main, /href="\/go\/zalo\?utm_source=products"[^>]*data-cta="products-closing"/, `${route}: the question by Zalo at the end`);
+    // Design review AR-9 (28 Dec 2026): the invitation is the last thing before the footer; every other block stands above it.
+    const closing = main.slice(main.indexOf('<section class="atlas-closing"'));
+    assert.ok(closing.includes('data-cta="products-closing"') && closing.endsWith('</section></main>'), `${route}: the closing ends the page`);
+    assert.equal((closing.match(/<a /g) ?? []).length, 1, `${route}: one thing to do in the closing`);
+    assert.ok(main.indexOf('data-other-language=""') > -1 && main.indexOf('data-other-language=""') < main.indexOf('<section class="atlas-closing"'), `${route}: the link to the other language stays, above the closing`);
     // IELTS migration P6: the IELTS cards (and their Zalo order links) left /products.
     for (const [id] of SHOWN[IELTS_MOVED_SECTION]) assert.equal(ctas[id], undefined, `${route} ${id}: no IELTS order link`);
     for (const id of PAUSED) assert.equal(ctas[id], undefined, `${route} ${id}: paused, no order link`);
@@ -126,8 +148,8 @@ test('every link carries utm_source=products before any #anchor, in the page lan
       // The IELTS app entrance (Jay + CEO, 2 Nov 2026) carries its own utm_source=site & utm_content=products.
       if (/^https:\/\/app\.jurassicielts\.com\/\?utm_source=site&utm_medium=entrance&utm_content=products(-vi)?$/.test(href)) continue;
       // IELTS migration P6: the one moved IELTS card links JurassicIELTS /solutions/ (in the page language) with its own
-      // utm_source=jurassicenglish&utm_medium=moved; exactly one such link per page.
-      if (href === `https://jurassicielts.com${route === VI ? '/vi' : ''}/solutions/?utm_source=jurassicenglish&utm_medium=moved`) continue;
+      // utm_source=jurassiclearning&utm_medium=moved; exactly one such link per page.
+      if (href === `https://jurassicielts.com${route === VI ? '/vi' : ''}/solutions/?utm_source=jurassiclearning&utm_medium=moved`) continue;
       // Lemon Squeezy hosted checkouts carry the order reference and first-touch utm in checkout[custom][...], not utm_source=products.
       if (/^https:\/\/[a-z0-9.-]+\.lemonsqueezy\.com\//.test(href)) continue;
       if (href === counterpart || href.startsWith('#') || /^\/samples\/[^/?#]+-sample\.pdf$/.test(href) || href.startsWith('https://www.paypal.com/cgi-bin/webscr?') || href === '/phonics-unavailable.html') continue;
@@ -146,9 +168,18 @@ test('digital products state payment and delivery; the Teacher Pack names no pub
     [VI, 'Thanh toán qua VietQR sau khi nhận bản tóm tắt đơn hàng; tài liệu được gửi qua Google Drive trong vòng 24 giờ.'],
   ]) {
     const main = mainOf(await renderRoute(route));
-    const delivered = [...main.matchAll(/data-delivery="([^"]+)">([^<]+)</g)];
+    // The line is on each product's own page, beside its price; the shop says it once, in its questions (28 Dec 2026).
+    assert.ok(!main.includes('data-delivery='), `${route}: no delivery line on a card`);
+    assert.ok(main.includes(`<p>${line}</p>`), `${route}: how paying works, in the questions`);
+    const delivered: RegExpMatchArray[] = [];
+    for (const p of PRODUCTS.filter((entry) => entry.live && entry.section !== IELTS_MOVED_SECTION && (PHONICS_SHOWN || entry.category !== 'phonics'))) {
+      const own = mainOf(await renderRoute(`${route === VI ? '/vi' : ''}/products/${p.id}`));
+      const lines = [...own.matchAll(/data-delivery="([^"]+)">([^<]+)</g)];
+      assert.ok(lines.length <= 1 && lines.every((m) => m[1] === p.id), `${route} ${p.id}: its own line, once`);
+      delivered.push(...lines);
+    }
     // The Writing Baseline is a service (an essay read by hand), not a download: no Drive delivery line.
-    assert.deepEqual(delivered.map((m) => m[1]), ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge', 'thinking-expeditions-l1', 'thinking-expeditions-l2', 'phonics-b1', 'phonics-b2', 'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', ...SHOWN.teachers.map(([id]) => id).filter((id) => !PAUSED.has(id)), ...SHOWN.centres.map(([id]) => id)], route);
+    assert.deepEqual(delivered.map((m) => m[1]), ['printable-pack', 'parent-pack-l1', 'parent-pack-l2', 'parent-pack-l3', 'holiday-reading-challenge', 'thinking-expeditions-l1', 'thinking-expeditions-l2', ...(PHONICS_SHOWN ? ['phonics-b1', 'phonics-b2'] : []), 'story-workbooks-l1', 'rr-l1-wind-sun-yellow-coat', 'story-workbooks-l2', 'mango-l2', 'story-workbooks-l3', 'story-workbooks-l4', 'story-workbooks-l5', 'starters-practice-test-1', 'starters-practice-test-2', 'starters-practice-test-3', 'starters-practice-tests-pack', ...SHOWN.teachers.map(([id]) => id).filter((id) => !PAUSED.has(id)), ...SHOWN.centres.map(([id]) => id)], route);
     // IELTS migration P6: the IELTS cards (and their delivery lines) left /products.
     for (const [id] of SHOWN[IELTS_MOVED_SECTION]) assert.ok(!main.includes(`data-delivery="${id}"`), `${route} ${id}: no IELTS delivery line`);
     // Sent by hand after an order on Zalo (24 Dec 2026): Phonics, Starters and the centre licence keep their own line.
@@ -191,7 +222,8 @@ test('cleared packs match their 00 READ MEs: Ladder is 18 lessons + a 1-lesson S
 test('reachable: one footer link (EN + VI), one Kids Academy card link, and Products & prices in the main menu', async () => {
   for (const [path, href, label] of [['/', '/products', 'Products &amp; prices'], ['/vi', '/vi/products', 'Sản phẩm &amp; bảng giá']]) {
     setServerLocation(path);
-    const footer = renderToStaticMarkup(createElement(Footer, { onNavigate: () => {} }));
+    // A fixed space (src/i18n/glue.ts keeps "Sản phẩm" on one line) reads as a space.
+    const footer = renderToStaticMarkup(createElement(Footer, { onNavigate: () => {} })).replaceAll('\u00a0', ' ');
     assert.equal([...footer.matchAll(/href="\/(vi\/)?products"/g)].length, 1, path);
     assert.match(footer, new RegExp(`href="${href}"[^>]*>${label}<`), path);
   }
@@ -217,11 +249,11 @@ test('reachable: one footer link (EN + VI), one Kids Academy card link, and Prod
 });
 
 // More products are coming (Teacher Packs L2–5, a bundle): the cards come from one list, so a new card is one entry.
-test('cards are data-driven from PRODUCTS; a product image shows as a square when the entry has one', async () => {
+test('cards are data-driven from PRODUCTS; a product image shows, with its size, when the entry has one', async () => {
   const { PRODUCTS, productsPage, IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const { ProductsPage } = await import('../src/components/ProductsPage');
   for (const locale of ['en', 'vi'] as const) {
-    const ids = productsPage(locale).sections.flatMap((s) => s.cards.map((c) => c.id));
+    const ids = withoutHeldPhonics(productsPage(locale).sections).flatMap((s) => s.cards.map((c) => c.id));
     // IELTS migration P6: live IELTS entries stay in PRODUCTS (their pages still build) but are no card on /products.
     assert.deepEqual(ids, PRODUCTS.filter((p) => p.live && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, locale)).map((p) => p.id), `${locale}: every live entry is a card, in list order (a held Starters entry has no /vi card)`);
     for (const p of PRODUCTS.filter((entry) => entry.live && entry.section === IELTS_MOVED_SECTION)) assert.ok(!ids.includes(p.id), `${locale}: ${p.id} is no card`);
@@ -241,7 +273,8 @@ test('cards are data-driven from PRODUCTS; a product image shows as a square whe
     const html = renderToStaticMarkup(createElement(ProductsPage, { locale: 'en' }));
     const teachers = html.slice(html.indexOf('<section id="teachers"'), html.indexOf('</section>', html.indexOf('<section id="teachers"')));
     assert.deepEqual([...teachers.matchAll(/<li [^>]*id="([^"]+)"/g)].map((m) => m[1]), [...SHOWN.teachers.map(([id]) => id), 'test-extra']);
-    assert.match(teachers, /<img src="\/images\/products\/teacher-bundle\.webp" srcSet="[^"]*\/images\/products\/w\/teacher-bundle-400\.webp 400w[^"]*" sizes="[^"]+" alt="[^"]+ cover" width="480" height="480"[^>]*aspect-square[^>]*data-product-image="test-extra"/);
+    assert.match(html, new RegExp(`data-products-count="${PRODUCTS.filter((p) => p.live && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, 'en')).length}"`), 'counted');
+    assert.match(teachers, /<img src="\/images\/products\/teacher-bundle\.webp" srcSet="[^"]*\/images\/products\/w\/teacher-bundle-400\.webp 400w[^"]*" sizes="[^"]+" alt="[^"]+ cover" width="800" height="800" loading="lazy"[^>]*data-product-image="test-extra"/);
     assert.equal([...html.matchAll(/data-product-image=/g)].length, PRODUCTS.filter((p) => p.live && p.image && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, 'en')).length);
   } finally {
     PRODUCTS.pop();
@@ -282,7 +315,7 @@ test('the ChatGPT product images are on their cards, square and light', async ()
   const moved = new Set(PRODUCTS.filter((p) => p.section === IELTS_MOVED_SECTION).map((p) => p.id));
   for (const locale of ['en', 'vi'] as const) {
     setServerLocation(locale === 'en' ? EN : VI);
-    const cards = productsContent[locale].sections.flatMap((s) => s.cards);
+    const cards = withoutHeldPhonics(productsContent[locale].sections).flatMap((s) => s.cards);
     assert.deepEqual(Object.fromEntries(cards.filter((c) => c.image).map((c) => [c.id, c.image])), Object.fromEntries(Object.entries(expected).filter(([id]) => !moved.has(id) && expectedInLocale(id, locale))), locale);
     assert.ok(!cards.some((c) => moved.has(c.id)), `${locale}: no IELTS card`);
   }
@@ -407,33 +440,48 @@ test('samples: no PDF is published; every card has three thumbnails and every pa
   }
 });
 
-test('samples: the block sits above the price; one button opens the viewer; no link to any PDF', async () => {
+test('samples: one button on the card and three pages on the product page, both above the price; no link to any PDF', async () => {
   const { PRODUCTS, IELTS_MOVED_SECTION } = await import('../src/i18n/content/products');
   const { ProductsPage } = await import('../src/components/ProductsPage');
-  for (const [locale, route, heading, open] of [['en', EN, 'See a sample', 'See the sample pages'], ['vi', VI, 'Xem mẫu', 'Xem các trang mẫu']] as const) {
+  const { ProductPage } = await import('../src/components/ProductPage');
+  const { shopSections } = await import('../src/lib/shopCatalogue');
+  for (const [locale, route, open] of [['en', EN, 'See a sample'], ['vi', VI, 'Xem mẫu']] as const) {
     setServerLocation(route);
     const html = renderToStaticMarkup(createElement(ProductsPage, { locale }));
     // IELTS migration P6: the IELTS cards (and their sample blocks) left /products.
-    assert.deepEqual([...html.matchAll(/data-sample="([^"]+)"/g)].map((m) => m[1]), PRODUCTS.filter((p) => p.live && p.sample && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, locale)).map((p) => p.id), locale);
+    const sampled = [...html.matchAll(/data-sample="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(sampled, shopSections(locale).flatMap((section) => section.cards).filter((card) => card.sample).map((card) => card.id), `${locale}: in the page's order`);
+    assert.deepEqual([...sampled].sort(), PRODUCTS.filter((p) => p.live && p.sample && p.section !== IELTS_MOVED_SECTION && expectedInLocale(p.id, locale)).map((p) => p.id).sort(), `${locale}: every product with a sample, once`);
     for (const p of PRODUCTS.filter((entry) => entry.live && entry.section === IELTS_MOVED_SECTION)) assert.ok(!html.includes(`data-sample="${p.id}"`), `${locale} ${p.id}: no IELTS sample block`);
     assert.doesNotMatch(html, /href="[^"]*\.pdf/i, `${locale}: no PDF link`);
     assert.doesNotMatch(html, /data-sample-viewer=/, `${locale}: the viewer opens only on request`);
     assert.ok(html.includes('@media print { body { display: none !important; } }'), `${locale}: printing gives a blank page`);
-    for (const [id, stem] of [['teacher-pack-l1', 'teacher-pack-l1-v2']]) {
+    // The card offers its sample once (28 Dec 2026; it was three pictures and a button): one named button, above the price.
+    for (const id of sampled) {
       const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
       const block = card.slice(card.indexOf(`data-sample="${id}"`), card.indexOf(`data-price="${id}"`));
-      const at = (marker: string) => card.indexOf(marker);
-      assert.ok(at('</dl>') < at(`data-sample="${id}"`) && at(`data-sample="${id}"`) < at(`data-price="${id}"`), `${locale} ${id}: after the text, before the price`);
-      assert.ok(at(`data-price="${id}"`) < at(`data-cta="product-${id}"`), `${locale} ${id}: price before the order button`);
+      assert.ok(card.indexOf(`data-sample="${id}"`) < card.indexOf(`data-price="${id}"`) && card.indexOf(`data-price="${id}"`) < card.indexOf('data-cta="'), `${locale} ${id}: sample, price, button`);
       assert.match(card, new RegExp(`<div id="${id}-sample" class="[^"]*scroll-mt-24`), `${locale} ${id}: anchor clears the fixed header`);
-      assert.ok(block.includes(`>${heading}<`), `${locale} ${id}: heading`);
+      const buttons = [...block.matchAll(/<button type="button" aria-label="([^"]+)" data-sample-open="([^"]+)">/g)];
+      assert.deepEqual(buttons.map((m) => m[2]), [id], `${locale} ${id}: one way to the sample`);
+      assert.ok(buttons[0][1].startsWith(`${open}: `) && buttons[0][1].length > open.length + 2, `${locale} ${id}: accessible name starts with the visible text`);
+      assert.ok(block.includes(`<span>${open}</span>`), `${locale} ${id}: visible text`);
       assert.doesNotMatch(block, /<a /, `${locale} ${id}: no link in the sample block`);
-      const button = block.match(/<button type="button" aria-label="([^"]+)"[^>]*data-sample-link="[^"]+">/)!;
-      assert.ok(button[1].startsWith(`${open}: `) && button[1].length > open.length + 2, `${locale} ${id}: accessible name starts with the visible text`);
-      assert.ok(block.includes(`>${open}</span>`), `${locale} ${id}: visible text`);
+    }
+    // The three pages themselves stand on the product's own page, above the price.
+    for (const [id, stem] of [['teacher-pack-l1', 'teacher-pack-l1-v2']]) {
+      const page = renderToStaticMarkup(createElement(ProductPage, { product: PRODUCTS.find((p) => p.id === id)!, locale }));
+      const at = (marker: string) => page.indexOf(marker);
+      const block = page.slice(at(`data-sample="${id}"`), at(`data-price="${id}"`));
+      assert.ok(at(`data-sample="${id}"`) > 0 && at(`data-sample="${id}"`) < at(`data-price="${id}"`), `${locale} ${id}: before the price`);
+      assert.ok(at(`data-price="${id}"`) < at(`data-cta="product-page-${id}"`), `${locale} ${id}: price before the order button`);
+      assert.match(page, new RegExp(`id="${id}-sample" class="[^"]*scroll-mt-24`), `${locale} ${id}: anchor clears the fixed header`);
+      assert.doesNotMatch(block, /<a /, `${locale} ${id}: no link in the sample block`);
       assert.deepEqual([...block.matchAll(/<img src="([^"]+)" srcSet="[^"]+ 300w, [^"]+ 600w" sizes="[^"]+" alt="[^"]+, (?:sample page|trang mẫu) [123]" width="600" height="849"[^>]*draggable="false"[^>]*data-sample-page=/g)].map((m) => m[1]),
         [1, 2, 3].map((n) => `/samples/${stem}-p${n}.webp`), `${locale} ${id}: three thumbnails, not draggable`);
-      assert.equal([...card.matchAll(/data-cta="/g)].length, 1, `${locale} ${id}: still one CTA`);
+      assert.doesNotMatch(page, /href="[^"]*\.pdf/i, `${locale} ${id}: no PDF link`);
+      assert.doesNotMatch(page, /data-sample-viewer=/, `${locale} ${id}: the viewer opens only on request`);
+      assert.equal([...page.matchAll(/data-cta="/g)].length, 1, `${locale} ${id}: still one CTA`);
     }
   }
 });
@@ -501,7 +549,7 @@ test('header button: the private lesson on parent pages, the adult Baseline on I
       onGetStarted: noop, onNavigateHome: noop, onNavigate: noop, onPricingClick: noop, onEducationAffiliateClick: noop,
     }));
     setServerLocation('/');
-    const cta = html.match(/<a href="([^"]+)"[^>]*class="inline-flex min-h-11[^>]*><span class="hidden xl:inline">([^<]+)<\/span>/)!;
+    const cta = html.match(/<a href="([^"]+)"[^>]*class="[^"]*min-h-11[^>]*><span class="hidden min-\[1440px\]:inline">([^<]+)<\/span>/)!;
     return [cta[1], cta[2]];
   };
   // ADR-20261223-FAMILY-SITE (Jay): parent pages lead to the one-to-one lesson, and the lesson page goes straight to
@@ -513,11 +561,11 @@ test('header button: the private lesson on parent pages, the adult Baseline on I
   assert.deepEqual(header('/vi/story-club'), ['/vi/private-lessons', 'Đặt buổi học tiếng Anh 1 kèm 1']);
   assert.deepEqual(header('/private-lessons'), ['https://jurassicielts.com/ai-speaking/lessons?pack=lesson_single&amp;for=child', 'Book a Private English Lesson']);
   assert.deepEqual(header('/vi/private-lessons'), ['https://jurassicielts.com/ai-speaking/vi/lessons?pack=lesson_single&amp;for=child', 'Đặt buổi học tiếng Anh 1 kèm 1']);
-  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690,000₫']);
-  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690.000₫']);
-  assert.deepEqual(header('/ielts-speaking-online/uae'), ['https://jurassicielts.com/ai-speaking/baseline?market=uae&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$59']);
-  assert.deepEqual(header('/pt/ielts-speaking-online/brasil'), ['https://jurassicielts.com/ai-speaking/baseline?market=brazil&amp;utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$39']);
-  assert.deepEqual(header('/ielts-speaking-online'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassicenglish&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline']); // IELTS migration P10: straight to jurassicielts.com, no redirect hop
+  assert.deepEqual(header('/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690,000₫']);
+  assert.deepEqual(header('/vi/insights/ielts-online-test'), ['https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move#book', 'Baseline 690.000₫']);
+  assert.deepEqual(header('/ielts-speaking-online/uae'), ['https://jurassicielts.com/ai-speaking/baseline?market=uae&amp;utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$59']);
+  assert.deepEqual(header('/pt/ielts-speaking-online/brasil'), ['https://jurassicielts.com/ai-speaking/baseline?market=brazil&amp;utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline · US$39']);
+  assert.deepEqual(header('/ielts-speaking-online'), ['https://jurassicielts.com/ai-speaking/baseline?utm_source=jurassiclearning&amp;utm_medium=header&amp;utm_campaign=ielts-move', 'Book Baseline']); // IELTS migration P10: straight to jurassicielts.com, no redirect hop
 });
 
 // Wave 2 (master, 27 Oct 2026; Jay gave authority): the Level 1 Parent Home Reading Pack (families) and the Level 1
@@ -538,12 +586,17 @@ test('wave 2: two new cards with their samples, US$ by PayPal, and the workbook 
     assert.equal([...html.matchAll(/data-also="/g)].length, 6, `${route}: pointer lines`);
     for (const [id, price, usd] of [['parent-pack-l1', '249.000₫', 10], ['parent-pack-l2', '249.000₫', 10], ['student-workbook-l1', '190.000₫', 8]] as const) {
       const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
-      assert.ok(card.includes(`data-sample="${id}"`) && card.includes(`data-sample-link="${id}"`) && card.includes(`/samples/${id}${id === 'student-workbook-l1' ? '-v2' : ''}-p1.webp`), `${route} ${id}: sample`);
-      assert.ok(card.includes(`data-price="${id}">${shownPrice(price, route === EN ? 'en' : 'vi')}`), `${route} ${id}: ${price}`);
-      assert.match(card, new RegExp(`data-paypal-link="${id}">[^<]*US\\$${usd} `), `${route} ${id}: US$${usd}`);
-      assert.ok(card.indexOf(`data-sample="${id}"`) < card.indexOf(`data-price="${id}"`), `${route} ${id}: sample before price`);
+      assert.ok(card.includes(`data-sample="${id}"`) && card.includes(`data-sample-open="${id}"`), `${route} ${id}: sample button`);
+      // The sample's pages and the PayPal way to pay stand on the product's own page (28 Dec 2026).
+      const own = amp(mainOf(await renderRoute(`${route === VI ? '/vi' : ''}/products/${id}`)).replaceAll('<!-- -->', ''));
+      assert.ok(own.includes(`data-sample="${id}"`) && own.includes(`/samples/${id}${id === 'student-workbook-l1' ? '-v2' : ''}-p1.webp`), `${route} ${id}: sample pages`);
+      assert.match(own, new RegExp(`data-paypal-link="${id}">[^<]*US\\$${usd} `), `${route} ${id}: US$${usd}`);
+      for (const [place, text] of [['card', card], ['page', own]] as const) {
+        assert.ok(text.includes(`data-price="${id}">${shownPrice(price, route === EN ? 'en' : 'vi')}`), `${route} ${id}: ${price} on the ${place}`);
+        assert.ok(text.indexOf(`data-sample="${id}"`) < text.indexOf(`data-price="${id}"`), `${route} ${id}: sample before price on the ${place}`);
+      }
     }
-    const workbook = html.slice(html.indexOf('id="student-workbook-l1"'), html.indexOf('</li>', html.indexOf('id="student-workbook-l1"')));
+    const workbook = mainOf(await renderRoute(`${route === VI ? '/vi' : ''}/products/student-workbook-l1`));
     assert.ok(workbook.includes(shownPrice('1.490.000₫', route === EN ? 'en' : 'vi')), `${route}: class set price`);
   }
 });

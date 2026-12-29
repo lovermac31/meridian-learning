@@ -1,5 +1,5 @@
 /** GA4: production only, explicit opt-in only, respecting GPC and DNT. */
-import { analyticsAllowed } from './analyticsConsent';
+import { analyticsAllowed, countedAddress } from './analyticsConsent';
 export const GA4_MEASUREMENT_ID = 'G-H334PZMDYW';
 const PRODUCTION_HOSTS = new Set([
   'jurassiclearning.com', 'www.jurassiclearning.com',
@@ -30,7 +30,8 @@ export function loadGa4(): void {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer!.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', GA4_MEASUREMENT_ID);
+    // The page before can be the shop with an age or a level in its address, so it is cleaned as well.
+    window.gtag('config', GA4_MEASUREMENT_ID, { page_location: countedAddress(window.location.href), page_referrer: countedAddress(document.referrer) });
     const s = document.createElement('script');
     s.id = 'je-ga4';
     s.async = true;

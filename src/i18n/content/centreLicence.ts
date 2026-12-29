@@ -51,7 +51,7 @@ type CentreLicenceCopy = {
 
 const en: CentreLicenceCopy = {
   eyebrow: 'For centre owners · Ages 4–8 · Level 1 Foundation',
-  title: 'A full school year of thinking-English for ages 4–\u20608, Monday-ready.',
+  title: 'A full school year of thinking-\u2060English for ages 4–\u20608, Monday-ready.',
   lead:
     'The Jurassic Learning Level 1 Centre Licence gives your campus 40 lessons scripted minute by minute, teacher training and ten original Jurassic Learning storybooks. A new teacher can run it next week.',
   cta: 'Message Mr. Jay on Zalo',

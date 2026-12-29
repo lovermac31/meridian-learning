@@ -1,13 +1,36 @@
 import links from '../content/assetLinks.json';
 import { movedHref } from '../config/movedToJurassicielts';
+import type { AtlasSlug } from '../lib/atlasArt';
+import { ClosingBand } from './ClosingBand';
 
-/** Small contextual card inside existing page content; SSR and hydration share it. */
-export function AssetNextStep({ pathname }: { pathname: string }) {
-  const card = links.find((entry) => entry.path === pathname);
+const nextSteps = (pathname: string) => links.find((entry) => entry.path === pathname);
+const direction = (locale: string) => (['ar', 'ur'].includes(locale) ? 'rtl' : undefined);
+
+/** The two next steps src/content/assetLinks.json names for an address, as quiet links inside the page's own ClosingBand.
+ *  scripts/check-seo-asset-links.mjs reads the `aside` and its two addresses on the built page. */
+export function AssetLinks({ pathname }: { pathname: string }) {
+  const card = nextSteps(pathname);
   if (!card) return null;
-  return <aside data-seo-asset-links={pathname} lang={card.locale} className="mx-auto my-8 max-w-5xl rounded-lg border border-emerald-900/15 bg-white p-5 text-emerald-950" dir={['ar', 'ur'].includes(card.locale) ? 'rtl' : undefined}>
-    <h2 className="text-xl font-bold">{card.heading}</h2>
-    <p className="mt-3"><a className="inline-flex min-h-11 items-center rounded-full bg-emerald-900 px-5 py-2 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={movedHref(card.links[0].href)}>{card.links[0].text}</a></p>
-    <p className="mt-3"><a className="underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={movedHref(card.links[1].href)}>{card.links[1].text}</a></p>
-  </aside>;
+  return (
+    <aside data-seo-asset-links={pathname} lang={card.locale} dir={direction(card.locale)} className="contents">
+      {card.links.map((link) => <a key={link.href} className="atlas-closing-link" href={movedHref(link.href)}>{link.text}</a>)}
+    </aside>
+  );
+}
+
+/** The same two steps as a whole closing, for a page without an invitation of its own; SSR and hydration share it. */
+export function AssetNextStep({ pathname, art = 'teen-explorer' }: { pathname: string; art?: AtlasSlug }) {
+  const card = nextSteps(pathname);
+  if (!card) return null;
+  const [first, second] = card.links;
+  return (
+    <aside data-seo-asset-links={pathname} lang={card.locale} dir={direction(card.locale)}>
+      <ClosingBand
+        art={art}
+        title={card.heading}
+        action={<a className="atlas-button" href={movedHref(first.href)}>{first.text}</a>}
+        links={<a className="atlas-closing-link" href={movedHref(second.href)}>{second.text}</a>}
+      />
+    </aside>
+  );
 }

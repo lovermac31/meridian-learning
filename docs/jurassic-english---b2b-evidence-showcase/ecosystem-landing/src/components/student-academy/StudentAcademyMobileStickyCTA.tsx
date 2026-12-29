@@ -63,7 +63,7 @@ export function StudentAcademyMobileStickyCTA() {
                 cta: "try_demo",
               });
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full bg-accent px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(242,100,25,0.6)] transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            className="atlas-button px-3 text-sm"
           >
             Try Demo
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function StudentAcademyMobileStickyCTA() {
                 cta: "book_diagnostic",
               });
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-[#C9A86A]/55 bg-white/5 px-4 py-2.5 text-[13px] font-bold text-primary-foreground transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A86A] focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            className="atlas-button-outline px-3 text-sm"
           >
             Book Diagnostic
           </Link>

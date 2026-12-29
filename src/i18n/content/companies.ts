@@ -5,13 +5,15 @@
 // must come later from measured pilot/survey data (the English-Readiness Index).
 export const companiesPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'For Companies · Tech & Export Teams',
     title: 'English readiness for your technical teams.',
     body: 'Your engineers are technically excellent — but on US, Japanese, and European client work, communication becomes the bottleneck, not code. Jurassic Learning turns technical talent into confident, client-ready communicators, and measures the gain in CEFR/IELTS terms — human coaching built on the public assessment criteria, not an app alone.',
     primaryCta: 'Book a scoping call',
     secondaryCta: 'See the 6-week pilot',
     badge: 'Ho Chi Minh City · Hanoi · Online',
+    portraitName: 'Nathaniel Jay Adams (Mr. Jay)',
+    portraitRole: 'Founder and lead teacher of Jurassic Learning',
+    portraitAlt: 'Photo of Mr. Jay Adams in glasses and a dark blue suit, smiling',
   },
 
   problem: {
@@ -46,7 +48,7 @@ export const companiesPageContent = {
         signals: [
           'Client-call and standup fluency',
           'Code-review and documentation clarity',
-          'Manager dashboard: team readiness score',
+          'Manager report: team readiness score',
           'Pilot-first, measured in CEFR gains',
         ],
       },
@@ -74,11 +76,11 @@ export const companiesPageContent = {
       },
       {
         role: 'English centres (white-label)',
-        headline: 'Add an AI-assisted business-English track you don\'t have to build.',
+        headline: 'Add a business-English track you don\'t have to build.',
         body: 'For owners and academic directors who want a corporate track without building it, we enable — not compete — with content, method, and assessment you can deliver under your own brand.',
         signals: [
           'Ready business & technical English content',
-          'AI speaking practice layer',
+          'Between-session practice tasks',
           'Evidence-first assessment framework',
           'Partner enablement, not competition',
         ],
@@ -89,7 +91,7 @@ export const companiesPageContent = {
   approach: {
     eyebrow: 'How it works',
     title: 'Measured outcomes, not hours.',
-    body: 'A blended program: human coaching for the outcome employers pay for, plus AI speaking practice so busy engineers improve between sessions. Every engagement starts with a CEFR/IELTS-aligned placement and ends with a measured readiness score.',
+    body: 'A blended program: human coaching for the outcome employers pay for, plus practice tasks so busy engineers keep practising between sessions. Every engagement starts with a CEFR/IELTS-aligned placement and ends with a measured readiness score.',
     steps: [
       {
         number: '01',
@@ -99,7 +101,7 @@ export const companiesPageContent = {
       {
         number: '02',
         title: 'Coached practice',
-        body: 'Focused live sessions on real work — client calls, standups, code review, email and docs — with AI speaking practice between sessions.',
+        body: 'Focused live sessions on real work — client calls, standups, code review, email and docs — with practice tasks between sessions.',
       },
       {
         number: '03',
@@ -117,7 +119,7 @@ export const companiesPageContent = {
       { label: 'Criteria-based', detail: 'Curriculum and assessment built on the public IELTS Speaking and CEFR descriptors' },
       { label: 'CEFR-aligned', detail: 'Placement and progress on the public CEFR/IELTS criteria' },
       { label: 'Business & technical', detail: 'Client calls, standups, code review, docs, presentations' },
-      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager dashboard' },
+      { label: 'Outcome-first', detail: 'Measured CEFR gain per cohort; manager report' },
     ],
   },
 
@@ -132,6 +134,36 @@ export const companiesPageContent = {
 } as const;
 
 import type { Locale } from '../locales';
+import type { Proof, ProofPage } from '../../components/SchoolProof';
+import { adultSamples } from './adultSamples';
+
+// Two of the published Business English sample pages, shown on /companies before the first call. The pictures are the approved
+// samples themselves (locked adult template), never redrawn here.
+const samplePage = (id: string, preview: string, body: string, open: string): ProofPage => {
+  const sample = adultSamples.find((entry) => entry.id === id)!;
+  return {
+    id: `business-english-${id}`,
+    preview,
+    full: `/adult-samples/${id}.webp?v=3`,
+    alt: sample.alt[0],
+    label: `Speaking task, level ${sample.level}`,
+    title: sample.title[0],
+    body,
+    open,
+    text: [{ heading: 'Say it aloud', lines: [sample.task] }, ...sample.blocks],
+    link: { href: '/business-english', label: 'Business English lessons and fees' },
+  };
+};
+
+export const companyProof: Proof = {
+  eyebrow: 'Real pages',
+  title: 'See what your team will practise',
+  intro: 'Two pages from our Business English course, marked SAMPLE. Every page starts with something to say aloud. Open either one to read it at full size.',
+  pages: [
+    samplePage('office', 'office-update', 'Tell the team what is done, what is next and what is blocking you. Useful phrases first, then a short model conversation.', 'Open the update task'),
+    samplePage('business', 'business-options', 'A buyer wants 20 lamps tomorrow and only 12 are ready. Call, explain two options and recommend one.', 'Open the buyer call task'),
+  ],
+};
 
 // Vietnamese content will be added before /vi/companies is released.
 export function getCompaniesPageContent(_locale: Locale = 'en') {

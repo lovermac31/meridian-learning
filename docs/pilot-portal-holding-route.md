@@ -11,8 +11,8 @@ existed, clicking that link produced a broken/unknown-route experience. Now it
 renders a clean holding page:
 
 - Heading: *"This inquiry is awaiting internal review."*
-- Body: *"This pilot portal link will become available after approval by the Jurassic English™ team."*
-- Contact: `info@jurassicenglish.com`
+- Body: *"This pilot portal link will become available after approval by the Jurassic Learning™ team."*
+- Contact: `info@jurassiclearning.com`
 
 ## What it is NOT
 
@@ -48,20 +48,24 @@ matches `isPilotHoldingView` in `src/App.tsx` and renders `PilotHoldingPage`.
 
 ## ⚠ DNS / domain assignment is a separate, code-external step
 
+> **27 December 2026: use Option A.** The site has moved to `jurassiclearning.com` and the
+> old domain no longer resolves, so Option B below is kept only as history. Links must use
+> `https://jurassiclearning.com/pilot/<id>`.
+
 The automation emails reference the host **`portal.jurassicenglish.com`**, but
-this route lives on the **apex** app (`jurassicenglish.com`). Two independent
+this route lives on the **apex** app (`jurassiclearning.com`). Two independent
 options — **both configured in the Vercel/DNS dashboard, not in this repo:**
 
 **Option A — serve the holding route from the apex (no new subdomain).**
 Change the automation email template to emit
-`https://jurassicenglish.com/pilot/<id>` instead of
+`https://jurassiclearning.com/pilot/<id>` instead of
 `https://portal.jurassicenglish.com/pilot/<id>`. The route then resolves with
 zero infrastructure work. *(The email template lives in the missing
 `pilot-inquiry-runner` source, not in this repo — so this change must be made
 wherever that runner actually runs.)*
 
 **Option B — make `portal.jurassicenglish.com` resolve to this app.**
-In the Vercel project for `jurassicenglish.com`:
+In the Vercel project for `jurassiclearning.com`:
 1. Add `portal.jurassicenglish.com` as a domain on the project (or a dedicated
    project that serves the same build).
 2. Add the DNS record your registrar requires (CNAME → `cname.vercel-dns.com`,

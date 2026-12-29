@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Mail } from "lucide-react";
 import { familyRewardsMode } from "@/lib/familyRewards/flag";
 import { accountsEnabled, ACCOUNT_PATH } from "@/lib/familyRewards/server/env";
 import {
@@ -63,12 +63,9 @@ const METADATA: Metadata = {
   },
 };
 
-const PRIMARY =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#B45309] px-5 py-2.5 text-center text-sm font-extrabold text-white transition hover:bg-[#1E4D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2";
 const TEXT_LINK =
-  "font-bold text-[#1E4D3B] underline underline-offset-4 hover:text-[#B45309] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2 rounded-sm";
-const EYEBROW = "text-xs font-bold uppercase tracking-[0.14em] text-[#B45309]";
-const H2 = "text-xl font-extrabold leading-tight text-[#1E4D3B] sm:text-2xl";
+  "font-bold text-sb-forest underline underline-offset-4 hover:text-sb-amber-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-forest focus-visible:ring-offset-2 rounded-sm";
+const H2 = "text-2xl leading-tight text-sb-forest"; // the site's card title step (atlas-shared.css)
 const BACK = `inline-flex min-h-11 items-center gap-2 text-sm ${TEXT_LINK}`;
 
 export default function FamilyRewardsPage() {
@@ -78,22 +75,22 @@ export default function FamilyRewardsPage() {
   const formUrl = isVerifiedFormUrl(FORM_RESPONDER_URL) ? FORM_RESPONDER_URL : null;
 
   return (
-    <div className="bg-[#FAF7F2] text-[#1C2526]">
+    <div className="bg-sb-cream text-sb-ink">
       {mode === "preview" ? (
-        <p role="note" className="bg-[#1E4D3B] px-4 py-2 text-center text-sm font-bold text-white">
+        <p role="note" className="bg-sb-forest px-4 py-2 text-center text-sm font-bold text-white">
           Preview only: this programme is not yet open.
         </p>
       ) : null}
 
-      <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
+      <div className="mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-6">
         <a href="/student-academy" className={BACK}>
           <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Kids Academy
         </a>
 
         <header className="mt-4">
-          <p className={EYEBROW}>Kids Academy · Pilot programme</p>
-          <h1 className="mt-3 text-[2rem] font-extrabold leading-[1.1] text-[#1E4D3B] sm:text-[2.4rem]">Family Rewards</h1>
-          <p className="mt-4 text-base leading-relaxed text-[#4A5568] sm:text-lg">
+          <p className="atlas-eyebrow">Kids Academy · Pilot programme</p>
+          <h1 className="mt-3 text-sb-forest">Family Rewards</h1>
+          <p className="mt-4 text-base leading-relaxed text-sb-slate sm:text-lg">
             Introduce a new family to the Kids Academy. When they complete their first {RULES.qualifyingLessons} paid
             individual lessons, you receive {REWARD} of tuition credit.
           </p>
@@ -101,22 +98,22 @@ export default function FamilyRewardsPage() {
 
         <section aria-labelledby="referral-example" className="mt-8">
           <h2 id="referral-example" className={H2}>Before introducing a family: a practical example</h2>
-          <p className="mt-4">Suppose a friend asks whether the Academy fits their child. Share the public programme information first and let the family decide whether to enquire. A referral is an introduction, not a promise that the learner will be accepted, receive a particular timetable or achieve an examination result. Do not send the child’s private learning records or contact details on their behalf. The new family should use the published contact process and provide its own information.</p>
-          <p className="mt-4">Before relying on a reward, read the qualifying steps and conditions below. Check when the referral code must be supplied, what counts as a qualifying household and when credit is confirmed. An initial enquiry or a submitted membership form does not establish that the qualifying conditions have been met. If there is uncertainty about a code or an introduction, ask through the published contact channel before making a payment decision. Keep the programme terms with your own correspondence; do not publish another family’s enrolment or payment information. This example explains how to approach an introduction and does not change the reward amounts, eligibility rules or redemption limits published on this page.</p>
+          <p className="mt-4 text-sb-slate">Suppose a friend asks whether the Academy fits their child. Share the public programme information first and let the family decide whether to enquire. A referral is an introduction, not a promise that the learner will be accepted, receive a particular timetable or achieve an examination result. Do not send the child’s private learning records or contact details on their behalf. The new family should use the published contact process and provide its own information.</p>
+          <p className="mt-4 text-sb-slate">Before relying on a reward, read the qualifying steps and conditions below. Check when the referral code must be supplied, what counts as a qualifying household and when credit is confirmed. An initial enquiry or a submitted membership form does not establish that the qualifying conditions have been met. If there is uncertainty about a code or an introduction, ask through the published contact channel before making a payment decision. Keep the programme terms with your own correspondence; do not publish another family’s enrolment or payment information. This example explains how to approach an introduction and does not change the reward amounts, eligibility rules or redemption limits published on this page.</p>
         </section>
         <section aria-labelledby="amounts-heading" className="mt-8">
           <h2 id="amounts-heading" className="sr-only">Reward amounts</h2>
           <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[1.25rem] border border-[#E6DEC8] bg-white p-5">
-              <dt className="text-sm font-bold text-[#4A5568]">One qualifying family</dt>
-              <dd className="mt-1 text-2xl font-extrabold text-[#1E4D3B]">{REWARD}</dd>
+            <div className="atlas-card p-5">
+              <dt className="text-sm font-bold text-sb-slate">One qualifying family</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-sb-forest">{REWARD}</dd>
             </div>
-            <div className="rounded-[1.25rem] border border-[#E6DEC8] bg-white p-5">
-              <dt className="text-sm font-bold text-[#4A5568]">Two qualifying families</dt>
-              <dd className="mt-1 text-2xl font-extrabold text-[#1E4D3B]">{TWO_FAMILY_REWARD}</dd>
+            <div className="atlas-card p-5">
+              <dt className="text-sm font-bold text-sb-slate">Two qualifying families</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-sb-forest">{TWO_FAMILY_REWARD}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-sm text-[#4A5568]">
+          <p className="mt-3 text-sm text-sb-slate">
             Tuition credit, not cash. Each new household counts once. Your first referral earns usable credit on its own.
           </p>
         </section>
@@ -126,43 +123,43 @@ export default function FamilyRewardsPage() {
           <ol className="mt-5 space-y-5">
             {STEPS.map((step, i) => (
               <li key={step.title} className="flex gap-4">
-                <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#1E4D3B] text-sm font-extrabold text-white">
+                <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-sb-forest text-sm font-extrabold text-white">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="font-extrabold text-[#1E4D3B]">{step.title}</h3>
-                  <p className="mt-1 text-[#4A5568]">{step.body}</p>
+                  <h3 className="text-lg text-sb-forest">{step.title}</h3>
+                  <p className="mt-1 text-sb-slate">{step.body}</p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="join" aria-labelledby="join-heading" className="mt-10 scroll-mt-24 rounded-[1.25rem] border border-[#E6DEC8] bg-white p-5 sm:p-6">
+        <section id="join" aria-labelledby="join-heading" className="atlas-card mt-10 scroll-mt-24 p-5 sm:p-6">
           <h2 id="join-heading" className={H2}>Join the programme</h2>
-          <p className="mt-2 text-[#4A5568]">
+          <p className="mt-2 text-sb-slate">
             For current and former Kids Academy parents or guardians, and adult learners.
           </p>
           <div className="mt-5">
             {formUrl ? (
-              <a href={formUrl} target="_blank" rel="noopener noreferrer" className={PRIMARY}>
+              <a href={formUrl} target="_blank" rel="noopener noreferrer" className="atlas-button">
                 Join the programme <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 <span className="sr-only">(opens Google Forms in a new tab)</span>
               </a>
             ) : (
-              <a href={EMAIL_HREF} className={PRIMARY}>
+              <a href={EMAIL_HREF} className="atlas-button">
                 <Mail aria-hidden="true" className="h-4 w-4" /> Join by email
               </a>
             )}
           </div>
-          <p className="mt-3 text-sm text-[#4A5568]">
+          <p className="mt-3 text-sm text-sb-slate">
             {formUrl
               ? "The form opens on Google Forms in a new tab. Any email address works; you do not need a Google account."
               : `Send us your name and say whether you are a current or former customer. We reply from ${CONTACT_EMAIL}.`}{" "}
             Joining confirms your request only. It does not create credit or enrol anyone in lessons.
           </p>
           {accountsEnabled() ? (
-            <p className="mt-4 text-sm text-[#4A5568]">
+            <p className="mt-4 text-sm text-sb-slate">
               Already a member?{" "}
               <a href={ACCOUNT_PATH} className={TEXT_LINK}>
                 Sign in to see your code and credit
@@ -170,16 +167,14 @@ export default function FamilyRewardsPage() {
               .
             </p>
           ) : null}
-          <p className="mt-4 text-sm text-[#4A5568]">
+          <p className="mt-4 text-sm text-sb-slate">
             Questions, or prefer to join another way?{" "}
             <a href={EMAIL_HREF} className={TEXT_LINK}>
-              <Mail aria-hidden="true" className="mr-1 inline h-4 w-4" />
               Email {CONTACT_EMAIL}
             </a>{" "}
             or{" "}
             <a href={ZALO_HREF} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-              <MessageCircle aria-hidden="true" className="mr-1 inline h-4 w-4" />
-              message us on Zalo ({ZALO_LABEL})
+              message us on Zalo <span className="whitespace-nowrap">({ZALO_LABEL})</span>
             </a>
             .
           </p>
@@ -187,7 +182,7 @@ export default function FamilyRewardsPage() {
 
         <section aria-labelledby="credit-heading" className="mt-10">
           <h2 id="credit-heading" className={H2}>Using your credit</h2>
-          <p className="mt-3 leading-relaxed text-[#4A5568]">
+          <p className="mt-3 leading-relaxed text-sb-slate">
             Use up to {MAX_REDEMPTION} of credit on each later {RULES.redemptionPackageLessons}-lesson individual package. With
             three qualifying families ({REWARD} × 3), you could use {MAX_REDEMPTION} on your next package and keep {REWARD} for
             the one after. Balances do not expire during the pilot.
@@ -196,24 +191,24 @@ export default function FamilyRewardsPage() {
 
         <section aria-labelledby="terms-heading" className="mt-10">
           <h2 id="terms-heading" className={H2}>Terms</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#4A5568] marker:text-[#B45309]">
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-sb-slate marker:text-sb-amber-deep">
             {TERMS.map((term) => (
               <li key={term}>{term}</li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-[#4A5568]">
+          <p className="mt-4 text-sm text-sb-slate">
             Terms version {TERMS_VERSION}, {TERMS_DATE}. Your normal customer rights and our refund terms are unchanged.
           </p>
         </section>
 
         <section aria-labelledby="privacy-heading" className="mt-10">
           <h2 id="privacy-heading" className={H2}>Your privacy</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#4A5568] marker:text-[#B45309]">
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-sb-slate marker:text-sb-amber-deep">
             {PRIVACY.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-[#4A5568]">
+          <p className="mt-3 text-sm text-sb-slate">
             See also our{" "}
             <a href="/legal/privacy" className={TEXT_LINK}>
               privacy policy

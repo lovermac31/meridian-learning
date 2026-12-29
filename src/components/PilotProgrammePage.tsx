@@ -1,6 +1,5 @@
 import { motion, type Variants } from 'motion/react';
 import {
-  ArrowLeft,
   ArrowRight,
   BarChart3,
   BookOpenCheck,
@@ -24,12 +23,15 @@ import {
 import { getPilotProgrammePageContent } from '../i18n/content/pilotProgramme';
 import type { Locale } from '../i18n/locales';
 import { FounderFilmLink } from './FounderFilmLink';
+import { HeroColumns, HeroPicture } from './HeroPicture';
 import { RouteLink } from './RouteLink';
 import { ProductCardLink } from './ProductCardLink';
+import { SchoolProof } from './SchoolProof';
+import { PageContents } from './PageContents';
+import { ClosingBand } from './ClosingBand';
 
 type PilotProgrammePageProps = {
   locale: Locale;
-  onBack: () => void;
   onGetStarted: () => void;
   onNavigate: (path: string) => void;
 };
@@ -89,40 +91,29 @@ const kpiMatrix = [
   },
 ] as const;
 
-const commercialRows = ['Fit', 'Model', 'Decision use'] as const;
+const commercialRows = ['Fit', 'Model'] as const;
 
-export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }: PilotProgrammePageProps) => {
+export const PilotProgrammePage = ({ locale, onGetStarted, onNavigate }: PilotProgrammePageProps) => {
   const content = getPilotProgrammePageContent(locale);
 
   return (
-    <main className="bg-white">
+    <main className="atlas-long bg-white">
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-[#111c14] to-[#0e1a1f]" />
-        <div className="absolute inset-0 bg-overlay-gold-accent" />
+      <section className="relative overflow-hidden bg-jurassic-dark">
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {content.hero.backCta}
-          </button>
-
-          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(340px,0.7fr)] lg:items-end">
+          <HeroColumns picture={<HeroPicture slug="small-reading-circle" />}>
             <motion.div
-              initial="hidden"
+              initial={false}
               animate="visible"
               variants={staggerContainer}
             >
-              <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="text-jurassic-gold font-bold uppercase tracking-widest text-xs">
+              <motion.div variants={fadeUp} className="mb-4 flex flex-wrap items-center gap-3">
+                <span className="atlas-eyebrow">
                   {content.hero.eyebrow}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-semibold text-white/75">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-jurassic-gold bg-jurassic-gold/10 border border-jurassic-gold/20 rounded-full px-3 py-1">
                   <ClipboardCheck className="w-3 h-3 text-jurassic-gold" />
                   {content.hero.badge}
                 </span>
@@ -137,16 +128,16 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
 
               <motion.p
                 variants={fadeUp}
-                className="mt-6 text-lg text-white/70 leading-relaxed max-w-3xl"
+                className="mt-6 text-lg text-white/80 leading-relaxed max-w-3xl"
               >
                 {content.hero.body}
               </motion.p>
 
-              <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
+              <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-4">
                 <RouteLink
                   to={'/get-started?interest=curriculum_review&source=pilot-programme&access=pilot_pack'}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
+                  className="atlas-button group"
                 >
                   {content.hero.primaryCta}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -154,94 +145,89 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                 <button
                   type="button"
                   onClick={onGetStarted}
-                  className="backdrop-blur-md bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all"
+                  className="atlas-button-outline"
                 >
                   {content.hero.consultationCta}
                 </button>
                 <a rel="nofollow" href="/go/zalo?utm_source=pilot-programme&utm_content=discovery-call"
-                  className="text-white/75 px-4 py-4 font-bold hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 decoration-white/50 transition-colors hover:decoration-white"
                 >
                   {content.hero.secondaryCta}
                 </a>
               </motion.div>
               <motion.div variants={fadeUp}><FounderFilmLink locale={locale} variant="dark" /></motion.div>
             </motion.div>
+          </HeroColumns>
 
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-              className="rounded-lg border border-white/10 bg-white/[0.045] p-5 shadow-premium backdrop-blur-md"
-              aria-label="Institutional adoption pathway"
-            >
-              <motion.div variants={fadeUp} className="mb-5 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-jurassic-gold">Adoption pathway</p>
-                  <p className="mt-1 text-sm text-white/60">Evidence before scale commitment</p>
-                </div>
-                <Route className="h-5 w-5 text-jurassic-teal" />
-              </motion.div>
-              <div className="space-y-3">
-                {pathwayVisual.map((step, index) => {
-                  const Icon = pathwayIcons[index];
-                  const isCurrentStep = step === 'Pilot Programme';
+          <div className="mt-14 border-t border-white/15 pt-8">
+            <p className="flex flex-wrap items-baseline gap-x-3">
+              <span className="font-bold text-jurassic-gold">Adoption pathway</span>
+              <span className="text-sm text-white/80">Evidence before scale commitment</span>
+            </p>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Institutional adoption pathway">
+              {pathwayVisual.map((step, index) => {
+                const Icon = pathwayIcons[index];
+                const isCurrentStep = step === 'Pilot Programme';
 
-                  return (
-                    <motion.div
-                      key={step}
-                      variants={fadeUp}
-                      className={[
-                        'relative flex items-center gap-4 rounded-lg border p-4 transition-transform duration-300',
-                        isCurrentStep
-                          ? 'border-jurassic-gold/45 bg-jurassic-gold/12'
-                          : 'border-white/10 bg-white/[0.035] hover:-translate-y-0.5',
-                      ].join(' ')}
-                    >
-                      <div className={[
-                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
-                        isCurrentStep
-                          ? 'border-jurassic-gold/35 bg-jurassic-gold/15 text-jurassic-gold'
-                          : 'border-jurassic-teal/20 bg-jurassic-teal/10 text-jurassic-teal',
-                      ].join(' ')}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-white/35">
-                          Step {index + 1}
-                        </p>
-                        <p className="text-sm font-bold text-white">{step}</p>
-                      </div>
-                      {index < pathwayVisual.length - 1 && (
-                        <div className="absolute left-9 top-[calc(100%-2px)] h-3 w-px bg-white/15" />
-                      )}
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
+                return (
+                  <li
+                    key={step}
+                    className={`flex items-center gap-4 rounded-xl border p-4 ${isCurrentStep ? 'border-jurassic-gold/60 bg-jurassic-gold/12' : 'border-white/12 bg-white/[0.04]'}`}
+                  >
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-jurassic-gold ${isCurrentStep ? 'border-jurassic-gold/50 bg-jurassic-gold/15' : 'border-white/15'}`}>
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 text-sm font-bold">
+                      <span className="block text-white/80">Step {index + 1}</span>
+                      <span className="block text-white">{step}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </section>
+
+      <PageContents
+        locale={locale === 'vi' ? 'vi' : 'en'}
+        items={[
+          ['real-pages', locale === 'vi' ? 'Trang tài liệu thật' : 'Real pages'],
+          ['overview', content.overview.eyebrow],
+          ['audiences', content.audiences.eyebrow],
+          ['structure', content.structure.eyebrow],
+          ['governance', content.governance.eyebrow],
+          ['measures', content.measures.eyebrow],
+          ['support', content.support.eyebrow],
+          ['commercial', content.commercial.eyebrow],
+          ['deliverables', content.deliverables.eyebrow],
+          ['proof', content.proof.eyebrow],
+          ['reporting', content.reporting.eyebrow],
+          ['investor', content.investor.eyebrow],
+          ['next-step', content.cta.eyebrow],
+        ]}
+      />
+
+      <SchoolProof locale={locale === 'vi' ? 'vi' : 'en'} source="pilot-programme" />
 
       {/* ── Overview ─────────────────────────────────────────────── */}
       <section className="bg-white py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 items-start"
           >
             <div>
-              <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+              <motion.span id="overview" variants={fadeUp} className="atlas-eyebrow mb-3">
                 {content.overview.eyebrow}
               </motion.span>
-              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
                 {content.overview.title}
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
                 {content.overview.body}
               </motion.p>
             </div>
@@ -254,7 +240,7 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                   className="rounded-2xl border border-jurassic-dark/8 bg-jurassic-ivory p-6"
                 >
                   <CheckCircle2 className="w-5 h-5 text-jurassic-accent mb-4" />
-                  <p className="text-sm text-jurassic-dark/70 leading-relaxed">{point}</p>
+                  <p className="text-sm text-jurassic-dark/80 leading-relaxed">{point}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -266,25 +252,25 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-jurassic-dark py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-gold font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="audiences" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.audiences.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-white leading-tight mb-5">
               {content.audiences.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-white/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-white/80 leading-relaxed">
               {content.audiences.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -298,14 +284,14 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                   variants={fadeUp}
                   className="rounded-2xl border border-white/10 bg-white/5 p-7"
                 >
-                  <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-jurassic-gold/10">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-jurassic-gold/10">
                     <Icon className="w-5 h-5 text-jurassic-gold" />
                   </div>
-                  <span className="text-jurassic-gold text-xs font-bold uppercase tracking-widest mb-4 block">
+                  <span className="atlas-eyebrow mb-4">
                     {card.role}
                   </span>
                   <h3 className="text-xl font-bold text-white leading-snug mb-4">{card.headline}</h3>
-                  <p className="text-sm text-white/65 leading-relaxed">{card.body}</p>
+                  <p className="text-sm text-white/80 leading-relaxed">{card.body}</p>
                 </motion.div>
               );
             })}
@@ -317,25 +303,25 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-white py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="structure" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.structure.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
               {content.structure.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
               {content.structure.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -355,7 +341,7 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-jurassic-blue text-white">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="text-2xl font-bold text-jurassic-dark/70">0{index + 1}</span>
+                    <span className="text-2xl font-bold text-jurassic-dark/80">0{index + 1}</span>
                   </div>
                   <p className="text-sm font-bold leading-snug text-jurassic-dark">{label}</p>
                   {index < timelineVisual.length - 1 && (
@@ -367,7 +353,7 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -383,40 +369,40 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                   <span className="text-3xl font-bold text-jurassic-accent-ink leading-none font-display">
                     {step.number}
                   </span>
-                  <span className="rounded-full bg-jurassic-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-jurassic-accent-ink">
+                  <span className="rounded-full bg-jurassic-accent/10 px-3 py-1 text-sm font-bold text-jurassic-accent-ink">
                     {step.duration}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{step.title}</h3>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{step.title}</h3>
                 <div className="space-y-5">
                   <div>
-                    <h4 className="mb-1 text-[10px] font-bold uppercase tracking-widest text-jurassic-accent-ink">
+                    <h4 className="mb-1 text-sm font-bold text-jurassic-accent-ink">
                       Purpose
                     </h4>
-                    <p className="text-sm text-jurassic-dark/65 leading-relaxed">{step.purpose}</p>
+                    <p className="text-sm text-jurassic-dark/80 leading-relaxed">{step.purpose}</p>
                   </div>
                   <div>
-                    <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-jurassic-dark/70">
+                    <h4 className="mb-2 text-sm font-bold text-jurassic-dark/80">
                       Activities
                     </h4>
                     <ul className="space-y-2">
                       {step.activities.map((activity) => (
-                        <li key={activity} className="flex items-start gap-2 text-xs text-jurassic-dark/65 leading-relaxed">
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-jurassic-accent" />
+                        <li key={activity} className="flex items-start gap-2 text-sm text-jurassic-dark/80 leading-relaxed">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-1 text-jurassic-accent" />
                           {activity}
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-jurassic-dark/70">
+                    <h4 className="mb-2 text-sm font-bold text-jurassic-dark/80">
                       Outputs
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {step.outputs.map((output) => (
                         <span
                           key={output}
-                          className="rounded-full bg-jurassic-dark/5 px-3 py-1 text-[10px] font-semibold text-jurassic-dark/65"
+                          className="rounded-full bg-jurassic-dark/5 px-3 py-1 text-xs font-semibold text-jurassic-dark/80"
                         >
                           {output}
                         </span>
@@ -424,10 +410,10 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                     </div>
                   </div>
                   <div className="rounded-xl border border-jurassic-accent/20 bg-jurassic-accent/5 p-4">
-                    <h4 className="mb-1 text-[10px] font-bold uppercase tracking-widest text-jurassic-accent-ink">
+                    <h4 className="mb-1 text-sm font-bold text-jurassic-accent-ink">
                       Decision Gate
                     </h4>
-                    <p className="text-xs text-jurassic-dark/70 leading-relaxed">{step.decisionGate}</p>
+                    <p className="text-sm text-jurassic-dark/80 leading-relaxed">{step.decisionGate}</p>
                   </div>
                 </div>
               </motion.div>
@@ -440,20 +426,20 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-jurassic-dark py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 items-start"
           >
             <div>
-              <motion.span variants={fadeUp} className="text-jurassic-gold font-bold uppercase tracking-widest text-xs mb-3 block">
+              <motion.span id="governance" variants={fadeUp} className="atlas-eyebrow mb-3">
                 {content.governance.eyebrow}
               </motion.span>
               <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-white leading-tight mb-5">
                 {content.governance.title}
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-lg text-white/65 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg text-white/80 leading-relaxed">
                 {content.governance.body}
               </motion.p>
             </div>
@@ -466,12 +452,12 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
               >
                 <div className="mb-5 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-jurassic-gold">Operating model</p>
-                    <p className="mt-1 text-sm text-white/55">Named owners, weekly evidence review, sponsor escalation.</p>
+                    <p className="text-sm font-bold text-jurassic-gold">Operating model</p>
+                    <p className="mt-1 text-sm text-white/80">Named owners, weekly evidence review, sponsor escalation.</p>
                   </div>
                   <ShieldCheck className="h-5 w-5 text-jurassic-teal" />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="hidden grid-cols-2 sm:grid gap-3">
                   {content.governance.roles.map((role, index) => {
                     const Icon = governanceIcons[index];
 
@@ -486,8 +472,8 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {content.governance.operations.map((operation) => (
                     <div key={operation.label} className="rounded-lg border border-jurassic-teal/20 bg-jurassic-teal/10 p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-jurassic-teal">{operation.label}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-white/65">{operation.detail}</p>
+                      <p className="text-sm font-bold text-jurassic-teal">{operation.label}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-white/80">{operation.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -500,22 +486,8 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                     variants={fadeUp}
                     className="rounded-2xl border border-white/10 bg-white/5 p-6"
                   >
-                    <h3 className="text-base font-bold text-white mb-2">{role.title}</h3>
-                    <p className="text-sm text-white/65 leading-relaxed">{role.body}</p>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="grid md:grid-cols-2 gap-4">
-                {content.governance.operations.map((operation) => (
-                  <motion.div
-                    key={operation.label}
-                    variants={fadeUp}
-                    className="rounded-2xl border border-jurassic-gold/20 bg-jurassic-gold/8 p-6"
-                  >
-                    <h3 className="text-sm font-bold uppercase tracking-widest text-jurassic-gold mb-2">
-                      {operation.label}
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">{operation.detail}</p>
+                    <h3 className="text-lg font-bold text-white mb-2">{role.title}</h3>
+                    <p className="text-sm text-white/80 leading-relaxed">{role.body}</p>
                   </motion.div>
                 ))}
               </div>
@@ -528,25 +500,25 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-jurassic-ivory py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="measures" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.measures.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
               {content.measures.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
               {content.measures.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -557,12 +529,12 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
               {kpiMatrix.map((item, index) => (
                 <motion.div key={item.label} variants={fadeUp} className="bg-jurassic-dark p-6">
                   <div className="mb-5 flex items-center justify-between gap-4">
-                    <span className="rounded-full border border-jurassic-gold/25 bg-jurassic-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-jurassic-gold">
+                    <span className="rounded-full border border-jurassic-gold/25 bg-jurassic-gold/10 px-3 py-1 text-sm font-bold text-jurassic-gold">
                       0{index + 1}
                     </span>
                     <BarChart3 className="h-4 w-4 text-jurassic-teal" />
                   </div>
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-white/90">{item.label}</h3>
+                  <h3 className="text-sm font-bold text-white/90">{item.label}</h3>
                   <p className="mt-3 text-lg font-bold leading-snug text-jurassic-gold">{item.metric}</p>
                   <p className="mt-3 text-sm leading-relaxed text-white/62">{item.detail}</p>
                 </motion.div>
@@ -571,7 +543,7 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -588,8 +560,8 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                   <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-jurassic-accent/10">
                     <Icon className="w-5 h-5 text-jurassic-accent" />
                   </div>
-                  <h3 className="text-base font-bold text-jurassic-dark mb-3">{item.label}</h3>
-                  <p className="text-sm text-jurassic-dark/65 leading-relaxed">{item.detail}</p>
+                  <h3 className="text-lg font-bold text-sb-forest mb-3">{item.label}</h3>
+                  <p className="text-sm text-jurassic-dark/80 leading-relaxed">{item.detail}</p>
                 </motion.div>
               );
             })}
@@ -601,19 +573,19 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-white py-20 px-6">
         <div className="max-w-7xl mx-auto space-y-8">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
             className="rounded-2xl border border-jurassic-dark/8 p-8"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="support" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.support.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight text-jurassic-dark leading-tight mb-4">
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight text-sb-forest leading-tight mb-4">
               {content.support.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-jurassic-dark/65 leading-relaxed mb-7">
+            <motion.p variants={fadeUp} className="text-base text-jurassic-dark/80 leading-relaxed mb-7">
               {content.support.body}
             </motion.p>
             <motion.ul variants={staggerContainer} className="space-y-3">
@@ -627,20 +599,23 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
             className="rounded-2xl bg-jurassic-dark p-8 text-white"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-gold font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="commercial" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.commercial.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight leading-tight mb-4">
               {content.commercial.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-base text-white/65 leading-relaxed mb-7">
+            <motion.p variants={fadeUp} className="text-base text-white/80 leading-relaxed mb-4">
               {content.commercial.body}
+            </motion.p>
+            <motion.p variants={fadeUp} className="text-base text-white/80 leading-relaxed mb-7">
+              Use the pathway you choose to decide whether the institution should continue advisory work, launch an MVP, or prepare for scaled licensing.
             </motion.p>
             <motion.div variants={staggerContainer} className="grid lg:grid-cols-3 gap-5" aria-label="Commercial pathway comparison">
               {content.commercial.pathways.map((pathway, index) => (
@@ -651,22 +626,18 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                 >
                   <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/10 pb-5">
                     <h3 className="text-lg font-bold text-white">{pathway.title}</h3>
-                    <span className="rounded-full bg-jurassic-gold/10 px-3 py-1 text-[10px] font-bold text-jurassic-gold">
+                    <span className="flex-none whitespace-nowrap rounded-full bg-jurassic-gold/10 px-3 py-1 text-xs font-bold text-jurassic-gold">
                       Path {index + 1}
                     </span>
                   </div>
                   <div className="space-y-3">
                     {commercialRows.map((row) => (
                       <div key={row} className="rounded-lg border border-white/8 bg-white/[0.035] p-4">
-                        <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-jurassic-gold">
+                        <h4 className="mb-2 text-sm font-bold text-jurassic-gold">
                           {row}
                         </h4>
-                        <p className="text-sm text-white/65 leading-relaxed">
-                          {row === 'Fit'
-                            ? pathway.fit
-                            : row === 'Model'
-                              ? pathway.model
-                              : 'Use this pathway to decide whether the institution should continue advisory work, launch an MVP, or prepare for scaled licensing.'}
+                        <p className="text-sm text-white/80 leading-relaxed">
+                          {row === 'Fit' ? pathway.fit : pathway.model}
                         </p>
                       </div>
                     ))}
@@ -682,20 +653,20 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-white py-20 px-6 border-t border-jurassic-dark/8">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-12 items-start"
           >
             <div>
-              <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+              <motion.span id="deliverables" variants={fadeUp} className="atlas-eyebrow mb-3">
                 {content.deliverables.eyebrow}
               </motion.span>
-              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
                 {content.deliverables.title}
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
                 {content.deliverables.body}
               </motion.p>
             </div>
@@ -720,25 +691,25 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-jurassic-ivory py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="proof" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.proof.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
               {content.proof.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
               {content.proof.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -751,8 +722,8 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                 className="rounded-2xl border border-jurassic-dark/8 bg-white p-7"
               >
                 <FileText className="w-5 h-5 text-jurassic-accent mb-5" />
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{asset.title}</h3>
-                <p className="text-sm text-jurassic-dark/65 leading-relaxed">{asset.body}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{asset.title}</h3>
+                <p className="text-sm text-jurassic-dark/80 leading-relaxed">{asset.body}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -763,20 +734,20 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-white py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 items-start"
           >
             <div>
-              <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+              <motion.span id="reporting" variants={fadeUp} className="atlas-eyebrow mb-3">
                 {content.reporting.eyebrow}
               </motion.span>
-              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+              <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
                 {content.reporting.title}
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+              <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
                 {content.reporting.body}
               </motion.p>
             </div>
@@ -795,12 +766,12 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-jurassic-blue text-white">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-jurassic-accent-ink">
+                    <span className="text-sm font-bold text-jurassic-accent-ink">
                       Report layer 0{index + 1}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-jurassic-dark mb-2">{section.title}</h3>
-                  <p className="text-sm text-jurassic-dark/65 leading-relaxed">{section.body}</p>
+                  <h3 className="text-lg font-bold text-sb-forest mb-2">{section.title}</h3>
+                  <p className="text-sm text-jurassic-dark/80 leading-relaxed">{section.body}</p>
                   {index < content.reporting.sections.length - 1 && (
                     <div className="absolute -bottom-3 left-10 hidden h-6 w-px bg-jurassic-dark/15 lg:block" />
                   )}
@@ -816,25 +787,25 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
       <section className="bg-jurassic-ivory py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="investor" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.investor.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
               {content.investor.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
               {content.investor.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -853,12 +824,12 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
                 <div className="mb-5 flex items-center justify-between gap-4">
                   <Icon className="w-5 h-5 text-jurassic-accent" />
                   <span className="h-px flex-1 bg-jurassic-dark/10" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-jurassic-dark/70">
+                  <span className="text-sm font-bold text-jurassic-dark/80">
                     Scale 0{index + 1}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-jurassic-dark mb-3">{point.title}</h3>
-                <p className="text-sm text-jurassic-dark/65 leading-relaxed">{point.body}</p>
+                <h3 className="text-lg font-bold text-sb-forest mb-3">{point.title}</h3>
+                <p className="text-sm text-jurassic-dark/80 leading-relaxed">{point.body}</p>
               </motion.div>
               );
             })}
@@ -866,56 +837,34 @@ export const PilotProgrammePage = ({ locale, onBack, onGetStarted, onNavigate }:
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────── */}
-      <section className="bg-jurassic-dark py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-            variants={staggerContainer}
-            className="max-w-2xl"
+      <ClosingBand
+        art="teacher-resource-desk"
+        eyebrow={content.cta.eyebrow}
+        eyebrowId="next-step"
+        title={content.cta.title}
+        body={content.cta.body}
+        note={content.cta.note}
+        action={
+          <RouteLink
+            to={'/get-started?interest=curriculum_review&source=pilot-programme&access=pilot_pack'}
+            onNavigate={onNavigate}
+            className="atlas-button"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-gold font-bold uppercase tracking-widest text-xs mb-3 block">
-              {content.cta.eyebrow}
-            </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-white leading-tight mb-5">
-              {content.cta.title}
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-white/65 leading-relaxed mb-10">
-              {content.cta.body}
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mb-6">
-              <RouteLink
-                to={'/get-started?interest=curriculum_review&source=pilot-programme&access=pilot_pack'}
-                onNavigate={onNavigate}
-                className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
-              >
-                {content.cta.primaryCta}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </RouteLink>
-              <button
-                type="button"
-                onClick={onGetStarted}
-                className="border border-white/15 text-white px-8 py-4 rounded-full font-bold hover:bg-white/8 transition-all"
-              >
-                {content.cta.consultationCta}
-              </button>
-              <a rel="nofollow" href="/go/zalo?utm_source=pilot-programme&utm_content=discovery-call"
-                className="text-white/75 px-4 py-4 font-bold hover:text-white transition-colors"
-              >
-                {content.cta.secondaryCta}
-              </a>
-            </motion.div>
-            <motion.div variants={fadeUp}>
-              <ProductCardLink id="pilot-class-kit" source="pilot-programme" locale={locale} tone="dark" className="mb-6" />
-            </motion.div>
-            <motion.p variants={fadeUp} className="text-xs text-white/70 leading-relaxed">
-              {content.cta.note}
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
+            {content.cta.primaryCta}
+          </RouteLink>
+        }
+        links={
+          <>
+            <button type="button" onClick={onGetStarted} className="atlas-closing-link">
+              {content.cta.consultationCta}
+            </button>
+            <a rel="nofollow" href="/go/zalo?utm_source=pilot-programme&utm_content=discovery-call" className="atlas-closing-link">
+              {content.cta.secondaryCta}
+            </a>
+            <ProductCardLink id="pilot-class-kit" source="pilot-programme" locale={locale} tone="closing" />
+          </>
+        }
+      />
 
     </main>
   );

@@ -194,7 +194,7 @@ export const CTA_MAP: Record<BuyerTypeKey, string> = {
   teacher_cpd_lead:
     'Enquire about training modules or pathway packages → Framework Onboarding through Train-the-Trainer',
   parent_guardian:
-    'Ask your school whether they are JE-licensed, or contact WWL to find the nearest licensed academy / explore independent learner access',
+    'Ask your school whether they are Jurassic Learning-licensed, or contact WWL to find the nearest licensed academy / explore independent learner access',
   institutional_partner:
     'Request a no-cost Partnership Scoping Consultation → scoping report + bespoke agreement',
   other:

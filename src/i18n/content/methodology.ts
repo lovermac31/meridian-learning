@@ -1,11 +1,10 @@
 export const methodologyPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Instructional Architecture',
     title: 'The methodology that separates structured thinking from surface fluency.',
     body: 'The Jurassic Thinking Cycle™ is not a teaching style. It is the instructional architecture through which Jurassic Learning™ moves students from text comprehension to moral evaluation to evidence-based argument — at every level, in every lesson.',
     primaryCta: 'Request an Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     badge: 'Jurassic Thinking Cycle™',
   },
 
@@ -143,7 +142,7 @@ export const methodologyPageContent = {
     title: 'If the methodology is right, the entry point is straightforward.',
     body: 'Jurassic Learning™ and WorldWise Learning offer structured institutional entry points — designed to move from first contact to pilot in a defined sequence. The Discovery Call is where your specific institutional context is assessed against the framework in detail.',
     primaryCta: 'Request an Audit Sprint',
-    discoveryCta: 'Book a Discovery Call',
+    discoveryCta: 'Book a Discovery Call on Zalo',
     seriesCta: 'Explore the Curriculum Series',
     note: 'This page is a public summary of the methodology architecture. Full programme documentation, teacher preparation materials, and institutional governance frameworks are provided through the WorldWise Learning engagement pathway.',
   },

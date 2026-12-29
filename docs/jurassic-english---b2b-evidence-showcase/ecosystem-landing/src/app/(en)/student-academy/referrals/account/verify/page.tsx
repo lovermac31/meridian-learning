@@ -13,18 +13,18 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   const { t } = await searchParams;
   const token = typeof t === "string" && /^[A-Za-z0-9_-]{40,64}$/.test(t) ? t : null;
   return (
-    <div className="bg-[#FAF7F2] px-4 py-16 text-[#1C2526]">
-      <div className="mx-auto max-w-md rounded-[1.25rem] border border-[#E6DEC8] bg-white p-6">
-        <h1 className="text-2xl font-extrabold text-[#1E4D3B]">Open your Family Rewards account</h1>
+    <div className="bg-sb-cream px-4 py-16 text-sb-ink">
+      <div className="mx-auto max-w-md rounded-[1.25rem] border border-sb-border bg-white p-6">
+        <h1 className="text-2xl font-extrabold text-sb-forest">Open your Family Rewards account</h1>
         {token ? (
           <form method="post" action={`${ACCOUNT_PATH}/verify/confirm`} className="mt-5">
             <input type="hidden" name="t" value={token} />
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#B45309] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#1E4D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E4D3B] focus-visible:ring-offset-2">
+            <button type="submit" className="atlas-button">
               Continue to my account
             </button>
           </form>
         ) : (
-          <p className="mt-3 text-[#4A5568]">This link is not valid. <a className="font-bold text-[#1E4D3B] underline" href={ACCOUNT_PATH}>Request a new sign-in link</a>.</p>
+          <p className="mt-3 text-sb-slate">This link is not valid. <a className="font-bold text-sb-forest underline" href={ACCOUNT_PATH}>Request a new sign-in link</a>.</p>
         )}
       </div>
     </div>

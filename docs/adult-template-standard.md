@@ -1,4 +1,4 @@
-# Jurassic English adult design template (locked)
+# Jurassic Learning adult design template (locked)
 
 Set by Jay, 22 December 2026: this design is the model for adult pages and materials, always.
 Change it only when Jay asks. Reference build: commit 2716079.

@@ -26,7 +26,6 @@ export function getThinkingCycleContent(locale: Locale) {
 
 const enThinkingCycleComparisonContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Stage Comparison',
     title: 'Compare all four Thinking Cycle stages',
     body:
@@ -55,7 +54,6 @@ const enThinkingCycleComparisonContent = {
 
 const viThinkingCycleComparisonContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'So sánh các giai đoạn',
     title: 'So sánh toàn bộ bốn giai đoạn của Thinking Cycle',
     body:
@@ -91,7 +89,6 @@ const comparisonContentByLocale: Record<Locale, ThinkingCycleComparisonContent> 
 
 const enThinkingCycleDetailPageContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Thinking Cycle Stage Detail',
     studentManual: 'Student Manual',
     teacherManual: 'Teacher Manual',
@@ -140,7 +137,6 @@ const enThinkingCycleDetailPageContent = {
 
 const viThinkingCycleDetailPageContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'Chi tiết giai đoạn Thinking Cycle',
     studentManual: 'Sổ tay học sinh',
     teacherManual: 'Sổ tay giáo viên',
@@ -220,7 +216,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Tách văn bản ra. Tìm bằng chứng. Xác lập điều thật sự hiện diện trong văn bản.',
     cognitiveOperation:
       'Phân rã các yếu tố văn bản để thiết lập sự hiểu biết khách quan.',
-    bloomLevel: '3 (Phân tích)',
+    bloomLevel: 'Phân tích',
     primaryTarget: 'Phân rã',
     lessonSlot: '5–15 phút',
     intro: [
@@ -259,7 +255,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Bằng chứng nào cho thấy động cơ của nhân vật? Tác giả dùng ngôn ngữ như thế nào để bộc lộ xung đột nội tâm? Bối cảnh góp gì vào không khí của văn bản?',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Phân tích điểm nhìn trần thuật và tác động của nó lên cách người đọc diễn giải. Thủ pháp chủ đạo của tác giả trong đoạn này là gì? Bối cảnh sinh thái vận hành như thế nào vượt lên khỏi vai trò phông nền?',
       },
@@ -282,7 +278,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Đưa ra phán đoán. Áp dụng tiêu chuẩn. Bảo vệ phán đoán đó bằng lý lẽ.',
     cognitiveOperation:
       'Đánh giá chất lượng, hiệu quả hoặc đạo đức dựa trên các tiêu chí đã xác lập.',
-    bloomLevel: '4 (Đánh giá)',
+    bloomLevel: 'Đánh giá',
     primaryTarget: 'Phán đoán',
     lessonSlot: '15–25 phút',
     intro: [
@@ -322,7 +318,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Đánh giá lựa chọn của nhân vật bằng hai tiêu chí. Có một phương án tốt hơn không? Ai phải trả giá cho lựa chọn này? Hãy dùng lăng kính công bằng để bảo vệ phán đoán của em.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Đánh giá khung đạo đức ngầm trong văn bản của tác giả. Câu chuyện ưu tiên tiêu chí nào? Những góc nhìn nào bị làm mờ hoặc bị gạt ra ngoài? Hệ quả sinh thái dài hạn của thế giới được miêu tả là gì?',
       },
@@ -346,7 +342,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Nêu luận điểm. Trích bằng chứng. Giải thích mối nối. Chỉ ra tác động.',
     cognitiveOperation:
       'Hỗ trợ các luận điểm bằng bằng chứng văn bản và lập luận logic chặt chẽ.',
-    bloomLevel: '5 (Tổng hợp / Biện minh)',
+    bloomLevel: 'Tổng hợp / Biện minh',
     primaryTarget: 'Kiến tạo',
     lessonSlot: '25–35 phút',
     intro: [
@@ -387,7 +383,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Viết một đoạn Claim + Evidence + Warrant. Luận điểm của em phải có thể tranh luận, và warrant phải giải thích VÌ SAO bằng chứng chứng minh được luận điểm.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Viết một đoạn CEIW đầy đủ bao gồm câu Impact và một phản biện. Dùng hai mẩu bằng chứng và biện minh cho việc em đã chọn chúng.',
       },
@@ -412,7 +408,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
     line: 'Kết nối. Chuyển hóa. Đưa suy nghĩ của em vượt ra ngoài văn bản.',
     cognitiveOperation:
       'Kết nối chủ đề văn bản với trải nghiệm cá nhân, bối cảnh rộng hơn, nguyên tắc đạo đức và thế giới sống.',
-    bloomLevel: '6 (Sáng tạo / Siêu nhận thức)',
+    bloomLevel: 'Sáng tạo / Siêu nhận thức',
     primaryTarget: 'Chuyển giao',
     lessonSlot: '35–40 phút',
     intro: [
@@ -453,7 +449,7 @@ const viThinkingCycleStageTranslations: Record<string, ThinkingCycleStageTransla
           'Viết một đoạn phản tư nối chủ đề của câu chuyện với một tình huống đời thực mà em biết. Hãy nêu điều em thấy trong văn bản, điều này khiến em nghĩ gì về cuộc sống, và vì sao điều đó quan trọng. Thêm phản tư sinh thái nếu phù hợp.',
       },
       {
-        levelBand: 'Nâng cao (B2 đến C1)',
+        levelBand: 'Nâng cao (B2+ đến C1)',
         prompt:
           'Viết một đoạn phản tư siêu nhận thức: văn bản này đã làm dịch chuyển tư duy của em như thế nào? Trước đây em giữ giả định nào? Sau văn bản này, trách nhiệm của em là gì? Hãy đưa thêm chiều kích đạo đức sinh thái.',
       },

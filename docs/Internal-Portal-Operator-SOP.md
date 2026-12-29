@@ -30,7 +30,7 @@ Supported access request values:
 
 The Get Started API sends the operator alert to `GET_STARTED_NOTIFY_EMAIL`. Production should resolve this to:
 
-`info@jurassicenglish.com`
+`info@jurassiclearning.com`
 
 Inbox receipt must be confirmed manually unless the operator has direct inbox access.
 

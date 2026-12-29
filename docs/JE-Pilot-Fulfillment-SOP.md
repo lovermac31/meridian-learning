@@ -5,13 +5,13 @@
 
 ## 1. Overview
 
-This SOP covers the manual review and fulfillment workflow for all pilot-related enquiries submitted through `jurassicenglish.com/get-started` with `source=pilot-programme`.
+This SOP covers the manual review and fulfillment workflow for all pilot-related enquiries submitted through `jurassiclearning.com/get-started` with `source=pilot-programme`.
 
 On submission, the system:
 1. Validates the form
 2. Writes the submission to the Notion CRM (JE Lead Tracker)
 3. Writes a backup record to Supabase (`je_get_started_submissions`)
-4. Emails an intake notification to `info@jurassicenglish.com`
+4. Emails an intake notification to `info@jurassiclearning.com`
 
 This SOP describes what to do when that email arrives.
 
@@ -135,7 +135,7 @@ No multi-person approval is required for standard pilot pack delivery. Consultat
 
 ## 8. Email Response Path
 
-All outbound pilot responses go from `info@jurassicenglish.com`. See `JE-Pilot-Email-Templates.md` for the full template set.
+All outbound pilot responses go from `info@jurassiclearning.com`. See `JE-Pilot-Email-Templates.md` for the full template set.
 
 | Situation | Template |
 |-----------|----------|
@@ -144,7 +144,7 @@ All outbound pilot responses go from `info@jurassicenglish.com`. See `JE-Pilot-E
 | Clarification needed before fulfillment | Template C: Clarification Required |
 | Follow-up after assets sent (no reply after 5 days) | Template D: Follow-Up / Next Step |
 
-**Reply-to:** Always `info@jurassicenglish.com`
+**Reply-to:** Always `info@jurassiclearning.com`
 **CC:** Not required at this stage
 **BCC:** Log the sent email in the CRM record (copy submission ID into email subject or body)
 

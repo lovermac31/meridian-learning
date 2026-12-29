@@ -41,7 +41,7 @@ export function CredibilityLogoMarquee() {
           </span>
           <h2
             id="framework-strip-title"
-            className="text-xs font-semibold uppercase tracking-[0.22em] text-white/80"
+            className="text-sm font-semibold text-white/80"
           >
             {copy.heading}
           </h2>
@@ -57,7 +57,7 @@ export function CredibilityLogoMarquee() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs leading-relaxed text-white/50">
+          <p className="mt-2 text-xs leading-relaxed text-white/80">
             {copy.note}
           </p>
         </div>

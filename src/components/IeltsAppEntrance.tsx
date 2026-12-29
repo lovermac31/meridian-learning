@@ -10,7 +10,7 @@ import { ieltsAppHref, type IeltsAppPlacement } from '../lib/ieltsApp';
  * Never on kids pages: the app and the exam are for adults. The card is static markup with fixed image dimensions,
  * so it reserves its space before paint (no layout shift).
  */
-const PRIMARY = 'inline-flex min-h-11 items-center justify-center rounded-full bg-jurassic-accent px-5 py-2.5 text-sm font-bold text-jurassic-dark';
+const PRIMARY = 'atlas-button';
 
 export function IeltsAppEntrance({ placement, locale, variant = 'compact', content }: { placement: IeltsAppPlacement; locale: string; variant?: 'strip' | 'compact' | 'banner'; content?: string }) {
   const copyLocale = locale === 'vi' ? 'vi' : 'en';
@@ -33,8 +33,8 @@ export function IeltsAppEntrance({ placement, locale, variant = 'compact', conte
       <section className="border-t border-sb-border bg-sb-forest px-4 py-8 text-white sm:px-6" aria-labelledby="ielts-app-heading" data-ielts-app-strip="">
         <div className="mx-auto grid max-w-7xl items-center gap-6 rounded-[1.5rem] border border-sb-border bg-white p-5 text-sb-ink shadow-warm sm:p-7 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
-            <p className="flex flex-wrap gap-2"><span className="inline-block rounded-full bg-sb-sage px-3 py-1 text-xs font-extrabold uppercase tracking-[0.1em] text-sb-sage-ink">{ieltsApp.eyebrow}</span></p>
-            <h2 id="ielts-app-heading" className="mt-3 text-2xl font-extrabold leading-tight text-sb-forest sm:text-3xl">{ieltsApp.title}</h2>
+            <p className="flex flex-wrap gap-2"><span className="inline-block rounded-full bg-sb-sage px-3 py-1 text-sm font-extrabold text-sb-sage-ink">{ieltsApp.eyebrow}</span></p>
+            <h2 id="ielts-app-heading" className="mt-3 text-3xl font-extrabold leading-tight text-sb-forest">{ieltsApp.title}</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-sb-slate">{ieltsApp.body}</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href={href} target="_blank" rel="noopener noreferrer" className={PRIMARY} data-cta={`ielts-app-${placement}`} onClick={track}>{ieltsApp.primary}</a>

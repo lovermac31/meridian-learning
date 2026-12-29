@@ -45,7 +45,7 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
 
   return (
     <div className="mt-8 w-full">
-      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+      <p className="mb-3 text-sm font-semibold text-white/80">
         {fork.label}
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +65,7 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
           className={`group flex flex-col items-start rounded-2xl border border-jurassic-gold/45 bg-gradient-to-br from-jurassic-gold/15 to-jurassic-accent/10 p-6 text-left transition hover:from-jurassic-gold/25 hover:to-jurassic-accent/20 sm:col-span-2 lg:col-span-1 ${FOCUS_RING}`}
         >
           <span className="mb-2 inline-flex items-center gap-2">
-            <span className="rounded-full bg-jurassic-gold px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-jurassic-dark">
+            <span className="rounded-full bg-jurassic-gold px-2 py-0.5 text-sm font-extrabold text-jurassic-dark">
               {fork.ieltsBadge ?? 'New'}
             </span>
           </span>
@@ -99,7 +99,7 @@ export function AudienceFork({ onNavigate }: AudienceForkProps) {
           className={`group flex flex-col items-start rounded-2xl border border-white/12 bg-white/[0.04] p-6 text-left transition hover:bg-white/[0.08] ${FOCUS_RING}`}
         >
           <span className="text-xl font-bold text-white">{fork.schoolsTitle}</span>
-          <span className="mt-2 text-sm leading-relaxed text-white/65">{fork.schoolsBody}</span>
+          <span className="mt-2 text-sm leading-relaxed text-white/80">{fork.schoolsBody}</span>
           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-white/85">
             {fork.schoolsCta}
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />

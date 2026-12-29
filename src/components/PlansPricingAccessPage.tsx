@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, CheckCircle2, Clock3, KeyRound, Loader2, MailWarning } from 'lucide-react';
-
-type PlansPricingAccessPageProps = {
-  onBack: () => void;
-};
+import { CheckCircle2, Clock3, KeyRound, Loader2, MailWarning } from 'lucide-react';
 
 type AccessState =
   | { status: 'loading' }
@@ -14,7 +10,7 @@ type AccessState =
   | { status: 'error'; message: string }
   | { status: 'valid'; approvedLead: string; referenceId: string | null; expiresAt: number };
 
-export function PlansPricingAccessPage({ onBack }: PlansPricingAccessPageProps) {
+export function PlansPricingAccessPage() {
   const [accessState, setAccessState] = useState<AccessState>({ status: 'loading' });
 
   const token = useMemo(() => {
@@ -73,14 +69,6 @@ export function PlansPricingAccessPage({ onBack }: PlansPricingAccessPageProps) 
   return (
     <main className="min-h-screen bg-jurassic-soft/40 pt-32 pb-20">
       <section className="max-w-7xl mx-auto px-6">
-        <button
-          onClick={onBack}
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-jurassic-dark/70 transition hover:text-jurassic-accent"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to main site
-        </button>
-
         {accessState.status === 'valid' ? (
           <UnlockedPricingContent
             approvedLead={accessState.approvedLead}
@@ -142,15 +130,15 @@ function AccessStatePanel({ state }: { state: AccessState }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      className="mx-auto max-w-3xl rounded-[2rem] border border-jurassic-dark/8 bg-white p-10 shadow-premium"
+      className="mx-auto max-w-3xl rounded-[2rem] border border-jurassic-dark/8 bg-white p-3 shadow-premium sm:p-10"
     >
-      <div className="rounded-2xl bg-jurassic-dark p-8 text-white">
-        <span className="text-jurassic-accent font-bold uppercase tracking-[0.2em] text-[10px] mb-3 block">
+      <div className="rounded-2xl bg-jurassic-dark p-6 text-white sm:p-8">
+        <span className="atlas-eyebrow mb-3">
           Private Access
         </span>
-        <div className="flex items-start gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row">
           <div className="rounded-2xl bg-white/5 p-3">
             <Icon className={`w-7 h-7 ${config.iconClass}`} />
           </div>
@@ -161,7 +149,7 @@ function AccessStatePanel({ state }: { state: AccessState }) {
               For manual assistance, contact{' '}
               <a
                 href="mailto:info@jurassiclearning.com"
-                className="text-jurassic-accent hover:text-jurassic-accent/80 transition"
+                className="text-jurassic-accent underline underline-offset-4 decoration-2 hover:text-jurassic-accent/80 transition"
               >
                 info@jurassiclearning.com
               </a>
@@ -188,11 +176,11 @@ function UnlockedPricingContent({
   return (
     <div className="space-y-8">
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         className="rounded-[2rem] bg-jurassic-dark p-10 text-white shadow-premium"
       >
-        <span className="text-jurassic-accent font-bold uppercase tracking-[0.2em] text-[10px] mb-4 block">
+        <span className="atlas-eyebrow mb-4">
           Approved Access
         </span>
         <h1 className="text-5xl font-bold tracking-tight mb-5">Plans & Pricing</h1>
@@ -210,7 +198,7 @@ function UnlockedPricingContent({
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.04 }}
         className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]"
@@ -231,8 +219,8 @@ function UnlockedPricingContent({
                 ['Institutional Partnerships', 'Formal partnership arrangements for networks, universities, ministries, and multi-campus groups.'],
               ].map(([title, body]) => (
                 <div key={title} className="rounded-2xl border border-jurassic-dark/8 bg-jurassic-soft/35 p-5">
-                  <h3 className="text-lg font-bold text-jurassic-dark">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/70">{body}</p>
+                  <h3 className="text-lg font-bold text-sb-forest">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">{body}</p>
                 </div>
               ))}
             </div>
@@ -309,15 +297,6 @@ function UnlockedPricingContent({
 
               <div className="space-y-4">
                 <InfoPanel
-                  title="Digital Reasoning Engine"
-                  items={[
-                    'DRE Free: included with all licences.',
-                    'DRE Standard: $18 per student per year.',
-                    'DRE Advanced: $32 per student per year.',
-                    'DRE Institutional: $45 per student per year.',
-                  ]}
-                />
-                <InfoPanel
                   title="Consulting and review ranges"
                   items={[
                     'CEFR Alignment Audit: $2,500-$5,000.',
@@ -356,8 +335,8 @@ function UnlockedPricingContent({
                 ],
               ].map(([title, body]) => (
                 <div key={title} className="rounded-2xl border border-jurassic-dark/8 bg-jurassic-soft/35 p-5">
-                  <h3 className="text-lg font-bold text-jurassic-dark">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/70">{body}</p>
+                  <h3 className="text-lg font-bold text-sb-forest">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">{body}</p>
                 </div>
               ))}
             </div>
@@ -380,8 +359,8 @@ function UnlockedPricingContent({
                   <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-jurassic-accent text-sm font-bold text-jurassic-dark">
                     {num}
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-jurassic-dark">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/70">{body}</p>
+                  <h3 className="mt-4 text-lg font-bold text-sb-forest">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">{body}</p>
                 </div>
               ))}
             </div>
@@ -390,7 +369,7 @@ function UnlockedPricingContent({
 
         <aside className="space-y-6">
           <section className="rounded-[2rem] bg-jurassic-dark p-8 text-white shadow-premium">
-            <span className="text-jurassic-accent font-bold uppercase tracking-[0.2em] text-[10px] mb-3 block">
+            <span className="atlas-eyebrow mb-3">
               Recommended Next Step
             </span>
             <h2 className="text-2xl font-bold tracking-tight">Schedule the Discovery Call</h2>
@@ -400,7 +379,7 @@ function UnlockedPricingContent({
             </p>
             <a
               href="mailto:info@jurassiclearning.com?subject=Jurassic%20English%20%E2%80%94%20Discovery%20Call%20Request"
-              className="mt-6 inline-flex rounded-2xl bg-jurassic-accent px-5 py-3 text-sm font-bold text-jurassic-dark transition hover:brightness-110"
+              className="atlas-button mt-6"
             >
               Contact info@jurassiclearning.com
             </a>
@@ -412,7 +391,7 @@ function UnlockedPricingContent({
               title="Private review only"
               description="This access page is intended for approved review and should not be forwarded publicly."
             />
-            <ul className="space-y-3 text-sm leading-relaxed text-jurassic-dark/70">
+            <ul className="space-y-3 text-sm leading-relaxed text-jurassic-dark/80">
               <li>Pricing remains subject to scope confirmation and audit findings.</li>
               <li>Institutional quotations are aligned to implementation fidelity, not commodity pricing.</li>
               <li>If this access window expires, a refreshed link can be issued after review.</li>
@@ -427,7 +406,7 @@ function UnlockedPricingContent({
 function MetaCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-      <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">{label}</p>
+      <p className="text-sm text-white/80">{label}</p>
       <p className="mt-2 text-sm font-semibold text-white">{value}</p>
     </div>
   );
@@ -444,11 +423,11 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-5">
-      <span className="text-jurassic-accent font-bold uppercase tracking-[0.2em] text-[10px] mb-2 block">
+      <span className="atlas-eyebrow mb-2">
         {eyebrow}
       </span>
-      <h2 className="text-2xl font-bold tracking-tight text-jurassic-dark">{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/65">{description}</p>
+      <h2 className="text-2xl font-bold tracking-tight text-sb-forest">{title}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">{description}</p>
     </div>
   );
 }
@@ -456,8 +435,8 @@ function SectionHeading({
 function InfoPanel({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="rounded-2xl border border-jurassic-dark/8 bg-jurassic-soft/35 p-5">
-      <h3 className="text-lg font-bold text-jurassic-dark">{title}</h3>
-      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-jurassic-dark/70">
+      <h3 className="text-lg font-bold text-sb-forest">{title}</h3>
+      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-jurassic-dark/80">
         {items.map((item) => (
           <li key={item} className="flex gap-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 text-jurassic-accent shrink-0" />

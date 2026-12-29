@@ -52,6 +52,7 @@ const NON_LOCALIZED_PATHS = new Set([
   '/schools/demo-request',
   '/my-order',
   '/live-speaking-check',
+  '/official-announcement',
   '/mock-report-pass',
   '/external/pilot',
   '/internal/pilot-requests',
@@ -86,7 +87,7 @@ export type LocalizedRoute = {
   isPrivateOrNonLocalized: boolean;
 };
 
-function normalizePathname(pathname: string) {
+export function normalizePathname(pathname: string) {
   if (!pathname) return '/';
   if (pathname === '/vi') return '/vi';
   return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;

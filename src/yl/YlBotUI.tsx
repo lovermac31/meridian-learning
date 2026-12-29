@@ -268,7 +268,7 @@ export function YlBotUI() {
             justifyContent: 'center',
             boxShadow: '0 10px 30px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.2)',
             transition: 'transform 160ms ease',
-            animation: 'yl-bot-pulse 2.6s ease-out infinite',
+            animation: 'yl-bot-pulse 2.4s ease-out 2',
             font: '600 28px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
           }}
         >
@@ -349,7 +349,7 @@ export function YlBotUI() {
                 flexShrink: 0,
               }}
             >
-              JE
+              JL
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div

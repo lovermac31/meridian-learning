@@ -83,7 +83,7 @@ test('allowlisted privacy-safe events are deduplicated, analytics failure cannot
 });
 
 test('public route, metadata, website placement, enquiry links and safety boundaries are wired', () => {
-  assert.match(html, /name="robots" content="index,follow"/);
+  assert.match(html, /name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/);
   assert.match(html, /rel="canonical" href="https:\/\/jurassiclearning.com\/challenges\/one-change"/);
   assert.match(html, /social-preview.png/); assert.match(html, /https:\/\/zalo.me\/0396085076/);
   assert.match(html, /id="next-step" hidden/); assert.match(html, /<noscript>/);

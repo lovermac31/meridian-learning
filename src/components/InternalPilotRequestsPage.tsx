@@ -264,13 +264,13 @@ export function InternalPilotRequestsPage() {
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 border-b border-jurassic-dark/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-jurassic-accent-ink">
+            <p className="text-sm font-bold text-jurassic-accent-ink">
               Internal Operator Portal
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Pilot access requests
             </h1>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-jurassic-dark/65">
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-jurassic-dark/80">
               Review pilot access submissions, approve scopes, issue controlled external portal links, and track fulfillment events.
             </p>
           </div>
@@ -303,7 +303,7 @@ export function InternalPilotRequestsPage() {
                 ? 'border-red-200 bg-red-50 text-red-800'
                 : notice.tone === 'success'
                   ? 'border-green-200 bg-green-50 text-green-800'
-                  : 'border-jurassic-blue/20 bg-white text-jurassic-dark/70'
+                  : 'border-jurassic-blue/20 bg-white text-jurassic-dark/80'
             }`}
           >
             {notice.tone === 'error' ? (
@@ -319,7 +319,7 @@ export function InternalPilotRequestsPage() {
           <div className="mt-8 rounded-md border border-jurassic-dark/10 bg-white p-6">
             <KeyRound className="h-8 w-8 text-jurassic-accent" />
             <h2 className="mt-4 text-xl font-bold">Operator key required</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-jurassic-dark/65">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-jurassic-dark/80">
               Enter the scoped internal portal key. It is kept in this browser session only and sent as a bearer token to internal API routes.
             </p>
           </div>
@@ -341,7 +341,7 @@ export function InternalPilotRequestsPage() {
 
                 <div className="mt-4 grid gap-3">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-jurassic-dark/40" />
+                    <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-jurassic-dark/80" />
                     <input
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
@@ -396,11 +396,11 @@ export function InternalPilotRequestsPage() {
 
               <div className="mt-4 grid gap-3">
                 {loadingQueue ? (
-                  <div className="rounded-md border border-jurassic-dark/10 bg-white p-5 text-sm text-jurassic-dark/60">
+                  <div className="rounded-md border border-jurassic-dark/10 bg-white p-5 text-sm text-jurassic-dark/80">
                     Loading requests...
                   </div>
                 ) : requests.length === 0 ? (
-                  <div className="rounded-md border border-jurassic-dark/10 bg-white p-5 text-sm text-jurassic-dark/60">
+                  <div className="rounded-md border border-jurassic-dark/10 bg-white p-5 text-sm text-jurassic-dark/80">
                     No pilot access requests found.
                   </div>
                 ) : requests.map((request) => (
@@ -417,14 +417,14 @@ export function InternalPilotRequestsPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold">{request.organisationName}</p>
-                        <p className="mt-1 truncate text-xs text-jurassic-dark/55">{request.workEmail}</p>
+                        <p className="mt-1 truncate text-xs text-jurassic-dark/80">{request.workEmail}</p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-jurassic-dark/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-jurassic-dark/65">
+                      <span className="shrink-0 rounded-full bg-jurassic-dark/5 px-2.5 py-1 text-sm font-bold text-jurassic-dark/80">
                         {pilotStatusLabels[request.operatorStatus]}
                       </span>
                     </div>
-                    <p className="mt-3 truncate text-xs text-jurassic-dark/55">{request.submissionId}</p>
-                    <p className="mt-2 truncate text-xs text-jurassic-dark/55">{formatDate(request.submittedAt)}</p>
+                    <p className="mt-3 truncate text-xs text-jurassic-dark/80">{request.submissionId}</p>
+                    <p className="mt-2 truncate text-xs text-jurassic-dark/80">{formatDate(request.submittedAt)}</p>
                   </button>
                 ))}
               </div>
@@ -435,13 +435,13 @@ export function InternalPilotRequestsPage() {
                 <div className="rounded-md border border-jurassic-dark/10 bg-white p-6">
                   <FileText className="h-8 w-8 text-jurassic-accent" />
                   <h2 className="mt-4 text-xl font-bold">Select a request</h2>
-                  <p className="mt-2 text-sm text-jurassic-dark/65">Choose a queue item to review details and issue access.</p>
+                  <p className="mt-2 text-sm text-jurassic-dark/80">Choose a queue item to review details and issue access.</p>
                 </div>
               ) : (
                 <div className="grid gap-5">
                   <div className="rounded-md border border-jurassic-dark/10 bg-white p-5">
                     {loadingDetail ? (
-                      <div className="flex items-center gap-2 text-sm text-jurassic-dark/60">
+                      <div className="flex items-center gap-2 text-sm text-jurassic-dark/80">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         Loading detail...
                       </div>
@@ -449,11 +449,11 @@ export function InternalPilotRequestsPage() {
                       <>
                         <div className="flex flex-col gap-4 border-b border-jurassic-dark/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-widest text-jurassic-accent-ink">
+                            <p className="text-sm font-bold text-jurassic-accent-ink">
                               {selectedRequest.submissionId}
                             </p>
                             <h2 className="mt-2 text-2xl font-bold">{selectedRequest.organisationName}</h2>
-                            <p className="mt-1 text-sm text-jurassic-dark/60">{selectedRequest.fullName} · {selectedRequest.workEmail}</p>
+                            <p className="mt-1 text-sm text-jurassic-dark/80">{selectedRequest.fullName} · {selectedRequest.workEmail}</p>
                           </div>
                           <button
                             type="button"
@@ -477,7 +477,7 @@ export function InternalPilotRequestsPage() {
 
                         <div className="mt-5">
                           <h3 className="text-sm font-bold">Challenge/context</h3>
-                          <p className="mt-2 rounded-md bg-jurassic-dark/5 p-4 text-sm leading-relaxed text-jurassic-dark/70">
+                          <p className="mt-2 rounded-md bg-jurassic-dark/5 p-4 text-sm leading-relaxed text-jurassic-dark/80">
                             {selectedRequest.challenge || 'No challenge provided.'}
                           </p>
                         </div>
@@ -485,10 +485,10 @@ export function InternalPilotRequestsPage() {
                         {selectedRequest.accessRequest && selectedRequest.accessRequest in intakeAccessMapping ? (
                           <div className="mt-5 rounded-md border border-jurassic-gold/25 bg-jurassic-gold/10 p-4">
                             <h3 className="text-sm font-bold">Mapping recommendation</h3>
-                            <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/70">
+                            <p className="mt-2 text-sm leading-relaxed text-jurassic-dark/80">
                               {intakeAccessMapping[selectedRequest.accessRequest as keyof typeof intakeAccessMapping].recommendedAction}
                             </p>
-                            <p className="mt-2 text-xs font-bold uppercase tracking-wide text-jurassic-dark/55">
+                            <p className="mt-2 text-sm font-bold text-jurassic-dark/80">
                               Default scopes: {recommendedScopes.length ? recommendedScopes.map((scope) => pilotScopeLabels[scope]).join(', ') : 'Manual review required'}
                             </p>
                           </div>
@@ -557,7 +557,7 @@ export function InternalPilotRequestsPage() {
 
                   <div className="rounded-md border border-jurassic-dark/10 bg-white p-5">
                     <h3 className="text-lg font-bold">Issue token</h3>
-                    <p className="mt-2 text-sm text-jurassic-dark/60">
+                    <p className="mt-2 text-sm text-jurassic-dark/80">
                       The raw URL is returned once for copy. It is not stored in Supabase.
                     </p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-[9rem_1fr]">
@@ -649,14 +649,14 @@ export function InternalPilotRequestsPage() {
                         <article key={event.id} className="rounded-md border border-jurassic-dark/10 bg-jurassic-dark/[0.025] p-3">
                           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-sm font-bold">{event.eventType}</p>
-                            <p className="text-xs text-jurassic-dark/55">{formatDate(event.eventAt)}</p>
+                            <p className="text-xs text-jurassic-dark/80">{formatDate(event.eventAt)}</p>
                           </div>
-                          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs leading-relaxed text-jurassic-dark/60">
+                          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs leading-relaxed text-jurassic-dark/80">
                             {JSON.stringify(event.details, null, 2)}
                           </pre>
                         </article>
                       )) : (
-                        <p className="text-sm text-jurassic-dark/55">No events yet.</p>
+                        <p className="text-sm text-jurassic-dark/80">No events yet.</p>
                       )}
                     </div>
                   </div>
@@ -673,7 +673,7 @@ export function InternalPilotRequestsPage() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md bg-jurassic-dark/5 p-3">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-jurassic-dark/45">{label}</p>
+      <p className="text-sm font-bold text-jurassic-dark/80">{label}</p>
       <p className="mt-1 text-sm font-semibold text-jurassic-dark/80">{value}</p>
     </div>
   );

@@ -31,20 +31,20 @@ No change to checkout, payments, pricing, authentication, databases, Speaking, W
 3. Done. The Google Form exists, its responder URL was tested signed out, and `FORM_RESPONDER_URL` in `terms.ts` is set. The test rejects edit links.
 4. Set `FAMILY_REWARDS_ENABLED=1` on je-ecosystem-landing-preview (Production), then redeploy the current production commit.
 5. Done. `/student-academy/referrals` is in `REWRITE_SERVED_ROUTES` (`src/lib/routeMetadata.ts`), so it appears in the sitemap. No `vercel.json` change is needed: `/student-academy/:path*` already rewrites and has cache headers. If the flag is ever unset, remove this entry too.
-6. Verify on jurassicenglish.com:
+6. Verify on jurassiclearning.com:
    - The page returns 200.
-   - The canonical is `https://jurassicenglish.com/student-academy/referrals`.
+   - The canonical is `https://jurassiclearning.com/student-academy/referrals`.
    - The card and the footer link are present.
    - The form opens signed out.
    - The first real registration arrives in the private sheet.
-   - Then run `node scripts/verify-overhaul.mjs --live --main https://jurassicenglish.com`. `/student-academy` must stay at or under 550 words; the card adds 13.
+   - Then run `node scripts/verify-overhaul.mjs --live --main https://jurassiclearning.com`. `/student-academy` must stay at or under 550 words; the card adds 13.
 
 **Rollback:** unset `FAMILY_REWARDS_ENABLED` and redeploy, which hides everything. Code rollback: `vercel rollback <previous production deployment> --scope jay71adams-1388s-projects`.
 
 ## Signup form specification (Google Forms)
 
-- **Title:** "Jurassic English Family Rewards — join the programme".
-- **Description:** states terms version FR-2026-10-pilot-v1, links to `https://jurassicenglish.com/student-academy/referrals`, and says the form confirms receipt only.
+- **Title:** "Jurassic Learning Family Rewards — join the programme".
+- **Description:** states terms version FR-2026-10-pilot-v1, links to `https://jurassiclearning.com/student-academy/referrals`, and says the form confirms receipt only.
 - **Settings:**
   - Collect email addresses: **Responder input** (typed, any address). Not "Verified".
   - Limit to 1 response: **off**, because it needs Google sign-in.

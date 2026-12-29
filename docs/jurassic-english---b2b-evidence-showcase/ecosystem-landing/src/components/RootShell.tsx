@@ -6,6 +6,7 @@ import { LayoutChrome } from "@/components/LayoutChrome";
 import { ProductionStyleHeader } from "@/components/ProductionStyleHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { GlobalContactPanel } from "@/components/GlobalContactPanel";
+import { MobilePriceBar } from "@/components/MobilePriceBar";
 import { familyRewardsMode } from "@/lib/familyRewards/flag";
 
 // Sprint 3A — site-wide structured data.
@@ -106,7 +107,7 @@ export function RootShell({
             production CSP (connect-src) and logged a console error. */}
       </head>
       <body
-        className={`${geistSans.variable} antialiased min-h-screen flex flex-col bg-background text-foreground`}
+        className={`${geistSans.variable} min-h-screen flex flex-col bg-background text-foreground`}
         suppressHydrationWarning
       >
         {/*
@@ -114,7 +115,7 @@ export function RootShell({
           Must be the FIRST focusable element in <body> so that a keyboard
           user pressing Tab once on any ecosystem-rewritten page
           (/student-academy, /interactive-demo, /book-diagnostic,
-          /digital-reasoning-engine, /evidence, /school-framework) can jump
+          /evidence, /school-framework) can jump
           straight to <main id="main-content"> and skip the production-style
           header navigation. Visually hidden via `sr-only` until focused;
           on focus it lifts to a fixed-position high-contrast pill in the
@@ -124,7 +125,7 @@ export function RootShell({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
-          Skip to main content
+          {lang === "vi" ? "Chuyển đến nội dung chính" : "Skip to main content"}
         </a>
         <JsonLd data={ORGANIZATION_LD} id="ld-organization" />
         <JsonLd data={WEBSITE_LD} id="ld-website" />
@@ -162,7 +163,8 @@ export function RootShell({
           captures real-user Core Web Vitals (LCP, CLS, INP, FCP, TTFB).
           Cookieless. No PII. No third-party script.
         */}
-        {/* Contact button (Zalo, WhatsApp, WeChat, Facebook, Email), same as jurassiclearning.com. */}
+        {/* Contact: one bar at the bottom on phones, a round button (Zalo, WhatsApp, WeChat, Facebook, Email) from 768 px, as on jurassiclearning.com. */}
+        <MobilePriceBar lang={lang} />
         <GlobalContactPanel />
         <Analytics />
         <SpeedInsights />

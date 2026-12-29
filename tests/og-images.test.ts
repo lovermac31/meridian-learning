@@ -41,7 +41,7 @@ test('share images and social cards match 1200×630 assets', () => {
     assert.equal(metadata.twitter.card, 'summary_large_image', route);
     assert.equal(metadata.twitter.image, metadata.og.image, route);
     const pathname = new URL(metadata.og.image).pathname;
-    assert.match(pathname, /^\/images\/og\/[a-z-]+\.jpg$/, route);
+    assert.match(pathname, /^\/images\/share\/[a-z0-9-]+\.jpg$/, route);
     const file = `public${pathname}`;
     assert.deepEqual(jpegDimensions(readFileSync(file)), [1200, 630], route);
     assert.ok(statSync(file).size < 200_000, `${route}: ${file} must be under 200 KB`);
@@ -62,7 +62,7 @@ test('EducationalOrganization has the required identity and only approved sameAs
   const source = JSON.parse(readFileSync('docs/SAMEAS.json', 'utf8')) as { sameAs: string[] };
   const organization = createOrganizationJsonLd() as Record<string, unknown>;
   assert.equal(organization.name, 'Jurassic Learning™');
-  assert.equal(organization.alternateName, 'Jurassic Learning');
+  assert.deepEqual(organization.alternateName, ['Jurassic Learning', 'Jurassic English']);
   assert.equal(organization.url, 'https://jurassiclearning.com');
   assert.equal(organization.logo, 'https://jurassiclearning.com/jurassic-english-logo-200.png');
   // Owner rule, 23 Dec 2026: only the official badge file, byte for byte.

@@ -62,7 +62,20 @@ export function applyIgnoreParam(search: string): boolean | null {
   window.dispatchEvent(new Event(CONSENT_EVENT));
   return value === '1';
 }
+/**
+ * The address as the counters may see it: without the age or level somebody chose in the shop, which can be a child's.
+ * The address in the browser keeps the choice, so Back and a shared link still work.
+ */
+export function countedAddress(address: string): string {
+  const [rest, ...hash] = address.split('#');
+  const [path, query] = rest.split('?');
+  if (query === undefined) return address;
+  const kept = query.split('&').filter((pair) => !/^(age|level)(=|$)/i.test(pair)).join('&');
+  return `${path}${kept ? `?${kept}` : ''}${hash.length ? `#${hash.join('#')}` : ''}`;
+}
 /** SDK middleware is evaluated at send time, including after a withdrawal. */
-export function consentBeforeSend<T>(event: T): T | null {
-  return countingAllowed() ? event : null;
+export function consentBeforeSend<T extends object>(event: T): T | null {
+  if (!countingAllowed()) return null;
+  const url = (event as { url?: unknown }).url;
+  return typeof url === 'string' ? { ...event, url: countedAddress(url) } : event;
 }

@@ -1,180 +1,123 @@
 import { GscEditorial } from './GscEditorial';
-import { motion } from 'motion/react';
-import { ArrowLeft, BookOpen, ChevronRight, FileText, GitCompareArrows, GraduationCap, LibraryBig } from 'lucide-react';
-import { getLocalizedSeriesLevels, getSeriesComparisonContent } from '../i18n/content/series';
-import { getCurrentLocale, localizeRouteTarget } from '../i18n/routing';
-import { RouteLink } from './RouteLink';
+import { getLocalizedSeriesLevels, getSeriesComparisonContent, shownAgeBand } from '../i18n/content/series';
+import { LEVEL_FAMILY } from '../i18n/content/levelFamily';
+import { glue } from '../i18n/glue';
+import { getCurrentLocale } from '../i18n/routing';
+import { AtlasImage } from './AtlasImage';
+import { FrameworkClosing } from './FrameworkClosing';
+import { PictureFrame } from './PictureFrame';
 import { ProductCardLink } from './ProductCardLink';
+import { RouteLink } from './RouteLink';
 
 type SeriesComparisonExperienceProps = {
-  onBack: () => void;
   onSelectLevel: (path: string) => void;
   onViewSyllabus: (path: string) => void;
 };
 
-export const SeriesComparisonExperience = ({
-  onBack,
-  onSelectLevel,
-  onViewSyllabus,
-}: SeriesComparisonExperienceProps) => {
+/** The first and the last picture follow the round corners of the frame: down the side on a phone, across the top from `sm`. */
+const CORNERS: Record<number, string> = { 1: 'rounded-tl-[15px]', 5: 'max-sm:rounded-bl-[15px] sm:rounded-tr-[15px]' };
+
+export const SeriesComparisonExperience = ({ onSelectLevel, onViewSyllabus }: SeriesComparisonExperienceProps) => {
   const locale = getCurrentLocale();
-  const content = getSeriesComparisonContent(locale);
-  const localizedLevels = getLocalizedSeriesLevels(locale);
+  const { hero, overview, labels, actions } = getSeriesComparisonContent(locale);
+  const levels = getLocalizedSeriesLevels(locale);
+  // Lines of equal length would split a Vietnamese word of two syllables ("Cấp | độ").
+  const lines = locale === 'vi' ? 'text-pretty' : 'text-balance';
 
   return (
-    <main className="bg-white pt-32 pb-24">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-[#1c2c18]" />
-        <div className="absolute inset-0 bg-overlay-accent-dark" />
+    <main className="atlas-long bg-white">
+      <section className="relative overflow-hidden bg-jurassic-dark">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-32 pb-20 text-white">
+          <span className="atlas-eyebrow mb-4">{hero.eyebrow}</span>
+          <h1 className="text-5xl font-bold tracking-tight md:text-6xl">{glue(hero.title)}</h1>
+          <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-white/80">{hero.body}</p>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 py-20">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {content.hero.backCta}
-          </button>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-10 max-w-5xl"
-          >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">
-              {content.hero.eyebrow}
-            </span>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              {content.hero.title}
-            </h1>
-            <p className="mt-6 text-lg text-white/72 leading-relaxed max-w-3xl">
-              {content.hero.body}
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-jurassic-soft/20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">
-              {content.overview.eyebrow}
-            </span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {content.overview.title}
-            </h2>
-          </div>
-
-          <div className="grid xl:grid-cols-2 gap-6">
-            {localizedLevels.map((level) => (
-              <div
-                key={level.slug}
-                className={`rounded-3xl border border-gray-100 border-l-4 ${level.color} bg-white p-8 shadow-premium`}
-              >
-                <div className="flex flex-col gap-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-3">
-                        {content.labels.level}
-                      </p>
-                      <h3 className="text-3xl font-bold text-jurassic-dark tracking-tight">
-                        {level.title}
-                      </h3>
-                      <p className="mt-2 text-jurassic-accent-ink font-semibold">{level.tagline}</p>
-                    </div>
-                    <div className="w-12 h-12 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center shrink-0">
-                      <GitCompareArrows className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="rounded-2xl bg-jurassic-soft/25 p-5">
-                      <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{content.labels.ages}</p>
-                      <p className="text-jurassic-dark font-semibold leading-relaxed">{level.ageBand}</p>
-                    </div>
-                    <div className="rounded-2xl bg-jurassic-soft/25 p-5">
-                      <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{content.labels.cefrRange}</p>
-                      <p className="text-jurassic-dark font-semibold leading-relaxed">{level.cefrRange}</p>
-                    </div>
-                    <div className="rounded-2xl bg-jurassic-soft/25 p-5">
-                      <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{content.labels.lessonsPerYear}</p>
-                      <p className="text-jurassic-dark font-semibold leading-relaxed">{level.lessonsPerYear}</p>
-                    </div>
-                    <div className="rounded-2xl bg-jurassic-soft/25 p-5">
-                      <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">{content.labels.coreTexts}</p>
-                      <p className="text-jurassic-dark font-semibold leading-relaxed">{level.coreTexts}</p>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4">
-                    <div className="rounded-2xl border border-jurassic-soft/70 p-5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <LibraryBig className="w-4 h-4 text-jurassic-accent" />
-                        <p className="text-xs uppercase tracking-widest text-gray-600 font-bold">{content.labels.textComplexity}</p>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed">{level.textComplexity}</p>
-                    </div>
-
-                    <div className="rounded-2xl border border-jurassic-soft/70 p-5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <GraduationCap className="w-4 h-4 text-jurassic-accent" />
-                        <p className="text-xs uppercase tracking-widest text-gray-600 font-bold">{content.labels.cognitiveFocus}</p>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed">{level.cognitiveFocus}</p>
-                    </div>
-
-                    <div className="rounded-2xl border border-jurassic-soft/70 p-5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <ChevronRight className="w-4 h-4 text-jurassic-accent" />
-                        <p className="text-xs uppercase tracking-widest text-gray-600 font-bold">{content.labels.leadsTo}</p>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed">{level.progression.nextStageTitle}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3 pt-2">
+          {/* The five levels at a glance, one picture each: a strip over the five columns below, a list of rows on phones. */}
+          <PictureFrame className="mt-12">
+            <ol className="grid gap-1.5 sm:grid-cols-5">
+              {levels.map((level) => (
+                <li key={level.slug} className="group relative flex gap-4 sm:block">
+                  <AtlasImage
+                    slug={LEVEL_FAMILY[level.order].art}
+                    sizes="(min-width: 1280px) 240px, (min-width: 640px) 19vw, 112px"
+                    className={`aspect-[4/3] w-28 flex-none rounded-md object-cover sm:aspect-[5/4] sm:h-auto sm:w-full ${CORNERS[level.order] ?? ''}`}
+                  />
+                  <div className="min-w-0 self-center py-1.5 leading-snug sm:px-1.5 sm:pt-3 sm:pb-2 lg:px-2">
                     <RouteLink
                       to={level.path}
                       onNavigate={onSelectLevel}
-                      className="inline-flex items-center gap-2 rounded-full bg-jurassic-dark px-5 py-3 text-sm font-semibold text-white transition hover:bg-jurassic-blue"
+                      className="block after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-[3px] focus-visible:after:-outline-offset-[3px] focus-visible:after:outline-white"
                     >
-                      {content.actions.viewLevelDetails}
-                      <ChevronRight className="w-4 h-4" />
+                      <span className="block text-sm font-bold text-[color:var(--atlas-label)]">Level {level.order}</span>{' '}
+                      <span className="font-display text-lg font-semibold underline-offset-4 group-hover:underline sm:text-base md:text-lg xl:text-xl">{level.levelName}</span>
                     </RouteLink>
-                    <a
-                      href={
-                        level.demoMaterialPath.startsWith('/available-soon')
-                          ? localizeRouteTarget(level.demoMaterialPath, locale)
-                          : level.demoMaterialPath
-                      }
-                      download={
-                        level.demoMaterialPath.startsWith('/available-soon')
-                          ? undefined
-                          : level.demoMaterialFileName
-                      }
-                      className="inline-flex items-center gap-2 rounded-full bg-jurassic-accent/10 border border-jurassic-accent/30 px-5 py-3 text-sm font-semibold text-jurassic-accent-ink transition hover:bg-jurassic-accent/20"
-                    >
-                      <FileText className="w-4 h-4" />
-                      {content.actions.demoMaterial}
-                    </a>
-                    <RouteLink
-                      to={level.syllabusRoutePath}
-                      onNavigate={onViewSyllabus}
-                      className="inline-flex items-center gap-2 rounded-full border border-jurassic-soft bg-white px-5 py-3 text-sm font-semibold text-jurassic-dark transition hover:border-jurassic-accent hover:text-jurassic-accent"
-                    >
-                      <BookOpen className="w-4 h-4" />
-                      {content.actions.viewSyllabus}
-                    </RouteLink>
+                    <p className="mt-0.5 text-white/85 sm:mt-1.5">
+                      <span className="block">{shownAgeBand(level.ageBand, locale)}</span>
+                      <span className="block">{level.cefrRange}</span>
+                    </p>
                   </div>
-                  <ProductCardLink id={`teacher-pack-l${level.order}`} source="series-compare" locale={locale} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <ProductCardLink id="teacher-bundle" source="series-compare" locale={locale} className="mt-10" />
+                </li>
+              ))}
+            </ol>
+          </PictureFrame>
         </div>
       </section>
-    <GscEditorial />
+
+      <section className="bg-jurassic-soft/20 py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 max-w-3xl">
+            <span className="atlas-eyebrow mb-4">{overview.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest">{overview.title}</h2>
+          </div>
+
+          {/* On a wide screen the five cards share their rows (subgrid), so each fact can be compared straight across. */}
+          <div className="grid gap-6 xl:grid-cols-5 xl:gap-x-4 xl:gap-y-0">
+            {levels.map((level) => {
+              const [number, name] = level.title.split(': ');
+              const facts = [
+                [labels.ages, shownAgeBand(level.ageBand, locale)],
+                [labels.cefrRange, level.cefrRange],
+                [labels.lessonsPerYear, level.lessonsPerYear],
+                [labels.coreTexts, level.coreTexts],
+                [labels.textComplexity, level.textComplexity],
+                [labels.cognitiveFocus, level.cognitiveFocus],
+                [labels.leadsTo, level.progression.nextStageTitle],
+              ];
+              return (
+                <article key={level.slug} className="atlas-card min-w-0 p-6 md:max-xl:p-8 xl:row-span-9 xl:grid xl:grid-rows-subgrid xl:p-5">
+                  <div className="pb-5">
+                    <h3 className="text-2xl font-bold text-sb-forest"><span className="xl:block">{number}:</span> {name}</h3>
+                    <p className={`mt-2 font-semibold text-sb-amber-deep ${lines}`}>{level.tagline}</p>
+                  </div>
+                  <dl className="md:max-xl:grid md:max-xl:grid-cols-12 md:max-xl:gap-x-6 xl:row-span-7 xl:grid xl:grid-rows-subgrid">
+                    {facts.map(([label, value], i) => (
+                      <div key={label} className={`grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 border-t border-sb-border py-3 md:block ${i < 4 ? 'md:col-span-3' : 'md:col-span-4'} xl:col-span-1`}>
+                        <dt className="text-sm font-bold leading-relaxed text-sb-slate">{glue(label)}</dt>
+                        <dd className="text-pretty leading-relaxed text-sb-ink md:mt-1">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-sb-border pt-5 xl:flex-col xl:items-start">
+                    <RouteLink to={level.path} onNavigate={onSelectLevel} className="atlas-button-outline max-sm:w-full xl:w-full xl:px-2">
+                      {actions.viewLevelDetails}
+                    </RouteLink>
+                    <a href={level.demoMaterialPath} className="atlas-closing-link">{actions.demoMaterial}</a>
+                    <RouteLink to={level.syllabusRoutePath} onNavigate={onViewSyllabus} className="atlas-closing-link">{actions.viewSyllabus}</RouteLink>
+                    <ProductCardLink id={`teacher-pack-l${level.order}`} source="series-compare" locale={locale} tone="closing" />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <GscEditorial />
+
+      <FrameworkClosing
+        art="teacher-resource-desk"
+        onNavigate={onSelectLevel}
+        links={<ProductCardLink id="teacher-bundle" source="series-compare" locale={locale} tone="closing" />}
+      />
     </main>
   );
 };

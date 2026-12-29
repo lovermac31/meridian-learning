@@ -91,7 +91,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
 
   return <div data-pay-step={productId} data-pay-state={state ?? undefined}>
     <h3 className="mt-5 text-xl font-bold">{vi ? 'Hướng dẫn thanh toán' : 'Payment instructions'}</h3>
-    <p className="mt-2 text-2xl font-bold" data-payment-amount>{paymentAmount(amount, locale)}</p>
+    <p className="mt-2 text-2xl font-bold" data-money-for={productId} data-payment-amount>{paymentAmount(amount, locale)}</p>
     <p className="mt-2">{vi ? 'Nội dung chuyển khoản' : 'Transfer memo'}: <strong data-transfer-memo>{memo}</strong></p>
     {/* A generic account QR has no order amount or memo; never substitute it for a priced checkout. On a final state the QR and
         every second-pay control go: the thank-you (or the Zalo step) replaces them. */}
@@ -102,7 +102,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
         <img data-payment-qr src={dynamic} alt={vi ? 'Mã VietQR thanh toán' : 'VietQR payment code'} width={320} height={320} referrerPolicy="no-referrer" className="mt-4 max-h-72 w-auto max-w-full object-contain" onError={() => setQrUnavailable(true)} />
         <p className="mt-3 text-sm">{vi ? 'Dùng điện thoại: lưu mã QR, mở ứng dụng ngân hàng, chọn Quét QR → Chọn ảnh / Thư viện.' : 'On your phone: save the QR, open your banking app, then Scan QR → From Gallery / Album.'}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a className="insights-button-secondary" href={dynamic} download="jurassic-english-payment-qr.png" target="_blank" rel="noopener noreferrer">{vi ? 'Tải mã QR' : 'Download QR'}</a>
+          <a className="insights-button-secondary" href={dynamic} download="jurassic-learning-payment-qr.png" target="_blank" rel="noopener noreferrer">{vi ? 'Tải mã QR' : 'Download QR'}</a>
           <button type="button" className="insights-button-secondary" onClick={() => void copy(BANK_CONFIG.account)}>{vi ? 'Sao chép số tài khoản' : 'Copy account number'}</button>
           <button type="button" className="insights-button-secondary" onClick={() => void copy(memo)}>{vi ? 'Sao chép mã' : 'Copy code'}</button>
         </div>

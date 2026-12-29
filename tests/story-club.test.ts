@@ -16,7 +16,7 @@ test('story-club is released, indexable and paired EN/VI', () => {
   for (const route of [EN, VI]) {
     assert.ok(routes.includes(route), route);
     const m = resolveRouteMetadata(route);
-    assert.equal(m.robots, 'index, follow');
+    assert.equal(m.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     assert.equal(m.alternates?.find((a) => a.hrefLang === 'vi')?.href, `https://jurassiclearning.com${VI}`);
   }
 });
@@ -68,7 +68,8 @@ test('under the price, one quiet link lets parents try a free story first (the L
     [EN, '/student-academy/stories?utm_source=storyclub#level-1', 'Or read a free story at home first'],
     [VI, '/vi/student-academy/stories?utm_source=storyclub#level-1', 'Hoặc đọc thử một truyện miễn phí ở nhà trước'],
   ]) {
-    const html = await renderRoute(route);
+    // A fixed space (src/i18n/glue.ts keeps a Vietnamese word on one line) reads as a space.
+    const html = (await renderRoute(route)).replaceAll('\u00a0', ' ');
     const links = [...html.matchAll(/href="([^"]+)"[^>]*data-link="story-club-free-stories"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(links, [[href, label]], route);
     const start = html.indexOf('class="story-price');

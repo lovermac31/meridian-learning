@@ -1,11 +1,10 @@
 export const cefrAlignmentPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Standards Architecture',
     title: 'Standards alignment is not a badge. It is a documented architectural decision.',
     body: 'Any programme can label its levels A1 through C1. Genuine CEFR alignment requires that the curriculum is structurally built around communicative competence progression — and that the evidence for that alignment can be audited, documented, and defended to a procurement committee.',
     primaryCta: 'Request an Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     badge: 'CEFR · CEFR-V · MOET 2030',
   },
 
@@ -124,8 +123,8 @@ export const cefrAlignmentPageContent = {
       {
         number: '04',
         title: 'Mastery',
-        cefrRange: 'B1 → B2',
-        ageBand: 'Ages 12–14',
+        cefrRange: 'B1+ → B2',
+        ageBand: 'Ages 13–15',
         path: '/series/level-4-mastery',
         descriptors: [
           'Novel analysis: contested texts with multiple interpretive positions',
@@ -138,8 +137,8 @@ export const cefrAlignmentPageContent = {
       {
         number: '05',
         title: 'Advanced',
-        cefrRange: 'B2 → C1',
-        ageBand: 'Ages 14+',
+        cefrRange: 'B2+ → C1',
+        ageBand: 'Ages 15+',
         path: '/series/level-5-advanced',
         descriptors: [
           'Intertextual analysis: comparative reading across literary and critical texts',
@@ -198,7 +197,7 @@ export const cefrAlignmentPageContent = {
     title: 'Know where your programme stands against the standards that matter.',
     body: 'The Curriculum Coherence Audit Sprint is the most direct route to understanding your programme\'s current alignment posture — and what a documented pathway to CEFR-V and MOET 2030 compliance looks like in your specific institutional context.',
     primaryCta: 'Request an Audit Sprint',
-    discoveryCta: 'Book a Discovery Call instead',
+    discoveryCta: 'Book a Discovery Call on Zalo instead',
     overviewCta: 'Request a Curriculum Overview',
     note: 'The Audit Sprint produces three formal documents: a Curriculum Gap Analysis, a Standards Alignment Map, and an Implementation Roadmap — all formatted for institutional review. Pricing is provided on enquiry based on institution size and programme scope.',
   },

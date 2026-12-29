@@ -10,7 +10,10 @@ test('Story Club first screen states the approved offer and has one unchanged pu
   const product = PRODUCTS.find(p => p.id === 'story-club')!;
   for (const locale of ['en', 'vi'] as const) {
     const html = renderToStaticMarkup(createElement(ProductPage, { product, locale })).replaceAll('<!-- -->', '');
-    const hero = html.slice(html.indexOf('<header class="insights-hero"'), html.indexOf('</header>'));
+    // The name and the decision come before the picture card (new product page, 28 Dec 2026).
+    const start = html.indexOf('data-product-page-main');
+    const hero = html.slice(start, html.indexOf('data-product="story-club"'));
+    assert.ok(start > 0 && hero.length > 0 && hero.includes('<h1'), `${locale}: the first part holds the name`);
     for (const fact of ['5–8', 'Google Meet', '6', locale === 'en' ? '590,000₫' : '590.000₫', locale === 'en' ? 'for 4 weeks' : 'cho 4 tuần']) assert.ok(hero.includes(fact), `${locale}: ${fact} visible in hero`);
     assert.equal(html.split('data-price="story-club"').length - 1, 1);
     assert.equal(html.split('data-cta="product-page-story-club"').length - 1, 1);

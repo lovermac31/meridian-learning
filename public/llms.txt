@@ -11,7 +11,7 @@ IELTS (Speaking, Writing, Reading, Listening), IELTS practice, guides and IELTS 
 - [School framework](https://jurassiclearning.com/school-framework): a coherent literature-based English curriculum for schools and centres — curriculum alignment, teacher consistency and visible portfolio evidence.
 - [Kids Academy](https://jurassiclearning.com/student-academy): for students and parents; a five-level, literature-based academic reasoning pathway to read deeper, speak smarter, write stronger and defend ideas in English.
 - [Jurassic AI Speaking](https://jurassicielts.com/ai-speaking): for adult learners; typed IELTS-style Speaking practice for Parts 1–3 with a practice estimate, evidence from the learner's own words and one priority to work on next. Practice feedback only, not an official IELTS score. Vietnamese: https://jurassicielts.com/ai-speaking/vi
-- [Business English for tech teams](https://jurassiclearning.com/companies): AI-assisted business and technical English for Vietnam's tech and export teams (Ho Chi Minh City and Hanoi); client-ready communication for engineers, measured in CEFR/IELTS gains.
+- [Business English for tech teams](https://jurassiclearning.com/companies): Business and technical English for Vietnam's tech and export teams (Ho Chi Minh City and Hanoi); client-ready communication for engineers, measured in CEFR/IELTS gains.
 
 ## IELTS Speaking guidance
 
@@ -26,7 +26,7 @@ IELTS (Speaking, Writing, Reading, Listening), IELTS practice, guides and IELTS 
 
 - [Framework](https://jurassiclearning.com/framework): integrates the Jurassic Thinking Cycle™, CEFR progression and ecocentric pedagogy into a structured school curriculum from Pre-A1 to C1.
 - [Methodology](https://jurassiclearning.com/methodology): the four-stage reasoning architecture behind Jurassic Learning™ lessons — analyze, evaluate, justify and reflect.
-- [Curriculum levels compared](https://jurassiclearning.com/series/compare): five levels, ages 4–14+, Pre-A1 to C1, with a syllabus page for each level.
+- [Curriculum levels compared](https://jurassiclearning.com/series/compare): five levels, ages 4–15+, Pre-A1 to C1, with a syllabus page for each level.
 - [Jurassic Thinking Cycle™](https://jurassiclearning.com/thinking-cycle/compare): the four reasoning stages side by side.
 - [CEFR alignment](https://jurassiclearning.com/cefr-alignment): how the framework maps to CEFR, CEFR-V and MOET 2030 national standards.
 - [Teacher standards](https://jurassiclearning.com/teacher-standards): qualification standards, methodology preparation and delivery governance.

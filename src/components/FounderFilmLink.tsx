@@ -62,14 +62,14 @@ export function FounderFilmLink({ locale, variant }: { locale: Locale; variant: 
             </span>
           </span>
           <span className="block p-5">
-            <span className="block text-xs font-bold uppercase tracking-widest text-jurassic-accent-ink">{copy.label}</span>
+            <span className="block text-sm font-bold text-jurassic-accent-ink">{copy.label}</span>
             <span className="mt-1 block text-lg font-bold text-jurassic-dark">{copy.title}</span>
             <span className="mt-1 block text-sm text-slate-600">{copy.body}</span>
             <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-jurassic-blue underline decoration-jurassic-accent underline-offset-4">
               <Play aria-hidden="true" className="h-4 w-4" />
               {copy.cta}
             </span>
-            <span className="mt-2 block text-xs text-slate-500">{copy.note}</span>
+            <span className="mt-2 block text-sm text-sb-slate">{copy.note}</span>
           </span>
         </a>
       </aside>
@@ -79,22 +79,22 @@ export function FounderFilmLink({ locale, variant }: { locale: Locale; variant: 
   if (variant === 'dark') {
     return (
       <p className="mt-6 text-sm text-white/70" data-founder-film="dark">
-        <a href={href} onClick={onClick} className="inline-flex items-center gap-2 font-bold text-white underline decoration-jurassic-gold/70 underline-offset-4 transition hover:decoration-jurassic-gold">
+        <a href={href} onClick={onClick} className="inline-flex min-h-11 items-center gap-2 font-bold text-white underline decoration-jurassic-gold/70 underline-offset-4 transition hover:decoration-jurassic-gold">
           <Play aria-hidden="true" className="h-4 w-4" />
           {copy.ctaB2b}
         </a>
-        <span className="ml-2 text-xs text-white/50">({copy.label}. {copy.note})</span>
+        <span className="mt-1 block text-sm text-white/80">({copy.label}. {copy.note})</span>
       </p>
     );
   }
 
   return (
     <p className="mt-4 text-sm" data-founder-film="inline">
-      <a href={href} onClick={onClick} className="inline-flex items-center gap-2 font-bold text-sb-forest underline decoration-sb-amber-deep underline-offset-4">
+      <a href={href} onClick={onClick} className="inline-flex min-h-11 items-center gap-2 font-bold text-sb-forest underline decoration-sb-amber-deep underline-offset-4">
         <Play aria-hidden="true" className="h-4 w-4" />
         {copy.cta}
       </a>
-      <span className="ml-2 text-xs text-sb-slate">({copy.label}. {copy.note})</span>
+      <span className="mt-1 block text-sm text-sb-slate">({copy.label}. {copy.note})</span>
     </p>
   );
 }

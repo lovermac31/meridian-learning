@@ -125,9 +125,12 @@ export function productPaypalHref(id: string, source: string | null, locale: Loc
   const code = orderCode(source, id);
   // A regional price also names the market the buyer chose, so Jay can match the amount to the country.
   const region = hasRegionalPrice(id) && market ? market : null;
-  const href = new URL(paypalHref(paypalItemName(product.en.title, `/products ${id} code ${code}${region ? ` region ${region}` : ''}`), productUsd(product.price, id, market), `${id}|${code}${region ? `|${region}` : ''}`));
+  // PayPal's item_name limit is 127 single-byte characters: the training course title only fits without its
+  // parenthesis, and the holiday challenge only with a plain hyphen.
+  const offer = product.en.title.replace(' (train-the-trainer)', '').replace('Challenge, Levels 1–2', 'Challenge, Levels 1-2');
+  const href = new URL(paypalHref(paypalItemName(offer, `/products ${id} code ${code}${region ? ` region ${region}` : ''}`), productUsd(product.price, id, market), `${id}|${code}${region ? `|${region}` : ''}`));
   // Navigation only: returning does not confirm a payment or unlock an edition.
-  const back = `https://jurassiclearning.com/${locale === 'vi' ? 'vi/' : ''}products#${id}`;
+  const back = `https://jurassiclearning.com/${locale === 'vi' ? 'vi/' : ''}products/${id}`;
   href.searchParams.set('return', back);
   href.searchParams.set('cancel_return', back);
   href.searchParams.set('rm', '1'); // GET without payment variables in the return URL.

@@ -2,7 +2,6 @@ import { GscEditorial } from './GscEditorial';
 import { useState } from 'react';
 import { motion, type Variants } from 'motion/react';
 import {
-  ArrowLeft,
   ArrowRight,
   Building2,
   CheckCircle2,
@@ -13,9 +12,11 @@ import {
 } from 'lucide-react';
 import { getDiscoveryPageContent } from '../i18n/content/discovery';
 import { RouteLink } from './RouteLink';
+import { HeroColumns, HeroPicture } from './HeroPicture';
+import { PageContents } from './PageContents';
+import { ClosingBand } from './ClosingBand';
 
 type DiscoveryPageProps = {
-  onBack: () => void;
   onGetStarted: () => void;
   onNavigate: (path: string) => void;
 };
@@ -36,100 +37,100 @@ const PATH_ICONS = {
   training: Users,
 } as const;
 
-export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
+export const DiscoveryPage = ({ onNavigate }: DiscoveryPageProps) => {
   const content = getDiscoveryPageContent();
   const [activePath, setActivePath] = useState<number | null>(null);
 
   return (
-    <main className="bg-white">
+    <main className="atlas-long bg-white">
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-[#0e1520] to-jurassic-dark" />
-        <div className="absolute inset-0 bg-overlay-gold-accent-tl" />
+      <section className="relative overflow-hidden bg-jurassic-dark">
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {content.hero.backCta}
-          </button>
-
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="mt-10 max-w-4xl"
-          >
-            <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
-              <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs">
-                {content.hero.eyebrow}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-jurassic-gold bg-jurassic-gold/10 border border-jurassic-gold/20 rounded-full px-3 py-1">
-                <Clock className="w-3 h-3" />
-                {content.hero.badge}
-              </span>
-            </motion.div>
-
-            <motion.h1
-              variants={fadeUp}
-              className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight"
+          <HeroColumns picture={<HeroPicture slug="rex-expedition" />}>
+            <motion.div
+              initial={false}
+              animate="visible"
+              variants={staggerContainer}
             >
-              {content.hero.title}
-            </motion.h1>
+              <motion.div variants={fadeUp} className="mb-4 flex flex-wrap items-center gap-3">
+                <span className="atlas-eyebrow">
+                  {content.hero.eyebrow}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-jurassic-gold bg-jurassic-gold/10 border border-jurassic-gold/20 rounded-full px-3 py-1">
+                  <Clock className="w-3 h-3" />
+                  {content.hero.badge}
+                </span>
+              </motion.div>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 text-lg text-white/70 leading-relaxed max-w-3xl"
-            >
-              {content.hero.body}
-            </motion.p>
+              <motion.h1
+                variants={fadeUp}
+                className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight"
+              >
+                {content.hero.title}
+              </motion.h1>
 
-            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
-              <a rel="nofollow" href="/go/zalo?utm_source=discovery&utm_content=book-call"
-                className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
+              <motion.p
+                variants={fadeUp}
+                className="mt-6 text-lg text-white/80 leading-relaxed max-w-3xl"
               >
-                {content.hero.primaryCta}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-              <RouteLink
-                to={'/audit-sprint'}
-                onNavigate={onNavigate}
-                className="backdrop-blur-md bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all"
-              >
-                {content.hero.secondaryCta}
-              </RouteLink>
+                {content.hero.body}
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
+                <a rel="nofollow" href="/go/zalo?utm_source=discovery&utm_content=book-call"
+                  className="atlas-button group"
+                >
+                  {content.hero.primaryCta}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+                <RouteLink
+                  to={'/audit-sprint'}
+                  onNavigate={onNavigate}
+                  className="atlas-button-outline"
+                >
+                  {content.hero.secondaryCta}
+                </RouteLink>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </HeroColumns>
         </div>
       </section>
+
+      <PageContents
+        locale="en"
+        items={[
+          ['qualify', content.qualify.eyebrow],
+          ['expect', content.expect.eyebrow],
+          ['outcomes', content.outcomes.eyebrow],
+          ['next-step', content.cta.eyebrow],
+        ]}
+      />
 
       {/* ── Qualify Paths ────────────────────────────────────────── */}
       <section className="bg-white py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="qualify" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.qualify.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
+            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-sb-forest leading-tight mb-5">
               {content.qualify.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/80 leading-relaxed">
               {content.qualify.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -155,7 +156,7 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
                   {/* Role label + icon */}
                   <div className="flex items-center justify-between mb-5">
                     <span className={[
-                      'text-xs font-bold uppercase tracking-widest',
+                      'text-sm font-bold',
                       isActive ? 'text-jurassic-gold' : 'text-jurassic-accent-ink',
                     ].join(' ')}>
                       {path.role}
@@ -173,14 +174,14 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
 
                   <h3 className={[
                     'text-lg font-bold leading-snug mb-4',
-                    isActive ? 'text-white' : 'text-jurassic-dark',
+                    isActive ? 'text-white' : 'text-sb-forest',
                   ].join(' ')}>
                     {path.headline}
                   </h3>
 
                   <p className={[
                     'text-sm leading-relaxed mb-6 flex-1',
-                    isActive ? 'text-white/70' : 'text-jurassic-dark/60',
+                    isActive ? 'text-white/70' : 'text-jurassic-dark/80',
                   ].join(' ')}>
                     {path.body}
                   </p>
@@ -188,8 +189,8 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
                   {/* Agenda items — always visible */}
                   <div className="space-y-2">
                     <p className={[
-                      'text-[10px] font-bold uppercase tracking-widest mb-2',
-                      isActive ? 'text-white/70' : 'text-jurassic-dark/70',
+                      'text-sm font-bold mb-2',
+                      isActive ? 'text-white/70' : 'text-jurassic-dark/80',
                     ].join(' ')}>
                       Call agenda
                     </p>
@@ -201,7 +202,7 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
                         ].join(' ')} />
                         <span className={[
                           'text-xs leading-relaxed',
-                          isActive ? 'text-white/75' : 'text-jurassic-dark/65',
+                          isActive ? 'text-white/75' : 'text-jurassic-dark/80',
                         ].join(' ')}>
                           {item}
                         </span>
@@ -232,14 +233,14 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
 
           {/* Anchor CTA after paths */}
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
             className="mt-10 flex justify-center"
           >
             <a rel="nofollow" href="/go/zalo?utm_source=discovery&utm_content=book-call"
-              className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
+              className="atlas-button group"
             >
               {content.hero.primaryCta}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -252,25 +253,25 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
       <section className="bg-jurassic-dark py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
             className="max-w-3xl mb-14"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-gold font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="expect" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.expect.eyebrow}
             </motion.span>
             <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-white leading-tight mb-5">
               {content.expect.title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-white/65 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-lg text-white/80 leading-relaxed">
               {content.expect.body}
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
@@ -286,7 +287,7 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
                   {item.step}
                 </span>
                 <h3 className="text-lg font-bold text-white mb-3">{item.title}</h3>
-                <p className="text-sm text-white/65 leading-relaxed">{item.body}</p>
+                <p className="text-sm text-white/80 leading-relaxed">{item.body}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -294,19 +295,19 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
       </section>
 
       {/* ── Outcomes ─────────────────────────────────────────────── */}
-      <section className="bg-jurassic-ivory py-16 px-6">
+      <section className="bg-jurassic-ivory py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={staggerContainer}
             className="max-w-2xl"
           >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
+            <motion.span id="outcomes" variants={fadeUp} className="atlas-eyebrow mb-3">
               {content.outcomes.eyebrow}
             </motion.span>
-            <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight text-jurassic-dark mb-8">
+            <motion.h2 variants={fadeUp} className="text-3xl font-bold tracking-tight text-sb-forest mb-8">
               {content.outcomes.title}
             </motion.h2>
             <motion.ul variants={staggerContainer} className="space-y-4">
@@ -321,69 +322,34 @@ export const DiscoveryPage = ({ onBack, onNavigate }: DiscoveryPageProps) => {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────── */}
-      <section className="bg-white py-20 px-6 border-t border-jurassic-dark/8">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-            variants={staggerContainer}
-            className="max-w-2xl"
-          >
-            <motion.span variants={fadeUp} className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-3 block">
-              {content.cta.eyebrow}
-            </motion.span>
-            <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight text-jurassic-dark leading-tight mb-5">
-              {content.cta.title}
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-lg text-jurassic-dark/65 leading-relaxed mb-10">
-              {content.cta.body}
-            </motion.p>
+      <GscEditorial />
 
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mb-4">
-              <a rel="nofollow" href="/go/zalo?utm_source=discovery&utm_content=book-call"
-                className="inline-flex items-center gap-2 bg-jurassic-accent text-jurassic-dark px-8 py-4 rounded-full font-bold glow-hover shadow-premium group"
-              >
-                {content.cta.primaryCta}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-6">
-              <RouteLink
-                to={'/audit-sprint'}
-                onNavigate={onNavigate}
-                className="text-sm font-semibold text-jurassic-dark/70 hover:text-jurassic-dark transition-colors underline underline-offset-4 decoration-jurassic-dark/20 hover:decoration-jurassic-dark/50"
-              >
-                {content.cta.auditCta}
-              </RouteLink>
-              <span className="text-jurassic-dark/20 select-none">·</span>
-              <RouteLink
-                to={'/pilot-programme'}
-                onNavigate={onNavigate}
-                className="text-sm font-semibold text-jurassic-dark/70 hover:text-jurassic-dark transition-colors underline underline-offset-4 decoration-jurassic-dark/20 hover:decoration-jurassic-dark/50"
-              >
-                {content.cta.pilotCta}
-              </RouteLink>
-              <span className="text-jurassic-dark/20 select-none">·</span>
-              <RouteLink
-                to={'/worldwise'}
-                onNavigate={onNavigate}
-                className="text-sm font-semibold text-jurassic-dark/70 hover:text-jurassic-dark transition-colors underline underline-offset-4 decoration-jurassic-dark/20 hover:decoration-jurassic-dark/50"
-              >
-                {content.cta.worldwiseCta}
-              </RouteLink>
-            </motion.div>
-
-            <motion.p variants={fadeUp} className="text-xs text-jurassic-dark/70 leading-relaxed">
-              {content.cta.note}
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
-    <GscEditorial />
+      <ClosingBand
+        art="world-cloudpeak"
+        eyebrow={content.cta.eyebrow}
+        eyebrowId="next-step"
+        title={content.cta.title}
+        body={content.cta.body}
+        note={content.cta.note}
+        action={
+          <a rel="nofollow" href="/go/zalo?utm_source=discovery&utm_content=book-call" className="atlas-button">
+            {content.cta.primaryCta}
+          </a>
+        }
+        links={
+          <>
+            <RouteLink to={'/audit-sprint'} onNavigate={onNavigate} className="atlas-closing-link">
+              {content.cta.auditCta}
+            </RouteLink>
+            <RouteLink to={'/pilot-programme'} onNavigate={onNavigate} className="atlas-closing-link">
+              {content.cta.pilotCta}
+            </RouteLink>
+            <RouteLink to={'/worldwise'} onNavigate={onNavigate} className="atlas-closing-link">
+              {content.cta.worldwiseCta}
+            </RouteLink>
+          </>
+        }
+      />
     </main>
   );
 };

@@ -176,8 +176,8 @@
 - ID: `story-workbooks-l4`
 - English: https://jurassiclearning.com/products/story-workbooks-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/story-workbooks-l4
-- English description: 10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.
-- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh 12–14 tuổi | Level 4
+- English description: 10 original storybooks as printable A4 workbooks for ages 13–15 (CEFR B1+ → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.
+- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh 13–15 tuổi | Level 4
 - VND price: 290.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -186,8 +186,8 @@
 - ID: `story-workbooks-l5`
 - English: https://jurassiclearning.com/products/story-workbooks-l5
 - Vietnamese: https://jurassiclearning.com/vi/products/story-workbooks-l5
-- English description: 10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.
-- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh nâng cao 14+ | Level 5
+- English description: 10 original storybooks as printable A4 workbooks for learners 15+ (CEFR B2+ → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.
+- Vietnamese title: Sách bài tập đọc hiểu tiếng Anh nâng cao 15+ | Level 5
 - VND price: 290.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -236,7 +236,7 @@
 - ID: `teacher-pack-l1`
 - English: https://jurassiclearning.com/products/teacher-pack-l1
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l1
-- English description: 40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690,000₫.
+- English description: 40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.
 - Vietnamese title: Giáo án tiếng Anh cho trẻ 4–8 tuổi | Level 1
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -246,7 +246,7 @@
 - ID: `teacher-pack-l2`
 - English: https://jurassiclearning.com/products/teacher-pack-l2
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l2
-- English description: Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
+- English description: Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.
 - Vietnamese title: Giáo án tiếng Anh cho học sinh 8–10 tuổi | Level 2
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -256,7 +256,7 @@
 - ID: `teacher-pack-l3`
 - English: https://jurassiclearning.com/products/teacher-pack-l3
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l3
-- English description: Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
+- English description: Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.
 - Vietnamese title: Giáo án tiếng Anh cho học sinh 10–12 tuổi | Level 3
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
@@ -266,8 +266,8 @@
 - ID: `teacher-pack-l4`
 - English: https://jurassiclearning.com/products/teacher-pack-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l4
-- English description: Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
-- Vietnamese title: Giáo án tiếng Anh cho học sinh 12–14 tuổi | Level 4
+- English description: Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, a teacher implementation guide and 40 lesson plans. One teacher. 690,000₫.
+- Vietnamese title: Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -276,8 +276,8 @@
 - ID: `teacher-pack-l5`
 - English: https://jurassiclearning.com/products/teacher-pack-l5
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-pack-l5
-- English description: Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
-- Vietnamese title: Giáo án tiếng Anh nâng cao cho học sinh 14+ | Level 5
+- English description: Level 5 teacher materials for ages 15+ (CEFR B2+ → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.
+- Vietnamese title: Giáo án tiếng Anh nâng cao cho học sinh 15+ | Level 5
 - VND price: 690.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -286,7 +286,7 @@
 - ID: `teacher-bundle`
 - English: https://jurassiclearning.com/products/teacher-bundle
 - Vietnamese: https://jurassiclearning.com/vi/products/teacher-bundle
-- English description: All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.
+- English description: All five Jurassic Learning Teacher Packs: a course overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫ (US$112).
 - Vietnamese title: Trọn bộ 200 giáo án tiếng Anh Level 1–5
 - VND price: 2.900.000 VND
 - PayPal USD: available on the product page
@@ -306,7 +306,7 @@
 - ID: `student-workbook-l2`
 - English: https://jurassiclearning.com/products/student-workbook-l2
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l2
-- English description: 62 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- English description: 58 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
 - Vietnamese title: Sách bài tập tiếng Anh cho học sinh 8–10 tuổi | Level 2
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
@@ -326,8 +326,8 @@
 - ID: `student-workbook-l4`
 - English: https://jurassiclearning.com/products/student-workbook-l4
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l4
-- English description: 62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
-- Vietnamese title: Sách bài tập tiếng Anh cho học sinh 12–14 tuổi | Level 4
+- English description: 58 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- Vietnamese title: Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page
@@ -336,8 +336,8 @@
 - ID: `student-workbook-l5`
 - English: https://jurassiclearning.com/products/student-workbook-l5
 - Vietnamese: https://jurassiclearning.com/vi/products/student-workbook-l5
-- English description: 62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
-- Vietnamese title: Sách bài tập tiếng Anh nâng cao cho học sinh 14+ | Level 5
+- English description: 62 printable A4 pages for learners aged 15+ (CEFR B2+ → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.
+- Vietnamese title: Sách bài tập tiếng Anh nâng cao cho học sinh 15+ | Level 5
 - VND price: 190.000 VND
 - PayPal USD: available on the product page
 - Sample: view-only pages on the product page

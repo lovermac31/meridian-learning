@@ -6,6 +6,14 @@ const fixture = `<html lang="en"><head><title>Example</title><meta name="descrip
 test('indexability accepts substantive canonical server HTML', () => {
   assert.deepEqual(inspectHtml(fixture, url).errors, []);
 });
+test('the approved short notice passes; a placeholder there, or the same length elsewhere, still fails', () => {
+  const noticeUrl = 'https://jurassiclearning.com/official-announcement';
+  const short = fixture.replace('Useful content '.repeat(100), 'Official notice '.repeat(22));
+  const notice = short.replace(url, noticeUrl);
+  assert.deepEqual(inspectHtml(notice, noticeUrl).errors, []);
+  assert.ok(inspectHtml(notice.replace(/<main>[\s\S]*<\/main>/, '<main><h1>Loading</h1></main>'), noticeUrl).errors.includes('empty-or-placeholder-content'));
+  assert.ok(inspectHtml(short, url).errors.includes('empty-or-placeholder-content'));
+});
 test('indexability rejects wrong canonical, noindex header, hidden shell and missing metadata', () => {
   assert.ok(inspectHtml(fixture.replace(url, url + '/other'), url).errors.includes('non-self-canonical'));
   assert.ok(inspectHtml(fixture, url, 'noindex').errors.includes('noindex'));

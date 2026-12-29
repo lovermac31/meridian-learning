@@ -25,7 +25,7 @@ test('all four tool routes are indexable with reciprocal alternates', () => {
     for (const route of [en, vi]) {
       assert.ok(routes.includes(route));
       const metadata = resolveRouteMetadata(route);
-      assert.equal(metadata.robots, 'index, follow');
+      assert.equal(metadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
       assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'en')?.href, `https://jurassiclearning.com${en}`);
       assert.equal(metadata.alternates?.find((item) => item.hrefLang === 'vi')?.href, `https://jurassiclearning.com${vi}`);
     }
@@ -54,7 +54,7 @@ test('tool pages render the shared hero, language counterpart, and closing CTA',
     assert.match(html, /insights-hero/, path);
     assert.match(html, /bg-jurassic-dark(?:\s|")/, path);
     assert.match(html, /ielts-tool-card/, path);
-    assert.match(html, /insights-closing/, path);
+    assert.match(html, /class="atlas-closing"/, path);
     assert.ok(html.includes(`href="${counterpart}"`), path);
   }
 });

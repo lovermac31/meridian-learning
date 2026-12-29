@@ -102,10 +102,18 @@ const STATIC_ROUTE_SOURCES = {
   '/cefr-alignment': [component('CefrAlignmentPage'), content('cefrAlignment')],
   '/teacher-standards': [component('TeacherStandardsPage'), content('teacherStandards')],
   '/story-club': [component('StoryClubPage'), content('storyClub')],
+  '/official-announcement': [component('OfficialAnnouncementPage')],
   '/live-speaking-check': [component('LiveSpeakingCheckPage'), 'src/config/payment.ts'],
   '/story-club/reserve': [component('StoryClubReservePage'), 'src/lib/storyClubReserve.ts', 'src/config/storyClubReserve.ts'],
   '/en/story-club/reserve': [component('StoryClubReservePage'), 'src/lib/storyClubReserve.ts', 'src/config/storyClubReserve.ts'],
-  '/products': [component('ProductsPage'), content('products')],
+  '/products': [
+    component('ProductsPage'),
+    component('catalogue/ShopCard'),
+    component('catalogue/ShopFinder'),
+    'src/components/catalogue/shopCopy.ts',
+    'src/lib/shopCatalogue.ts',
+    content('products'),
+  ],
   '/business-english/checkout': [component('BusinessCheckout'), 'src/config/businessEnglish.ts', 'src/styles/business-english.css'],
   '/business-english': [component('BusinessEnglish'), 'src/styles/business-english.css', 'src/data/catalogue.json'],
   '/private-lessons': [component('PrivateLessonsPage'), component('FamilyOptions'), 'src/config/privateLessons.ts', 'src/data/catalogue.json'],
@@ -130,7 +138,7 @@ const PRODUCT_PAGE_SOURCES = [component('ProductPage'), component('ProductsPage'
  * this checkout's history does not describe what is deployed there.
  */
 const UNMAPPED_URL_PATTERNS = [
-  /^\/(student-academy|school-framework|digital-reasoning-engine|interactive-demo|evidence|book-diagnostic)(\/|$)/,
+  /^\/(student-academy|school-framework|interactive-demo|evidence|book-diagnostic)(\/|$)/,
   /^\/ai-speaking(\/|$)/,
 ];
 

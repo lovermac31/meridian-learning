@@ -44,7 +44,7 @@ export function HeroTeacherPanel() {
             className="h-20 w-20 flex-none rounded-2xl object-cover ring-2 ring-jurassic-gold/60 sm:h-28 sm:w-28"
           />
           <div className="min-w-0">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-jurassic-dark/70">{teacher.kicker}</p>
+            <p className="text-sm font-extrabold text-jurassic-dark/80">{teacher.kicker}</p>
             <h2 id="hero-teacher-name" className="mt-1 font-display text-[1.7rem] leading-[1.05] sm:text-[2.2rem]">
               {teacher.name}
             </h2>
@@ -55,7 +55,7 @@ export function HeroTeacherPanel() {
           </div>
         </div>
 
-        <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-jurassic-dark/70">{teacher.commitmentsTitle}</p>
+        <p className="mt-5 text-sm font-bold text-jurassic-dark/80">{teacher.commitmentsTitle}</p>
         <ul className="mt-2 space-y-1.5">
           {teacher.commitments.map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm leading-snug text-jurassic-dark/85">
@@ -70,12 +70,12 @@ export function HeroTeacherPanel() {
           href={baselineHref(locale)}
           {...offerData(baseline, lang)}
           onClick={() => trackCtaClick({ label: 'homepage_teacher_baseline_click', type: 'primary', segment: 'parent_student' })}
-          className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-jurassic-accent px-5 py-3 text-sm font-extrabold text-jurassic-dark transition hover:bg-[#f97b38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-dark focus-visible:ring-offset-2"
+          className="atlas-button mt-5 w-full"
         >
           {offerCta(baseline, lang)}
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
-        <p className="mt-2 text-center text-xs font-semibold text-jurassic-dark/70" data-baseline-facts>{baseline.detail?.[lang]}</p>
+        <p className="mt-2 text-center text-xs font-semibold text-jurassic-dark/80" data-baseline-facts>{baseline.detail?.[lang]}</p>
         {/* The explicit parent path (REVENUE-P1): the Young Learners page on JurassicIELTS, EN or VI, at its prices. */}
         <a
           href={`${PARENT_PATH[lang]}#pricing`}

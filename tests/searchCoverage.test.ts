@@ -51,7 +51,7 @@ test('every forwarded section redirects its trailing-slash addresses to the slas
     .filter((name): name is string => Boolean(name));
 
   assert.deepEqual([...sections].sort(), [
-    'ai-speaking', 'book-diagnostic', 'digital-reasoning-engine', 'evidence',
+    'ai-speaking', 'book-diagnostic', 'evidence',
     'interactive-demo', 'pilot', 'school-framework', 'student-academy',
   ]);
   for (const section of sections) {
@@ -91,7 +91,7 @@ test('Search Console crawled-not-indexed examples retain strong indexability sig
 
   for (const [canonical, route] of expected) {
     const metadata = resolveRouteMetadata(route);
-    assert.equal(metadata.robots, 'index, follow', route);
+    assert.equal(metadata.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', route);
     assert.equal(metadata.canonical, canonical, route);
     assert.ok(metadata.title.length > 20, route);
     assert.ok(metadata.description.length > 80, route);

@@ -97,31 +97,31 @@ export const metadata: Metadata = {
 
 const studentAcademyThemeCss = `
   .sa-theme {
-    --background:           #ffffff;
-    --foreground:           #101820;
-    --primary:              #101820;
-    --primary-foreground:   #F4F1EA;
-    --secondary:            #101820;
-    --secondary-foreground: #F4F1EA;
-    --accent:               #F26419;
-    --accent-foreground:    #ffffff;
-    --card:                 #F8F7F4;
-    --card-foreground:      #101820;
-    --muted:                #F4F1EA;
-    --muted-foreground:     #475569;
-    --border:               rgba(16, 24, 32, 0.08);
-    --input:                rgba(16, 24, 32, 0.08);
-    --ring:                 #F26419;
+    --background:           #FAF5E9;
+    --foreground:           #14243A;
+    --primary:              #1E4D3B;
+    --primary-foreground:   #FAF5E9;
+    --secondary:            #1E4D3B;
+    --secondary-foreground: #FAF5E9;
+    --accent:               #A54508;
+    --accent-foreground:    #FFFDF8;
+    --card:                 #FFFDF8;
+    --card-foreground:      #14243A;
+    --muted:                #F5EFE0;
+    --muted-foreground:     #465266;
+    --border:               #E3D6B8;
+    --input:                #E3D6B8;
+    --ring:                 #A54508;
     font-family: Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
   .sa-theme [data-slot="button"] { border-radius: 9999px; }
   .sa-theme [data-slot="badge"]  { border-radius: 9999px; }
   .sa-theme [data-slot="card"] {
     border-radius: 1rem;
-    box-shadow: inset 0 0 0 1px rgba(16, 24, 32, 0.08) !important;
+    box-shadow: inset 0 0 0 1px #E3D6B8 !important;
   }
   .sa-theme h1, .sa-theme h2, .sa-theme h3 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
   }
 `;
 

@@ -1,0 +1,242 @@
+{
+  "home-hero-desktop": {
+    "id": "ART02",
+    "width": 1440,
+    "height": 960,
+    "widths": [
+      640,
+      960,
+      1200,
+      1440
+    ],
+    "alt": {
+      "en": "Families explore an illustrated story atlas together",
+      "vi": "Các gia đình cùng khám phá cuốn bản đồ truyện minh họa"
+    }
+  },
+  "home-hero-mobile": {
+    "id": "ART03",
+    "width": 720,
+    "height": 900,
+    "widths": [
+      360,
+      540,
+      720
+    ],
+    "alt": {
+      "en": "A family explores an illustrated story atlas together",
+      "vi": "Một gia đình cùng khám phá cuốn bản đồ truyện minh họa"
+    }
+  },
+  "family-read-together": {
+    "id": "ART04",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A child and a parent talk about an illustrated book",
+      "vi": "Bé và phụ huynh trò chuyện về một cuốn sách minh họa"
+    }
+  },
+  "private-lesson-online": {
+    "id": "ART25",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A learner with headphones explains an idea in an online lesson, a picture book open on the desk",
+      "vi": "Học sinh đeo tai nghe giải thích ý tưởng trong giờ học trực tuyến, trên bàn là cuốn truyện tranh đang mở"
+    }
+  },
+  "story-club-online": {
+    "id": "ART24",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A child holds up a picture book and tells the story in an online group",
+      "vi": "Một bạn nhỏ giơ cuốn truyện tranh và kể lại câu chuyện trong nhóm học trực tuyến"
+    }
+  },
+  "teacher-guided-dialogue": {
+    "id": "ART05",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A learner explains a picture in a book to a teacher in an online lesson",
+      "vi": "Học sinh giải thích một bức tranh trong sách cho giáo viên trong giờ học trực tuyến"
+    }
+  },
+  "small-reading-circle": {
+    "id": "ART06",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      900
+    ],
+    "alt": {
+      "en": "Drawing of a small reading circle: a teacher and five children sit on a rug with open picture books while one child explains an idea",
+      "vi": "Tranh vẽ một nhóm đọc nhỏ: giáo viên và năm bạn nhỏ ngồi trên thảm với những cuốn sách tranh đang mở, một bạn đang giải thích ý tưởng"
+    }
+  },
+  "world-mistwood": {
+    "id": "ART26",
+    "width": 960,
+    "height": 640,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A quiet harbour in morning mist; Professor Rex looks out to sea through a telescope beside the lighthouse",
+      "vi": "Bến cảng yên bình trong sương sớm; Giáo sư Rex nhìn ra biển bằng ống nhòm bên ngọn hải đăng"
+    }
+  },
+  "world-whispering": {
+    "id": "ART27",
+    "width": 960,
+    "height": 640,
+    "widths": [
+      480,
+      640,
+      760
+    ],
+    "alt": {
+      "en": "A sunlit path through a quiet woodland; Professor Rex walks along it reading a book",
+      "vi": "Lối mòn đầy nắng trong khu rừng yên tĩnh; Giáo sư Rex vừa đi vừa đọc sách"
+    }
+  },
+  "world-archive": {
+    "id": "ART28",
+    "width": 960,
+    "height": 640,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A warm library; Professor Rex studies an open atlas through a magnifying glass",
+      "vi": "Thư viện ấm áp; Giáo sư Rex xem cuốn bản đồ mở qua kính lúp"
+    }
+  },
+  "world-cloudpeak": {
+    "id": "ART29",
+    "width": 960,
+    "height": 640,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A mountain observatory above soft clouds; Professor Rex climbs the path with a lantern",
+      "vi": "Đài quan sát trên núi, phía trên những tầng mây; Giáo sư Rex cầm đèn lồng đi lên lối mòn"
+    }
+  },
+  "method-read": {
+    "id": "ART11",
+    "width": 480,
+    "height": 600,
+    "widths": [
+      240,
+      360,
+      480
+    ],
+    "alt": {
+      "en": "A learner reads an illustrated story",
+      "vi": "Học sinh đọc một câu chuyện có tranh minh họa"
+    }
+  },
+  "method-think": {
+    "id": "ART12",
+    "width": 480,
+    "height": 600,
+    "widths": [
+      240,
+      360,
+      480
+    ],
+    "alt": {
+      "en": "The learner pauses to think about an idea",
+      "vi": "Học sinh dừng lại để suy nghĩ về một ý tưởng"
+    }
+  },
+  "method-explain": {
+    "id": "ART13",
+    "width": 480,
+    "height": 600,
+    "widths": [
+      240,
+      360,
+      480
+    ],
+    "alt": {
+      "en": "The learner explains an idea to an adult",
+      "vi": "Học sinh giải thích ý tưởng cho người lớn"
+    }
+  },
+  "teen-explorer": {
+    "id": "ART14",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "A teenage boy studies an illustrated book of maps and writes notes at his desk",
+      "vi": "Một bạn học sinh lớn xem cuốn sách có bản đồ và ghi chép bên bàn học"
+    }
+  },
+  "teacher-resource-desk": {
+    "id": "ART15",
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "alt": {
+      "en": "An open book with drawings of plants and a map, beside coloured pencils, glasses and a compass",
+      "vi": "Cuốn sách mở ra với hình vẽ cây cỏ và bản đồ, bên cạnh là bút chì màu, kính và la bàn"
+    }
+  },
+  "rex-expedition": {
+    "id": "ART23",
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      720,
+      960,
+      1280
+    ],
+    "alt": {
+      "en": "Professor Rex, a green dinosaur in an explorer hat, points at a fossil while three children look closely, draw it and wonder",
+      "vi": "Giáo sư Rex, chú khủng long xanh đội mũ thám hiểm, chỉ vào một hóa thạch trong khi ba bạn nhỏ quan sát, vẽ lại và thắc mắc"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { getExpectedPublicIndexableRoutes, getPrerenderRoutes, resolveRouteMetadata } from '../src/lib/routeMetadata';
 import { IELTS_MOVED_SECTION, PAUSED_COPY, PRODUCTS } from '../src/i18n/content/products';
 import { PAGE_PRODUCTS, PRODUCT_SEO, getProductByPath, relatedProducts } from '../src/i18n/content/productSeo';
+import { glue } from '../src/i18n/glue';
 import { ProductPage } from '../src/components/ProductPage';
 import { ProductsPage } from '../src/components/ProductsPage';
 import { usdFromVnd } from '../src/lib/paypal';
@@ -34,7 +35,7 @@ test('metadata: unique title ≤ 60 and description 80–160, self canonical, EN
   const titles = new Set<string>();
   for (const [path, locale, p] of pages) {
     const meta = resolveRouteMetadata(path);
-    assert.equal(meta.robots, 'index, follow', path);
+    assert.equal(meta.robots, 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', path);
     assert.equal(meta.htmlLang.startsWith(locale), true, `${path}: lang`);
     assert.equal(meta.title, PRODUCT_SEO[p.id][locale].title, path);
     assert.ok(meta.title.length <= 60, `${path}: title ${meta.title.length}`);
@@ -82,7 +83,7 @@ test('page: H1 distinguishes the localized offer, with the copy, sample viewer b
     const html = renderToStaticMarkup(createElement(ProductPage, { product: p, locale }));
     const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
     // Phonics (blueprint 6.1): the H1 is the book title, as on the cover; the search title stays in <title>.
-    assert.equal(h1?.replaceAll('&#x27;', '’').replaceAll('&amp;', '&'), p.category === 'phonics' ? p[locale].title : PRODUCT_SEO[p.id][locale].title.split(' | ')[0], `${p.id} ${locale}`);
+    assert.equal(h1?.replaceAll('&#x27;', '’').replaceAll('&amp;', '&'), glue(p.category === 'phonics' ? p[locale].title : PRODUCT_SEO[p.id][locale].title.split(' | ')[0]), `${p.id} ${locale}`);
     assert.match(html, new RegExp(`data-price="${p.id}"`));
     // Paused products (audit fix 4, 11 Nov 2026): the page stays, with the waitlist note instead of any order button.
     if (p.paused) {
@@ -99,7 +100,15 @@ test('page: H1 distinguishes the localized offer, with the copy, sample viewer b
     if (p.paypal && !p.paused) assert.match(html, new RegExp(`data-paypal-link="${p.id}"`));
     // The visible FAQ matches the FAQPage markup.
     const faq = (resolveRouteMetadata(`${locale === 'vi' ? '/vi' : ''}/products/${p.id}`).jsonLd as any[]).find((b) => b['@type'] === 'FAQPage');
-    assert.equal(html.match(/<dt class="font-bold">/g)?.length, faq.mainEntity.length, `${p.id}: FAQ visible`);
+    // Since 28 Dec 2026 each question opens and closes; every question and its whole answer are in the page's HTML.
+    // A fixed space (src/i18n/glue.ts keeps a Vietnamese word on one line) reads as a space.
+    const plain = (text: string) => text.replaceAll('\u00a0', ' ');
+    const questions = plain(html.slice(html.indexOf('data-product-faq'), html.indexOf('data-related="')).replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&'));
+    assert.equal(questions.match(/<details[^>]*><summary/g)?.length, faq.mainEntity.length, `${p.id}: FAQ visible`);
+    for (const { name, acceptedAnswer } of faq.mainEntity) {
+      assert.ok(questions.includes(`${plain(name)}<svg`), `${p.id}: question "${name}"`);
+      assert.ok(questions.includes(plain(acceptedAnswer.text)), `${p.id}: the answer to "${name}"`);
+    }
   }
 });
 
@@ -150,7 +159,7 @@ test('#ielts: Speaking and Writing groups, no IELTS card under Teachers, each ca
   };
   // IELTS migration P6 (15 Nov 2026): the Speaking and Writing groups and their cards left /products for jurassicielts.com.
   // #ielts is now the one moved card, linking JurassicIELTS /solutions/ in the page language.
-  const solutions = { en: 'https://jurassicielts.com/solutions/?utm_source=jurassicenglish&amp;utm_medium=moved', vi: 'https://jurassicielts.com/vi/solutions/?utm_source=jurassicenglish&amp;utm_medium=moved' };
+  const solutions = { en: 'https://jurassicielts.com/solutions/?utm_source=jurassiclearning&amp;utm_medium=moved', vi: 'https://jurassicielts.com/vi/solutions/?utm_source=jurassiclearning&amp;utm_medium=moved' };
   for (const locale of ['en', 'vi'] as const) {
     const html = renderToStaticMarkup(createElement(ProductsPage, { locale }));
     const section = (id: string) => html.slice(html.indexOf(`<section id="${id}"`), html.indexOf('</section>', html.indexOf(`<section id="${id}"`)));

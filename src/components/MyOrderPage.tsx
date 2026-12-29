@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { readOrderToken, sendCode, type OrderProof } from '../lib/orderDownload';
 import { DownloadAccess, OrderDownload } from './OrderDownload';
 
-const FIELD = 'mt-1 w-full rounded-xl border border-sb-border bg-white px-4 py-3 font-normal';
+const FIELD = 'mt-1 w-full rounded-xl border border-sb-field bg-white px-4 py-3 font-normal';
 
 /** For a buyer who has lost the email: order code plus purchase email. The code still goes to the purchase email only. */
 function FindOrder() {
@@ -39,12 +39,12 @@ export function MyOrderPage() {
   return (
     <main id="main-content" tabIndex={-1} lang="en" className="min-h-screen bg-sb-cream px-4 py-10 text-sb-ink" data-my-order>
       <div className="mx-auto max-w-3xl rounded-2xl border border-sb-border bg-white p-5 sm:p-10">
-        <a href="/" aria-label="Jurassic Learning home" className="inline-block rounded-xl bg-sb-forest p-3"><img src="/jurassic-english-logo-200.png" alt="Jurassic English" width={88} height={78} className="h-auto w-22" /></a>
+        <a href="/" aria-label="Jurassic Learning home" className="inline-block rounded-xl bg-sb-forest p-3"><img src="/jurassic-english-logo-200.png" alt="Jurassic Learning" width={88} height={78} className="h-auto w-22" /></a>
         <h1 className="mt-6 text-3xl font-bold text-sb-forest">Your order</h1>
         {token === undefined ? null : token ? <>
           <OrderDownload proof={{ token }} />
           <details className="mt-6"><summary className="cursor-pointer font-semibold underline">Use my order code and email address instead</summary><FindOrder /></details>
-        </> : <><p className="mt-4" data-order-status="no_link">Enter your order code and email address. The order code is in your receipt email.</p><FindOrder /></>}
+        </> : <><p className="mt-4" data-order-status="no_link">Enter your order code and email address. The order code is the payment code you used to pay, for example PR1B-ABC123. It is also in your receipt email.</p><FindOrder /></>}
         <p className="mt-8 border-t border-sb-border pt-5 text-sm">Need help? Email <a className="underline" href="mailto:info@jurassiclearning.com">info@jurassiclearning.com</a> and quote your order code.</p>
       </div>
     </main>

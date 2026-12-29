@@ -1,9 +1,9 @@
 import { analyticsAllowed } from '../lib/analyticsConsent';
 import '@botui/react/default-theme';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { track } from '@vercel/analytics';
 import { createBot, type BotuiInterface } from 'botui';
-import { BotUI, BotUIAction, BotUIMessageList } from '@botui/react';
+import { BotUI, BotUIAction, BotUIMessageList, useBotUIAction } from '@botui/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MessageSquareMore, Sparkles, X } from 'lucide-react';
 import { contactCopy, channelOrder, channelStyle, channelGlyph, qrFor, qrDimensions, type Channel } from './GlobalContactPanel';
@@ -49,6 +49,32 @@ function sendTelemetry(eventName: string, properties?: Record<string, string | n
   }
 }
 
+// Keeps the conversation in sight inside the panel's scroll box (the library's own scrolling moves the whole page):
+// the visitor's last answer at the top, what follows it below, and the focused first choice always in sight.
+function FollowConversation({ box }: { box: RefObject<HTMLDivElement | null> }) {
+  const action = useBotUIAction();
+  useEffect(() => {
+    // The library puts the new messages and choices on the page one render after the action changes.
+    const frame = window.requestAnimationFrame(() => {
+      const el = box.current;
+      if (!el) return;
+      const answer = [...el.querySelectorAll('.botui_message_content.human')].pop();
+      const choice = el.querySelector<HTMLElement>('.botui_button');
+      // It also reuses the pressed button for the next choices, or drops it: start again at the first one.
+      if (answer) choice?.focus({ preventScroll: true });
+      const offset = el.scrollTop - el.getBoundingClientRect().top;
+      const top = Math.max(
+        answer ? answer.getBoundingClientRect().top + offset - 12 : 0,
+        choice ? choice.getBoundingClientRect().bottom + offset + 12 - el.clientHeight : 0,
+      );
+      const smooth = answer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [action, box]);
+  return null;
+}
+
 export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   const [bot, setBot] = useState<BotuiInterface>(() => createPilotBot());
   const [isOpen, setIsOpen] = useState(false);
@@ -70,6 +96,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const headingId = useId();
   const subtitleId = useId();
 
@@ -308,7 +335,8 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      // While the site menu is open the assistant is out of sight (class below): Escape then belongs to the menu alone.
+      if (event.key === 'Escape' && !document.documentElement.hasAttribute('data-je-menu-open')) {
         event.preventDefault();
         closePanel();
       }
@@ -319,7 +347,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
   }, [isOpen, currentPathname]);
 
   return (
-    <div className="je-botui-shell pointer-events-none fixed inset-x-4 bottom-4 z-[70] flex flex-col items-end sm:inset-x-auto sm:right-6 sm:bottom-6">
+    <div className="je-botui-shell pointer-events-none fixed inset-x-4 bottom-4 z-[70] flex flex-col items-end sm:inset-x-auto sm:right-6 sm:bottom-6 [html[data-je-menu-open]_&]:hidden">
       <AnimatePresence>
         {isOpen ? (
           <motion.section
@@ -332,19 +360,19 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
             role="dialog"
             aria-labelledby={headingId}
             aria-describedby={subtitleId}
-            className="pointer-events-auto ml-auto mb-3 w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#121b26] to-jurassic-dark shadow-[0_30px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            className="pointer-events-auto ml-auto mb-3 flex max-h-[calc(100dvh-7rem)] [@media(min-height:37.5rem)]:max-h-[calc(100dvh-11rem)] w-full max-w-[26rem] flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#121b26] to-jurassic-dark shadow-[0_30px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl"
           >
-            <div className="border-b border-white/8 px-5 py-4">
+            <div className="shrink-0 border-b border-white/8 px-5 py-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#8e7448]/40 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-jurassic-accent">
+                  <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#8e7448]/40 bg-white/5 px-2.5 py-1 text-sm font-semibold text-jurassic-accent">
                     <Sparkles className="h-3.5 w-3.5" />
                     Public Assistant
                   </div>
                   <h2 id={headingId} className="text-lg font-semibold tracking-tight text-white">
                     Jurassic Learning Guide
                   </h2>
-                  <p id={subtitleId} className="mt-1 text-sm leading-relaxed text-white/60">
+                  <p id={subtitleId} className="mt-1 text-sm leading-relaxed text-white/80">
                     {panelSummary}
                   </p>
                 </div>
@@ -353,7 +381,7 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => closePanel()}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jurassic-dark"
                   aria-label="Close the Jurassic Learning assistant"
                 >
                   <X className="h-4 w-4" />
@@ -361,13 +389,20 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
               </div>
             </div>
 
-            <div className="je-botui-frame h-[24rem] max-h-[52vh]">
-              <BotUI bot={bot}>
-                <BotUIMessageList />
-                <BotUIAction />
-              </BotUI>
+            {/* One scroll box for the conversation and the direct channels, so the title and Close stay in sight in any window.
+                The panel's height leaves room for the round button and, from 600 px of window height, for the site header. */}
+            <div ref={scrollRef} className="min-h-0 overflow-y-auto overscroll-contain">
+              <div className="je-botui-frame">
+                <BotUI bot={bot}>
+                  <FollowConversation box={scrollRef} />
+                  <div role="log" aria-labelledby={headingId}>
+                    <BotUIMessageList bringIntoView={false} />
+                  </div>
+                  <BotUIAction bringIntoView={false} />
+                </BotUI>
+              </div>
+              <DirectChannels />
             </div>
-            <DirectChannels />
           </motion.section>
         ) : null}
       </AnimatePresence>
@@ -377,22 +412,26 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
         type="button"
         hidden={!compactLauncher && !isOpen}
         onClick={() => {
+          if (isOpen) {
+            closePanel();
+            return;
+          }
           sendTelemetry('BotUI Launcher Open', { route: currentPathname });
           setIsOpen(true);
         }}
         aria-expanded={isOpen}
         aria-controls={CHAT_PANEL_ID}
         aria-haspopup="dialog"
-        aria-label="Open the Jurassic Learning assistant"
-        className={`pointer-events-auto ml-auto inline-flex items-center gap-3 rounded-full border border-[#8e7448]/40 bg-jurassic-dark/95 p-2 text-left ${compactLauncher ? '' : 'sm:px-4 sm:py-3'} text-white shadow-[0_18px_45px_rgba(0,0,0,0.38)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-jurassic-accent/60 hover:bg-jurassic-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
+        aria-label={isOpen ? 'Close the assistant' : 'Open the Jurassic Learning assistant'}
+        className={`pointer-events-auto ml-auto inline-flex items-center gap-3 rounded-full border border-[#8e7448]/40 bg-jurassic-dark/95 p-2 text-left ${compactLauncher || isOpen ? '' : 'sm:px-4 sm:py-3'} text-white shadow-[0_18px_45px_rgba(0,0,0,0.38)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-jurassic-accent/60 hover:bg-jurassic-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
       >
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-jurassic-accent text-jurassic-dark shadow-[0_12px_24px_rgba(242,100,25,0.25)]">
-          <MessageSquareMore className="h-5 w-5" />
+          {isOpen ? <X className="h-5 w-5" /> : <MessageSquareMore className="h-5 w-5" />}
         </span>
         {/* Compact round launcher below sm so it never covers page CTAs or footer links (overhaul Gate 2). */}
-        <span className={`hidden min-w-0 ${compactLauncher ? '' : 'sm:block'}`}>
+        <span className={`hidden min-w-0 ${compactLauncher || isOpen ? '' : 'sm:block'}`}>
           <span className="block text-sm font-semibold tracking-tight">How can I help you today?</span>
-          <span className="block text-xs leading-relaxed text-white/60">Curriculum, methodology, schools, or contact</span>
+          <span className="block text-xs leading-relaxed text-white/80">Curriculum, methodology, schools, or contact</span>
         </span>
       </button>
     </div>
@@ -405,10 +444,16 @@ export function BotUIChat({ currentPathname, onNavigate }: BotUIChatProps) {
 function DirectChannels() {
   const t = contactCopy[getCurrentLocale() === 'vi' ? 'vi' : 'en'];
   const [qr, setQr] = useState<Channel | null>(null);
+  const codeRef = useRef<HTMLDivElement>(null);
+  // The code opens at the end of the scroll box: bring it into sight, and once more when its picture has its height.
+  const showCode = () => codeRef.current?.scrollIntoView({ block: 'nearest' });
+  useEffect(() => {
+    if (qr) showCode();
+  }, [qr]);
   const heading = getCurrentLocale() === 'vi' ? 'Nhắn tin trực tiếp cho chúng tôi' : 'Message us directly';
   return (
     <div className="border-t border-white/8 px-5 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-jurassic-accent">{heading}</p>
+      <p className="text-sm font-semibold text-jurassic-accent">{heading}</p>
       <ul className="mt-2 flex flex-wrap gap-2" aria-label={t.nav}>
         {channelOrder.map((channel) => {
           const detail = t.channels[channel];
@@ -425,9 +470,9 @@ function DirectChannels() {
         })}
       </ul>
       {qr && (
-        <div id="je-direct-qr" className="mt-3 rounded-2xl border border-white/10 bg-white/5 p-3">
+        <div ref={codeRef} id="je-direct-qr" className="mt-3 rounded-2xl border border-white/10 bg-white/5 p-3">
           <p className="text-xs leading-5 text-white/70">{t.channels[qr].description}</p>
-          <img className="mx-auto mt-2 max-h-48 w-auto rounded-xl bg-white object-contain p-2" src={qrFor[qr]} {...qrDimensions[qr as keyof typeof qrDimensions]} alt={t.qrAlt(t.channels[qr].label)} loading="lazy" />
+          <img className="mx-auto mt-2 max-h-48 w-auto rounded-xl bg-white object-contain p-2" src={qrFor[qr]} {...qrDimensions[qr as keyof typeof qrDimensions]} alt={t.qrAlt(t.channels[qr].label)} loading="lazy" onLoad={showCode} />
           <div className="mt-2 flex flex-wrap gap-2">
             {(t.channels[qr].actions as Array<{ label: string; href: string; download?: boolean; external?: boolean }>).map((action) => (
               <a key={action.href + action.label} className="inline-flex min-h-11 items-center rounded-full bg-jurassic-accent px-4 text-xs font-semibold text-jurassic-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

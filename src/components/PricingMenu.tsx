@@ -14,7 +14,7 @@ import {
 
 // REVENUE-P1-20261222: the header Pricing item. A button opens a short list of the live offers from
 // src/data/catalogue.json (name, price, one direct link each), grouped parent-managed / adult; on-hold
-// offers are never listed. Escape and a click outside close it.
+// offers are never listed. Escape, a click outside and leaving it with the Tab key close it.
 const GROUPS: { audience: 'parent-managed' | 'adult'; title: Record<CatalogueLang, string> }[] = [
   { audience: 'parent-managed', title: { en: 'For parents', vi: 'Cho phụ huynh' } },
   { audience: 'adult', title: { en: 'For learners', vi: 'Cho người học' } },
@@ -34,8 +34,8 @@ function OfferRow({ offer, lang, onPick }: { offer: CatalogueOffer; lang: Catalo
     >
       <span className="font-semibold">{offer.name[lang]}</span>
       <span className="flex flex-col items-end whitespace-nowrap">
-        <span className="font-bold text-sb-amber-deep">{offerPrice(offer, lang)}</span>
         <span className="text-xs font-semibold text-sb-ink" data-starting-at="">{STARTING_AT[lang]}</span>
+        <span className="font-bold text-sb-amber-deep">{offerPrice(offer, lang)}</span>
       </span>
     </a>
   );
@@ -54,14 +54,17 @@ export function PricingMenu({ lang, className = '' }: { lang: CatalogueLang; cla
       setOpen(false);
       buttonRef.current?.focus();
     };
-    const onDown = (event: MouseEvent) => {
+    // A press or the keyboard focus anywhere else closes the list, so it never lies over the link you are on.
+    const onElsewhere = (event: Event) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onDown);
+    document.addEventListener('mousedown', onElsewhere);
+    document.addEventListener('focusin', onElsewhere);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('mousedown', onElsewhere);
+      document.removeEventListener('focusin', onElsewhere);
     };
   }, [open]);
 
@@ -90,9 +93,9 @@ export function PricingMenu({ lang, className = '' }: { lang: CatalogueLang; cla
             return (
               <div key={audience} className="mb-2">
                 {audience === 'adult' ? (
-                  <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} onClick={() => setOpen(false)} data-pricing-heading="adult" className="flex min-h-11 items-center rounded-lg px-3 text-xs font-bold uppercase tracking-wide text-sb-forest underline underline-offset-4 hover:bg-sb-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber">{title[lang]}</a>
+                  <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} onClick={() => setOpen(false)} data-pricing-heading="adult" className="flex min-h-11 items-center rounded-lg px-3 text-sm font-bold text-sb-forest underline underline-offset-4 hover:bg-sb-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber">{title[lang]}</a>
                 ) : (
-                  <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wide text-sb-ink">{title[lang]}</p>
+                  <p className="px-3 pb-1 pt-1 text-sm font-bold text-sb-ink">{title[lang]}</p>
                 )}
                 {audience === 'adult' && <a href={lang === 'vi' ? '/vi/business-english' : '/business-english'} onClick={() => setOpen(false)} className="block rounded-xl bg-sb-sage px-3 py-3 text-sm font-bold text-sb-forest underline">{lang === 'vi' ? 'Tiếng Anh cho công việc · Từ cơ bản đến nâng cao' : 'Business English · Beginner to advanced'} →</a>}
                 {offers.map((offer) => <OfferRow key={offer.offer_id} offer={offer} lang={lang} onPick={() => setOpen(false)} />)}

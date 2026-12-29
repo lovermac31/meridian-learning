@@ -30,7 +30,7 @@ const COPY: Record<Locale, { lead: string; points: string[]; paypal: string }> =
 export function LiveSpeakingCheckPage() {
   const [locale] = useState<Locale>(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('lang') === 'vi' ? 'vi' : 'en'));
   const c = COPY[locale];
-  const paypal = paypalHref(paypalItemName(LIVE_CHECK_OFFER.title.en.title, 'Jurassic English'), usdFromVnd(LIVE_CHECK_OFFER.amount), LIVE_CHECK_OFFER.id);
+  const paypal = paypalHref(paypalItemName(LIVE_CHECK_OFFER.title.en.title, 'Jurassic Learning'), usdFromVnd(LIVE_CHECK_OFFER.amount), LIVE_CHECK_OFFER.id);
   // PayPal stays available while the bank transfer is waiting; once the transfer is received (or mismatched) it is hidden so
   // nobody pays twice (P5c, 15 Nov 2026).
   return <StoryClubReservePage locale={locale} productId={LIVE_CHECK_OFFER.id} intro={(payFinal: boolean) => <div data-live-check-terms>

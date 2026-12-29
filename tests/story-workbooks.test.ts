@@ -61,25 +61,29 @@ test('regional US$ prices: four tiers per product, rising with the approved 35:4
 test('PayPal link: the chosen market sets the amount and is named in the item and custom fields for matching', () => {
   const url = new URL(productPaypalHref('story-workbooks-l3', 'fb', 'en', 'indonesia'));
   assert.equal(url.searchParams.get('amount'), '7.00');
-  assert.match(url.searchParams.get('item_name')!, / region indonesia \(Jurassic English\)$/);
+  assert.match(url.searchParams.get('item_name')!, / region indonesia \(Jurassic Learning\)$/);
   assert.match(url.searchParams.get('custom')!, /^story-workbooks-l3\|FB\|indonesia$/);
   const none = new URL(productPaypalHref('story-workbooks-l3', null));
   assert.equal(none.searchParams.get('amount'), '10.00');
   assert.ok(!/region/.test(none.searchParams.get('item_name')!) && !/\|indonesia/.test(none.searchParams.get('custom')!));
 });
 
-test('the page: a Workbooks heading in Families and Teachers, the country picker on each product page, regional range note (EN + VI)', async () => {
+test('the page: the books lead the Families list, a Workbooks heading in Teachers points to them, the country picker on each product page, regional range note (EN + VI)', async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const [route, heading, note] of [['/products', 'Story Workbooks', /Regional price: it follows each country’s price range, from US\$5 to US\$10/], ['/vi/products', 'Sách truyện bài tập', /Giá theo khu vực/]] as const) {
     const html = mainOf(await renderRoute(route)).replaceAll('<!-- -->', '');
     const fam = html.slice(html.indexOf('<section id="families"'), html.indexOf('</section>', html.indexOf('<section id="families"')));
     const tea = html.slice(html.indexOf('<section id="teachers"'), html.indexOf('</section>', html.indexOf('<section id="teachers"')));
-    for (const [name, section] of [['families', fam], ['teachers', tea]] as const) {
-      assert.ok(section.includes(`id="${name}-workbooks"`) && section.includes(`>${heading}</h3>`), `${route}: Workbooks heading in ${name}`);
-      assert.ok(section.indexOf(`id="${name}-workbooks"`) > section.indexOf('class="product-row'), `${route}: Workbooks come after the other cards in ${name}`);
-      // The existing Student Workbooks are NOT regrouped (CEO review, 3 Nov 2026): Teachers' Workbooks heading leads only to the pointers.
-      assert.ok(!section.includes('data-workbooks-group="teachers"'), `${route}: no workbook card group in teachers`);
-    }
+    // Families (28 Dec 2026): the books are the first cards of the list, so they need no heading of their own further down.
+    const cards = [...fam.matchAll(/<li class="product-row[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
+    const books = PRODUCTS.filter((p) => p.live && p.category === 'workbooks').map((p) => p.id);
+    assert.deepEqual([...cards.slice(0, books.length)].sort(), [...books].sort(), `${route}: the workbooks are the first cards of Families`);
+    assert.ok(fam.includes('id="story-workbooks"') && fam.indexOf('id="story-workbooks"') < fam.indexOf(`data-price="${cards[0]}"`), `${route}: #story-workbooks lands on the first of them`);
+    // A drawn Vietnamese title holds each word together with a fixed space (src/i18n/glue.ts). It is the same heading.
+    assert.ok(tea.includes('id="teachers-workbooks"') && tea.replaceAll('\u00a0', ' ').includes(`>${heading}</h3>`), `${route}: Workbooks heading in teachers`);
+    assert.ok(tea.indexOf('id="teachers-workbooks"') > tea.lastIndexOf('class="product-row'), `${route}: the pointers come after the cards in teachers`);
+    // The existing Student Workbooks are NOT regrouped (CEO review, 3 Nov 2026): Teachers' Workbooks heading leads only to the pointers.
+    assert.ok(!html.includes('data-workbooks-group='), `${route}: no workbook card group of its own`);
     for (const id of IDS) assert.ok(fam.includes(`id="${id}"`) && !tea.includes(`id="${id}"`), `${route}: ${id} listed once, in Families`);
     for (const id of IDS) assert.ok(tea.includes(`data-also="${id}"`) && tea.indexOf('id="teachers-workbooks"') < tea.indexOf(`data-also="${id}"`), `${route}: pointer to ${id} sits under the Teachers Workbooks heading`);
     assert.ok(tea.includes('id="student-workbook-l1"') && !fam.includes('id="student-workbook-l1"'), `${route}: Student Workbooks stay in Teachers, ungrouped`);
@@ -109,7 +113,7 @@ test('samples: six watermarked pages per level (13 Nov 2026 collections), three 
   assert.deepEqual(pdfs('public'), [], 'no PDF is published');
 });
 
-test('each level names its books: 11, 9 (Mango is its own product), 10, 10, 10 titles on the hub card and the product page (EN + VI), matching the unit line', async () => {
+test('each level names its books: 11, 9 (Mango is its own product), 10, 10, 10 titles on the product page (EN + VI), matching the unit line and the number on the hub card', async () => {
   const { renderRoute } = await import('../src/entry-server');
   // Level 1 is 11 books (16 Nov 2026): Lina and the Orchard Map is back with the approved art, as book 11.
   const counts = [11, 9, 10, 10, 10];
@@ -121,10 +125,16 @@ test('each level names its books: 11, 9 (Mango is its own product), 10, 10, 10 t
   }
   for (const route of ['/products', '/vi/products']) {
     const html = mainOf(await renderRoute(route)).replaceAll('<!-- -->', '');
-    for (const id of IDS) assert.ok(html.includes(`data-workbook-books="${id}"`), `${route}: ${id} lists its books`);
-    assert.ok(html.includes('Mina and the Midnight Drum') && html.includes('Grandpa’s Sunflowers'), `${route}: Level 1 titles`);
+    // The card says how many; the titles stand on the product's own page, one click away (28 Dec 2026).
+    for (const [i, id] of IDS.entries()) {
+      assert.match(html, new RegExp(`data-card-facts="${id}">Level ${i + 1} · ${counts[i]} ${route === '/products' ? 'workbooks' : 'cuốn'}`), `${route}: ${id} card says ${counts[i]}`);
+      const page = mainOf(await renderRoute(`${route}/${id}`)).replaceAll('<!-- -->', '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+      const list = page.slice(page.indexOf(`data-workbook-books="${id}"`));
+      assert.ok(page.includes(`data-workbook-books="${id}"`), `${route}: ${id} lists its books`);
+      for (const title of PRODUCTS.find((entry) => entry.id === id)!.books!) assert.ok(list.includes(title), `${route}: ${id} names ${title}`);
+    }
     const page = mainOf(await renderRoute(`${route}/story-workbooks-l1`)).replaceAll('<!-- -->', '');
-    assert.ok(page.includes('data-workbook-books="story-workbooks-l1"') && page.includes('Tess Tells Tales'), `${route}: product page lists the 11 books`);
+    assert.ok(page.includes('Mina and the Midnight Drum') && page.includes('Grandpa’s Sunflowers') && page.includes('Tess Tells Tales'), `${route}: Level 1 titles`);
   }
 });
 
@@ -139,6 +149,25 @@ test('Level 1 is 11 workbooks everywhere and Lina is listed as book 11; the pric
   const llms = readFileSync('public/llms-products.md', 'utf8');
   const entry = llms.slice(llms.indexOf('`story-workbooks-l1`'), llms.indexOf('###', llms.indexOf('`story-workbooks-l1`')));
   assert.match(entry, /11 original storybooks/);
+});
+
+test('every set of Story Workbooks delivers one file for each book its page names', async () => {
+  const { FILE_PRODUCTS } = await import('../api/_lib/digitalProducts');
+  const plain = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  for (const level of [1, 2, 3, 4, 5]) {
+    const id = `story-workbooks-l${level}`;
+    const files = FILE_PRODUCTS.find((p) => p.id === id)!.files.map((file) => plain(file.label)).sort();
+    assert.deepEqual(files, PRODUCTS.find((p) => p.id === id)!.books!.map(plain).sort(), id);
+  }
+});
+
+test('the old Level 1 picture, which says "10 story workbooks", is on no page and in no structured data (28 Dec 2026)', async () => {
+  const { renderRoute } = await import('../src/entry-server');
+  const { resolveRouteMetadata } = await import('../src/lib/routeMetadata');
+  for (const path of ['/products', '/vi/products', '/products/story-workbooks-l1', '/vi/products/story-workbooks-l1', '/products/story-workbooks-l2', '/products/mango-l2']) {
+    assert.doesNotMatch(await renderRoute(path), /images\/products\/(?:w\/)?story-workbooks-l1/, `${path}: page`);
+    assert.doesNotMatch(JSON.stringify(resolveRouteMetadata(path)), /images\/products\/story-workbooks-l1/, `${path}: structured data`);
+  }
 });
 
 test('audit fix 7: every Story Workbooks page (EN + VI) shows the AI credit line before the price; Mango shows its own', async () => {
@@ -169,25 +198,26 @@ test('audit fix 1: Mango has its page with real samples and a checkout, reachabl
     const l2 = mainOf(await renderRoute(`${route}/story-workbooks-l2`)).replaceAll('<!-- -->', '');
     assert.match(l2, /data-card-link="story-workbooks-l2"><a href="[^"]*\/products\/mango-l2/, `${route}: linked from Level 2`);
     const hub = mainOf(await renderRoute(route)).replaceAll('<!-- -->', '');
-    assert.ok(hub.includes('id="mango-l2"') && hub.includes('data-workbooks-level="mango-l2"'), `${route}: on /products`);
+    assert.ok(hub.includes('id="mango-l2"') && hub.includes(`href="${route}/mango-l2" data-product-page="mango-l2"`), `${route}: on /products, with a link to its page`);
   }
 });
 
 // 11 Nov 2026: on /products the credit line was a direct child of .product-row with no grid-area, so the grid auto-placed it
-// into the 72px icon column and it rendered one syllable per line. It belongs inside .product-row-notes (grid-area: notes).
-test('products list: the AI credit line sits inside the notes area of its card, never as a bare grid child (EN + VI)', async () => {
+// into the 72px icon column and it rendered one syllable per line. Since 28 Dec 2026 a card holds five parts and no notes:
+// the credit stands on the product's own page, before the price and the way to pay.
+test('products list: no AI credit line on a card (it cannot fall into a wrong cell); it stands on the product page before the price (EN + VI)', async () => {
   const { renderRoute } = await import('../src/entry-server');
   for (const locale of ['en', 'vi'] as const) {
-    const html = (await renderRoute(`${locale === 'vi' ? '/vi' : ''}/products`)).replaceAll('<!-- -->', '');
+    const prefix = locale === 'vi' ? '/vi' : '';
+    const html = (await renderRoute(`${prefix}/products`)).replaceAll('<!-- -->', '');
+    assert.ok(!html.includes('data-ai-credit='), `${locale}: no credit line on a card`);
     for (const id of [...IDS, 'mango-l2']) {
-      const row = html.indexOf(`id="${id}"`, html.indexOf('product-row'));
-      const credit = html.indexOf(`data-ai-credit="${id}"`, row);
-      const notes = html.lastIndexOf('class="product-row-notes"', credit);
-      assert.ok(row > -1 && credit > row, `${id} ${locale}: credit line present in its card`);
-      assert.ok(notes > row, `${id} ${locale}: a notes area opens before the credit line, inside the same card`);
-      const between = html.slice(notes, credit);
-      const depth = (between.match(/<div\b/g) ?? []).length - (between.match(/<\/div>/g) ?? []).length;
-      assert.ok(depth >= 0, `${id} ${locale}: the notes area is still open at the credit line (depth ${depth})`);
+      const card = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</li>', html.indexOf(`id="${id}"`)));
+      assert.ok(card.includes(`href="${prefix}/products/${id}" data-product-page="${id}"`), `${id} ${locale}: the card leads to the page that has the credit`);
+      const page = mainOf(await renderRoute(`${prefix}/products/${id}`)).replaceAll('<!-- -->', '');
+      const at = (marker: string) => page.indexOf(marker);
+      assert.equal(page.split(`data-ai-credit="${id}"`).length - 1, 1, `${id} ${locale}: one credit line`);
+      assert.ok(at(`data-ai-credit="${id}"`) > 0 && at(`data-ai-credit="${id}"`) < at(`data-price="${id}"`) && at(`data-price="${id}"`) < at(`data-buy-now="${id}"`), `${id} ${locale}: credit, price, Buy`);
     }
   }
   const css = readFileSync('src/styles/products.css', 'utf8');

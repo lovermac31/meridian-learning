@@ -1,11 +1,10 @@
 export const auditSprintPageContent = {
   hero: {
-    backCta: 'Back to main site',
     eyebrow: 'Institutional Entry Point',
     title: 'The Curriculum Coherence Audit Sprint.',
     body: 'A structured 10-business-day diagnostic of your current English programme — curriculum alignment, teacher practice, materials quality, and progression logic — delivered as a formal gap analysis with a clear implementation roadmap.',
     primaryCta: 'Request Your Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     badge: '10 Business Days',
   },
 
@@ -140,7 +139,7 @@ export const auditSprintPageContent = {
     title: 'Request your Audit Sprint.',
     body: 'Submit your enquiry and a member of the WorldWise Learning team will respond within two business days. We will confirm scope, timeline, and any pre-submission materials before work begins.',
     primaryCta: 'Request Your Audit Sprint',
-    secondaryCta: 'Book a Discovery Call',
+    secondaryCta: 'Book a Discovery Call on Zalo',
     pilotCta: 'View the Pilot Programme',
     note: 'The Audit Sprint is a fixed-scope professional service. Pricing is provided on enquiry based on institution size and programme complexity. All responses are handled directly by the WorldWise Learning academic team.',
   },

@@ -12,8 +12,8 @@ import videoMeta from '../content/videoMeta.json';
  * Lengths come from the mp4 files (src/content/videoMeta.json, scripts/generate-video-meta.mjs).
  */
 const SITE_URL = 'https://jurassiclearning.com';
-// The day the films went live (PR #205).
-export const VIDEO_UPLOAD_DATE = '2026-10-27';
+// The day the films went live (PR #205), Vietnam time. Google needs a full date-time with a time zone.
+export const VIDEO_UPLOAD_DATE = '2026-10-27T00:00:00+07:00';
 
 export type PageVideo = {
   slug: string;

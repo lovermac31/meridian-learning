@@ -1,4 +1,5 @@
 import { StrictMode, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import App from './App';
 
 /**
@@ -16,7 +17,10 @@ export function AppRoot() {
 
   return (
     <StrictMode>
-      <App />
+      {/* Menus and pop-ups keep a plain fade, without movement, for visitors who ask for reduced motion. */}
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
     </StrictMode>
   );
 }

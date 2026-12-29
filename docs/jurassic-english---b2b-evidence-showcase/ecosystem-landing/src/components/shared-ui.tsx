@@ -64,18 +64,18 @@ export function EvidenceSafeClaimBox({
 export function ThisIsForBlock({ isFor, isNotFor }: { isFor: string; isNotFor: string }) {
   // Sprint 3C — promoted from <h4> to <h3>. The component sits inside
   // sections whose headings are <h2>; the previous <h4> caused a
-  // heading-order skip flagged by Lighthouse on /digital-reasoning-engine
-  // and /school-framework. <h3> is the correct next level.
+  // heading-order skip flagged by Lighthouse on
+  // /school-framework. <h3> is the correct next level.
   return (
     <div className="grid md:grid-cols-2 gap-4 my-8">
       <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
-        <h3 className="font-semibold flex items-center gap-2 text-primary mb-2 text-base">
+        <h3 className="font-semibold flex items-center gap-2 text-primary mb-2 text-lg">
           <CheckCircle2 className="w-4 h-4" /> This is for:
         </h3>
         <p className="text-sm text-muted-foreground">{isFor}</p>
       </div>
       <div className="bg-destructive/5 border border-destructive/20 rounded-lg p-5">
-        <h3 className="font-semibold flex items-center gap-2 text-destructive mb-2 text-base">
+        <h3 className="font-semibold flex items-center gap-2 text-destructive mb-2 text-lg">
           <XCircle className="w-4 h-4" /> This is not:
         </h3>
         <p className="text-sm text-muted-foreground">{isNotFor}</p>
@@ -102,7 +102,7 @@ export function BrandPathwayCard({ brand }: { brand: typeof brandPathways[0] }) 
         <div className="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-4">
           {getIcon()}
         </div>
-        <div className="text-sm font-medium text-primary/70 mb-2">{brand.audience}</div>
+        <div className="text-sm font-medium text-primary/85 mb-2">{brand.audience}</div>
         <CardTitle className="text-xl">{brand.name}</CardTitle>
         <CardDescription className="text-foreground/80 font-medium pt-2">
           {brand.headline}
@@ -147,16 +147,16 @@ export function CTAButtonGroup({
 export function LevelPathwayTable() {
   const levels = [
     { level: "Level 1", name: "Foundation", focus: "First Stories, First Thinking", cefr: "Pre-A1 / A1", ceiw: "Claim Only" },
-    { level: "Level 2", name: "Early Reasoner", focus: "Stories to Evidence", cefr: "A1+ / A2", ceiw: "Claim + Evidence" },
-    { level: "Level 3", name: "Developing Analyst", focus: "Opinion to Interpretation", cefr: "A2+ / B1", ceiw: "C + E + Interpretation" },
-    { level: "Level 4", name: "Academic Builder", focus: "Interpretation to Argument", cefr: "B1+ / B2", ceiw: "C-E-I + Warrant" },
-    { level: "Level 5", name: "Advanced Thinker", focus: "Systems & Exam Transfer", cefr: "B2+ / C1", ceiw: "C-E-I-W + Impact" },
+    { level: "Level 2", name: "Development", focus: "Stories to Evidence", cefr: "A1+ / A2", ceiw: "Claim + Evidence" },
+    { level: "Level 3", name: "Expansion", focus: "Opinion to Interpretation", cefr: "A2+ / B1", ceiw: "C + E + Interpretation" },
+    { level: "Level 4", name: "Mastery", focus: "Interpretation to Argument", cefr: "B1+ / B2", ceiw: "C-E-I + Warrant" },
+    { level: "Level 5", name: "Advanced", focus: "Systems & Exam Transfer", cefr: "B2+ / C1", ceiw: "C-E-I-W + Impact" },
   ];
 
   return (
     <div className="overflow-x-auto rounded-lg border border-primary/10 my-8 shadow-sm">
       <table className="w-full text-sm text-left">
-        <thead className="bg-primary/5 text-primary uppercase font-semibold">
+        <thead className="bg-primary/5 text-primary font-semibold">
           <tr>
             <th className="px-6 py-4 border-r border-primary/10 whitespace-nowrap">Level</th>
             <th className="px-6 py-4 border-r border-primary/10">Cognitive Focus</th>
@@ -192,7 +192,7 @@ export function DREFlowDiagram() {
             {step}
           </div>
           {idx < steps.length - 1 && (
-            <ArrowRight className="w-4 h-4 mx-2 text-primary/40" />
+            <ArrowRight className="w-4 h-4 mx-2 text-primary/85" />
           )}
         </div>
       ))}
@@ -221,7 +221,7 @@ export function ProofRoadmap() {
                 rendered under an <h2> on /evidence; <h4> caused a
                 Lighthouse heading-order skip. <h3> is the correct next
                 level. */}
-            <h3 className="font-bold text-primary text-base">{item.stage}</h3>
+            <h3 className="font-bold text-primary text-lg">{item.stage}</h3>
             <p className="text-sm text-muted-foreground mt-1">{item.data}</p>
           </div>
         </div>
@@ -242,7 +242,7 @@ export function ComparisonTable() {
   return (
     <div className="overflow-x-auto rounded-lg border border-primary/10 my-8 shadow-sm">
       <table className="w-full text-sm text-left">
-        <thead className="text-primary uppercase font-semibold">
+        <thead className="text-primary font-semibold">
           <tr>
             <th className="px-6 py-4 bg-muted/50 border-r border-primary/10 w-1/2">Weak IELTS Preparation</th>
             <th className="px-6 py-4 bg-primary/5 w-1/2">Reasoning Lab Approach</th>
@@ -309,7 +309,6 @@ export function BuyerRouter() {
     if (!audience || !need) return null;
     if (audience === "parent" && need === "progress") return "/student-academy";
     if (audience === "school" && need === "framework") return "/school-framework";
-    if (audience === "teacher" && need === "tools") return "/digital-reasoning-engine";
     if (audience === "advanced" && need === "writing") return "/academic-thinker";
     if (audience === "ielts" && need === "ielts") return "/ielts-reasoning-lab";
     return "/student-academy"; // Fallback
@@ -325,7 +324,7 @@ export function BuyerRouter() {
       </CardHeader>
       <CardContent className="space-y-8">
         <div>
-          <h3 className="text-sm font-semibold text-foreground mb-4">Who are you?</h3>
+          <h3 className="text-sm font-semibold text-primary mb-4">Who are you?</h3>
           <div className="flex flex-wrap gap-2">
             {[
               { id: "parent", label: "Parent / Student" },
@@ -347,12 +346,11 @@ export function BuyerRouter() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-foreground mb-4">What do you need?</h3>
+          <h3 className="text-sm font-semibold text-primary mb-4">What do you need?</h3>
           <div className="flex flex-wrap gap-2">
             {[
               { id: "progress", label: "Student progress" },
               { id: "framework", label: "Curriculum framework" },
-              { id: "tools", label: "Digital reasoning tools" },
               { id: "writing", label: "Academic writing" },
               { id: "ielts", label: "IELTS preparation" },
             ].map(opt => (
@@ -392,7 +390,7 @@ export function PathwayFooterWarning({
   return (
     <div className="mt-20 py-8 border-t border-primary/10 text-center">
       <p className="text-muted-foreground mb-4">{text}</p>
-      <Link href={href} className={cn(buttonVariants({ variant: "link" }), "h-auto max-w-full whitespace-normal p-0 text-center font-medium text-primary")}>
+      <Link href={href} className={cn(buttonVariants({ variant: "link" }), "h-auto min-h-11 max-w-full whitespace-normal p-0 text-center font-medium text-primary")}>
           {linkText} <ArrowRight className="w-4 h-4 ml-1" />
       </Link>
     </div>

@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2 } from "lucide-react";
 import { RegistrationForm } from "@/components/student-academy/RegistrationForm";
 import { JsonLd } from "@/components/JsonLd";
+import { HeroColumns, HeroPicture } from "@/components/HeroPicture";
 
 // Sprint 3A — page-level structured data. ContactPage is the closest
 // Schema.org type for a diagnostic-request form. No offers, prices, or
@@ -57,9 +58,9 @@ export const metadata: Metadata = {
 };
 
 const JE_EYEBROW_DARK =
-  "bg-white/5 border border-white/10 text-white/85 mb-4 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-4 min-h-0 items-baseline justify-start gap-[0.6rem] rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-[#ead7a8] [&>svg]:hidden";
 const JE_EYEBROW_LIGHT =
-  "bg-[#F8F7F4] border border-foreground/10 text-foreground/70 mb-3 h-7 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  "atlas-eyebrow mb-3 min-h-0 items-baseline justify-start gap-[0.6rem] rounded-none border-0 bg-transparent px-0 py-0 text-sm font-bold text-sb-amber-deep [&>svg]:hidden";
 
 const trustPoints = [
   "No pressure to enroll immediately",
@@ -97,7 +98,7 @@ function WhatHappensNextSection() {
             </Badge>
             <h2
               id="what-happens-next-heading"
-              className="text-2xl md:text-[1.75rem] font-bold text-primary leading-[1.2] mb-5"
+              className="text-2xl font-bold text-primary leading-[1.2] mb-5"
             >
               What happens next?
             </h2>
@@ -106,7 +107,7 @@ function WhatHappensNextSection() {
                 <li key={step.n} className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C5A059]/15 text-[#8a6f33] font-bold text-sm"
+                    className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sb-amber/15 text-sb-amber-deep font-bold text-sm"
                   >
                     {step.n}
                   </span>
@@ -116,7 +117,7 @@ function WhatHappensNextSection() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-[13px] italic text-foreground/75 leading-relaxed">
+            <p className="mt-6 text-sm text-foreground/75 leading-relaxed">
               The diagnostic is a starting-point conversation, not a
               pressure-based enrollment form.
             </p>
@@ -136,57 +137,64 @@ export default function BookDiagnosticPage() {
         className="relative overflow-hidden bg-primary text-primary-foreground"
         aria-labelledby="register-hero-heading"
       >
-        <div className="hidden lg:block absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-        <div className="hidden lg:block absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-muted/15 blur-3xl pointer-events-none" />
-        <div className="container mx-auto max-w-4xl px-6 py-16 md:py-20 lg:py-24 relative">
-          <Badge variant="outline" className={JE_EYEBROW_DARK}>
-            Student Thinking Diagnostic
-          </Badge>
-          <h1
-            id="register-hero-heading"
-            className="text-4xl md:text-5xl font-bold leading-[1.05] mb-4 text-primary-foreground"
+        <div className="container mx-auto max-w-[calc(1240px+3rem)] px-6 py-16 md:py-20 lg:py-24 relative">
+          <HeroColumns
+            picture={
+              <HeroPicture
+                name="teacher-guided-dialogue"
+                alt="A learner explains a picture in a book to a teacher in an online lesson"
+              />
+            }
           >
-            Find the right starting point for your child.
-          </h1>
-          <p className="text-lg md:text-xl font-light leading-relaxed text-primary-foreground/80 max-w-2xl">
-            Tell us a little about your child&rsquo;s English level, learning
-            goals, and current needs. We will review the information and follow
-            up with the next step.
-          </p>
+            <Badge variant="outline" className={JE_EYEBROW_DARK}>
+              Student Thinking Diagnostic
+            </Badge>
+            <h1
+              id="register-hero-heading"
+              className="text-4xl md:text-5xl font-bold leading-[1.05] mb-4 text-primary-foreground"
+            >
+              Find the right starting point for your child.
+            </h1>
+            <p className="text-lg md:text-xl leading-relaxed text-primary-foreground/80 max-w-2xl">
+              Tell us a little about your child&rsquo;s English level, learning
+              goals, and current needs. We will review the information and follow
+              up with the next step.
+            </p>
 
-          {/* Phase 6 — above-the-fold completion-confidence cue. No promise of
-              outcome; only sets a realistic expectation about form length. */}
-          <p
-            className="mt-4 text-sm font-medium tracking-wide text-primary-foreground/70"
-            aria-label="Time to complete: about two minutes. One simple form."
-          >
-            Takes about 2 minutes
-            <span aria-hidden="true" className="mx-2 text-primary-foreground/30">
-              •
-            </span>
-            One simple form
-          </p>
+            {/* Phase 6 — above-the-fold completion-confidence cue. No promise of
+                outcome; only sets a realistic expectation about form length. */}
+            <p
+              className="mt-4 text-sm font-medium tracking-wide text-primary-foreground/80"
+              aria-label="Time to complete: about two minutes. One simple form."
+            >
+              Takes about 2 minutes
+              <span aria-hidden="true" className="mx-2 text-primary-foreground/80">
+                •
+              </span>
+              One simple form
+            </p>
 
-          {/* Trust points — quick parent-facing reassurance */}
-          <ul className="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-2 max-w-2xl">
-            {trustPoints.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-2 text-sm text-primary-foreground/80"
-              >
-                <CheckCircle2
-                  className="w-4 h-4 mt-0.5 shrink-0 text-accent"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
+            {/* Trust points — quick parent-facing reassurance */}
+            <ul className="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-2 max-w-2xl">
+              {trustPoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2 text-sm text-primary-foreground/80"
+                >
+                  <CheckCircle2
+                    className="w-4 h-4 mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
 
-          <p className="mt-6 text-sm italic text-primary-foreground/70 max-w-2xl">
-            We do not promise scores. The teacher always has the final word on
-            placement and progress.
-          </p>
+            <p className="mt-6 text-sm text-primary-foreground/80 max-w-2xl">
+              We do not promise scores. The teacher always has the final word on
+              placement and progress.
+            </p>
+          </HeroColumns>
         </div>
       </section>
 
@@ -208,13 +216,13 @@ export default function BookDiagnosticPage() {
               >
                 Want to see what the diagnostic is like first?
               </h2>
-              <p className="mt-1 text-[13px] text-foreground/65 leading-snug">
+              <p className="mt-1 text-sm text-foreground/75 leading-snug">
                 Try one thinking move. About 2 minutes. No score, no sign-up.
               </p>
             </div>
             <a
               href="/interactive-demo#try-one-thinking-move"
-              className="mt-3 sm:mt-0 inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent/40"
+              className="atlas-button-outline mt-3 sm:mt-0"
             >
               Try the demo
               <span aria-hidden="true">→</span>
@@ -234,7 +242,7 @@ export default function BookDiagnosticPage() {
           </h2>
           <RegistrationForm />
 
-          <p className="mt-8 text-center text-xs text-foreground/70">
+          <p className="mt-8 text-center text-xs text-foreground/75">
             By submitting you agree to receive a confirmation email with the
             next step. We do not share your information with third parties.
           </p>

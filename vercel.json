@@ -20,6 +20,26 @@
   ],
   "redirects": [
     {
+      "source": "/thinking-cycle/JE-Stage1-ANALYZE-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/analyze",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage2-EVALUATE-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/evaluate",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage3-JUSTIFY-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/justify",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-cycle/JE-Stage4-REFLECT-:who(Student|Teacher)-Manual.docx",
+      "destination": "/thinking-cycle/reflect",
+      "permanent": true
+    },
+    {
       "source": "/contact",
       "destination": "/get-started",
       "permanent": false
@@ -1362,9 +1382,9 @@
       "permanent": true
     },
     {
-      "source": "/digital-reasoning-engine/",
-      "destination": "/digital-reasoning-engine",
-      "permanent": true
+      "source": "/digital-reasoning-engine",
+      "destination": "/school-framework",
+      "permanent": false
     },
     {
       "source": "/evidence/",
@@ -1567,9 +1587,9 @@
       "permanent": true
     },
     {
-      "source": "/digital-reasoning-engine/:path(.+)/",
-      "destination": "/digital-reasoning-engine/:path",
-      "permanent": true
+      "source": "/digital-reasoning-engine/:path(.*)",
+      "destination": "/school-framework",
+      "permanent": false
     },
     {
       "source": "/interactive-demo/:path(.+)/",
@@ -1638,14 +1658,6 @@
     {
       "source": "/school-framework/:path*",
       "destination": "https://je-ecosystem-landing-preview.vercel.app/school-framework/:path*"
-    },
-    {
-      "source": "/digital-reasoning-engine",
-      "destination": "https://je-ecosystem-landing-preview.vercel.app/digital-reasoning-engine"
-    },
-    {
-      "source": "/digital-reasoning-engine/:path*",
-      "destination": "https://je-ecosystem-landing-preview.vercel.app/digital-reasoning-engine/:path*"
     },
     {
       "source": "/interactive-demo",
@@ -1791,7 +1803,7 @@
       ]
     },
     {
-      "source": "/((?!ai-speaking|student-academy$|student-academy/|school-framework$|school-framework/|digital-reasoning-engine$|digital-reasoning-engine/|interactive-demo$|interactive-demo/|evidence$|evidence/|book-diagnostic$|book-diagnostic/|vi/student-academy$|vi/student-academy/).*)",
+      "source": "/((?!ai-speaking|student-academy$|student-academy/|school-framework$|school-framework/|interactive-demo$|interactive-demo/|evidence$|evidence/|book-diagnostic$|book-diagnostic/|vi/student-academy$|vi/student-academy/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -1810,15 +1822,6 @@
     },
     {
       "source": "/school-framework/:path*",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://db.onlinewebfonts.com https://fonts.googleapis.com; font-src 'self' https://db.onlinewebfonts.com https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.resend.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
-        }
-      ]
-    },
-    {
-      "source": "/digital-reasoning-engine/:path*",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -1978,7 +1981,7 @@
       ]
     },
     {
-      "source": "/(student-academy|interactive-demo|book-diagnostic|digital-reasoning-engine|evidence|school-framework)",
+      "source": "/(student-academy|interactive-demo|book-diagnostic|evidence|school-framework)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -1987,7 +1990,7 @@
       ]
     },
     {
-      "source": "/(student-academy|interactive-demo|book-diagnostic|digital-reasoning-engine|evidence|school-framework)/:path*",
+      "source": "/(student-academy|interactive-demo|book-diagnostic|evidence|school-framework)/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -2022,7 +2025,7 @@
       ]
     },
     {
-      "source": "/((?!assets|api|images|samples|ai-speaking|student-academy|interactive-demo|book-diagnostic|digital-reasoning-engine|evidence|school-framework).*)",
+      "source": "/((?!assets|api|images|samples|ai-speaking|student-academy|interactive-demo|book-diagnostic|evidence|school-framework).*)",
       "headers": [
         {
           "key": "Cache-Control",

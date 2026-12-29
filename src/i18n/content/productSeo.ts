@@ -9,8 +9,10 @@
  * a native read, like the hub's.
  */
 import type { Locale } from '../locales';
-import { PRODUCTS, PRODUCT_SECTIONS, STARTERS_INDEPENDENCE, productsPage, type Product } from './products';
+import { PRODUCTS, STARTERS_INDEPENDENCE, productsPage, type Product } from './products';
+import { PHONICS_SHOWN } from '../../config/phonicsHold';
 import { PAYPAL_CARD_COPY } from '../../lib/productsSource';
+import { SHOP_LEVELS, shopFacts, type ShopFacts } from '../../lib/shopCatalogue';
 import { isStartersVietnameseHeld } from './startersFlags';
 
 type SeoText = { keyword: string; title: string; description: string };
@@ -88,7 +90,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'truyện tiếng anh cho bé pdf',
       title: 'Truyện tiếng Anh cho bé 4–8 tuổi bản in PDF',
-      description: 'Bản PDF in sẵn 3 truyện tiếng Anh gốc Level 1 của Jurassic Learning cho bé 4–8 tuổi. Giấy phép một gia đình, in bao nhiêu bản tùy ý. 149.000₫.',
+      description: 'Bản PDF để in của 3 truyện tiếng Anh gốc Level 1 của Jurassic Learning cho bé 4–8 tuổi. Giấy phép một gia đình, in bao nhiêu bản tùy ý. 149.000₫.',
     },
   },
   'parent-pack-l1': {
@@ -119,72 +121,72 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'english lesson plans for kids ages 4–8',
       title: 'English Lesson Plans for Kids 4–8 | Teacher Pack L1',
-      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the syllabus and implementation manual. One teacher. 690,000₫.',
+      description: '40 scripted English lessons for ages 4–8 with the teacher’s lines and a simple rubric, plus the curriculum overview. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh cho trẻ em',
       title: 'Giáo án tiếng Anh cho trẻ 4–8 tuổi | Level 1',
-      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm khung chương trình và sổ tay. 690.000₫.',
+      description: '40 giáo án tiếng Anh soạn sẵn từng phút cho trẻ 4–8 tuổi, có lời thoại giáo viên và tiêu chí chấm, kèm tổng quan chương trình. 690.000₫.',
     },
   },
   'teacher-pack-l2': {
     en: {
       keyword: 'english lesson plans for ages 8–10',
       title: 'English Lesson Plans for Ages 8–10 | Teacher Pack L2',
-      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 2 teacher materials for ages 8–10 (CEFR A1 → A2): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 8–10 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 8–10 tuổi | Level 2',
-      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 2 cho học sinh 8–10 tuổi (CEFR A1 → A2): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l3': {
     en: {
       keyword: 'english lesson plans for ages 10–12',
       title: 'English Lesson Plans for Ages 10–12 | Teacher Pack L3',
-      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      description: 'Level 3 teacher materials for ages 10–12 (CEFR A2 → B1): the curriculum overview and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh 10–12 tuổi',
       title: 'Giáo án tiếng Anh cho học sinh 10–12 tuổi | Level 3',
-      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      description: 'Tài liệu giáo viên Level 3 cho học sinh 10–12 tuổi (CEFR A2 → B1): tổng quan chương trình và 40 giáo án chia sẵn thời gian, mỗi bài kèm tiêu chí chấm. 690.000₫.',
     },
   },
   'teacher-pack-l4': {
     en: {
-      keyword: 'english lesson plans for ages 12–14',
-      title: 'English Lesson Plans for Ages 12–14 | Teacher Pack L4',
-      description: 'Level 4 teacher materials for ages 12–14 (CEFR B1 → B2): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for ages 13–15',
+      title: 'English Lesson Plans for Ages 13–15 | Teacher Pack L4',
+      description: 'Level 4 teacher materials for ages 13–15 (CEFR B1+ → B2): the syllabus, a teacher implementation guide and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thcs',
-      title: 'Giáo án tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: 'Tài liệu giáo viên Level 4 cho học sinh 12–14 tuổi (CEFR B1 → B2): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: 'Tài liệu giáo viên Level 4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): khung chương trình, hướng dẫn triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-pack-l5': {
     en: {
-      keyword: 'english lesson plans for teenagers 14+',
-      title: 'English Lesson Plans for Teens 14+ | Teacher Pack L5',
-      description: 'Level 5 teacher materials for ages 14+ (CEFR B2 → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
+      keyword: 'english lesson plans for teenagers 15+',
+      title: 'English Lesson Plans for Teens 15+ | Teacher Pack L5',
+      description: 'Level 5 teacher materials for ages 15+ (CEFR B2+ → C1): the syllabus, the Teacher Implementation Manual and 40 lesson plans. One teacher. 690,000₫.',
     },
     vi: {
       keyword: 'giáo án tiếng anh thpt nâng cao',
-      title: 'Giáo án tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 14 tuổi (CEFR B2 → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
+      title: 'Giáo án tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: 'Tài liệu giáo viên Level 5 cho học sinh từ 15 tuổi (CEFR B2+ → C1): khung chương trình, sổ tay triển khai và 40 giáo án. Một giáo viên. 690.000₫.',
     },
   },
   'teacher-bundle': {
     en: {
       keyword: 'english curriculum lesson plans levels 1–5',
       title: '200 English Lesson Plans, Levels 1–5 | Teacher Bundle',
-      description: 'All five Jurassic Learning Teacher Packs: the syllabus, implementation manual and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫.',
+      description: 'All five Jurassic Learning Teacher Packs: a course overview and 40 lesson plans for each level, 200 in all. One teacher. 2,900,000₫ (US$112).',
     },
     vi: {
       keyword: 'trọn bộ giáo án tiếng anh',
       title: 'Trọn bộ 200 giáo án tiếng Anh Level 1–5',
-      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: khung chương trình, sổ tay triển khai và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
+      description: 'Cả năm bộ tài liệu giáo viên Jurassic Learning: tổng quan chương trình và 40 giáo án mỗi level, tổng 200 giáo án. Một giáo viên. 2.900.000₫.',
     },
   },
   // Jurassic Learning Phonics (15 Nov 2026, blueprint 6.1): titles from the blueprint; descriptions from the listing pack line.
@@ -221,7 +223,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách truyện tiếng anh cho bé',
       title: 'Sách truyện tiếng Anh cho bé 4–8 tuổi, có bài tập | Level 1',
-      description: '11 truyện gốc thành sách bài tập A4 in sẵn cho bé 4–8 tuổi (CEFR Pre-A1 → A1), có đáp án và hướng dẫn cho giáo viên. 290.000₫ mua một lần.',
+      description: '11 truyện gốc thành sách bài tập PDF để in khổ A4 cho bé 4–8 tuổi (CEFR Pre-A1 → A1), có đáp án và hướng dẫn cho giáo viên. 290.000₫ mua một lần.',
     },
   },
   'story-workbooks-l2': {
@@ -233,7 +235,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách truyện tiếng anh cho bé 8-10 tuổi',
       title: 'Sách truyện tiếng Anh cho bé 8–10 tuổi, có bài tập | Level 2',
-      description: '9 truyện gốc thành sách bài tập A4 in sẵn cho trẻ 8–10 tuổi (CEFR A1 → A2), có trang Chu trình Tư duy và đáp án. 290.000₫ mua một lần.',
+      description: '9 truyện gốc thành sách bài tập PDF để in khổ A4 cho trẻ 8–10 tuổi (CEFR A1 → A2), có trang Chu trình Tư duy và đáp án. 290.000₫ mua một lần.',
     },
   },
   'rr-l1-wind-sun-yellow-coat': {
@@ -257,7 +259,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách truyện tiếng anh có bài tập cho bé 8-10 tuổi',
       title: 'Mango, the Market Cat: sách truyện bài tập 8–10 tuổi',
-      description: 'Một truyện gốc thành sách bài tập A4 in sẵn cho trẻ 8–10 tuổi (CEFR A1 → A2): sáu chương, hoạt động và đáp án. 49.000₫ mua một lần.',
+      description: 'Một truyện gốc thành sách bài tập PDF để in khổ A4 cho trẻ 8–10 tuổi (CEFR A1 → A2): sáu chương, hoạt động và đáp án. 49.000₫ mua một lần.',
     },
   },
   'story-workbooks-l3': {
@@ -269,31 +271,31 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh 10-12 tuổi',
       title: 'Sách bài tập đọc hiểu tiếng Anh cho trẻ 10–12 tuổi | Level 3',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho trẻ 10–12 tuổi (CEFR A2 → B1): câu hỏi dẫn chứng, Chu trình Tư duy và đáp án. 290.000₫ mua một lần.',
+      description: '10 truyện gốc thành sách bài tập PDF để in khổ A4 cho trẻ 10–12 tuổi (CEFR A2 → B1): câu hỏi dẫn chứng, Chu trình Tư duy và đáp án. 290.000₫ mua một lần.',
     },
   },
   'story-workbooks-l4': {
     en: {
-      keyword: 'english reading comprehension workbook 12-14',
-      title: 'English Reading Comprehension Workbooks 12–14 | Level 4',
-      description: '10 original storybooks as printable A4 workbooks for ages 12–14 (CEFR B1 → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
+      keyword: 'english reading comprehension workbook 13-15',
+      title: 'English Reading Comprehension Workbooks 13–15 | Level 4',
+      description: '10 original storybooks as printable A4 workbooks for ages 13–15 (CEFR B1+ → B2): quoted-evidence questions, a Thinking Cycle page, a rubric. 290,000₫ one-time.',
     },
     vi: {
-      keyword: 'sách bài tập đọc hiểu tiếng anh 12-14 tuổi',
-      title: 'Sách bài tập đọc hiểu tiếng Anh 12–14 tuổi | Level 4',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
+      keyword: 'sách bài tập đọc hiểu tiếng anh 13-15 tuổi',
+      title: 'Sách bài tập đọc hiểu tiếng Anh 13–15 tuổi | Level 4',
+      description: '10 truyện gốc, sách bài tập PDF để in khổ A4 cho học sinh 13–15 tuổi (CEFR B1+ → B2): câu hỏi trích dẫn, Chu trình Tư duy, thang đánh giá. 290.000₫ mua một lần.',
     },
   },
   'story-workbooks-l5': {
     en: {
       keyword: 'advanced english reading workbook for teens',
-      title: 'Advanced English Reading Workbooks for Teens 14+ | L5',
-      description: '10 original storybooks as printable A4 workbooks for learners 14+ (CEFR B2 → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
+      title: 'Advanced English Reading Workbooks for Teens 15+ | L5',
+      description: '10 original storybooks as printable A4 workbooks for learners 15+ (CEFR B2+ → C1): claim and counterargument practice, a rubric, an answer key. 290,000₫ one-time.',
     },
     vi: {
       keyword: 'sách bài tập đọc hiểu tiếng anh nâng cao',
-      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 14+ | Level 5',
-      description: '10 truyện gốc thành sách bài tập A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
+      title: 'Sách bài tập đọc hiểu tiếng Anh nâng cao 15+ | Level 5',
+      description: '10 truyện gốc, sách bài tập PDF để in khổ A4 cho học sinh từ 15 tuổi (CEFR B2+ → C1): luyện nhận định và phản biện, thang đánh giá, đáp án. 290.000₫ mua một lần.',
     },
   },
   'student-workbook-l1': {
@@ -305,19 +307,19 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách bài tập tiếng anh cho bé',
       title: 'Sách bài tập tiếng Anh cho bé 4–8 tuổi | Level 1',
-      description: '63 trang A4 in sẵn cho bé 4–8 tuổi: 40 trang bài học, mở đầu truyện và Hộ chiếu Tư duy. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      description: '63 trang PDF để in khổ A4 cho bé 4–8 tuổi: 40 trang bài học, mở đầu truyện và Hộ chiếu Tư duy. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l2': {
     en: {
       keyword: 'english workbook for ages 8–10',
       title: 'Printable English Workbook for Ages 8–10 | Level 2',
-      description: '62 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      description: '58 printable A4 pages for learners aged 8–10 (CEFR A1 → A2), in the order of the Level 2 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh 8–10 tuổi',
       title: 'Sách bài tập tiếng Anh cho học sinh 8–10 tuổi | Level 2',
-      description: '62 trang A4 in sẵn cho học sinh 8–10 tuổi (CEFR A1 → A2), theo thứ tự giáo án Level 2. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      description: '58 trang PDF để in khổ A4 cho học sinh 8–10 tuổi (CEFR A1 → A2), theo thứ tự giáo án Level 2. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l3': {
@@ -329,31 +331,31 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     vi: {
       keyword: 'sách bài tập tiếng anh 10–12 tuổi',
       title: 'Sách bài tập tiếng Anh cho học sinh 10–12 tuổi | Level 3',
-      description: '62 trang A4 in sẵn cho học sinh 10–12 tuổi (CEFR A2 → B1), theo thứ tự giáo án Level 3. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      description: '62 trang PDF để in khổ A4 cho học sinh 10–12 tuổi (CEFR A2 → B1), theo thứ tự giáo án Level 3. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l4': {
     en: {
-      keyword: 'english workbook for ages 12–14',
-      title: 'Printable English Workbook for Ages 12–14 | Level 4',
-      description: '62 printable A4 pages for learners aged 12–14 (CEFR B1 → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      keyword: 'english workbook for ages 13–15',
+      title: 'Printable English Workbook for Ages 13–15 | Level 4',
+      description: '58 printable A4 pages for learners aged 13–15 (CEFR B1+ → B2), in the order of the Level 4 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh thcs',
-      title: 'Sách bài tập tiếng Anh cho học sinh 12–14 tuổi | Level 4',
-      description: '62 trang A4 in sẵn cho học sinh 12–14 tuổi (CEFR B1 → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh cho học sinh 13–15 tuổi | Level 4',
+      description: '58 trang PDF để in khổ A4 cho học sinh 13–15 tuổi (CEFR B1+ → B2), theo thứ tự giáo án Level 4. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'student-workbook-l5': {
     en: {
       keyword: 'advanced english workbook for teens',
-      title: 'Advanced English Workbook for Teens 14+ | Level 5',
-      description: '62 printable A4 pages for learners aged 14+ (CEFR B2 → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
+      title: 'Advanced English Workbook for Teens 15+ | Level 5',
+      description: '62 printable A4 pages for learners aged 15+ (CEFR B2+ → C1), in the order of the Level 5 Teacher Pack. 190,000₫ per learner, class set of 10 1,490,000₫.',
     },
     vi: {
       keyword: 'sách bài tập tiếng anh nâng cao',
-      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 14+ | Level 5',
-      description: '62 trang A4 in sẵn cho học sinh từ 14 tuổi (CEFR B2 → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
+      title: 'Sách bài tập tiếng Anh nâng cao cho học sinh 15+ | Level 5',
+      description: '62 trang PDF để in khổ A4 cho học sinh từ 15 tuổi (CEFR B2+ → C1), theo thứ tự giáo án Level 5. 190.000₫ mỗi học viên, bộ lớp 10 em 1.490.000₫.',
     },
   },
   'thinking-cycle-set': {
@@ -662,12 +664,12 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     en: {
       keyword: 'ielts four skills self-study kit',
       title: 'IELTS Four-Skill Kit: Speaking, Writing, Reading, Listening',
-      description: 'Seven IELTS packs for all four skills: the four ladders, the Task 1 method, the Essay Bank and the Cue Card Bank. 999,000₫, 44% less than separately.',
+      description: 'Seven IELTS packs for all four skills: the four ladders, the Task 1 method, the Essay Bank and the Cue Card Bank. 999,000₫, 43% less than separately.',
     },
     vi: {
       keyword: 'bộ tự học ielts 4 kỹ năng',
       title: 'Bộ IELTS 4 kỹ năng: Speaking, Writing, Reading, Listening',
-      description: 'Bảy bộ IELTS cho cả bốn kỹ năng: bốn bộ Ladder, phương pháp Task 1, ngân hàng bài luận và thẻ đề. 999.000₫, rẻ hơn 44% so với mua lẻ.',
+      description: 'Bảy bộ IELTS cho cả bốn kỹ năng: bốn bộ Ladder, phương pháp Task 1, ngân hàng bài luận và thẻ đề. 999.000₫, rẻ hơn 43% so với mua lẻ.',
     },
   },
 };
@@ -687,24 +689,70 @@ export function getProductByPath(pathname: string, locale: Locale = 'en'): Produ
   return (id && PAGE_PRODUCTS.find((product) => product.id === id)) || null;
 }
 
-// "You may also need" picks that lead the list (blueprint section 5, 15 Nov 2026): Level 1 Story Workbooks names Phonics Book 1.
-export const RELATED_FIRST: Record<string, string[]> = { 'story-workbooks-l1': ['phonics-b1'] };
+// "You may also need" picks that lead the list: Level 1 Story Workbooks names Phonics Book 1 as soon as Phonics is on sale again
+// (blueprint section 5, 15 Nov 2026); the price of the Curriculum Overview is credited against a Centre Licence; after the
+// speaking check come the lessons.
+export const RELATED_FIRST: Record<string, string[]> = {
+  'story-workbooks-l1': ['phonics-b1'],
+  'curriculum-overview': ['centre-licence'],
+  baseline: ['one-to-one'],
+};
 
-/** Three related products: the next live cards in the same section (wrapping), topped up from the next sections. */
+// Sets whose own text does not name each product inside: the five packs, the three tests, and the same three Level 1 storybooks.
+const SET_OF: Record<string, RegExp> = {
+  'teacher-bundle': /^teacher-pack-l\d$/,
+  'starters-practice-tests-pack': /^starters-practice-test-\d$/,
+  'printable-pack': /^parent-pack-l1$/,
+  'parent-pack-l1': /^printable-pack$/,
+};
+/** The products a set already holds: a workbook set lists its books, an IELTS bundle names its packs. */
+const partsOf = (product: Product) => PAGE_PRODUCTS.filter((entry) => entry.id !== product.id
+  && (SET_OF[product.id]?.test(entry.id) || product.books?.includes(entry.en.title) || (product.group === 'bundles' && product.en.inside.includes(entry.en.title))));
+
+/** How far two products' levels are from each other, on average. "Any level" counts as all of them; no level given counts as 1.5. */
+function levelGap(from: ShopFacts, to: ShopFacts): number {
+  const [a, b] = [from, to].map((facts) => (facts.anyLevel ? SHOP_LEVELS : facts.levels).map(Number));
+  if (!a.length || !b.length) return 1.5;
+  const reach = (one: number[], two: number[]) => one.reduce((sum, level) => sum + Math.min(...two.map((other) => Math.abs(level - other))), 0) / one.length;
+  return (reach(a, b) + reach(b, a)) / 2;
+}
+
+/** How far a product is from another for a reader: the same buyer first, then the nearest level, the nearest age, the same kind. */
+function distance(from: ShopFacts, to: ShopFacts): number {
+  // The middle of the age guide; an open one ("14 and up") counts two years on. No age given counts as two years apart.
+  const middle = ({ ages }: ShopFacts) => (ages ? (ages.from + (ages.to ?? ages.from + 4)) / 2 : null);
+  const [a, b] = [middle(from), middle(to)];
+  const years = a === null || b === null ? 2 : Math.abs(a - b);
+  const shares = <T,>(one: readonly T[], two: readonly T[]) => one.some((value) => two.includes(value));
+  return (shares(from.audiences, to.audiences) ? 0 : 100) + 10 * levelGap(from, to) + 3 * years + (shares(from.types, to.types) ? 0 : 8);
+}
+
+/**
+ * Three related products, the nearest first (review finding 5, 28 Dec 2026). Never the product itself, a paused or held one, or
+ * something the buyer would then own twice. IELTS stays beside IELTS: the same skill first, then the bundle that holds the pack.
+ */
 export function relatedProducts(id: string, count = 3, locale: Locale = 'en'): Product[] {
   const product = PAGE_PRODUCTS.find((entry) => entry.id === id);
   if (!product) return [];
-  // A held Vietnamese Starters page (no native read yet) is never suggested on a /vi page.
+  const ielts = product.section === 'ielts';
+  const parts = partsOf(product);
+  // A held Vietnamese Starters page (no native read yet) is never suggested on a /vi page. Held Phonics is suggested nowhere.
   // The IELTS Baseline is suggested only beside other IELTS products (ADR-20261223-FAMILY-SITE); its own page stays.
-  const pages = PAGE_PRODUCTS.filter((entry) => !(locale === 'vi' && isStartersVietnameseHeld(productPath(entry.id)))
-    && (entry.id !== 'baseline' || product.section === 'ielts'));
-  const first = (RELATED_FIRST[id] ?? []).map((pick) => pages.find((entry) => entry.id === pick)).filter((entry): entry is Product => Boolean(entry));
-  const sectionOrder = [product.section, ...PRODUCT_SECTIONS.filter((section) => section !== product.section)];
-  const sameSection = pages.filter((entry) => entry.section === product.section);
-  const at = sameSection.indexOf(product);
-  const wrapped = [...sameSection.slice(at + 1), ...sameSection.slice(0, at)];
-  const others = sectionOrder.slice(1).flatMap((section) => pages.filter((entry) => entry.section === section));
-  return [...first, ...[...wrapped, ...others].filter((entry) => !first.includes(entry))].slice(0, count);
+  const pages = PAGE_PRODUCTS.filter((entry) => entry.id !== id && !entry.paused
+    && (PHONICS_SHOWN || entry.category !== 'phonics')
+    && !(locale === 'vi' && isStartersVietnameseHeld(productPath(entry.id)))
+    && (entry.id === 'baseline' ? ielts : (entry.section === 'ielts') === ielts)
+    && !parts.includes(entry) && !partsOf(entry).some((part) => parts.includes(part)));
+  const first = (RELATED_FIRST[id] ?? []).flatMap((pick) => pages.filter((entry) => entry.id === pick));
+  const facts = shopFacts(id);
+  const far = (entry: Product) => (ielts
+    ? (entry.group && entry.group === product.group ? 0 : partsOf(entry).includes(product) ? 1 : 2)
+    : distance(facts, shopFacts(entry.id)));
+  const nearest = pages.filter((entry) => !first.includes(entry)).map((entry) => ({ entry, far: far(entry) })).sort((a, b) => a.far - b.far);
+  const chosen = [...first];
+  // Two packs that hold the same storybooks are never offered side by side: a parent who buys both pays twice (28 Dec 2026).
+  for (const { entry } of nearest) if (!chosen.some((pick) => SET_OF[pick.id]?.test(entry.id))) chosen.push(entry);
+  return chosen.slice(0, count);
 }
 
 // Phonics pages add two questions (blueprint 6.2), answered from the listing pack and the card copy.
@@ -754,6 +802,22 @@ export const FAQ_QUESTIONS: Record<Locale, { sample: string; pay: string; abroad
   },
 };
 
+/** The licence's own two questions: the rules on page 6 of its sample. */
+const LICENCE_FAQ: Record<Locale, { campus: string; campusAnswer: string; refund: string; refundAnswer: string }> = {
+  en: {
+    campus: 'We have two campuses. Is one licence enough?',
+    campusAnswer: 'No. One licence covers one campus for one school year: all of its own teachers and any number of classes. A second campus needs its own licence.',
+    refund: 'Can we get our money back?',
+    refundAnswer: 'Yes, in full, if you cancel before the copy is shared with you. After access is shared there is no refund, because it is a digital product.',
+  },
+  vi: {
+    campus: 'Trung tâm có hai cơ sở. Một giấy phép có đủ không?',
+    campusAnswer: 'Không. Một giấy phép dùng cho một cơ sở trong một năm học: tất cả giáo viên của cơ sở đó và không giới hạn số lớp. Cơ sở thứ hai cần giấy phép riêng.',
+    refund: 'Trung tâm có được hoàn tiền không?',
+    refundAnswer: 'Có. Chúng tôi hoàn lại toàn bộ số tiền nếu bạn hủy trước khi bản tài liệu được chia sẻ. Sau khi đã mở quyền truy cập thì không hoàn tiền, vì đây là sản phẩm số.',
+  },
+};
+
 /** The page's FAQ: questions answered only with the approved /products copy (sample, delivery, PayPal, closing). */
 export function productFaq(product: Product, locale: Locale): Array<{ question: string; answer: string }> {
   const page = productsPage(locale);
@@ -769,6 +833,10 @@ export function productFaq(product: Product, locale: Locale): Array<{ question: 
     ...(product.category === 'practice-tests' ? [
       { question: PRACTICE_FAQ[locale].audio, answer: product.clip ? PRACTICE_FAQ[locale].audioAnswer : PRACTICE_FAQ[locale].audioAnswer.split(/ (?:The sample has|Bản mẫu có)/)[0] }, // Test 3 has no example clip until its tracks are listened to
       { question: PRACTICE_FAQ[locale].official, answer: PRACTICE_FAQ[locale].officialAnswer },
+    ] : []),
+    ...(product.id === 'centre-licence' ? [
+      { question: LICENCE_FAQ[locale].campus, answer: LICENCE_FAQ[locale].campusAnswer },
+      { question: LICENCE_FAQ[locale].refund, answer: LICENCE_FAQ[locale].refundAnswer },
     ] : []),
     { question: q.unsure, answer: page.closing.body },
   ];

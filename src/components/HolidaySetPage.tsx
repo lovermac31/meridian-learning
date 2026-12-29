@@ -13,7 +13,9 @@ import { holidaySetPaypalHref } from '../lib/holidaySetLinks';
 import { createHolidaySetJsonLd } from '../lib/structuredData';
 import { recordClientEvent } from '../lib/tracker';
 import { useFirstTouch, withFirstTouch } from '../lib/utmFirstTouch';
+import { OtherLanguageLink } from './catalogue/OtherLanguageLink';
 import { ToolHero } from './IeltsToolsPage';
+import { glue } from '../i18n/glue';
 import { Sample, SampleViewer, coverAlt, productHref, useVisitorSource } from './ProductsPage';
 import { StoryClubReservePage } from './StoryClubReservePage';
 import { toCard } from './ProductPage';
@@ -54,6 +56,8 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
   const [viewer, setViewer] = useState<ProductCard | null>(null);
   const [checkout, setCheckout] = useState(false);
   useEffect(() => { setCheckout(new URLSearchParams(window.location.search).get('checkout') === '1'); }, [set.id]);
+  // The start script hides this page on an order address. Here the order page has just taken its place, or there is nothing to order.
+  useEffect(() => { if (checkout) delete document.documentElement.dataset.order; }, [checkout]);
   // /products/<set>#<item>-sample opens that item's sample viewer, as a product page does for its own sample.
   useEffect(() => {
     const hit = items.find((item) => window.location.hash === `#${item.id}-sample`);
@@ -78,7 +82,7 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
       {items.map((item) => (
         <li key={item.id}>
           <a className="font-bold underline underline-offset-4" href={getLocalizedHref(productPath(item.id), locale)}>{item[locale].title}</a>
-          <span className="text-sm"> · {shownPrice(item.price, locale)}</span>
+          <span className="text-sm" data-money-for={item.id}> · {shownPrice(item.price, locale)}</span>
         </li>
       ))}
     </ul>
@@ -86,10 +90,10 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
   return (
     <main id="main-content" tabIndex={-1} className="insights-page ielts-tools-page story-club-page products-page min-h-screen" lang={locale} data-holiday-set-page={set.id}>
       <style>{'@media print { body { display: none !important; } }'}</style>
-      <ToolHero locale={locale} title={text.title} lead={text.problem} eyebrow={text.label} counterpart={getLocalizedHref(path, locale === 'vi' ? 'en' : 'vi')}>
+      <ToolHero locale={locale} title={text.title} lead={text.problem} eyebrow={text.label}>
         <p className="mt-3 text-sm font-semibold" data-holiday-dates>{t.window}: {HOLIDAY_WINDOW.label[locale]}</p>
       </ToolHero>
-      <div className="ielts-tool-content mx-auto max-w-3xl space-y-10 px-5 py-14">
+      <div className="ielts-tool-content mx-auto max-w-3xl space-y-10 px-6 py-14">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-sm">
             <li><a href={getLocalizedHref('/', locale)} className="underline underline-offset-4">{t.home}</a></li>
@@ -114,7 +118,7 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
                       <img {...productImageSources(card.image)} sizes="112px" alt={coverAlt(c.sample, card.title)} width={112} height={112} loading="lazy" decoding="async" className="aspect-square w-28 rounded-lg object-cover" />
                     ) : null}
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-bold">{card.title}</h3>
+                      <h3 className="text-lg font-bold">{glue(card.title)}</h3>
                       <p className="mt-1 text-sm">{card.inside}</p>
                     </div>
                   </div>
@@ -161,9 +165,12 @@ export function HolidaySetPage({ set, locale }: { set: HolidaySet; locale: Local
             <p className="mt-3 text-sm" data-holiday-honest>{t.honest}</p>
           </> : null}
         </section>
-        <a href={getLocalizedHref(PRODUCTS_PATH, locale)} className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" /> {t.all}
-        </a>
+        <div className="flex flex-wrap gap-x-7">
+          <a href={getLocalizedHref(PRODUCTS_PATH, locale)} className="atlas-closing-link">
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> {t.all}
+          </a>
+          <OtherLanguageLink path={path} locale={locale} className="atlas-closing-link" />
+        </div>
       </div>
       {viewer && viewer.sample ? <SampleViewer card={viewer} locale={locale} source={source} copy={c.viewer} onClose={closeViewer} touch={touch} /> : null}
     </main>
@@ -188,7 +195,7 @@ export function HolidaySetsBand({ locale }: { locale: Locale }) {
           return (
             <li key={set.id} className="rounded-2xl bg-white p-5 shadow-sm" data-holiday-card={set.id}>
               <p className="text-sm font-semibold">{text.label}</p>
-              <h3 className="mt-1 text-xl font-bold">{text.title}</h3>
+              <h3 className="mt-1 text-xl font-bold">{glue(text.title)}</h3>
               <p className="mt-2 text-sm"><strong>{t.includes}:</strong> {holidaySetComponents(set).map((item) => item[locale].title).join(' · ')}</p>
               <p className="mt-2 text-sm">{t.soldOneByOne}</p>
               <a className="insights-button-primary mt-3" href={productHref(holidaySetPath(set.id), locale)} data-holiday-link={set.id}>{t.bandCta}</a>

@@ -47,7 +47,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
     line: 'Break the text apart. Find the evidence. Establish what is really there.',
     cognitiveOperation:
       'Deconstruction of textual elements to establish objective understanding.',
-    bloomLevel: '3 (Analysis)',
+    bloomLevel: 'Analysis',
     primaryTarget: 'Deconstruct',
     lessonSlot: '5–15 min',
     intro: [
@@ -86,7 +86,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "What evidence shows the character's motivation? How does the author use language to reveal internal conflict? What does the setting contribute to the mood?",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           "Analyse the narrative perspective and its effect on reader interpretation. What is the author's craft move in this passage? How does the ecological setting function as more than background detail?",
       },
@@ -117,7 +117,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
     line: 'Make a judgment. Apply a standard. Defend it with reason.',
     cognitiveOperation:
       'Assessment of quality, effectiveness, or morality based on established criteria.',
-    bloomLevel: '4 (Evaluation)',
+    bloomLevel: 'Evaluation',
     primaryTarget: 'Judge',
     lessonSlot: '15–25 min',
     intro: [
@@ -157,7 +157,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "Evaluate the character's decision using two criteria. Was there a better alternative? Who bears the cost of this choice? Apply an equity lens to your judgment.",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Evaluate the moral framework implicit in the author’s text. What criteria does the narrative privilege? What perspectives are silenced or marginalised? What are the long-term ecological consequences of the world depicted?',
       },
@@ -175,7 +175,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
       "Ecological evaluation asks students to assess decisions by their impact on the non-human world. At Level 2+, introduce the Stewardship Challenge; at Level 4+, add Temporal Extension and Indigenous Perspective.",
     crossStageConnection:
       'Evaluate is the pivot between comprehension and argument. The criterion named in Stage 2 becomes the logical spine of the Stage 3 justification paragraph.',
-    accent: 'text-amber-500',
+    accent: 'text-sb-brass-light',
   },
   {
     order: 3,
@@ -189,7 +189,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
     line: 'Make your claim. Cite your evidence. Explain the connection. Show the impact.',
     cognitiveOperation:
       'Support claims using textual evidence and rigorous logical reasoning.',
-    bloomLevel: '5 (Synthesis / Justification)',
+    bloomLevel: 'Synthesis / Justification',
     primaryTarget: 'Construct',
     lessonSlot: '25–35 min',
     intro: [
@@ -230,7 +230,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           'Write a Claim + Evidence + Warrant paragraph. Your claim must be arguable, and your warrant must explain WHY the evidence proves the claim.',
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Write a full CEIW paragraph including an Impact sentence and one counterargument. Use two pieces of evidence and justify your selection.',
       },
@@ -249,7 +249,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
       "Eco-justification asks students to construct arguments about human responsibility toward the natural world. At Level 3+, the eco-justification paragraph qualifies as the portfolio best-justification paragraph for eco-designated units.",
     crossStageConnection:
       'Justify depends entirely on Stage 1 evidence and Stage 2 judgment. Skipping or abbreviating the earlier stages weakens the final writing.',
-    accent: 'text-jurassic-gold',
+    accent: 'text-sb-brass-light',
   },
   {
     order: 4,
@@ -263,7 +263,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
     line: 'Connect. Transform. Take your thinking beyond the text.',
     cognitiveOperation:
       'Connection of textual themes to personal experience, broader contexts, ethical principles, and the living world.',
-    bloomLevel: '6 (Creation / Metacognition)',
+    bloomLevel: 'Creation / Metacognition',
     primaryTarget: 'Transfer',
     lessonSlot: '35–40 min',
     intro: [
@@ -304,7 +304,7 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
           "Write a reflection connecting the story's theme to a real-world situation you know. Include what you noticed in the text, what this makes you think about in life, and why this matters. Add an ecological reflection if applicable.",
       },
       {
-        levelBand: 'Advanced (B2 to C1)',
+        levelBand: 'Advanced (B2+ to C1)',
         prompt:
           'Write a metacognitive reflection: how has this text shifted your thinking? What assumption did you hold before reading? What is your responsibility as a result of this text? Include an ecological ethics dimension.',
       },
@@ -323,9 +323,12 @@ export const thinkingCycleStages: ThinkingCycleStageDetail[] = [
       'Version 3.0 adds the Ecological Reflect prompt as a fifth reflection domain. The target output is a stewardship commitment statement, logged in the Nature Journal and connected to the portfolio eco-reasoning component.',
     crossStageConnection:
       'Reflect is not a cool-down activity. A lesson that ends before Reflect ends at comprehension; the goal of Jurassic Learning is transformation, not merely understanding.',
-    accent: 'text-emerald-500',
+    accent: 'text-emerald-400',
   },
 ];
 
 export const getThinkingCycleStageByPath = (pathname: string) =>
   thinkingCycleStages.find((stage) => stage.path === pathname) ?? null;
+
+/** Step names are stored in capitals, as in the printed manuals. Page headings use sentence case. */
+export const stageHeading = (title: string) => title.charAt(0) + title.slice(1).toLowerCase();

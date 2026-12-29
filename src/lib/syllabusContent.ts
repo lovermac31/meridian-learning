@@ -82,9 +82,9 @@ export const syllabusData: SyllabusData[] = [
       'From the very first lesson, your child will be asked to think out loud, share their views, and use the words of the text to explain what they believe. By the end of this year, your child will not merely read stories. They will analyse them, evaluate characters\' choices, and write their first justified opinions.',
     ],
     levelAtAGlance: {
-      ageRange: '6–8 years',
+      ageRange: '4–8 years',
       cefrRange: 'Pre-A1 → A1',
-      cefrProgression: 'Pre-A1 → A1 (approx. 90–100 instructional hours)',
+      cefrProgression: 'Pre-A1 → A1 (approx. 90–100 guided learning hours in total, in class and at home)',
       cognitiveFocus: 'BICS — phonics, high-frequency vocabulary, context-embedded language',
       textComplexity: 'Picture books and predictable narratives',
       totalLessons: '40 structured lessons per academic year',
@@ -216,7 +216,7 @@ export const syllabusData: SyllabusData[] = [
     levelAtAGlance: {
       ageRange: '8–10 years',
       cefrRange: 'A1 → A2',
-      cefrProgression: 'A1 → A2 (approx. 180–200 instructional hours)',
+      cefrProgression: 'A1 → A2 (approx. 180–200 guided learning hours in total, in class and at home)',
       cognitiveFocus: 'Context-Embedded Learning — students describe their world and begin to evaluate it',
       textComplexity: 'Early chapter books with clear moral dilemmas',
       totalLessons: '40 structured lessons per academic year',
@@ -349,7 +349,7 @@ export const syllabusData: SyllabusData[] = [
     levelAtAGlance: {
       ageRange: '10–12 years',
       cefrRange: 'A2 → B1',
-      cefrProgression: 'A2 → B1 (approx. 350–400 instructional hours — the Literacy Pivot)',
+      cefrProgression: 'A2 → B1 (approx. 350–400 guided learning hours in total, in class and at home — the Literacy Pivot)',
       cognitiveFocus:
         'The Literacy Pivot (Cummins): English transitions from social communication to the medium of academic reasoning',
       textComplexity: 'Chapter books with ambiguous endings',
@@ -381,7 +381,7 @@ export const syllabusData: SyllabusData[] = [
       },
     ],
     coreTextNote:
-      '6 additional titles are selected per WWL text criteria in consultation with the school community. At minimum 2 eco-integrated units per year per UNESCO ESD requirement.',
+      '6 additional titles are selected per WWL text criteria in consultation with the school community. At minimum 2 eco-integrated units per year, following UNESCO’s idea of Education for Sustainable Development (ESD).',
     termBreakdown: [
       {
         term: 'Term 1',
@@ -480,9 +480,9 @@ export const syllabusData: SyllabusData[] = [
       'At Level 4, students move from understanding to argumentation. They construct evidence-based cases, anticipate counterarguments, and write with the precision of academic discourse. In the eco-reasoning strand, they engage climate justice, indigenous knowledge systems, and the ethics of stewardship.',
     ],
     levelAtAGlance: {
-      ageRange: '12–14 years',
-      cefrRange: 'B1 → B2',
-      cefrProgression: 'B1 → B2 (approx. 500–600 instructional hours — the B2 Plateau)',
+      ageRange: '13–15 years',
+      cefrRange: 'B1+ → B2',
+      cefrProgression: 'B1+ → B2 (the full B1 to B2 step takes approx. 500–600 guided learning hours, in class and at home — the B2 Plateau)',
       cognitiveFocus:
         'The B2 Plateau: abstract concepts, subtext, irony, and multi-perspectival analysis',
       textComplexity: 'Full novels with contested interpretations',
@@ -514,7 +514,7 @@ export const syllabusData: SyllabusData[] = [
       },
     ],
     coreTextNote:
-      '6 additional titles are selected per WWL text criteria in consultation with the school community. At minimum 2 eco-integrated units per year per UNESCO ESD requirement.',
+      '6 additional titles are selected per WWL text criteria in consultation with the school community. At minimum 2 eco-integrated units per year, following UNESCO’s idea of Education for Sustainable Development (ESD).',
     termBreakdown: [
       {
         term: 'Term 1',
@@ -613,9 +613,9 @@ export const syllabusData: SyllabusData[] = [
       'This year prepares students directly for international examinations — IB English, Cambridge Advanced, AP Literature — and for the demands of university-level academic writing. It is also, for students who began at Level 1, the completion of an extraordinary journey from first story to full academic voice.',
     ],
     levelAtAGlance: {
-      ageRange: '14+ years',
-      cefrRange: 'B2 → C1',
-      cefrProgression: 'B2 → C1 (approx. 700–800+ instructional hours — Full CALP)',
+      ageRange: '15+ years',
+      cefrRange: 'B2+ → C1',
+      cefrProgression: 'B2+ → C1 (the full B2 to C1 step takes approx. 700–800+ guided learning hours, in class and at home — Full CALP)',
       cognitiveFocus:
         'Full CALP: nuance, subtext, academic synthesis, and the register of IB HL / Cambridge Advanced',
       textComplexity: 'Diverse genres — memoir, satire, postcolonial fiction, scientific essay',
@@ -653,7 +653,7 @@ export const syllabusData: SyllabusData[] = [
       },
     ],
     coreTextNote:
-      '5 additional titles are selected per WWL text criteria for diverse genres, intertextual analysis, and ecological philosophy. At minimum 2 eco-integrated units per year per UNESCO ESD requirement.',
+      '5 additional titles are selected per WWL text criteria for diverse genres, intertextual analysis, and ecological philosophy. At minimum 2 eco-integrated units per year, following UNESCO’s idea of Education for Sustainable Development (ESD).',
     termBreakdown: [
       {
         term: 'Term 1',

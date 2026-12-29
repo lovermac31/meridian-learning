@@ -54,31 +54,6 @@ function lastmodLine(pathname) {
   return lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : [];
 }
 
-/** Remove the /vi prefix to get the canonical en path for priority/changefreq lookups. */
-function canonicalPath(pathname) {
-  if (pathname === '/vi') return '/';
-  if (pathname.startsWith('/vi/')) return pathname.slice(3);
-  return pathname;
-}
-
-function getPriority(pathname) {
-  const canon = canonicalPath(pathname);
-  if (canon === '/')                          return '1.0';
-  if (canon === '/get-started' ||
-      canon === '/discovery')                 return '0.9';
-  if (canon.startsWith('/legal/'))            return '0.3';
-  if (canon.includes('/syllabus'))            return '0.5';
-  const depth = canon.split('/').filter(Boolean).length;
-  return depth === 1 ? '0.8' : '0.6';
-}
-
-function getChangefreq(pathname) {
-  const canon = canonicalPath(pathname);
-  if (canon === '/')                return 'weekly';
-  if (canon.startsWith('/legal/')) return 'yearly';
-  return 'monthly';
-}
-
 const toolPairs = [
   ['/en/story-club/reserve', '/story-club/reserve'],
   ['/tools/ielts-band-score-calculator', '/vi/cong-cu/tinh-diem-ielts'],
@@ -114,8 +89,6 @@ function buildUrl(pathname) {
     `    <loc>${loc}</loc>`,
     ...toolAlternates(pathname),
     ...lastmodLine(pathname),
-    `    <changefreq>${getChangefreq(pathname)}</changefreq>`,
-    `    <priority>${getPriority(pathname)}</priority>`,
     ...videoLines(pathname),
     '  </url>',
   ].join('\n');
@@ -124,11 +97,13 @@ function buildUrl(pathname) {
 /**
  * Static landing pages that live in public/ and are served as standalone
  * HTML — not part of the Vite SPA route system. These are appended to the
- * sitemap with their own changefreq and priority values so they are
+ * sitemap so they are
  * discovered by search engines without touching routeMetadata.ts.
  */
 const STATIC_EXTRA_URLS = [
-  ...['/site-map', '/vi/so-do-trang'].map(pathname => ({ loc: `${SITE_URL}${pathname}`, changefreq: 'weekly', priority: '0.6' })),
+  ...['/site-map', '/vi/so-do-trang'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
+  // Rename announcement pages in public/new-name/, listed at their canonical (trailing slash) addresses.
+  ...['/new-name/en/', '/new-name/vi/'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
   // Read-only live audit: final, self-canonical public routes linked by the external apps.
   ...[
     '/ai-speaking/exam',
@@ -152,53 +127,37 @@ const STATIC_EXTRA_URLS = [
     '/ai-speaking/writing/sample',
     '/vi/student-academy/stories',
   ].map((pathname) => ({
-    loc: `${SITE_URL}${pathname}`, changefreq: 'monthly', priority: '0.6',
+    loc: `${SITE_URL}${pathname}`,
   })),
   {
     loc: `${SITE_URL}/challenges/one-change`,
-    changefreq: 'monthly',
-    priority: '0.6',
   },
   {
     // Jurassic AI Speaking (adults 18+) — separate Next.js app served via vercel.json rewrite
     loc: `${SITE_URL}/ai-speaking`,
-    changefreq: 'weekly',
-    priority: '0.8',
   },
   {
     loc: `${SITE_URL}/ai-speaking/pricing`,
-    changefreq: 'weekly',
-    priority: '0.6',
   },
   {
     loc: `${SITE_URL}/ai-speaking/vi`,
-    changefreq: 'weekly',
-    priority: '0.7',
   },
   {
     loc: `${SITE_URL}/ai-speaking/samples`,
-    changefreq: 'monthly',
-    priority: '0.6',
   },
   ...['intermediate', 'advanced'].map((tier) => ({
     loc: `${SITE_URL}/ai-speaking/samples/${tier}`,
-    changefreq: 'monthly',
-    priority: '0.5',
   })),
   {
     loc: `${SITE_URL}/ai-speaking/baseline`,
-    changefreq: 'weekly',
-    priority: '0.7',
   },
 ];
 
-function buildStaticUrl({ loc, changefreq, priority }) {
+function buildStaticUrl({ loc }) {
   return [
     '  <url>',
     `    <loc>${loc}</loc>`,
     ...lastmodLine(new URL(loc).pathname),
-    `    <changefreq>${changefreq}</changefreq>`,
-    `    <priority>${priority}</priority>`,
     '  </url>',
   ].join('\n');
 }

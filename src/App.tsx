@@ -11,6 +11,7 @@ import { captureFirstTouchFromLocation } from './lib/utmFirstTouch';
 import { recordPageView } from './lib/tracker';
 import { Navbar } from './components/Navbar';
 import { HomeOverhaul } from './components/HomeOverhaul';
+import { HomeClosing } from './components/HomeClosing';
 import { AiSpeakingLaunch } from './components/AiSpeakingLaunch';
 import { OffersBand } from './components/OffersBand';
 import { OneChangeInvitation } from './components/OneChangeInvitation';
@@ -32,7 +33,7 @@ import { applyHeadMetadata } from './lib/headManager';
 import { isRewriteServedRoute, resolveRouteMetadata } from './lib/routeMetadata';
 import { isBotUIRouteAllowed } from './lib/botUiRoutes';
 import { normalizeSpeedInsightsRoute } from './lib/speedInsightsRoute';
-import { localizeRouteTarget, resolveLocalizedRoute, switchLocaleRoute } from './i18n/routing';
+import { localizeRouteTarget, normalizePathname, resolveLocalizedRoute, switchLocaleRoute } from './i18n/routing';
 import { getUiString } from './i18n/ui';
 import { isPublicContentReleased } from './i18n/content';
 import { getLocalizedSyllabusByRoutePath } from './i18n/content/syllabus';
@@ -95,6 +96,9 @@ const PlansPricingAccessPage = lazy(() =>
 const MyOrderPage = lazy(() => import('./components/MyOrderPage').then(m => ({ default: m.MyOrderPage })));
 const SchoolDemoRequestPage = lazy(() =>
   import('./components/SchoolDemoRequestPage').then(m => ({ default: m.SchoolDemoRequestPage }))
+);
+const OfficialAnnouncementPage = lazy(() =>
+  import('./components/OfficialAnnouncementPage').then(m => ({ default: m.OfficialAnnouncementPage }))
 );
 const MockReportPassPage = lazy(() =>
   import('./components/MockReportPassPage').then(m => ({ default: m.MockReportPassPage }))
@@ -202,7 +206,8 @@ function App() {
   // It must be a transition: an urgent update above the page's <Suspense> boundary makes React throw away
   // the prerendered page while its code is still downloading, so slow phones saw the page go blank.
   useEffect(() => startTransition(() => setHydrated(true)), []);
-  const pathname = getCurrentLocation().pathname;
+  // The host serves /companies and /companies/ alike, so both must resolve to the same page (not "Page not found").
+  const pathname = normalizePathname(getCurrentLocation().pathname);
   const speedInsightsRoute = normalizeSpeedInsightsRoute(route);
   const localizedRoute = resolveLocalizedRoute(pathname);
   const locale = localizedRoute.locale;
@@ -239,6 +244,7 @@ function App() {
   const isPlansPricingAccessView = routePathname === '/plans-pricing-access';
   const isLiveSpeakingCheckView = routePathname === '/live-speaking-check';
   const isMockReportPassView = routePathname === '/mock-report-pass';
+  const isOfficialAnnouncementView = routePathname === '/official-announcement';
   const isMyOrderView = routePathname === '/my-order';
   const isSchoolDemoRequestView = routePathname === '/schools/demo-request';
   const isExternalPilotPortalView = routePathname === '/external/pilot';
@@ -299,6 +305,7 @@ function App() {
     isPlansPricingAccessView ||
     isLiveSpeakingCheckView ||
     isMockReportPassView ||
+    isOfficialAnnouncementView ||
     isSchoolDemoRequestView ||
     isMyOrderView ||
     isExternalPilotPortalView ||
@@ -467,7 +474,7 @@ function App() {
   const navigateTo = (nextPath: string) => {
     const normalizedTarget = localizeRouteTarget(normalizeNavigationTarget(nextPath), locale);
     // Phase 20 — ecosystem routes (/student-academy, /interactive-demo,
-    // /book-diagnostic, /digital-reasoning-engine, /evidence,
+    // /book-diagnostic, /evidence,
     // /school-framework) are served by Vercel rewrites to a separate
     // Next.js app, not by this Vite SPA. Use a full document navigation
     // so the rewrite fires; pushState would only update the URL and leave
@@ -548,7 +555,7 @@ function App() {
       ) : isStoryClubReserveView ? (
         <StoryClubReservePage locale={locale} />
       ) : isProductsView ? (
-        <ProductsPage locale={locale} />
+        <ProductsPage locale={locale} route={route} />
       ) : productPageProduct ? (
         <ProductPage product={productPageProduct} locale={locale} />
       ) : holidaySetPage ? (
@@ -562,84 +569,80 @@ function App() {
         />
       ) : isAvailableSoonView ? (
         <AvailableSoonPage
+          locale={locale}
           onBack={navigateBackOrHome}
           onGetStarted={() => navigateTo('/get-started')}
           onContactUs={() => navigateTo('/get-started')}
         />
       ) : isUnreleasedLocalizedPublicView ? (
         <AvailableSoonPage
+          locale={locale}
+          englishHref={routePathname}
           onBack={navigateBackOrHome}
           onGetStarted={() => navigateTo('/get-started')}
           onContactUs={() => navigateTo('/get-started')}
         />
       ) : isGetStartedView ? (
-        <GetStartedPortal onBack={() => navigateTo('/')} />
+        <GetStartedPortal />
       ) : isWorldWiseView ? (
         <WorldWisePage
           locale={locale}
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=audit_sprint')}
           onNavigate={navigateTo}
         />
       ) : isAuditSprintView ? (
         <AuditSprintPage
           locale={locale}
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=audit_sprint')}
           onNavigate={navigateTo}
         />
       ) : isPilotProgrammeView ? (
         <PilotProgrammePage
           locale={locale}
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=curriculum_review&source=pilot-programme&access=consultation')}
           onNavigate={navigateTo}
         />
       ) : isDiscoveryView ? (
         <DiscoveryPage
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=discovery_call')}
           onNavigate={navigateTo}
         />
       ) : isMethodologyView ? (
         <MethodologyPage
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=audit_sprint')}
           onNavigate={navigateTo}
         />
       ) : isCefrAlignmentView ? (
         <CefrAlignmentPage
           locale={locale}
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=audit_sprint')}
           onNavigate={navigateTo}
         />
       ) : isTeacherStandardsView ? (
         <TeacherStandardsPage
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=discovery_call')}
           onNavigate={navigateTo}
         />
       ) : isCompaniesView ? (
         <CompaniesPage
           locale={locale}
-          onBack={() => navigateTo('/')}
           onGetStarted={() => navigateTo('/get-started?interest=discovery_call&source=companies')}
           onNavigate={navigateTo}
         />
       ) : isPlansPricingAccessView ? (
-        <PlansPricingAccessPage onBack={() => navigateTo('/')} />
+        <PlansPricingAccessPage />
       ) : isMyOrderView ? (
         <MyOrderPage />
       ) : isSchoolDemoRequestView ? (
         <SchoolDemoRequestPage />
       ) : isLiveSpeakingCheckView ? (
         <LiveSpeakingCheckPage />
+      ) : isOfficialAnnouncementView ? (
+        <OfficialAnnouncementPage />
       ) : isMockReportPassView ? (
         <MockReportPassPage />
       ) : isExternalPilotPortalView ? (
         <ExternalPilotPortalPage
-          onBack={() => navigateTo('/')}
           onRequestAccess={() => navigateTo('/get-started?interest=curriculum_review&source=pilot-programme&access=pilot_pack')}
         />
       ) : isInternalDigitalOrdersView ? (
@@ -655,24 +658,20 @@ function App() {
         />
       ) : isKnowledgeView ? (
         <KnowledgeHubPage
-          onBack={() => navigateTo('/')}
           onNavigate={navigateTo}
         />
       ) : isThinkingCycleView && currentThinkingCycleStage ? (
         <ThinkingCycleExperience
           stage={currentThinkingCycleStage}
-          onBack={() => navigateTo('/')}
           onSelectStage={(path) => navigateTo(path)}
           onCompareStages={() => navigateTo('/thinking-cycle/compare')}
         />
       ) : isThinkingCycleComparisonView ? (
         <ThinkingCycleComparisonExperience
-          onBack={() => navigateTo('/')}
           onSelectStage={(path) => navigateTo(path)}
         />
       ) : isSeriesComparisonView ? (
         <SeriesComparisonExperience
-          onBack={() => navigateTo('/')}
           onSelectLevel={(path) => navigateTo(path)}
           onViewSyllabus={(path) => navigateTo(path)}
         />
@@ -684,7 +683,7 @@ function App() {
           onViewLevel={() => navigateTo(syllabusLevelPath ?? '/')}
         />
       ) : isLegalView ? (
-        <LegalPage onBack={() => navigateTo('/')} />
+        <LegalPage />
       ) : isSeriesView && currentSeriesLevel ? (
         <SeriesExperience
           level={currentSeriesLevel}
@@ -708,6 +707,7 @@ function App() {
           {/* 10/10 overhaul homepage: hero + 3 age doors, Before/After, Meet Mr. Jay. */}
           <HomeOverhaul onNavigate={navigateTo} />
           <CrawlResources context="home" />
+          <HomeClosing />
         </main>
       )}
       </Suspense>

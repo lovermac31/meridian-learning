@@ -23,7 +23,6 @@ type NavItem = { label: string; href: string };
 const NAV_ITEMS: NavItem[] = [
   { label: "Academy", href: "/student-academy" },
   { label: "Framework", href: "/school-framework" },
-  { label: "DRE", href: "/digital-reasoning-engine" },
   { label: "Interactive Demo", href: "/interactive-demo" },
   { label: "Evidence Policy", href: "/evidence" },
 ];
@@ -201,7 +200,7 @@ export function MobileNav() {
               <a
                 href="https://jurassiclearning.com"
                 onClick={close}
-                className="inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-sm font-medium text-foreground/60 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
+                className="inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-sm font-medium text-foreground/75 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jurassic-accent"
               >
                 <span aria-hidden="true">←</span>
                 <span>Back to JurassicLearning.com</span>

@@ -1,0 +1,171 @@
+/* Living Story Atlas: shared surfaces and ornaments. Tokens live in src/index.css (@theme); pages compose these classes. */
+/* Map lines belong in the empty margins, never behind words: these two fades clear the 1,240px reading column, so on a phone
+   or a tablet there are no lines at all. The tile is drawn by scripts/atlas/contours.mjs and its edges meet. */
+:root {
+  --atlas-margins: linear-gradient(to right, #000 calc(50% - 690px), transparent calc(50% - 622px), transparent calc(50% + 622px), #000 calc(50% + 690px));
+  --atlas-clear: linear-gradient(to right, transparent calc(50% - 690px), var(--color-sb-forest) calc(50% - 622px), var(--color-sb-forest) calc(50% + 622px), transparent calc(50% + 690px));
+}
+@layer components {
+  /* Parchment with faint map contours in the margins. Decoration only: it never carries meaning. */
+  .atlas-paper { position: relative; isolation: isolate; background-color: var(--color-sb-cream); }
+  .atlas-paper::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("/images/atlas/contours.svg") 0 0 / 600px; opacity: 0.06; -webkit-mask-image: var(--atlas-margins); mask-image: var(--atlas-margins);
+  }
+  /* The oval under the header row on the home page (LibraryBanner.tsx). The header is fixed and 73px high with its line; the band
+     carries the same parchment, so the oval reads as part of the header and scrolls away with the page. The two dinosaurs are cut
+     from the library's own background and fade out before the words. */
+  .library-band { position: relative; z-index: 1; padding-top: calc(73px + 0.25rem); background-color: var(--color-sb-cream); }
+  .library-oval {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 100%; max-width: 27rem; min-height: 2.9rem; margin-inline: auto; padding: 0.25rem 3.6rem; border: 2px solid var(--color-sb-brass-light); border-radius: 999px;
+    color: #fffdf8; text-align: center; background-color: var(--color-sb-forest);
+    background-image: url("/images/atlas/library-banner-left.webp"), url("/images/atlas/library-banner-right.webp"), radial-gradient(60% 160% at 50% 0%, #2a6a50, #1e4d3b 55%, #173d2f);
+    background-position: left center, right center, center; background-size: auto 100%, auto 100%, cover; background-repeat: no-repeat;
+    box-shadow: 0 0 0 2px var(--color-sb-amber-deep), 0 8px 18px -8px rgb(20 50 35 / 0.55);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .library-oval::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
+    background: linear-gradient(105deg, transparent 38%, rgb(255 244 210 / 0.38) 50%, transparent 62%); animation: library-glint 1.6s ease-in-out 0.8s 2;
+  }
+  .library-oval:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--color-sb-amber-deep), 0 0 0 6px rgb(198 161 91 / 0.35), 0 14px 26px -10px rgb(20 50 35 / 0.6); }
+  .library-oval:active { transform: scale(0.985); }
+  .library-oval:focus-visible { outline: 3px solid var(--color-sb-forest); outline-offset: 4px; }
+  .library-oval-title { font-family: var(--font-display); font-size: clamp(1rem, 4.7vw, 1.2rem); font-weight: 600; line-height: 1.15; }
+  .library-oval-open { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; color: #14243a; background-color: var(--color-sb-brass-light); transition: background-color 0.2s ease-out; }
+  .library-oval-words { display: none; }
+  .library-oval:hover .library-oval-open { background-color: #fffdf8; }
+  @media (max-width: 359px) { .library-oval { gap: 0.35rem; padding-inline: 2.9rem; background-position: left -1.4rem center, right -1.4rem center, center; } .library-oval-title { font-size: 0.95rem; } }
+  @media (min-width: 768px) {
+    .library-band { padding-block: calc(73px + 0.5rem) 0.8rem; }
+    .library-oval { gap: 1.15rem; width: fit-content; max-width: 100%; min-height: 4.4rem; padding: 0.4rem 6.6rem; border-width: 3px; }
+    .library-oval-title { font-size: 1.7rem; letter-spacing: -0.01em; }
+    .library-oval-open { gap: 0.4rem; width: auto; height: auto; min-height: 2.6rem; padding-inline: 1.1rem; font-size: 1rem; font-weight: 700; }
+    .library-oval-words { display: inline; }
+  }
+  @media (min-width: 1024px) { .library-oval { padding-inline: 8rem; } }
+  @keyframes library-glint { to { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .library-oval, .library-oval-open { transition: none; }
+    .library-oval::before { animation: none; }
+    .library-oval:is(:hover, :active) { transform: none; }
+  }
+  .atlas-forest { position: relative; isolation: isolate; background-color: var(--color-sb-forest); color: #fffdf8; }
+  .atlas-forest::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("/images/atlas/contours-forest.svg") 0 0 / 600px; -webkit-mask-image: var(--atlas-margins); mask-image: var(--atlas-margins);
+  }
+  /* A thin brass line opens the footer, so a page always ends before it. Phones reserve space under the footer for the fixed price
+     bar; the forest carries on beneath it. */
+  footer.atlas-forest { border-top: 1px solid var(--color-sb-amber); box-shadow: 0 calc(3.5rem + env(safe-area-inset-bottom)) 0 0 var(--color-sb-forest); }
+  footer.atlas-forest a { text-wrap-style: balance; }
+  .atlas-forest { --atlas-heading: currentColor; --atlas-label: #ead7a8; }
+  /* An illustration set like a plate in a printed atlas: thin brass rule inside a paper mount. */
+  .atlas-plate { position: relative; overflow: hidden; border-radius: var(--radius-3xl); border: 8px solid var(--color-sb-card); box-shadow: 0 0 0 1px var(--color-sb-border), 0 24px 48px -24px rgb(20 36 58 / 0.35); }
+  .atlas-plate::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(198 161 91 / 0.75); border-radius: calc(var(--radius-3xl) - 12px); pointer-events: none; }
+  .atlas-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* A picture that grows out of the page's parchment: it fades on the text side and at the top, and meets the page edge. */
+  .atlas-hero-art img {
+    display: block; width: 100%; height: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 30%), linear-gradient(to bottom, transparent, #000 18%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 3%, #000 30%), linear-gradient(to bottom, transparent, #000 18%);
+    mask-composite: intersect;
+  }
+}
+
+/* Dark bands. Pages build their dark sections from `bg-jurassic-dark`; in the atlas those are forest chapters with faint map
+   contours. Inside one, the gold and accent tokens are lifted so small text keeps 4.5:1 on forest, and a light card goes back to
+   the normal tokens. Not in a layer, so it wins over the utilities. */
+.bg-jurassic-dark {
+  --color-jurassic-dark: var(--color-sb-forest);
+  --color-jurassic-gold: #ead7a8;
+  --color-jurassic-accent: #f0b878;
+}
+:is(section, header, article, aside).bg-jurassic-dark { background-image: var(--atlas-clear), url("/images/atlas/contours-forest.svg"); background-size: auto, 600px; }
+.bg-jurassic-dark :is(.bg-white, .bg-sb-card, .bg-sb-cream, .bg-jurassic-soft, .bg-jurassic-ivory, .atlas-card) {
+  --color-jurassic-gold: #c6a15b;
+  --color-jurassic-accent: #d98a3a;
+}
+/* Headings are Noto Serif, which carries a page at 600; the old sans-serif pages asked for 700 to 900. */
+:is(h1, h2, h3):is(.font-bold, .font-extrabold, .font-black):not(.font-sans, .font-wordmark) { font-weight: 600; }
+/* Every page starts and ends on the same two lines, whether the side padding sits on the container or outside it. */
+.max-w-7xl:not(.w-full) { box-sizing: content-box; }
+
+@layer components {
+  /* Steps drawn as a path on a map: compass points joined by a thin brass line. `atlas-path-across` lies down on wider screens. */
+  .atlas-path { display: grid; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+  .atlas-path > li { position: relative; padding-inline-start: 2.25rem; }
+  .atlas-path > li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.25rem; width: 1.125rem; height: 1.125rem; background: var(--color-sb-amber); clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%); }
+  .atlas-path > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(0.5625rem - 0.5px); top: 1.75rem; bottom: -1.625rem; width: 1px; background: var(--color-sb-amber); }
+  @media (min-width: 768px) {
+    .atlas-path-across { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .atlas-path-across > li { padding: 2.25rem 0 0; }
+    .atlas-path-across > li::before { top: 0; }
+    .atlas-path-across > li:not(:last-child)::after { inset: calc(0.5625rem - 0.5px) -1.875rem auto 1.5rem; width: auto; height: 1px; }
+  }
+  /* A film before its first play (ProductVideo.tsx): the clean poster and one round button. The posters keep the space under
+     their title free, and the button stands there, so it covers no word and no picture. */
+  .film-box { box-shadow: 0 0 0 1px var(--color-sb-border); }
+  .film-start { position: absolute; inset: 0; display: block; width: 100%; cursor: pointer; background: var(--color-sb-cream); }
+  .film-start img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film-disc { position: absolute; left: 64.5%; bottom: 17%; display: grid; place-items: center; width: clamp(3.25rem, 13%, 4.75rem); aspect-ratio: 1; border-radius: 50%; background: var(--color-sb-forest); color: #fffdf8; box-shadow: 0 0 0 3px #fffdf8, 0 8px 20px -6px rgb(20 36 58 / 0.45); transition: background-color 0.2s; }
+  .film-disc svg { width: 44%; height: 44%; margin-left: 8%; fill: currentColor; }
+  .film-start:hover .film-disc { background: var(--color-sb-amber-deep); }
+  @media (min-width: 640px) and (max-width: 1023px) { .story-films > :first-child { grid-column: 1 / -1; } }
+}
+/* Inside the box, which clips anything outside it. Without JavaScript the browser's own player shows. */
+.film-box button.film-start:focus-visible { outline: 3px solid var(--color-sb-forest); outline-offset: -6px; border-radius: 12px; }
+.film-box:has(video:focus-visible) { outline: 3px solid var(--color-sb-forest); outline-offset: 2px; }
+.film-box:has(video:focus-visible) video { outline: none; }
+@media (scripting: none) { .film-start { display: none; } }
+
+/* Questions and answers look the same on every page: a line under each question and an arrow that turns when it opens
+   (the knowledge hub's look). The answers stay in the page, so search engines and "find on page" read them. */
+.atlas-questions { border-top: 1px solid var(--color-sb-border); }
+.atlas-questions details { padding: 0; border-bottom: 1px solid var(--color-sb-border); }
+.atlas-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 1.125rem 0.25rem; border-radius: 6px; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--color-sb-forest); cursor: pointer; list-style: none; }
+.atlas-questions summary > h3 { font: inherit; }
+.atlas-questions summary::-webkit-details-marker { display: none; }
+.atlas-questions summary::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-block: -0.3rem 0; margin-inline-end: 0.375rem; border: solid var(--color-sb-amber-deep); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s ease; }
+.atlas-questions details[open] > summary::after { margin-block-start: 0.3rem; transform: rotate(-135deg); }
+.atlas-questions summary:focus-visible { outline: 3px solid var(--color-sb-forest); outline-offset: 2px; }
+.atlas-questions details > p { max-width: 70ch; margin: 0; padding-block: 0 1.5rem; padding-inline: 0.25rem 2rem; line-height: 1.65; color: var(--color-sb-slate); }
+
+/* One drop-down arrow for the whole site: the browser's own arrow presses against the border.
+   Outside the layers on purpose, so it wins over the padding helpers. The locked adult template and the chat keep their own. */
+select:not([multiple], .be *, .je-botui-shell *) {
+  appearance: none; padding-inline-end: 2.25rem;
+  background-image: url("/images/atlas/chevron.svg"); background-repeat: no-repeat; background-position: right 0.85rem center; background-size: 0.75rem;
+}
+@media (forced-colors: active) { select:not([multiple], .be *, .je-botui-shell *) { appearance: auto; background-image: none; } }
+
+/* ── Long school pages (PageContents.tsx): the parts of the page listed under its opening ── */
+@layer components {
+  .atlas-contents { padding-block: 1rem; border-bottom: 1px solid var(--color-sb-border); background: #F3ECDA; }
+  .atlas-contents p { margin: 0; color: var(--color-sb-forest); font-size: .9375rem; font-weight: 700; }
+  .atlas-contents ol { counter-reset: part; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+  .atlas-contents li { counter-increment: part; }
+  .atlas-contents a { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding-block: .3125rem; color: var(--color-sb-ink); font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+  .atlas-contents a::before { content: counter(part); flex: none; min-width: 1.1em; color: var(--color-sb-amber-deep); font-family: var(--font-display); font-weight: 700; font-variant-numeric: lining-nums; }
+  .atlas-contents a:hover { color: var(--color-sb-amber-deep); text-decoration: underline; text-underline-offset: 4px; }
+  .atlas-long [id] { scroll-margin-top: 7rem; }
+  @media (min-width: 640px) {
+    .atlas-contents ol { display: flex; flex-wrap: wrap; column-gap: 1.75rem; }
+  }
+  @media (min-width: 1024px) {
+    .atlas-contents > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.5rem; }
+    .atlas-contents p { line-height: 2.75rem; }
+    .atlas-contents ol { margin: 0; }
+  }
+}
+/* One beat for every long page (`atlas-long` on its main): 80 px above and below each part (py-20 in the page), 56 px on a phone.
+   The essay band and the closing carry the same beat inside themselves; a strip of links stays a strip (40 px).
+   Outside the layers on purpose: it replaces utilities. */
+@media (max-width: 639px) {
+  .atlas-long > section:not(:first-of-type, .atlas-closing, [data-gsc-editorial], [data-crawl-resources]) { padding-block: 3.5rem; }
+  .atlas-long .p-6, .atlas-long .p-7, .atlas-long .p-8 { padding: 1.25rem; }
+  .atlas-long .gap-12 { gap: 2rem; }
+  .atlas-long .mb-14 { margin-bottom: 2rem; }
+}

@@ -106,7 +106,7 @@ const viFrameworkContent: FrameworkContentModule = {
     metaphor:
       'Ẩn dụ Jurassic được sử dụng có chủ đích: ngôn ngữ là hồ sơ hóa thạch của tư duy, câu chuyện là các tầng địa chất nơi giá trị được bảo tồn, và học sinh trở thành những nhà cổ sinh vật học của ý nghĩa.',
     reflectionRule:
-      'Từ Cấp độ 3 trở lên, giáo viên được kỳ vọng đưa ít nhất một câu hỏi phản tư sinh thái vào mỗi học phần.',
+      'Từ Level 3 trở lên, giáo viên được kỳ vọng đưa ít nhất một câu hỏi phản tư sinh thái vào mỗi học phần.',
     reflectionTypes: [
       'Phản tư cá nhân kết nối văn bản với trải nghiệm sống.',
       'Phản tư phổ quát rút ra bài học cho cộng đồng con người rộng hơn.',
@@ -180,7 +180,6 @@ const viFrameworkContent: FrameworkContentModule = {
 
 const enFrameworkPageContent = {
   hero: {
-    backCta: 'Back to homepage',
     eyebrow: 'Framework Deep Dive',
     title: 'The deeper architecture behind Jurassic Learning™',
     body:
@@ -200,7 +199,7 @@ const enFrameworkPageContent = {
     },
     researchBase: {
       eyebrow: 'Research Base',
-      title: 'The framework stands on a clear research spine.',
+      title: 'Ideas we use',
       body:
         'The v3.0 guidebook grounds the framework in critical thinking, moral development, disciplinary literacy, cognitive apprenticeship, culturally sustaining pedagogy, language progression, ecocentric education, and Education for Sustainable Development.',
       practiceTitle: 'Evidence in Practice',
@@ -243,7 +242,6 @@ const enFrameworkPageContent = {
 
 const viFrameworkPageContent = {
   hero: {
-    backCta: 'Quay lại trang chủ',
     eyebrow: 'Khám phá sâu khung học thuật',
     title: 'Kiến trúc sâu hơn phía sau Jurassic Learning™',
     body:
@@ -263,7 +261,7 @@ const viFrameworkPageContent = {
     },
     researchBase: {
       eyebrow: 'Nền tảng nghiên cứu',
-      title: 'Khung học thuật đứng trên một trục nghiên cứu rõ ràng.',
+      title: 'Những ý tưởng chúng tôi vận dụng',
       body:
         'Sổ tay phiên bản 3.0 đặt nền móng khung học thuật trên tư duy phản biện, phát triển đạo đức, năng lực đọc viết chuyên biệt, học nghề nhận thức, sư phạm duy trì văn hóa, tiến trình ngôn ngữ, giáo dục sinh thái trọng tâm và Giáo dục vì Phát triển Bền vững.',
       practiceTitle: 'Bằng chứng trong thực hành',

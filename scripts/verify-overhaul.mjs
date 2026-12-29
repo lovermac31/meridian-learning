@@ -45,7 +45,6 @@ const JARGON = [
   'Scores can only go down',
   'Counter-warrants',
   'palaeontologists of meaning',
-  'Digital Reasoning Engine? Teacher-led',
 ];
 const NAV_LABELS = {
   // Header wording Option A (Jay, 15 Nov 2026): the five doors as they appear in the HTML (& is escaped). IELTS is one

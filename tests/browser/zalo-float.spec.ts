@@ -64,6 +64,31 @@ async function expectClearOfBottomUi(page: Page) {
   await expect.poll(collisions, { timeout: 1500, message: 'the Zalo float must stay clear of the other bottom controls' }).toEqual([]);
 }
 
+/**
+ * Phones (blueprint, 27 Dec 2026): one bottom bar holds prices, the page's main action and Zalo. The bar leaves while the
+ * page shows its own main button, so scroll on until it is back: at most three steps, under two screens (measured on
+ * 28 Dec 2026: no step at all on either entry page).
+ */
+async function scrollToPhoneBar(page: Page) {
+  const launcher = page.locator('[data-zalo-float-launcher]');
+  for (let step = 0; step < 3 && !(await launcher.isVisible()); step++) {
+    await page.evaluate(() => window.scrollBy({ top: window.innerHeight * 0.6, behavior: 'instant' }));
+    await page.waitForTimeout(350);
+  }
+  await expect(launcher).toBeVisible();
+}
+
+/** The launcher sits inside the phone bar and covers neither of the bar's two buttons. */
+async function expectDockedInPhoneBar(page: Page) {
+  const me = await rect(page.locator('[data-zalo-float-launcher]'));
+  const bar = await rect(page.locator('[data-mobile-price-bar]'));
+  expect(me.y, 'launcher starts inside the bar').toBeGreaterThanOrEqual(bar.y);
+  expect(me.y + me.height, 'launcher ends inside the bar').toBeLessThanOrEqual(bar.y + bar.height);
+  expect(me.x + me.width, 'launcher ends inside the bar').toBeLessThanOrEqual(bar.x + bar.width);
+  expect(Math.min(me.width, me.height), 'touch target').toBeGreaterThanOrEqual(44);
+  for (const button of await page.locator('[data-mobile-price-bar] a').all()) expect(overlaps(me, await rect(button)), 'launcher clear of the bar buttons').toBe(false);
+}
+
 for (const locale of ['en', 'vi'] as const) {
   const t = copy[locale];
 
@@ -142,10 +167,11 @@ for (const locale of ['en', 'vi'] as const) {
     expect(zaloHits).toHaveLength(1);
   });
 
-  test(`${locale} 375: the tap opens Zalo directly through the tracked redirect, no card; clear of the other bottom controls (no consent banner)`, async ({ page, context }) => {
+  test(`${locale} 375: the tap opens Zalo directly through the tracked redirect, no card; docked in the bottom bar, clear of its buttons (no consent banner)`, async ({ page, context }) => {
     await open(page, entry(locale), 375);
     const launcher = page.locator('[data-zalo-float-launcher]');
-    await expect(launcher).toBeVisible();
+    await scrollToPhoneBar(page);
+    await expectDockedInPhoneBar(page);
     await expect(launcher).toHaveAttribute('aria-label', t.launcher);
     await expect(launcher).not.toHaveAttribute('aria-haspopup', /.+/);
     await expect(page.locator('[data-privacy-controls]')).toHaveCount(0); // no consent banner (5 Nov 2026)
@@ -161,6 +187,7 @@ for (const locale of ['en', 'vi'] as const) {
     await popup.close();
 
     await expectClearOfBottomUi(page);
+    await expectDockedInPhoneBar(page);
     await page.screenshot({ path: resolve(shots, `375-${locale}.png`) });
   });
 }
@@ -198,9 +225,10 @@ for (const locale of ['en', 'vi'] as const) {
       await open(page, locale === 'vi' ? '/vi' : '/', width);
       await page.setViewportSize({ width, height: 800 });
       const float = page.locator('[data-zalo-float]');
-      await expect(float).toBeVisible();
+      await scrollToPhoneBar(page);
       await page.locator('button[aria-controls="root-mobile-nav"]').click();
       await expect(float).toBeHidden();
+      await expect(page.locator('#root-mobile-nav [data-testid="drawer-contact"] a[href^="/go/zalo"]'), 'Zalo stays reachable from the menu').toHaveCount(1);
       const language = page.locator('#root-mobile-nav').getByRole('group').locator('button:enabled');
       await language.scrollIntoViewIfNeeded();
       await expect(language).toBeInViewport();
@@ -224,7 +252,7 @@ for (const path of ['/products/holiday-reading-challenge', '/vi/products/holiday
       await page.setViewportSize({ width, height: 844 });
       await page.goto(path);
       const float = page.locator('[data-zalo-float]');
-      await expect(float).toBeVisible();
+      await scrollToPhoneBar(page);
       await page.getByRole('button', { name: /sample|mẫu/i }).first().click();
       const viewer = page.getByRole('dialog');
       await expect(viewer).toBeVisible();
@@ -234,7 +262,7 @@ for (const path of ['/products/holiday-reading-challenge', '/vi/products/holiday
       await expect(viewer).toContainText(/(Page 2 of|Trang 2\/)/);
       await page.keyboard.press('Escape');
       await expect(viewer).toBeHidden();
-      await expect(float).toBeVisible();
+      await scrollToPhoneBar(page);
     });
   }
 }

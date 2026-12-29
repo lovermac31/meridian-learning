@@ -286,7 +286,7 @@ I'll [action] by [date]. Please reply to this email with any questions in the me
 Kind regards,
 [Operator Name]
 Jurassic English / World Wise Learning
-info@jurassicenglish.com
+info@jurassiclearning.com
 ```
 
 ---

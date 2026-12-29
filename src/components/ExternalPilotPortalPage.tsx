@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
-  ArrowLeft,
   CalendarClock,
   CheckCircle2,
   FileText,
@@ -12,7 +11,6 @@ import {
 import type { ExternalPortalResource } from '../lib/externalPortalResources';
 
 type ExternalPilotPortalPageProps = {
-  onBack: () => void;
   onRequestAccess: () => void;
 };
 
@@ -36,7 +34,7 @@ function formatExpiry(expiresAt: number) {
   }).format(new Date(expiresAt * 1000));
 }
 
-export function ExternalPilotPortalPage({ onBack, onRequestAccess }: ExternalPilotPortalPageProps) {
+export function ExternalPilotPortalPage({ onRequestAccess }: ExternalPilotPortalPageProps) {
   const token = useMemo(() => new URLSearchParams(window.location.search).get('token'), []);
   const [portalState, setPortalState] = useState<PortalState>({ status: 'loading' });
 
@@ -97,15 +95,6 @@ export function ExternalPilotPortalPage({ onBack, onRequestAccess }: ExternalPil
   return (
     <main className="min-h-screen bg-jurassic-dark pt-32 pb-20 text-white">
       <section className="mx-auto max-w-7xl px-6">
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to main site
-        </button>
-
         {portalState.status === 'loading' ? (
           <PortalShell
             icon={<Loader2 className="h-6 w-6 animate-spin text-jurassic-gold" />}
@@ -141,9 +130,9 @@ function PortalShell({
       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg border border-jurassic-gold/25 bg-jurassic-gold/10">
         {icon}
       </div>
-      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-jurassic-gold">{eyebrow}</p>
+      <p className="mb-3 text-sm font-bold text-jurassic-gold">{eyebrow}</p>
       <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
-      <p className="mt-5 text-base leading-relaxed text-white/65">{body}</p>
+      <p className="mt-5 text-base leading-relaxed text-white/80">{body}</p>
       {action ? <div className="mt-8">{action}</div> : null}
     </div>
   );
@@ -185,7 +174,7 @@ function DeniedPortal({
         <button
           type="button"
           onClick={onRequestAccess}
-          className="inline-flex items-center justify-center rounded-full bg-jurassic-accent px-7 py-3 text-sm font-bold text-jurassic-dark shadow-premium transition hover:opacity-95"
+          className="atlas-button"
         >
           Request Access Through Get Started
         </button>
@@ -198,12 +187,12 @@ function ApprovedPortal({ state }: { state: Extract<PortalState, { status: 'vali
   return (
     <div>
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(320px,0.5fr)] lg:items-end"
       >
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-jurassic-gold">
+          <p className="mb-4 text-sm font-bold text-jurassic-gold">
             External Pilot Portal
           </p>
           <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
@@ -219,10 +208,10 @@ function ApprovedPortal({ state }: { state: Extract<PortalState, { status: 'vali
             <ShieldCheck className="mt-0.5 h-5 w-5 text-jurassic-gold" />
             <div>
               <p className="text-sm font-bold text-white">{state.organizationName}</p>
-              <p className="mt-1 text-xs text-white/55">{state.approvedUser}</p>
+              <p className="mt-1 text-xs text-white/80">{state.approvedUser}</p>
             </div>
           </div>
-          <div className="grid gap-3 text-xs text-white/60">
+          <div className="grid gap-3 text-xs text-white/80">
             <div className="flex items-center justify-between border-t border-white/10 pt-3">
               <span>Access expires</span>
               <span className="font-semibold text-white">{formatExpiry(state.expiresAt)}</span>
@@ -241,7 +230,7 @@ function ApprovedPortal({ state }: { state: Extract<PortalState, { status: 'vali
         {state.resources.map((resource, index) => (
           <motion.article
             key={resource.key}
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 * index }}
             className="rounded-lg border border-white/10 bg-white/[0.045] p-6"
@@ -254,15 +243,15 @@ function ApprovedPortal({ state }: { state: Extract<PortalState, { status: 'vali
                   <FileText className="h-5 w-5" />
                 )}
               </div>
-              <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/45">
+              <span className="rounded-full border border-white/10 px-3 py-1 text-sm font-bold text-white/80">
                 Approved
               </span>
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-jurassic-gold">
+            <p className="text-sm font-bold text-jurassic-gold">
               {resource.eyebrow}
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight">{resource.title}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-white/65">{resource.summary}</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/80">{resource.summary}</p>
             <ul className="mt-6 space-y-3">
               {resource.sections.map((section) => (
                 <li key={section} className="flex items-start gap-3 text-sm leading-relaxed text-white/68">

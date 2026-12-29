@@ -5,7 +5,6 @@ import {
   BookOpen,
   ChevronRight,
   ClipboardList,
-  ExternalLink,
   Leaf,
   Mail,
   Milestone,
@@ -14,10 +13,18 @@ import {
 import { type SeriesLevelDetail } from '../lib/seriesContent';
 import { type SyllabusData } from '../lib/syllabusContent';
 import { LinkifyWorldWise } from './WorldWiseLink';
+import { glue } from '../i18n/glue';
 import { getCurrentLocale } from '../i18n/routing';
+import { getLocalizedSeriesLevelByPath } from '../i18n/content/series';
 import { getSyllabusPageContent } from '../i18n/content/syllabus';
 import { RouteLink } from './RouteLink';
 import { ProductCardLink } from './ProductCardLink';
+import { ClosingBand } from './ClosingBand';
+import { HeroColumns, HeroPicture } from './HeroPicture';
+import type { AtlasSlug } from '../lib/atlasArt';
+
+/** One picture per level, in the order of the levels: the world of the level where its small file is light enough. */
+const CLOSING_ART: AtlasSlug[] = ['world-mistwood', 'rex-expedition', 'world-archive', 'world-cloudpeak', 'teen-explorer'];
 
 type SyllabusExperienceProps = {
   level: SeriesLevelDetail;
@@ -34,6 +41,10 @@ export const SyllabusExperience = ({
 }: SyllabusExperienceProps) => {
   const locale = getCurrentLocale();
   const pageContent = getSyllabusPageContent(locale);
+  // The level's name and line in the reader's language, the same words as on its level page.
+  const { title, tagline } = getLocalizedSeriesLevelByPath(level.path, locale) ?? level;
+  // The number stays with its word at the end of a line: "Level 2: …", never "Level / 2: …".
+  const levelTitle = title.replace(/^Level /, 'Level\u00a0');
   const glanceItems = [
     { label: pageContent.glance.labels.ageRange, value: syllabus.levelAtAGlance.ageRange },
     { label: pageContent.glance.labels.cefrRange, value: syllabus.levelAtAGlance.cefrRange },
@@ -46,57 +57,60 @@ export const SyllabusExperience = ({
   ];
 
   return (
-    <main className="bg-white pt-32 pb-24">
+    <main className="atlas-long bg-white pt-[72px]">
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-jurassic-dark via-jurassic-dark to-[#1c2c18]" />
-        <div className="absolute inset-0 bg-overlay-accent-dark" />
+      <section className="relative overflow-hidden bg-jurassic-dark">
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 py-20">
+        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-12 pb-20">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
+            className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft aria-hidden="true" className="w-4 h-4" />
             {pageContent.hero.backCta}
           </button>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-10 max-w-4xl"
-          >
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3 block">{pageContent.hero.eyebrow}</span>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              {locale === 'vi' ? `Đề cương chương trình ${level.title}` : `${level.title} — Curriculum syllabus`}
-            </h1>
-            <p className="mt-4 text-jurassic-gold text-lg font-semibold">{level.tagline}</p>
-            <div className="mt-6 space-y-4 text-lg text-white/72 leading-relaxed max-w-3xl">
-              {syllabus.welcomeText.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <RouteLink
-              to={level.path}
-              onNavigate={() => onViewLevel()}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+          <HeroColumns picture={<HeroPicture slug="teacher-resource-desk" />}>
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
             >
-              {pageContent.hero.viewLevelDetails}
-              <ChevronRight className="w-4 h-4" />
-            </RouteLink>
-          </div>
+              <span className="atlas-eyebrow mb-4">{pageContent.hero.eyebrow}</span>
+              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                {locale === 'vi' ? (
+                  <>{glue('Đề cương chương trình')} <span className="block">{glue(levelTitle)}</span></>
+                ) : (
+                  <>{levelTitle} <span className="sr-only">— </span><span className="block">Curriculum syllabus</span></>
+                )}
+              </h1>
+              <p className="mt-4 text-jurassic-gold text-lg font-semibold">{glue(tagline)}</p>
+              <div className="mt-6 space-y-4 text-lg text-white/80 leading-relaxed max-w-3xl">
+                {syllabus.welcomeText.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </motion.div>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <RouteLink
+                to={level.path}
+                onNavigate={() => onViewLevel()}
+                className="atlas-button-outline"
+              >
+                {pageContent.hero.viewLevelDetails}
+                <ChevronRight aria-hidden="true" className="w-4 h-4" />
+              </RouteLink>
+            </div>
+          </HeroColumns>
         </div>
       </section>
 
       {/* ── Level at a Glance ── */}
-      <section className="py-24 bg-jurassic-soft/20">
+      <section className="py-20 bg-jurassic-soft/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.glance.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.glance.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.glance.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.glance.title)}</h2>
           </div>
 
           <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -105,7 +119,7 @@ export const SyllabusExperience = ({
                 key={item.label}
                 className="rounded-2xl bg-white border border-jurassic-soft/60 p-5 shadow-premium"
               >
-                <p className="text-xs uppercase tracking-widest text-gray-600 font-bold mb-2">
+                <p className="text-sm text-sb-slate font-bold mb-2">
                   {item.label}
                 </p>
                 <p className="text-sm font-semibold text-jurassic-dark leading-relaxed">
@@ -118,12 +132,12 @@ export const SyllabusExperience = ({
       </section>
 
       {/* ── Core Texts ── */}
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.coreTexts.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.coreTexts.title}</h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">{pageContent.coreTexts.body}</p>
+            <span className="atlas-eyebrow mb-4">{pageContent.coreTexts.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.coreTexts.title)}</h2>
+            <p className="text-lg text-sb-slate leading-relaxed font-light">{pageContent.coreTexts.body}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5 mb-8">
@@ -139,16 +153,16 @@ export const SyllabusExperience = ({
                   <div className="flex items-center flex-wrap gap-2 mb-1">
                     <p className="font-bold text-jurassic-dark leading-snug">{text.title}</p>
                     {text.isEco && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sb-cream border border-sb-border px-2 py-0.5 text-sm font-bold text-sb-forest">
                         <Leaf className="w-3 h-3" />
                         {pageContent.coreTexts.ecoBadge}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-600 font-semibold uppercase tracking-wide mb-2">
+                  <p className="text-sm text-sb-slate font-semibold mb-2">
                     {text.author}
                   </p>
-                  <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{text.theme}</p>
+                  <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{text.theme}</p>
                 </div>
               </div>
             ))}
@@ -156,7 +170,7 @@ export const SyllabusExperience = ({
 
           {syllabus.coreTextNote && (
             <div className="rounded-2xl border border-jurassic-soft/60 bg-jurassic-soft/15 px-6 py-4">
-              <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">
+              <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">
                 <span className="font-semibold text-jurassic-dark">{pageContent.coreTexts.additionalTextsLabel} </span>
                 {syllabus.coreTextNote}
               </p>
@@ -166,11 +180,11 @@ export const SyllabusExperience = ({
       </section>
 
       {/* ── Term by Term ── */}
-      <section className="py-24 bg-jurassic-soft/20">
+      <section className="py-20 bg-jurassic-soft/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.academicYear.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.academicYear.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.academicYear.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.academicYear.title)}</h2>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-6">
@@ -185,7 +199,7 @@ export const SyllabusExperience = ({
                   </div>
                   <div>
                     <p className="font-bold text-jurassic-dark">{term.term}</p>
-                    <p className="text-xs text-gray-600 font-semibold">
+                    <p className="text-xs text-sb-slate font-semibold">
                       {term.lessonRange} · {term.units}
                     </p>
                   </div>
@@ -194,7 +208,7 @@ export const SyllabusExperience = ({
                   {term.focusPoints.map((point, j) => (
                     <li key={j} className="flex items-start gap-3">
                       <ChevronRight className="w-4 h-4 text-jurassic-accent shrink-0 mt-0.5" />
-                      <p className="max-w-[68ch] text-base text-gray-700 leading-relaxed">{point}</p>
+                      <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{point}</p>
                     </li>
                   ))}
                 </ul>
@@ -205,12 +219,12 @@ export const SyllabusExperience = ({
       </section>
 
       {/* ── Assessment ── */}
-      <section className="py-24 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
-            <span className="text-jurassic-accent-ink font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.assessment.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight text-jurassic-dark mb-4">{pageContent.assessment.title}</h2>
-            <p className="text-lg text-gray-600 leading-relaxed font-light">{pageContent.assessment.body}</p>
+            <span className="atlas-eyebrow mb-4">{pageContent.assessment.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight text-sb-forest mb-4">{glue(pageContent.assessment.title)}</h2>
+            <p className="text-lg text-sb-slate leading-relaxed font-light">{pageContent.assessment.body}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5 mb-12">
@@ -226,11 +240,11 @@ export const SyllabusExperience = ({
                   <div>
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       <p className="font-bold text-jurassic-dark">{method.method}</p>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-jurassic-accent-ink bg-jurassic-accent/10 rounded-full px-2 py-0.5">
+                      <span className="text-sm font-bold text-jurassic-accent-ink bg-jurassic-accent/10 rounded-full px-2 py-0.5">
                         {method.frequency}
                       </span>
                     </div>
-                    <p className="max-w-[68ch] text-base text-gray-600 leading-relaxed">{method.detail}</p>
+                    <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{method.detail}</p>
                   </div>
                 </div>
               </div>
@@ -240,8 +254,8 @@ export const SyllabusExperience = ({
           {/* Reasoning Rubric */}
           <div className="rounded-3xl bg-jurassic-dark text-white p-8 shadow-premium">
             <div className="mb-6">
-              <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-3 block">{pageContent.assessment.rubricEyebrow}</span>
-              <h3 className="text-2xl font-bold">{pageContent.assessment.rubricTitle}</h3>
+              <span className="atlas-eyebrow mb-3">{pageContent.assessment.rubricEyebrow}</span>
+              <h3 className="text-2xl font-bold">{glue(pageContent.assessment.rubricTitle)}</h3>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {syllabus.reasoningRubric.map((row) => (
@@ -264,16 +278,16 @@ export const SyllabusExperience = ({
       </section>
 
       {/* ── Eco Thread ── */}
-      <section className="py-24 bg-jurassic-soft/20">
+      <section className="py-20 bg-jurassic-soft/20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-[1fr_1.6fr] gap-8 items-start">
-            <div className="rounded-3xl bg-emerald-950 text-white p-8 shadow-premium">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
+            <div className="rounded-3xl bg-sb-forest text-white p-8 shadow-premium">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#ead7a8] flex items-center justify-center mb-6">
                 <Leaf className="w-6 h-6" />
               </div>
-              <span className="text-emerald-400 font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.eco.eyebrow}</span>
+              <span className="atlas-eyebrow mb-4">{pageContent.eco.eyebrow}</span>
               <h2 className="text-3xl font-bold leading-tight mb-4">
-                {syllabus.ecoStrandLabel}
+                {glue(syllabus.ecoStrandLabel)}
               </h2>
               <p className="text-white/72 leading-relaxed">{syllabus.ecoThreadSummary}</p>
             </div>
@@ -290,7 +304,7 @@ export const SyllabusExperience = ({
                   {syllabus.homeSupportTips.map((tip, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <ChevronRight className="w-4 h-4 text-jurassic-accent shrink-0 mt-0.5" />
-                      <p className="max-w-[68ch] text-base text-gray-700 leading-relaxed">{tip}</p>
+                      <p className="max-w-[68ch] text-base text-sb-slate leading-relaxed">{tip}</p>
                     </li>
                   ))}
                 </ul>
@@ -301,11 +315,11 @@ export const SyllabusExperience = ({
       </section>
 
       {/* ── Progression ── */}
-      <section className="py-24 bg-jurassic-dark text-white">
+      <section className="py-20 bg-jurassic-dark text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-4xl mb-12">
-            <span className="text-jurassic-accent font-bold uppercase tracking-widest text-xs mb-4 block">{pageContent.progression.eyebrow}</span>
-            <h2 className="text-4xl font-bold tracking-tight mb-4">{pageContent.progression.title}</h2>
+            <span className="atlas-eyebrow mb-4">{pageContent.progression.eyebrow}</span>
+            <h2 className="text-4xl font-bold tracking-tight mb-4">{glue(pageContent.progression.title)}</h2>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6 mb-12">
@@ -313,7 +327,7 @@ export const SyllabusExperience = ({
               <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
                 <Milestone className="w-5 h-5" />
               </div>
-              <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-3">
+              <p className="text-sm text-white/80 font-bold mb-3">
                 {pageContent.progression.comingFrom}
               </p>
               <p className="text-lg font-semibold text-white/90">{syllabus.progressionFrom}</p>
@@ -323,61 +337,45 @@ export const SyllabusExperience = ({
               <div className="w-12 h-12 rounded-2xl bg-white/10 text-jurassic-accent flex items-center justify-center mb-6">
                 <ChevronRight className="w-5 h-5" />
               </div>
-              <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-3">
+              <p className="text-sm text-white/80 font-bold mb-3">
                 {pageContent.progression.leadingTo}
               </p>
               <p className="text-lg font-semibold text-white/90">{syllabus.progressionTo}</p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium max-w-3xl">
-            <p className="text-xs uppercase tracking-widest text-white/55 font-bold mb-4">
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-premium">
+            <p className="text-sm text-white/80 font-bold mb-4">
               {pageContent.progression.readiness}
             </p>
-            <p className="text-white/80 leading-relaxed">{syllabus.readinessStatement}</p>
+            <p className="max-w-3xl text-white/80 leading-relaxed">{syllabus.readinessStatement}</p>
           </div>
         </div>
       </section>
+
+      <GscEditorial />
 
       {/* ── CTA ── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="rounded-3xl bg-jurassic-soft/30 border border-jurassic-soft/60 p-10 md:p-14 text-center max-w-3xl mx-auto shadow-premium">
-            <div className="w-14 h-14 rounded-2xl bg-jurassic-accent/10 text-jurassic-accent flex items-center justify-center mx-auto mb-6">
-              <Mail className="w-6 h-6" />
-            </div>
-            <h2 className="text-3xl font-bold tracking-tight text-jurassic-dark mb-4">
-              {pageContent.cta.title}
-            </h2>
-            <p className="text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto">
-              {pageContent.cta.body.replace('{{levelTitle}}', level.title)}
-            </p>
-            <a
-              href="mailto:info@jurassiclearning.com"
-              className="inline-flex items-center gap-2 rounded-full bg-jurassic-accent px-8 py-4 text-sm font-bold text-jurassic-dark transition hover:bg-jurassic-accent/90"
-            >
-              <Mail className="w-4 h-4" />
-              info@jurassiclearning.com
-            </a>
-            <p className="mt-6 text-sm text-gray-600">
-              <LinkifyWorldWise text={pageContent.cta.published} />
-            </p>
-            <ProductCardLink id={`teacher-pack-l${level.order}`} source="syllabus" locale={locale} className="mt-6" />
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <RouteLink
-              to={level.path}
-              onNavigate={() => onViewLevel()}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-jurassic-accent-ink transition hover:text-jurassic-accent/80"
-            >
-              <ExternalLink className="w-4 h-4" />
+      <ClosingBand
+        art={CLOSING_ART[level.order - 1]}
+        title={pageContent.cta.title}
+        body={pageContent.cta.body.replace('{{levelTitle}}', title)}
+        note={<LinkifyWorldWise text={pageContent.cta.published} />}
+        action={
+          <a href="mailto:info@jurassiclearning.com" className="atlas-button">
+            <Mail aria-hidden="true" className="w-4 h-4" />
+            info@jurassiclearning.com
+          </a>
+        }
+        links={
+          <>
+            <RouteLink to={level.path} onNavigate={() => onViewLevel()} className="atlas-closing-link">
               {pageContent.cta.viewFullLevel.replace('{{order}}', String(level.order))}
             </RouteLink>
-          </div>
-        </div>
-      </section>
-    <GscEditorial />
+            <ProductCardLink id={`teacher-pack-l${level.order}`} source="syllabus" locale={locale} tone="closing" />
+          </>
+        }
+      />
     </main>
   );
 };

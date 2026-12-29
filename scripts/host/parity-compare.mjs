@@ -10,7 +10,7 @@ const [prodFile, stagingFile] = process.argv.slice(2).filter((a) => !a.startsWit
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const prod = JSON.parse(readFileSync(prodFile, 'utf8')).results;
 const staging = new Map(JSON.parse(readFileSync(stagingFile, 'utf8')).results.map((r) => [`${r.host ?? ''} ${r.path}`, r]));
-const PROXIED = /^\/(ai-speaking|student-academy|school-framework|digital-reasoning-engine|interactive-demo|evidence|book-diagnostic|_next|c856412889f27af2|425f0745123b9f56|images\/student-academy-page)(\/|$)/;
+const PROXIED = /^\/(ai-speaking|student-academy|school-framework|interactive-demo|evidence|book-diagnostic|_next|c856412889f27af2|425f0745123b9f56|images\/student-academy-page)(\/|$)/;
 const HEADERS = ['x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy', 'content-security-policy', 'cache-control'];
 const normLocation = (v) => (v ?? '').replace(/^https:\/\/(jurassiclearning\.com|jurassicenglish\.com|staging\.jurassicenglish\.com)(?=\/|$)/, 'https://jurassiclearning.com');
 const normType = (v) => (v ?? '').toLowerCase().replace(/\s+/g, '');

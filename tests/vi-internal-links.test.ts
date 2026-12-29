@@ -125,18 +125,13 @@ test('(a) query strings and hashes survive localization', async () => {
   assert.equal(getLocalizedHref('/series/compare#level-3', 'vi'), '/vi/series/compare#level-3');
 });
 
-// Pre-existing, outside the navbar/footer: the Level 1-4 "demo material" links
-// on the series pages (SeriesSection / SeriesExperience /
-// SeriesComparisonExperience) deliberately open the "available soon" page.
-// Listed exactly so any other placeholder link still fails.
-const KNOWN_CONTENT_PLACEHOLDER_LINK = /^\/vi\/available-soon\?resource=je-level[1-4]-demo$/;
-
-test('(b) no link on a Vietnamese page points to a noindex placeholder or a missing /vi URL (pre-existing series demo links excepted)', async () => {
+// Since 28 Dec 2026 (design review, SC-7) the "Demo Material" links of the series pages open the sample pages of each
+// level's Teacher Pack, so no link to the "available soon" page is excepted here any more.
+test('(b) no link on a Vietnamese page points to a noindex placeholder or a missing /vi URL', async () => {
   const bad: string[] = [];
 
   for (const route of VI_SSR_ROUTES) {
     const html = await render(route);
-    const chromeHrefs = new Set(hrefsIn(chromeOf(html, route)));
     for (const href of hrefsIn(html).filter(isInternal)) {
       const path = pathOf(href);
       // The unlisted centre-licence page's language switch links its own noindex twin.
@@ -149,9 +144,7 @@ test('(b) no link on a Vietnamese page points to a noindex placeholder or a miss
       if (path.endsWith('/business-english/checkout')) continue;
       const isViPath = path === '/vi' || path.startsWith('/vi/');
       const isPlaceholder = NOINDEX_PLACEHOLDERS.has(path) || (isViPath && !INDEXABLE.has(path) && !REWRITE_SERVED_VI.has(path));
-      if (isPlaceholder && (chromeHrefs.has(href) || !KNOWN_CONTENT_PLACEHOLDER_LINK.test(href))) {
-        bad.push(`${route}: ${href}`);
-      }
+      if (isPlaceholder) bad.push(`${route}: ${href}`);
     }
   }
 
@@ -178,7 +171,7 @@ test('English pages keep their English hrefs', () => {
     // IELTS migration P7: the AI Speaking home is a moved page (vercel.json redirect), so the footer links it straight
     // (and the Baseline link) to jurassicielts.com (src/config/movedToJurassicielts.ts) instead of the JE address.
     // IELTS migration P10: the footer has one IELTS line (jurassicielts.com home, tagged footer) and no Baseline link (ADR-20261223-FAMILY-SITE).
-    for (const href of ['https://jurassicielts.com/?utm_source=jurassicenglish&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
+    for (const href of ['https://jurassicielts.com/?utm_source=jurassiclearning&utm_medium=footer&utm_campaign=ielts-move']) assert.ok(hrefsIn(markup).includes(href), `${route}: ${href}`);
   }
   setServerLocation('/');
 });

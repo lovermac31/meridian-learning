@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contactCopy } from '../src/components/GlobalContactPanel';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ContactChannelLinks } from '../src/components/ContactChannelLinks';
+import { GetStartedPortal } from '../src/components/GetStartedPortal';
+import { channelOrder, contactCopy } from '../src/components/GlobalContactPanel';
 
 const isImage = (href: string) => /\.(jpe?g|png|webp|svg)$/i.test(href);
 
@@ -34,4 +38,17 @@ test('contact chooser has localized modal instructions for English and Vietnames
   assert.match(contactCopy.en.menuDescription, /QR code/);
   assert.match(contactCopy.vi.menuDescription, /mã QR/);
   assert.notEqual(contactCopy.vi.menuDescription, contactCopy.en.menuDescription);
+});
+
+// Independent review, 28 Dec 2026: "Contact" opened a form for schools, and a parent found no way to write.
+test('the five ways to write are plain links, and the contact page shows them before the school form', () => {
+  for (const lang of ['en', 'vi'] as const) {
+    const links = renderToStaticMarkup(createElement(ContactChannelLinks, { lang }));
+    assert.equal(links.match(/<a /g)?.length, channelOrder.length, lang);
+    for (const channel of channelOrder) assert.ok(links.includes(`>${contactCopy[lang].channels[channel].label}</a>`), `${lang}: ${channel}`);
+    assert.equal((links.match(/target="_blank"/g) ?? []).length, (links.match(/rel="noopener noreferrer"/g) ?? []).length, lang);
+  }
+  const page = renderToStaticMarkup(createElement(GetStartedPortal));
+  const ways = page.indexOf('data-contact-ways');
+  assert.ok(ways > 0 && ways < page.indexOf('<form'), 'ways to write stand before the form');
 });
