@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/locales';
 import { LIVE_CHECK_OFFER } from '../config/payment';
 import { paypalHref, paypalItemName, usdFromVnd } from '../lib/paypal';
 import { StoryClubReservePage } from './StoryClubReservePage';
+import { PayPalStandardButtons } from './PayPalStandardButtons';
 
 // Unlisted page (noindex, not in the sitemap, not linked): the 30-minute Live Speaking Check. It reuses the products
 // checkout (prepared memo + VietQR + contact form) and the product PayPal helper; it adds only this page's terms.
@@ -36,6 +37,6 @@ export function LiveSpeakingCheckPage() {
   return <StoryClubReservePage locale={locale} productId={LIVE_CHECK_OFFER.id} intro={(payFinal: boolean) => <div data-live-check-terms>
     <p className="mt-2">{c.lead}</p>
     <ul className="mt-3 list-disc space-y-1 pl-5">{c.points.map((point) => <li key={point}>{point}</li>)}</ul>
-    {payFinal ? null : <p className="mt-3 text-sm"><a href={paypal} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-paypal-link={LIVE_CHECK_OFFER.id}>{c.paypal}</a></p>}
+    {payFinal ? null : <PayPalStandardButtons locale={locale}><p className="mt-3 text-sm"><a href={paypal} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4" data-paypal-link={LIVE_CHECK_OFFER.id}>{c.paypal}</a></p></PayPalStandardButtons>}
   </div>} />;
 }
