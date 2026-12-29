@@ -103,7 +103,7 @@ const en = {
   home: {
     hero: {
       eyebrow: 'Story-led English and speaking confidence · Hanoi and live online',
-      title: 'English your child can use—not just memorise.',
+      title: 'Critical thinking through literature, in English your child can use.',
       body: 'Story-led lessons help children and teens explain ideas with details from real books. They learn to speak with confidence and to write clearly.',
       primary: 'Explore Learning Paths',
       // The main button (audit fix 2, 11 Nov 2026): lead with what can be bought today, not the postponed Story Club
@@ -315,7 +315,7 @@ const vi: OverhaulContent = {
   home: {
     hero: {
       eyebrow: 'Tiếng Anh qua câu chuyện, tự tin giao tiếp · Hà Nội và học trực tuyến',
-      title: 'Tiếng Anh con dùng được—không chỉ học thuộc.',
+      title: 'Tư duy phản biện qua văn học, bằng tiếng Anh con dùng được.',
       body: 'Những bài học xoay quanh câu chuyện giúp trẻ em và tuổi teen giải thích ý tưởng bằng chi tiết từ sách thật. Các em tự tin nói thành lời và viết mạch lạc.',
       primary: 'Xem các lộ trình học',
       primaryOptions: {
