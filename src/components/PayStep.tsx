@@ -66,6 +66,14 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
 }) {
   const dynamic = paymentQrUrl(amount, memo);
   const [qrUnavailable, setQrUnavailable] = useState(!dynamic);
+  // The QR picture comes from qr.sepay.vn: one dropped request must not leave a buyer without a code, so load it twice more first.
+  const [qrTry, setQrTry] = useState(0);
+  const qrTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(qrTimer.current), []);
+  const onQrError = () => {
+    if (qrTry % 3 === 2) setQrUnavailable(true);
+    else qrTimer.current = setTimeout(() => setQrTry(n => n + 1), 700);
+  };
   const [copied, setCopied] = useState('');
   const vi = locale === 'vi';
   const source = payStatusSource(memo);
@@ -99,7 +107,7 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
       <div data-payment-bank-transfer>
         <p className="mt-2">{BANK_CONFIG.bank} · {BANK_CONFIG.name} · <strong>{BANK_CONFIG.account}</strong></p>
         <p className="mt-3">{vi ? 'Quét bằng ứng dụng ngân hàng bất kỳ → kiểm tra số tiền và nội dung chuyển khoản.' : 'Scan in any banking app → check the amount and transfer note.'}</p>
-        <img data-payment-qr src={dynamic} alt={vi ? 'Mã VietQR thanh toán' : 'VietQR payment code'} width={320} height={320} referrerPolicy="no-referrer" className="mt-4 max-h-72 w-auto max-w-full object-contain" onError={() => setQrUnavailable(true)} />
+        <img key={qrTry} data-payment-qr src={dynamic} alt={vi ? 'Mã VietQR thanh toán' : 'VietQR payment code'} width={320} height={320} referrerPolicy="no-referrer" className="mt-4 max-h-72 w-auto max-w-full object-contain" onError={onQrError} />
         <p className="mt-3 text-sm">{vi ? 'Dùng điện thoại: lưu mã QR, mở ứng dụng ngân hàng, chọn Quét QR → Chọn ảnh / Thư viện.' : 'On your phone: save the QR, open your banking app, then Scan QR → From Gallery / Album.'}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a className="insights-button-secondary" href={dynamic} download="jurassic-learning-payment-qr.png" target="_blank" rel="noopener noreferrer">{vi ? 'Tải mã QR' : 'Download QR'}</a>
@@ -108,11 +116,13 @@ export function PayStep({ locale, amount, memo, productId, contactSent = false, 
         </div>
       </div>
     ) : (
-      <p id="payment-qr-unavailable" data-payment-qr-error role="alert" className="mt-3">
-        {vi
+      <div id="payment-qr-unavailable" data-payment-qr-error role="alert" className="mt-3">
+        <p>{vi
           ? 'Không tải được mã QR thanh toán tự động. Vui lòng tải lại trang hoặc liên hệ thầy Jay qua Zalo. Không quét mã khác hoặc tự nhập số tiền.'
-          : 'The automatic payment QR could not be loaded. Please reload or contact Mr. Jay on Zalo. Do not use a different QR or enter the amount manually.'}
-      </p>
+          : 'The automatic payment QR could not be loaded. Please reload or contact Mr. Jay on Zalo. Do not use a different QR or enter the amount manually.'}</p>
+        {/* Loads the same code again, so the buyer keeps this memo instead of reloading and asking for a second one. */}
+        {dynamic ? <button type="button" className="insights-button-secondary mt-3" data-payment-qr-retry onClick={() => { setQrTry(n => n + 1); setQrUnavailable(false); }}>{vi ? 'Thử lại' : 'Try again'}</button> : null}
+      </div>
     )}
     {/* The one polite live region of this pay step: the payment status line, plus the copy-button feedback. */}
     <p role="status" aria-live="polite" className={`mt-4 ${final ? 'text-lg font-bold' : 'font-semibold'}`} data-pay-status>

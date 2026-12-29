@@ -258,6 +258,38 @@ for (const locale of ['vi', 'en'] as const) for (const width of [375, 1440]) {
   });
 }
 
+// 30 Dec 2026: the QR picture is loaded from qr.sepay.vn, so a dropped request must not leave a buyer without a code or with a new memo.
+for (const locale of ['vi', 'en'] as const) for (const drops of [1, 3]) test(`a QR picture dropped ${drops} time(s) comes back with the same code ${locale}`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const asked: string[] = [];
+  let prepared = 0;
+  await page.route('https://qr.sepay.vn/img?**', route => {
+    asked.push(route.request().url());
+    return asked.length <= drops ? route.abort('connectionreset') : route.fulfill({ path: resolve(shots, 'qr-fixtures', 'mango-l2.png'), contentType: 'image/png' });
+  });
+  await page.route('**/api/sample-pack', route => { prepared++; return route.fulfill({ json: { ok: true, memo: 'PR1A-AB12CD' } }); });
+  await page.goto(paymentHref('mango-l2', locale));
+  await page.waitForFunction(() => document.documentElement.dataset.qaHydrated === 'true');
+  const reject = page.getByRole('button', { name: /reject analytics|từ chối phân tích/i });
+  if (await reject.isVisible()) await reject.click();
+  const email = page.locator('main input[type="email"]').first();
+  if (await email.count()) await email.fill('parent@example.test');
+  for (const box of await page.locator('main input[type="checkbox"]:visible').all()) await box.check();
+  await page.locator('[data-get-payment-code]').click();
+  if (drops === 3) {
+    await expect(page.locator('[data-payment-qr-error]')).toBeVisible();
+    await expect(page.locator('[data-payment-qr]')).toHaveCount(0);
+    expect(asked).toHaveLength(3);
+    await page.locator('[data-payment-qr-retry]').click();
+  }
+  await expect.poll(() => page.locator('[data-payment-qr]').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('[data-payment-qr-error]')).toHaveCount(0);
+  await expect(page.locator('[data-transfer-memo]')).toHaveText('PR1A-AB12CD');
+  expect(new Set(asked).size).toBe(1);
+  expect(asked).toHaveLength(drops + 1);
+  expect(prepared).toBe(1);
+});
+
 // Audit fix 6 (11 Nov 2026): loading a checkout creates no payment code and no CRM lead; only the click does.
 for (const id of ['mango-l2', 'story-workbooks-l1', 'baseline']) test(`${id}: no prepare_payment call before "Get my payment code" is pressed`, async ({ page }) => {
   const calls: string[] = [];
