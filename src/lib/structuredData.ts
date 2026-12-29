@@ -45,7 +45,8 @@ export function createOrganizationJsonLd(locale: Locale = 'en'): JsonLd {
     '@type': 'EducationalOrganization',
     '@id': organizationId,
     name: 'Jurassic Learning™',
-    alternateName: 'Jurassic Learning',
+    // The former name stays here so a search for "Jurassic English" still finds the company after the rename.
+    alternateName: ['Jurassic Learning', 'Jurassic English'],
     ...(sameAsSource.sameAs.length ? { sameAs: sameAsSource.sameAs } : {}),
     description:
       'Jurassic Learning™ is a literature-based critical thinking curriculum for schools, providing teacher training, school licensing, curriculum review, and academic consulting.',

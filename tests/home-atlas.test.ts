@@ -95,5 +95,6 @@ test('home pages carry the rename notice, linking to the announcement page in th
       assert.ok(notice.includes(`href="/new-name/${locale}/"`), `${path}: notice link`);
     }
     assert.ok(existsSync(`public/new-name/${locale}/index.html`), `${path}: announcement page`);
+    assert.ok(readFileSync('scripts/generate-sitemap.mjs', 'utf8').includes(`'/new-name/${locale}/'`), `${path}: announcement page in the sitemap`);
   }
 });

@@ -102,6 +102,8 @@ function buildUrl(pathname) {
  */
 const STATIC_EXTRA_URLS = [
   ...['/site-map', '/vi/so-do-trang'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
+  // Rename announcement pages in public/new-name/, listed at their canonical (trailing slash) addresses.
+  ...['/new-name/en/', '/new-name/vi/'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
   // Read-only live audit: final, self-canonical public routes linked by the external apps.
   ...[
     '/ai-speaking/exam',

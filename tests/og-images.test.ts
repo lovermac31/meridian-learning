@@ -62,7 +62,7 @@ test('EducationalOrganization has the required identity and only approved sameAs
   const source = JSON.parse(readFileSync('docs/SAMEAS.json', 'utf8')) as { sameAs: string[] };
   const organization = createOrganizationJsonLd() as Record<string, unknown>;
   assert.equal(organization.name, 'Jurassic Learning™');
-  assert.equal(organization.alternateName, 'Jurassic Learning');
+  assert.deepEqual(organization.alternateName, ['Jurassic Learning', 'Jurassic English']);
   assert.equal(organization.url, 'https://jurassiclearning.com');
   assert.equal(organization.logo, 'https://jurassiclearning.com/jurassic-english-logo-200.png');
   // Owner rule, 23 Dec 2026: only the official badge file, byte for byte.
