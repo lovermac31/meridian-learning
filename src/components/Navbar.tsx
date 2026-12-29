@@ -250,9 +250,6 @@ export const Navbar = ({
       {/* Two balanced clusters on one 72px row: [logo + doors] … [language + CTA]. */}
       <div className="max-w-[1600px] mx-auto h-[72px] px-3 min-[360px]:px-4 sm:px-6 flex flex-nowrap justify-between items-center gap-1.5 sm:gap-3">
         <div className="flex min-w-0 flex-nowrap items-center gap-4 xl:max-[1439px]:gap-3">
-        {/* Below 480px the wordmark wraps to two lines (min-content width) so the Products link and Baseline CTA never cover it; the row stays one 72px line.
-            At 430px the one-line wordmark touched Products (EN) and overlapped it (VI, wider CTA), so the wrap runs to 479px. From 640 to 767px the
-            language switch and the CTA join the row and covered it (EN and VI, 28 Dec 2026), so it wraps there too. */}
         <a
           href={getLocalizedHref('/', locale)}
           onClick={(event) => {
@@ -261,11 +258,13 @@ export const Navbar = ({
             setIsMobileMenuOpen(false);
             onNavigateHome();
           }}
-          className="shrink-0 whitespace-nowrap max-[479px]:w-min max-[479px]:whitespace-normal sm:max-md:w-min sm:max-md:whitespace-normal inline-block min-h-11 content-center rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
+          className="shrink-0 whitespace-nowrap inline-flex min-h-11 min-w-11 items-center gap-2 rounded-md px-1 py-0.5 text-left leading-tight font-wordmark text-[0.875rem] min-[360px]:text-[1.05rem] sm:text-[1.2rem] text-sb-forest transition hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sb-amber focus-visible:ring-offset-2 focus-visible:ring-offset-sb-cream"
           dir="ltr"
           aria-label={getUiString(locale, 'navbar.brandAriaLabel')}
         >
-          Jurassic Learning<sup className="text-sb-amber-deep">™</sup>
+          <img src="/jurassic-learning-logo-96.webp" alt="" width={45} height={40} className="h-10 w-auto shrink-0" />
+          {/* Phones and narrow tablets show the shield alone, so it never covers the links beside it. */}
+          <span className="hidden md:inline-block md:max-[1599px]:w-min md:max-[1599px]:whitespace-normal">Jurassic Learning<sup className="text-sb-amber-deep">™</sup></span>
         </a>
 
         {/* Show the full link row only when the logo, links, language control and CTA fit. */}

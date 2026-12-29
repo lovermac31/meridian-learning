@@ -138,3 +138,7 @@ body.present .ainote { font-size: 1.15cqw; margin-top: .6cqw; }
   .dlang { min-width: 0; }
   .dlang select { max-width: 100%; }
 }
+
+/* Small home logo, top left (Jay, 30 Dec 2026). */
+.home-logo{display:inline-flex;flex:none;align-items:center;min-height:44px}
+.home-logo+.lockup{margin-inline-end:auto}

@@ -530,6 +530,14 @@ function App() {
           languageSwitcher={<LanguageSwitcher currentRoute={route} onNavigate={pushRoute} />}
         />
       ) : null}
+      {hideSiteChrome ? (
+        // Pages without the site header still need a way home; in the page flow, so it covers nothing.
+        <div className="bg-sb-cream px-4 pt-3 print:hidden">
+          <a href={locale === 'vi' ? '/vi' : '/'} aria-label={getUiString(locale, 'navbar.brandAriaLabel')} className="inline-flex min-h-11 min-w-11 items-center">
+            <img src="/jurassic-learning-logo-96.webp" alt="" width={45} height={40} className="h-10 w-auto" />
+          </a>
+        </div>
+      ) : null}
       <div id="page-content" tabIndex={-1} className="focus:outline-none">
       <Suspense fallback={<div className="min-h-screen bg-sb-cream" />}>
       {isBandToolView ? (
