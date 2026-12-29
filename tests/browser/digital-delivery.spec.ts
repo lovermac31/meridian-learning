@@ -116,7 +116,7 @@ for (const size of SIZES) test(`checkout ${size.name}: email first, receipt when
   await panel.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${SHOTS}/checkout-${size.name}.png`, fullPage: true });
   const [saved] = await Promise.all([page.waitForEvent('download'), page.locator('[data-order-receipt]').click()]);
-  expect(saved.suggestedFilename()).toBe(`Jurassic-English-receipt-${CODE}.html`);
+  expect(saved.suggestedFilename()).toBe(`Jurassic-Learning-receipt-${CODE}.html`);
   expect(await readFile((await saved.path())!, 'utf8')).toBe(receipt);
   const key = seen.order[0].key;
   state.email = 'sent';
