@@ -33,11 +33,11 @@ h2{font:700 18px Arial;letter-spacing:3px;text-transform:uppercase;color:#1e4d3b
 footer{position:absolute;left:72px;right:72px;bottom:40px;display:flex;align-items:center;gap:16px;border-top:2px solid #e3dccd;padding-top:22px;font-size:18px;color:#6b6257}
 footer img{width:56px;height:56px;object-fit:contain}footer span{margin-left:auto;text-align:right}footer b{color:#1e4d3b}
 .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-36deg);font:bold 72px Arial;color:rgba(30,30,30,.075);white-space:nowrap}
-</style><header><img src="${logo}" alt=""><div><b>JURASSIC ENGLISH™</b><small>Business English for adults</small></div><span><i>LEVEL</i>${s.level}</span></header>
+</style><header><img src="${logo}" alt=""><div><b>JURASSIC LEARNING™</b><small>Business English for adults</small></div><span><i>LEVEL</i>${s.level}</span></header>
 <main><p class="over">${esc(s.section[0])} · Speaking sample</p><h1>${esc(s.title[0])}</h1>
 <div class="task"><small>${s.id === 'guide' ? 'THE METHOD' : 'SAY IT ALOUD'}</small>${esc(s.task)}</div>
 ${s.blocks.map(blockHtml).join('')}
-</main><footer><img src="${worldwise}" alt="">A WorldWise Learning brand<span>© Jurassic English. Sample for preview only. Do not copy or share.<br><b>jurassiclearning.com/business-english</b></span></footer>
+</main><footer><img src="${worldwise}" alt="">A WorldWise Learning brand<span>© Jurassic Learning. Sample for preview only. Do not copy or share.<br><b>jurassiclearning.com/business-english</b></span></footer>
 <div class="mark">SAMPLE · jurassiclearning.com</div>`;
 
 const browser = await chromium.launch({ channel: 'chrome' });
