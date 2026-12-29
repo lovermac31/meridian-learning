@@ -161,7 +161,8 @@ test('reserve page while enrolment is closed: Raquel’s waiting-list words, the
     assert.ok(html.includes(paymentAmount(590000, locale)));
     assert.ok(html.includes('data-already-paid'), 'a parent who already paid is told what to do');
     assert.doesNotMatch(html, /data-get-payment-code|data-payment-qr|data-reserve-form|data-transfer-memo|data-payment-instructions|<form|VietQR|price due/i);
-    assert.doesNotMatch(html, /Saturdays|thứ Bảy|09:00/i);
+    assert.doesNotMatch(html, /Saturdays|thứ Bảy/i);
+    assert.match(html, /09:00/, 'the start time is stated while the dates are not set');
   }
 });
 

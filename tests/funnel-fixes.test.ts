@@ -109,5 +109,7 @@ test('fix 6: /story-club and /vi/story-club state the length, Google Meet and ne
   const storyClub = PRODUCTS.find((p) => p.id === 'story-club')!;
   assert.doesNotMatch(storyClub.en.forWho + storyClub.vi.forWho, /Saturday|thứ Bảy|09:00/i);
   assert.match(storyClub.en.inside, /30 minutes on Google Meet \(not recorded\)/);
-  assert.doesNotMatch(JSON.stringify(storyClubContent), /Saturdays?|thứ Bảy|09:00/i);
+  // 27 Dec 2026: the 09:00 start is stated; a day or a date still is not.
+  assert.doesNotMatch(JSON.stringify(storyClubContent), /Saturdays?|thứ Bảy|January|tháng 1\b/i);
+  for (const locale of ['en', 'vi'] as const) assert.match(JSON.stringify(storyClubContent[locale]), /09:00/);
 });
