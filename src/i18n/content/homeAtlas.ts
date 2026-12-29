@@ -26,10 +26,15 @@ export const HOME_SHELF: { id: string; level: number; ages: string; price: strin
   { id: 'story-workbooks-l3', level: 3, ages: '10–12', price: '290.000₫', format: 'ten', title: '' },
 ];
 
+/** The Interactive Library. The tag after the question mark tells the visitor counts which banner was used. */
+const LIBRARY = 'https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=';
+export const LIBRARY_HREF: Record<Locale, string> = { en: `${LIBRARY}home-header`, vi: `${LIBRARY}vi-home-header` };
+
 export const STORIES_HREF: Record<Locale, string> = { en: '/student-academy/stories', vi: '/vi/student-academy/stories' };
 
 const en = {
   formerName: { text: 'Jurassic English is now Jurassic Learning. Same teacher, Mr. Jay.', link: 'Read the announcement' },
+  library: { title: 'Interactive Library', open: 'Open the library' },
   teacher: 'Meet your teacher',
   short: 'Stories, workbooks and live lessons that help children explain what they think.',
   finder: {
@@ -74,6 +79,7 @@ const en = {
 
 const vi: typeof en = {
   formerName: { text: 'Jurassic English nay là Jurassic Learning. Vẫn là thầy Jay.', link: 'Đọc thông báo' },
+  library: { title: 'Thư viện tương tác', open: 'Mở thư viện' },
   teacher: 'Gặp giáo viên',
   short: 'Truyện, sách bài tập và buổi học trực tiếp giúp con giải thích điều con nghĩ.',
   finder: {
