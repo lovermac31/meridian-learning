@@ -349,7 +349,7 @@ export function YlBotUI() {
                 flexShrink: 0,
               }}
             >
-              JE
+              JL
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div
