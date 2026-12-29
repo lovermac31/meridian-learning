@@ -26,7 +26,8 @@ export function inspectHtml(html, url, xrobots = '') {
   const mainHtml = /<main\b[^>]*>[\s\S]*?<\/main>/i.exec(html)?.[0] || '';
   // Approved short notices have their own floor, so an empty body still fails. Keep in step with
   // SHORT_NOTICE_MIN_MAIN_WORDS in scripts/validate-prerender-routes.mjs.
-  const noticeFloor = new Map([['/official-announcement', 40]]).get(new URL(url).pathname);
+  // The two rename announcement pages in public/new-name/ are shorter still (33 to 37 words as approved).
+  const noticeFloor = new Map([['/official-announcement', 40], ['/new-name/en/', 30], ['/new-name/vi/', 30]]).get(new URL(url).pathname);
   if (main.mainCount < 1 || main.words < (noticeFloor ?? 150) || countWords(extractVisibleText(mainHtml)) < (noticeFloor ?? 50) || !/<h1\b/i.test(html)) errors.push('empty-or-placeholder-content');
   const title = decodeEntities(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] || '').trim();
   const description = metas.find((a) => a.name === 'description')?.content?.trim();
