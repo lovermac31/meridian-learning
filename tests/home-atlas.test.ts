@@ -83,3 +83,17 @@ test('home "After you buy" says what the order page and the terms say, and promi
   }
   assert.doesNotMatch(JSON.stringify(homeAtlas), /instant|immediately|guarantee|ngay lập tức|đảm bảo|cam kết/i);
 });
+
+test('home pages carry the rename notice, linking to the announcement page in the same language', () => {
+  for (const [path, locale] of [['/', 'en'], ['/vi', 'vi']] as const) {
+    const html = render(path);
+    // Two copies, one shown at a time: top of the page from 768px, under the product row on a phone.
+    const notices = [...html.matchAll(/<p data-former-name=""[^>]*>(.*?)<\/p>/g)].map((found) => found[1]);
+    assert.equal(notices.length, 2, `${path}: notices`);
+    for (const notice of notices) {
+      assert.ok(notice.includes(homeAtlas[locale].formerName.text), `${path}: notice text`);
+      assert.ok(notice.includes(`href="/new-name/${locale}/"`), `${path}: notice link`);
+    }
+    assert.ok(existsSync(`public/new-name/${locale}/index.html`), `${path}: announcement page`);
+  }
+});

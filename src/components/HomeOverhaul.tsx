@@ -135,6 +135,11 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
   const heroWide = atlasArt('home-hero-desktop', locale)!;
   const heroTall = atlasArt('home-hero-mobile', locale)!;
   const c = homeAtlas[locale];
+  const formerName = (
+    <>
+      {c.formerName.text} <a href={`/new-name/${locale}/`} className="font-semibold text-sb-forest underline underline-offset-4">{c.formerName.link}</a>
+    </>
+  );
   const [reading, speaking] = paths.cards;
   const [readingPrices, speakingPrices] = pricing.rows;
   const gloss = c.method.gloss;
@@ -145,6 +150,11 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
   return (
     <div className="bg-sb-cream text-sb-ink">
       <div className="pt-20 sm:pt-[4.5rem]" aria-hidden="true" />
+      {/* Rename notice (29 Dec 2026). Tablet and desktop show it here. A phone shows it under the product row, so that row
+      still ends above 480px (owner's rule). The linked pages are static files in public/new-name/: a plain link. */}
+      <p data-former-name="" className="border-b border-sb-border bg-sb-card px-(--page-side) py-1.5 text-center text-sm leading-snug text-sb-slate max-md:hidden">
+        {formerName}
+      </p>
       {/* 1 · Promise and picture. On phones the order is title, one-line benefit, buttons, the product row (4 Nov 2026, owner:
           "click, click, sales"), then the picture: the section and its wrapper are display: contents there, so the row can
           sit between them while the hero itself keeps one main and one second button. */}
@@ -239,6 +249,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
           ))}
         </ul>
       </div>
+      <p data-former-name="" className="mt-4 text-center text-xs leading-snug text-sb-slate max-md:order-2 md:hidden">{formerName}</p>
       </div>
 
       {/* 2 · The finder: age first, then the four product groups. Ages are suggestions, never a placement. */}

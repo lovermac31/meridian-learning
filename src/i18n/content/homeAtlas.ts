@@ -29,6 +29,7 @@ export const HOME_SHELF: { id: string; level: number; ages: string; price: strin
 export const STORIES_HREF: Record<Locale, string> = { en: '/student-academy/stories', vi: '/vi/student-academy/stories' };
 
 const en = {
+  formerName: { text: 'Jurassic English is now Jurassic Learning. Same teacher, Mr. Jay.', link: 'Read the announcement' },
   teacher: 'Meet your teacher',
   short: 'Stories, workbooks and live lessons that help children explain what they think.',
   finder: {
@@ -72,6 +73,7 @@ const en = {
 };
 
 const vi: typeof en = {
+  formerName: { text: 'Jurassic English nay là Jurassic Learning. Vẫn là thầy Jay.', link: 'Đọc thông báo' },
   teacher: 'Gặp giáo viên',
   short: 'Truyện, sách bài tập và buổi học trực tiếp giúp con giải thích điều con nghĩ.',
   finder: {
