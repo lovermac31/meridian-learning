@@ -17,6 +17,7 @@ import { PARENT_PATH, catalogueLang, catalogueOffer, offerData, pricingHref } fr
 import { FounderFilmLink } from './FounderFilmLink';
 import { homeAtlas } from '../i18n/content/homeAtlas';
 import { AfterYouBuy, AgeFinder, BookShelf, SafetyNote, STORIES_HREF, TEXT_LINK, WaysToLearn } from './home/HomeSections';
+import { LibraryBanner } from './home/LibraryBanner';
 import { SamplePackForm } from './SamplePackForm';
 import { AtlasImage } from './AtlasImage';
 import { atlasArt } from '../lib/atlasArt';
@@ -149,7 +150,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
 
   return (
     <div className="bg-sb-cream text-sb-ink">
-      <div className="pt-20 sm:pt-[4.5rem]" aria-hidden="true" />
+      <LibraryBanner locale={locale} />
       {/* Rename notice (29 Dec 2026). Tablet and desktop show it here. A phone shows it under the product row, so that row
       still ends above 480px (owner's rule). The linked pages are static files in public/new-name/: a plain link. */}
       <p data-former-name="" className="border-b border-sb-border bg-sb-card px-(--page-side) py-1.5 text-center text-sm leading-snug text-sb-slate max-md:hidden">
@@ -160,15 +161,15 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
           sit between them while the hero itself keeps one main and one second button. */}
       <div className="atlas-paper overflow-hidden px-(--page-side) pb-10 pt-1 max-md:grid md:py-0">
         <section className="max-md:contents md:pb-14 md:pt-10 lg:py-0" aria-labelledby="home-title">
-          <div className="mx-auto max-w-[1240px] items-center gap-8 max-md:contents md:grid lg:min-h-[min(600px,78vh)] lg:py-11">
+          <div className="mx-auto max-w-[1240px] items-center gap-8 max-md:contents md:grid lg:min-h-[min(600px,70vh)] lg:py-8">
           <div className="relative z-10 min-w-0 max-md:order-1 lg:w-[46%]">
             <p className="atlas-eyebrow max-md:hidden">{hero.eyebrow}</p>
             <h1 id="home-title" className="text-balance font-display text-[2rem] font-semibold leading-[1.12] tracking-tight text-sb-forest sm:text-[2.8rem] md:mt-4 lg:text-[3.1rem]">{glue(hero.title)}</h1>
-            <p className="mt-2 max-w-xl text-base leading-normal text-sb-slate md:hidden">{c.short}</p>
+            <p className="mt-1.5 max-w-xl text-base leading-snug text-sb-slate md:hidden">{c.short}</p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-sb-slate max-md:hidden">{hero.body}</p>
             {/* From 360px a phone shows the two buttons side by side, on the two columns of the product row below, so that row
                 ends above 480px on a 375px phone (owner's rule, tests/browser/navbar-layout.spec.ts). */}
-            <div data-main-actions="" className="mt-3 flex flex-wrap gap-2 max-md:[&_svg]:hidden max-[359px]:[&>a]:px-3 sm:gap-3 sm:max-md:[&>a]:px-3 md:mt-7 min-[360px]:max-sm:grid min-[360px]:max-sm:grid-cols-2 min-[360px]:max-sm:[&>a]:px-1.5 min-[360px]:max-sm:[&>a]:text-[15px]">
+            <div data-main-actions="" className="mt-2 flex flex-wrap gap-2 max-md:[&_svg]:hidden max-[359px]:[&>a]:px-3 sm:gap-3 sm:max-md:[&>a]:px-3 md:mt-7 min-[360px]:max-sm:grid min-[360px]:max-sm:grid-cols-2 min-[360px]:max-sm:[&>a]:px-1.5 min-[360px]:max-sm:[&>a]:text-[15px]">
               <CtaLink link={{ label: heroPrimary.label, href: heroPrimary.href, kind: heroPrimary.href.startsWith('#') ? 'anchor' : 'native' }} className={PRIMARY_BTN} onNavigate={onNavigate} track={heroPrimary.track} />
               {/* The second button follows the main one (see HOME_PRIMARY_OPTION). "See all products" stays one tap away in the
                   phone row, the header and the shelf. */}
@@ -208,7 +209,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
           </figure>
         </div>
         </section>
-      <div role="region" className="mt-3 max-md:order-2 md:hidden" aria-labelledby="top-products-heading" data-home-top-products>
+      <div role="region" className="max-md:order-2 md:hidden" aria-labelledby="top-products-heading" data-home-top-products>
         <div className="flex items-center justify-between gap-3">
           <h2 id="top-products-heading" className="min-w-0 text-sm font-extrabold leading-tight text-sb-forest">{glue(find.heading)}</h2>
           <a
@@ -227,7 +228,7 @@ export function HomeOverhaul({ onNavigate }: { onNavigate: (path: string) => voi
             <ArrowRight aria-hidden="true" className="h-4 w-4 flex-none" />
           </a>
         </div>
-        <ul className="mt-0.5 grid grid-cols-2 gap-x-4 gap-y-2">
+        <ul className="grid grid-cols-2 gap-x-4">
           {findTiles.map((tile) => (
             <li key={tile.anchor} className="border-t border-sb-border">
               <a

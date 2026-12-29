@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HomeOverhaul } from '../src/components/HomeOverhaul';
-import { HOME_AGES, HOME_SHELF, homeAtlas } from '../src/i18n/content/homeAtlas';
+import { HOME_AGES, HOME_SHELF, homeAtlas, LIBRARY_HREF } from '../src/i18n/content/homeAtlas';
 import { PRODUCTS } from '../src/i18n/content/products';
 import { shopPicture } from '../src/lib/shopCatalogue';
 import { setServerLocation } from '../src/lib/ssrLocation';
@@ -96,5 +96,28 @@ test('home pages carry the rename notice, linking to the announcement page in th
     }
     assert.ok(existsSync(`public/new-name/${locale}/index.html`), `${path}: announcement page`);
     assert.ok(readFileSync('scripts/generate-sitemap.mjs', 'utf8').includes(`'/new-name/${locale}/'`), `${path}: announcement page in the sitemap`);
+  }
+});
+
+test('home pages carry one oval that opens the Interactive Library, with no price or access promise on it', () => {
+  for (const [path, locale, place] of [['/', 'en', 'home-header'], ['/vi', 'vi', 'vi-home-header']] as const) {
+    const html = render(path);
+    const ovals = [...html.matchAll(/<a\b[^>]*data-library-banner=""[^>]*>(.*?)<\/a>/g)];
+    assert.equal(ovals.length, 1, `${path}: one oval`);
+    const [tag, inside] = ovals[0];
+    const address = new URL(LIBRARY_HREF[locale]);
+    assert.equal(address.origin, 'https://books.jurassiclearning.com');
+    assert.equal(address.searchParams.get('utm_content'), place);
+    assert.ok(tag.includes(`href="${LIBRARY_HREF[locale]}"`), `${path}: opens the library`);
+    assert.doesNotMatch(tag, /target=/, `${path}: same tab`);
+    const words = inside.replace(/<[^>]+>/g, '').replaceAll('\u00a0', ' ');
+    assert.equal(words, `${homeAtlas[locale].library.title} ${homeAtlas[locale].library.open}`);
+    assert.doesNotMatch(words, /free|miễn phí|[\d₫$]/i, `${path}: the library itself states price and access`);
+    assert.ok(html.indexOf('data-library-banner') < html.indexOf('id="home-title"'), `${path}: above the title`);
+  }
+  const css = readFileSync('src/styles/atlas.css', 'utf8');
+  for (const side of ['left', 'right']) {
+    assert.ok(css.includes(`/images/atlas/library-banner-${side}.webp`));
+    assert.ok(existsSync(`public/images/atlas/library-banner-${side}.webp`));
   }
 });
