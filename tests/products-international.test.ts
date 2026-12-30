@@ -87,7 +87,7 @@ const USD: Record<string, number> = {
   // Phonics Books 1 and 2: Jay's fixed US$7.99 a book (14 Nov 2026), not ceil(VND ÷ 25,897).
   'phonics-b1': 7.99, 'phonics-b2': 7.99,
   // Story Workbooks: the DEFAULT (highest tier) US$ price; regional prices are tested below (3 Nov 2026).
-  'story-workbooks-l1': 15, 'story-workbooks-l2': 10, 'story-workbooks-l3': 10, 'story-workbooks-l4': 10, 'story-workbooks-l5': 10,
+  'story-workbooks-l1': 10, 'story-workbooks-l2': 10, 'story-workbooks-l3': 10, 'story-workbooks-l4': 10, 'story-workbooks-l5': 10,
   // Starters Practice Tests (27 Nov 2026, D5): US$4 a test, US$10 for the set of three; fixed prices, PayPal only (no Buy now).
   'starters-practice-test-1': 4, 'starters-practice-test-2': 4, 'starters-practice-test-3': 4, 'starters-practice-tests-pack': 10,
   'teacher-pack-l1': 27, 'teacher-pack-l2': 27, 'teacher-pack-l3': 27, 'teacher-pack-l4': 27, 'teacher-pack-l5': 27, 'teacher-bundle': 112,

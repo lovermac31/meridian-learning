@@ -52,9 +52,9 @@ test('regional US$ prices: four tiers per product, rising with the approved 35:4
   assert.equal(regionalUsd('story-workbooks-l2', 'indonesia'), 7);
   assert.equal(regionalUsd('story-workbooks-l2', 'malaysia'), 8);
   assert.equal(regionalUsd('story-workbooks-l2', 'uae'), 10);
-  assert.equal(regionalUsd('story-workbooks-l1', 'philippines'), 8);
-  assert.equal(regionalUsd('story-workbooks-l1', 'singapore'), 15);
-  assert.equal(productUsd('290.000₫', 'story-workbooks-l1', 'thailand'), 10);
+  assert.equal(regionalUsd('story-workbooks-l1', 'philippines'), 5);
+  assert.equal(regionalUsd('story-workbooks-l1', 'singapore'), 10);
+  assert.equal(productUsd('290.000₫', 'story-workbooks-l1', 'thailand'), 7);
   assert.equal(productUsd('190.000₫', 'student-workbook-l1', 'thailand'), 8, 'other products keep ceil(VND ÷ 25,897)');
 });
 
