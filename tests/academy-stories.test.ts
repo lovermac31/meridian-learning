@@ -1,4 +1,4 @@
-// Design review, 28 Dec 2026 (BK-8, BK-9, BK-10, AR-11, DR-3, DR-5): the academy's story pages lead to every story of a level,
+// Design review, 30 Dec 2026 (BK-8, BK-9, BK-10, AR-11, DR-3, DR-5): the academy's story pages lead to every story of a level,
 // to the printable workbook of a level that has one, and to pages in the reader's language. The academy app is built on its
 // own, so it keeps its own numbers, words and addresses; these checks compare them with the main site's.
 import test from 'node:test';
@@ -18,9 +18,12 @@ const { LEVEL_BOOKS } = books;
 const stories = read('src/components/student-academy/LevelStories.tsx');
 
 test('every level says how many stories its library shelf holds, and links to that shelf', () => {
-  // Counted in the library on 28 Dec 2026 (books.jurassiclearning.com, data/story-catalog.js). Change both together.
-  assert.deepEqual(LEVEL_BOOKS.map((level) => level.library), [11, 3, 3, 3, 3]);
-  assert.equal(books.LIBRARY_TOTAL, 23);
+  // Counted in the library on 30 Dec 2026 (books.jurassiclearning.com, data/story-catalog.js). Change both together.
+  assert.deepEqual(LEVEL_BOOKS.map((level) => level.library), [11, 10, 10, 10, 10]);
+  assert.equal(books.LIBRARY_TOTAL, 51);
+  assert.match(stories, /timed pass/);
+  assert.match(stories, /vé đọc có thời hạn/);
+  assert.doesNotMatch(stories, /device only|đều miễn phí/);
   for (const level of LEVEL_BOOKS) {
     assert.equal(books.libraryHref(level), `https://books.jurassiclearning.com/#level-${level.level}`);
     assert.equal(books.libraryHref(level, 'vi'), `https://books.jurassiclearning.com/?lang=vi#level-${level.level}`);

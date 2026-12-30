@@ -91,7 +91,7 @@ export const LEVEL_BOOKS: AcademyLevel[] = [
     ages: "8–10",
     cefr: "A1 / A2",
     accepted: true,
-    library: 3,
+    library: 10,
     workbooks: 9,
     stories: [
       {
@@ -117,7 +117,7 @@ export const LEVEL_BOOKS: AcademyLevel[] = [
     ages: "10–12",
     cefr: "A2 / B1",
     accepted: true,
-    library: 3,
+    library: 10,
     workbooks: 10,
     stories: [
       {
@@ -143,7 +143,7 @@ export const LEVEL_BOOKS: AcademyLevel[] = [
     ages: "13–15",
     cefr: "B1+ / B2",
     accepted: true,
-    library: 3,
+    library: 10,
     workbooks: 10,
     stories: [
       {
@@ -170,7 +170,7 @@ export const LEVEL_BOOKS: AcademyLevel[] = [
     ages: "15+",
     cefr: "B2+ / C1",
     accepted: true,
-    library: 3,
+    library: 10,
     workbooks: 10,
     stories: [
       {

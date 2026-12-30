@@ -1648,6 +1648,10 @@
       "destination": "https://je-ecosystem-landing-preview.vercel.app/student-academy/:path*"
     },
     {
+      "source": "/vi/student-academy",
+      "destination": "https://je-ecosystem-landing-preview.vercel.app/vi/student-academy"
+    },
+    {
       "source": "/vi/student-academy/stories",
       "destination": "https://je-ecosystem-landing-preview.vercel.app/vi/student-academy/stories"
     },

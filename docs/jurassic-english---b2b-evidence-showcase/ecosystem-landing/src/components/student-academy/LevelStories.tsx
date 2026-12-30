@@ -52,7 +52,7 @@ const COPY = {
   en: {
     back: "Back to the 5-level pathway",
     title: "Level stories",
-    intro: `Read, listen and do the activities in your browser. Each level starts with two stories, and all ${LIBRARY_TOTAL} stories in the library are free. Reading progress is saved on your device only.`,
+    intro: `Explore ${LIBRARY_TOTAL} stories. Read Mina and the Midnight Drum for free. Other books require a timed pass. Sign in to keep reading progress across devices.`,
     library: "Open the story library",
     filterLabel: "Show one level",
     all: "All levels",
@@ -96,11 +96,10 @@ const COPY = {
     phonicsLine: "Learn to read with Dane and Kate: letters and sounds for ages 4–7.",
   },
   vi: {
-    // The 5-level pathway and the library's own front page are in English only, and their links say so.
-    back: "Quay lại lộ\u00a0trình 5\u00a0cấp\u00a0độ (tiếng\u00a0Anh)",
+    back: "Quay lại lộ\u00a0trình 5\u00a0cấp\u00a0độ",
     title: "Truyện theo cấp\u00a0độ",
-    intro: `Đọc, nghe và làm các hoạt động ngay trên trình duyệt. Mỗi cấp độ bắt đầu bằng hai truyện, và cả ${LIBRARY_TOTAL}\u00a0truyện trong thư viện đều miễn phí. Tiến độ đọc chỉ được lưu trên thiết bị của bạn.`,
-    library: "Mở thư viện truyện (tiếng\u00a0Anh)",
+    intro: `Khám phá ${LIBRARY_TOTAL} truyện. Đọc miễn phí Mina and the Midnight Drum. Các sách khác cần vé đọc có thời hạn. Đăng nhập để lưu tiến độ trên nhiều thiết bị.`,
+    library: "Mở thư viện truyện",
     filterLabel: "Chọn một cấp độ",
     all: "Tất cả cấp\u00a0độ",
     level: "Level",
@@ -112,7 +111,7 @@ const COPY = {
     preparing: "Đang chuẩn bị",
     cover: (title: string) => `Bìa truyện ${title}`,
     more: (level: number) => `Xem thêm cho Level ${level}`,
-    allStories: (count: number, level: number) => `Xem cả ${count}\u00a0truyện ở Level\u00a0${level} (tiếng\u00a0Anh)`,
+    allStories: (count: number, level: number) => `Xem cả ${count}\u00a0truyện ở Level\u00a0${level}`,
     workbooks: (level: number) => `Sách\u00a0truyện bài\u00a0tập để\u00a0in, Level\u00a0${level}`,
     clubTag: "Câu\u00a0lạc\u00a0bộ\u00a0Truyện · danh\u00a0sách\u00a0chờ, chưa\u00a0có\u00a0lịch",
     baselineTag: "Đánh\u00a0giá\u00a0Nói\u00a0trực\u00a0tiếp · 690.000₫ (≈\u00a0US$26)",
@@ -287,8 +286,7 @@ export function LevelStories({ locale }: { locale: Locale }) {
     <div className="bg-sb-cream text-sb-ink" lang={locale}>
       <div className="px-(--page-side) pb-14 pt-6 sm:pt-8 lg:pb-20">
         <div className="mx-auto max-w-7xl">
-          {/* The 5-level pathway and the consultation form are on the English page only. */}
-          <a href="/student-academy#levels-heading" className={`${TEXT_LINK} text-sm`}>
+          <a href={locale === "vi" ? "/vi/student-academy#levels-heading" : "/student-academy#levels-heading"} className={`${TEXT_LINK} text-sm`}>
             <ArrowLeft aria-hidden="true" className="h-4 w-4 flex-none" /> {c.back}
           </a>
           <h1 className="mt-2 text-sb-forest">{c.title}</h1>

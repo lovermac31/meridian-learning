@@ -7,13 +7,13 @@ export type HeaderLink = { key: string; label: string; desc: string; href: strin
 
 const OTHER_LINKS = {
   en: {
-    reading: { label: "Kids Academy", desc: "Reading & Story Adventures", href: "/student-academy" },
+    reading: { label: "Academy", desc: "Reading & Critical Thinking", href: "/student-academy" },
     speaking: { label: "Private lessons", desc: "One-to-one English lessons from age 6", href: "/private-lessons" },
     storyclub: { label: "Story Club", desc: "Online story groups for children aged 5–8", href: "/story-club" },
     teachers: { label: "For teachers", desc: "Lesson packs, centre licence and training", href: "/products?for=teachers" },
   },
   vi: {
-    reading: { label: "Học viện Thiếu nhi", desc: "Đọc sách & Phiêu lưu truyện", href: "/vi/student-academy/stories" },
+    reading: { label: "Học viện", desc: "Đọc hiểu và tư duy phản biện", href: "/vi/student-academy" },
     speaking: { label: "Học 1 kèm 1", desc: "Buổi học tiếng Anh 1 kèm 1 từ 6 tuổi", href: "/vi/private-lessons" },
     storyclub: { label: "Câu lạc bộ Truyện", desc: "Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi", href: "/vi/story-club" },
     teachers: { label: "Cho giáo viên", desc: "Bộ giáo án, giấy phép trung tâm và đào tạo", href: "/vi/products?for=teachers" },
@@ -59,15 +59,11 @@ export function getHeaderCta(pathname: string, lang: HeaderLang) {
     : { label: "Book a Private English Lesson", short: "Book a Private Lesson", href: "/private-lessons" };
 }
 
-/**
- * EN | VI always opens a page that speaks the language. Only the stories page exists in both, so VI on the other family
- * pages opens the Vietnamese stories page, and VI on a school page opens the Vietnamese school packs (as VI_SCHOOLS in the
- * main site's LanguageSwitcher.tsx).
- */
+/** Keep the current section when its translation is available. */
 export function getLanguageHrefs(pathname: string) {
-  const stories = /^(?:\/vi)?\/student-academy\/stories\/?$/.test(pathname);
-  return {
-    en: stories ? "/student-academy/stories" : pathname,
-    vi: isSchoolPage(pathname) ? "/vi/products?for=schools" : "/vi/student-academy/stories",
-  };
+  const en = pathname.replace(/^\/vi\//, "/").replace(/\/$/, "");
+  if (en === "/student-academy" || en === "/student-academy/stories") {
+    return { en, vi: "/vi" + en };
+  }
+  return { en: pathname, vi: isSchoolPage(pathname) ? "/vi/products?for=schools" : "/vi/student-academy/stories" };
 }
