@@ -1401,7 +1401,7 @@ export function getRewriteServedRoutes(): string[] {
 }
 
 /** The Vietnamese academy page has its own rewrite in `vercel.json`; it is not part of the English list above. */
-const REWRITE_SERVED_VI_ROUTES: readonly string[] = ['/vi/student-academy/stories'];
+const REWRITE_SERVED_VI_ROUTES: readonly string[] = ['/vi/student-academy', '/vi/student-academy/stories'];
 
 export function isRewriteServedRoute(pathname: string): boolean {
   return (REWRITE_SERVED_ROUTES as readonly string[]).includes(pathname) || REWRITE_SERVED_VI_ROUTES.includes(pathname);

@@ -45,7 +45,9 @@ test('academy header: VI always opens a page that speaks Vietnamese (design revi
   assert.deepEqual(academy.getLanguageHrefs('/student-academy/stories'), stories);
   assert.deepEqual(academy.getLanguageHrefs('/vi/student-academy/stories'), stories);
   // Family pages without a Vietnamese copy open the Vietnamese stories page, never the home page of the main site.
-  for (const page of ['/student-academy', '/student-academy/referrals', '/interactive-demo', '/book-diagnostic']) {
+  const academyPaths = { en: '/student-academy', vi: '/vi/student-academy' };
+  for (const page of Object.values(academyPaths)) assert.deepEqual(academy.getLanguageHrefs(page), academyPaths);
+  for (const page of ['/student-academy/referrals', '/interactive-demo', '/book-diagnostic']) {
     assert.deepEqual(academy.getLanguageHrefs(page), { en: page, vi: '/vi/student-academy/stories' }, page);
   }
   // School pages open the school packs in Vietnamese, the same page as the main site's switch.

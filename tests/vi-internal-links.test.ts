@@ -73,7 +73,7 @@ const ROUTES_WITHOUT_SITE_NAVBAR = new Set(['/centres/level-1', '/vi/centres/lev
 
 // Real Vietnamese pages served outside the SPA: the static YL page and the Student Academy story collections
 // (ecosystem app, vercel.json rewrite).
-const REWRITE_SERVED_VI = new Set(['/vi/luyen-noi-ielts', '/vi/student-academy/stories', '/vi/so-do-trang']);
+const REWRITE_SERVED_VI = new Set(['/vi/luyen-noi-ielts', '/vi/student-academy', '/vi/student-academy/stories', '/vi/so-do-trang']);
 
 /** Navbar (the app's first <nav>) + Footer markup of a rendered route. */
 function chromeOf(html: string, route: string) {

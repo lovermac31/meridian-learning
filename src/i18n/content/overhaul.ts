@@ -48,11 +48,11 @@ export const UNDER_18_POLICY_EN = 'Sessions with children are never recorded.';
 const en = {
   nav: {
     items: [
-      // Header wording Option A (Jay, 15 Nov 2026, brief WW-20261115-03): Kids Academy · Speaking 9–18 · IELTS · Story Club ·
+      // Header wording Option A (Jay, 15 Nov 2026, brief WW-20261115-03): Academy · Speaking 9–18 · IELTS · Story Club ·
       // Books & Prices. `desc` names the door (accessible name suffix + mobile drawer). IELTS is one plain link to
       // JurassicIELTS.com (Jay, 15 Nov 2026: "Move IELTS to jurassicielts.com"), same tab; `aria` is its accessible name.
       // Pricing is gone: /products lists the lessons, the Baseline and Story Club.
-      { key: 'reading', label: 'Kids Academy', desc: 'Reading & Story Adventures', href: '/student-academy', kind: 'route' },
+      { key: 'reading', label: 'Academy', desc: 'Reading & Critical Thinking', href: '/student-academy', kind: 'route' },
       { key: 'speaking', label: 'Private lessons', desc: 'One-to-one English lessons from age 6', href: '/private-lessons', kind: 'native' },
       { key: 'storyclub', label: 'Story Club', desc: 'Online story groups for children aged 5–8', href: '/story-club', kind: 'route' },
       // Products in the main menu (website assessment, 27 Oct 2026, fix 3: Jay wants easy access; supersedes footer-only).
@@ -73,7 +73,7 @@ const en = {
     navLabel: 'Footer',
     ielts: { label: 'Preparing for IELTS? Visit JurassicIELTS.', href: JI_FOOTER_HREF.en },
     links: [
-      { label: 'Reading & Story Adventures', href: '/student-academy' },
+      { label: 'Reading & Critical Thinking', href: '/student-academy' },
       { label: 'Story Club (ages 5–8)', href: '/story-club' },
       { label: 'Private English lessons', href: '/private-lessons' },
       // ADR-20261223-FAMILY-SITE: the one IELTS line is a separate footer line (footer.ielts), out of the main links.
@@ -158,13 +158,13 @@ const en = {
         {
           key: 'reading',
           label: 'Path 1',
-          title: 'Reading & Story Adventures',
+          title: 'Reading & Critical Thinking',
           bestFor: 'Ages 6–14, placed by readiness across Levels 1–5 (free Story Quest app for ages 6–12)',
           purpose: 'Enjoy real storybooks and learn to explain “why” using details from the text—out loud and in writing.',
           noteTitle: 'Guided by Professor Rex',
           note: 'Four illustrated Story Worlds:',
           worlds: ['Mistwood Harbor', 'Whispering Woods', 'Grand Archive', 'Cloudpeak Observatory'],
-          primary: { label: 'Explore Kids Academy', href: '/student-academy', kind: 'route' },
+          primary: { label: 'Explore Academy', href: '/student-academy', kind: 'route' },
           secondary: { label: 'Try Free Story Quest', href: STORY_QUEST_URL, kind: 'external' },
         },
         {
@@ -227,14 +227,14 @@ const en = {
       rows: [
         {
           key: 'reading',
-          title: '1. Reading & Story Adventures',
+          title: '1. Reading & Critical Thinking',
           ages: 'Ages 6–14',
           entry: [
             { name: 'Story Quest activity (ages 6–12)', price: 'Free', note: '' },
             { name: '45-min Reading & Thinking Placement Consultation', price: '', note: 'Request by email or Zalo: we review a short reading & writing sample and suggest a level.' },
           ],
           ongoing: [
-            { name: 'Small-group & 1-to-1 Kids Academy tuition', price: '', note: 'Placed by readiness (Levels 1–5) after your placement consultation.' },
+            { name: 'Small-group & 1-to-1 Academy tuition', price: '', note: 'Placed by readiness (Levels 1–5) after your placement consultation.' },
           ],
           cta: { label: 'Request a Reading Placement Consultation', href: '/student-academy#diagnostic' },
         },
@@ -271,7 +271,7 @@ const vi: OverhaulContent = {
   nav: {
     items: [
       // Option A, Vietnamese (master's proposal, 15 Nov 2026): needs a native read before merge.
-      { key: 'reading', label: 'Học viện Thiếu nhi', desc: 'Đọc sách & Phiêu lưu truyện', href: '/vi/student-academy/stories', kind: 'native' },
+      { key: 'reading', label: 'Học viện', desc: 'Đọc hiểu và tư duy phản biện', href: '/vi/student-academy', kind: 'native' },
       { key: 'speaking', label: 'Học 1 kèm 1', desc: 'Buổi học tiếng Anh 1 kèm 1 từ 6 tuổi', href: '/private-lessons', kind: 'native' },
       { key: 'storyclub', label: 'Câu lạc bộ Truyện', desc: 'Nhóm học trực tuyến qua truyện cho bé 5–8 tuổi', href: '/story-club', kind: 'route' },
       { key: 'products', label: 'Sách & Bảng giá', short: 'Sản phẩm', desc: '', href: '/products', kind: 'route' },
@@ -287,7 +287,7 @@ const vi: OverhaulContent = {
     navLabel: 'Chân trang',
     ielts: { label: 'Đang luyện thi IELTS? Xem JurassicIELTS.', href: JI_FOOTER_HREF.vi },
     links: [
-      { label: 'Đọc sách & Phiêu lưu truyện (trang tiếng Anh)', href: '/student-academy' },
+      { label: 'Đọc hiểu và tư duy phản biện (trang tiếng Anh)', href: '/student-academy' },
       { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
       { label: 'Học tiếng Anh 1 kèm 1', href: '/private-lessons' },
       { label: 'Khung học thuật', href: '/framework' },
@@ -361,13 +361,13 @@ const vi: OverhaulContent = {
         {
           key: 'reading',
           label: 'Lộ trình 1',
-          title: 'Đọc sách & Phiêu lưu truyện',
+          title: 'Đọc hiểu và tư duy phản biện',
           bestFor: '6–14 tuổi, xếp lớp theo mức độ sẵn sàng qua Level 1–5 (ứng dụng Story Quest miễn phí cho 6–12 tuổi)',
           purpose: 'Yêu thích những cuốn truyện thật và học cách giải thích “vì sao” bằng chi tiết trong bài—cả khi nói lẫn khi viết.',
           noteTitle: 'Đồng hành cùng Giáo sư Rex',
           note: 'Bốn Thế giới truyện minh hoạ:',
           worlds: ['Mistwood Harbor', 'Whispering Woods', 'Grand Archive', 'Cloudpeak Observatory'],
-          primary: { label: 'Xem Học viện Thiếu nhi', href: '/vi/student-academy/stories', kind: 'native' },
+          primary: { label: 'Xem Học viện', href: '/vi/student-academy', kind: 'native' },
           secondary: { label: 'Chơi thử Story Quest miễn phí', href: STORY_QUEST_URL, kind: 'external' },
         },
         {
@@ -430,7 +430,7 @@ const vi: OverhaulContent = {
       rows: [
         {
           key: 'reading',
-          title: '1. Đọc sách & Phiêu lưu truyện',
+          title: '1. Đọc hiểu và tư duy phản biện',
           ages: '6–14 tuổi',
           entry: [
             { name: 'Hoạt động Story Quest (6–12 tuổi)', price: 'Miễn phí', note: '' },
