@@ -17,7 +17,7 @@ const vnd = (amount: number) => `${new Intl.NumberFormat('en-US').format(amount)
 // Every price shows VND and US$ (owner rule). These are the same US$ figures as the product pages (src/money/currency.ts);
 // a serverless function cannot import that module, so tests/digital-delivery.test.ts holds the two together.
 const NO_APPROVED_USD = new Set(['rr-l1-wind-sun-yellow-coat', 'mango-l2', 'thinking-expeditions-l1', 'thinking-expeditions-l2']);
-const FIXED_USD: Record<string, number> = { 'story-workbooks-l1': 15, 'story-workbooks-l2': 10, 'story-workbooks-l3': 10, 'story-workbooks-l4': 10, 'story-workbooks-l5': 10 };
+const FIXED_USD: Record<string, number> = { 'story-workbooks-l1': 10, 'story-workbooks-l2': 10, 'story-workbooks-l3': 10, 'story-workbooks-l4': 10, 'story-workbooks-l5': 10 };
 /** The dong paid, with US$ beside it: the approved figure at the list price, otherwise a conversion marked ≈. */
 function price({ amount, product }: ReceiptData): string {
   const approved = amount === product.amount && !NO_APPROVED_USD.has(product.id);
