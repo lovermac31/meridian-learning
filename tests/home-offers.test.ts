@@ -98,10 +98,10 @@ test('band prices that live in this repo match the Young Learners checkout page'
 // Header wording Option A (Jay, 15 Nov 2026): Kids Academy · Speaking 9–18 · IELTS · Story Club · Books & Prices. IELTS is
 // one link to JurassicIELTS.com ("Move IELTS to jurassicielts.com"); Pricing (/#pricing-options) is no longer a door.
 test('header: family doors (private lessons, Story Club) in the visitor language, no IELTS door', () => {
-  // The academy door opens a page in the visitor's language: only the stories page exists in Vietnamese.
+  // The academy door opens a page in the visitor's language: both languages have a full overview.
   for (const [path, start, lessons, academy] of [
     ['/', '/story-club', '/private-lessons', '/student-academy'],
-    ['/vi', '/vi/story-club', '/vi/private-lessons', '/vi/student-academy/stories'],
+    ['/vi', '/vi/story-club', '/vi/private-lessons', '/vi/student-academy'],
   ] as const) {
     setServerLocation(path);
     const html = renderToStaticMarkup(createElement(Navbar, {

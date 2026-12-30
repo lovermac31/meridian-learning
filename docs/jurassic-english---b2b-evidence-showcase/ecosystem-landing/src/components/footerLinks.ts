@@ -11,7 +11,7 @@ export const FOOTER = {
     navLabel: "Footer",
     exploreLabel: "Explore",
     explore: [
-      { label: "Reading & Story Adventures", href: "/student-academy" },
+      { label: "Reading & Critical Thinking", href: "/student-academy" },
       { label: "Story Club (ages 5–8)", href: "/story-club" },
       { label: "Private English lessons", href: "/private-lessons" },
       { label: "Academic Framework", href: "/framework" },
@@ -58,7 +58,7 @@ export const FOOTER = {
     navLabel: "Chân trang",
     exploreLabel: "Khám phá",
     explore: [
-      { label: "Đọc sách & Phiêu lưu truyện (trang tiếng Anh)", href: "/student-academy" },
+      { label: "Đọc hiểu và tư duy phản biện", href: "/vi/student-academy" },
       { label: "Câu lạc bộ Truyện (5–8 tuổi)", href: "/vi/story-club" },
       { label: "Học tiếng Anh 1 kèm 1", href: "/vi/private-lessons" },
       { label: "Khung học thuật", href: "/vi/framework" },

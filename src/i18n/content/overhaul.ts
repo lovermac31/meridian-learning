@@ -287,7 +287,7 @@ const vi: OverhaulContent = {
     navLabel: 'Chân trang',
     ielts: { label: 'Đang luyện thi IELTS? Xem JurassicIELTS.', href: JI_FOOTER_HREF.vi },
     links: [
-      { label: 'Đọc hiểu và tư duy phản biện (trang tiếng Anh)', href: '/student-academy' },
+      { label: 'Đọc hiểu và tư duy phản biện', href: '/vi/student-academy' },
       { label: 'Câu lạc bộ Truyện (5–8 tuổi)', href: '/story-club' },
       { label: 'Học tiếng Anh 1 kèm 1', href: '/private-lessons' },
       { label: 'Khung học thuật', href: '/framework' },
@@ -439,7 +439,7 @@ const vi: OverhaulContent = {
           ongoing: [
             { name: 'Học phí Học viện nhóm nhỏ & 1 kèm 1', price: '', note: 'Xếp lớp theo mức độ sẵn sàng (Level 1–5) sau buổi tư vấn xếp lớp.' },
           ],
-          cta: { label: 'Gửi yêu cầu tư vấn xếp lớp Đọc', href: '/student-academy#diagnostic' },
+          cta: { label: 'Gửi yêu cầu tư vấn xếp lớp Đọc', href: '/vi/student-academy#diagnostic' },
         },
         {
           key: 'speaking',

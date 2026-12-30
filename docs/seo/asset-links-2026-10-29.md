@@ -106,12 +106,12 @@
 | `/tools/ielts-speaking-part-2-timer` | `https://jurassicielts.com/solutions/cue-card-bank/?utm_source=jurassiclearning&utm_medium=internal&utm_content=tools-ielts-speaking-part-2-timer` | Explore IELTS speaking practice materials |
 | `/vi/cong-cu/dong-ho-ielts-speaking-part-2` | `https://jurassicielts.com/ai-speaking/vi/baseline?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-cong-cu-dong-ho-ielts-speaking-part-2` | Xem buổi đánh giá Speaking trực tiếp |
 | `/vi/cong-cu/dong-ho-ielts-speaking-part-2` | `https://jurassicielts.com/vi/solutions/cue-card-bank/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-cong-cu-dong-ho-ielts-speaking-part-2` | Xem tài liệu luyện IELTS Speaking |
-| `/story-club` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=story-club` | Read Story 1 of each level for free |
+| `/story-club` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=story-club` | Read Mina and the Midnight Drum for free |
 | `/story-club` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=story-club` | Play the free Story Quest game together |
-| `/vi/story-club` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-story-club` | Đọc miễn phí Truyện 1 của mỗi cấp độ |
+| `/vi/story-club` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-story-club` | Đọc miễn phí Mina and the Midnight Drum |
 | `/vi/story-club` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-story-club` | Chơi Story Quest miễn phí cùng con |
 | `/student-academy` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Join the Story Club waiting list · ages 5–8 |
-| `/student-academy` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Read Story 1 of each level for free |
+| `/student-academy` | `https://books.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy` | Read Mina and the Midnight Drum for free |
 | `/student-academy/stories` | `/en/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy-stories` | Join the Story Club waiting list · ages 5–8 |
 | `/student-academy/stories` | `https://story-quest.jurassiclearning.com/?utm_source=jurassiclearning&utm_medium=internal&utm_content=student-academy-stories` | Play the free Story Quest game together |
 | `/vi/student-academy/stories` | `/story-club/reserve?utm_source=jurassiclearning&utm_medium=internal&utm_content=vi-student-academy-stories` | Đăng ký danh sách chờ Story Club · bé 5–8 tuổi |
