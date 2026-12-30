@@ -3,7 +3,6 @@ import { analyticsAllowed, countedAddress } from './analyticsConsent';
 export const GA4_MEASUREMENT_ID = 'G-H334PZMDYW';
 const PRODUCTION_HOSTS = new Set([
   'jurassiclearning.com', 'www.jurassiclearning.com',
-  'jurassicenglish.com', 'www.jurassicenglish.com',
 ]);
 type Gtag = (...args: unknown[]) => void;
 declare global {
