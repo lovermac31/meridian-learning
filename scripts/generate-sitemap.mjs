@@ -125,6 +125,7 @@ const STATIC_EXTRA_URLS = [
     '/ai-speaking/vi/writing/sample',
     '/ai-speaking/writing/demo',
     '/ai-speaking/writing/sample',
+    '/vi/student-academy',
     '/vi/student-academy/stories',
   ].map((pathname) => ({
     loc: `${SITE_URL}${pathname}`,
