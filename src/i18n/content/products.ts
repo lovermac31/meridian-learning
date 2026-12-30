@@ -1065,7 +1065,7 @@ export const PRODUCTS: Product[] = [
     vi: {
       label: 'Tài liệu số · mỗi học viên · bộ cho lớp',
       title: 'Sách bài tập học viên Level 2',
-      problem: 'Học viên Level 2 cần trang tổ chức ý riêng cho mỗi bài học, còn tự soạn những trang đó mỗi tuần thì tốn hàng giờ.',
+      problem: 'Sau khi đọc một truyện tiếng Anh, con có thể giải thích vì sao mình chọn câu trả lời đó không? Với mỗi bài, hãy để con ghi ý chính, tìm một chi tiết trong truyện rồi dùng chi tiết ấy để giải thích bằng tiếng Anh.',
       inside: '58 trang A4 in được: 40 trang theo từng bài, đúng thứ tự Bộ tài liệu Giáo viên Level 2, 10 trang mở đầu truyện và 4 trang lưu niệm (Công cụ tư duy, Hộ chiếu tư duy và giấy khen). Một tệp PDF.',
       forWho: 'Học viên (8–10 tuổi, CEFR A1 → A2) học Level 2 cùng giáo viên, gia sư hoặc phụ huynh. Mười truyện là truyện gốc của Jurassic Learning, bán trong bộ Sách truyện bài tập Level 2 và Mango, the Market Cat; không cần sách đã xuất bản. Mỗi bản quyền cho một học viên; bộ cho lớp 10 học viên giá 1.490.000₫ qua Zalo.',
       unit: 'mỗi học viên · bộ 10 học viên: 1.490.000₫',
