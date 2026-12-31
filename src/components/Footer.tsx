@@ -128,7 +128,9 @@ export const Footer = ({ onNavigate }: FooterProps) => {
             <ul className="flex flex-wrap gap-x-7 gap-y-2 lg:gap-y-0">
               {UTILITY_LINKS.map((href) => footer.links.find((link) => link.href === href)).filter((link) => !!link).map((link) => <li key={link.href}>{footerLink(link)}</li>)}
               <li><a className={LINK} href={vi ? '/vi/so-do-trang' : '/site-map'}>{glue(vi ? 'Sơ đồ trang' : 'Site map')}</a></li>
-              <li><a className={LINK} href="https://worldwiselearning.app">WorldWise Learning</a></li>
+              <li><a className={LINK} href={vi ? '/vi/doc-tieng-anh-tai-nha/' : '/reading-at-home/'}>{vi ? 'Đọc cùng con' : 'Reading at home'}</a></li>
+              <li><a className={LINK} href="/zh/english-reading/" lang="zh-Hans">中文阅读指南</a></li>
+              <li><a className={LINK} href="https://www.worldwiselearning.app">WorldWise Learning</a></li>
             </ul>
             <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-2 lg:mt-0 lg:gap-y-0" aria-label={vi ? 'Mạng xã hội' : 'Social pages'}>
               {SOCIAL_LINKS.map((link) => <li key={link.href}><a className={LINK} href={link.href} rel="me noopener">{link.label}</a></li>)}
