@@ -11,6 +11,7 @@
  *   scaffolded-but-unreleased /vi/* routes are excluded automatically.
  */
 
+import { writeWatchPage } from './watch-pages.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,8 +26,8 @@ const xml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;'
 
 // Video sitemap (27 Oct 2026): one <video:video> per film shown on the page, from the same manifest as its VideoObject.
 // Google's limits: title ≤ 100 characters, description ≤ 2048, duration in whole seconds.
-function videoLines(pathname) {
-  return videosForPath(pathname).flatMap((video) => [
+function videoLines(video) {
+  return [
     '    <video:video>',
     `      <video:thumbnail_loc>${xml(video.thumbnailUrl)}</video:thumbnail_loc>`,
     `      <video:title>${xml(video.name.slice(0, 100))}</video:title>`,
@@ -36,7 +37,7 @@ function videoLines(pathname) {
     `      <video:publication_date>2026-10-27</video:publication_date>`,
     `      <video:family_friendly>yes</video:family_friendly>`,
     '    </video:video>',
-  ]);
+  ];
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -99,7 +100,7 @@ function buildUrl(pathname) {
     `    <loc>${loc}</loc>`,
     ...toolAlternates(pathname),
     ...lastmodLine(pathname),
-    ...videoLines(pathname),
+
     '  </url>',
   ].join('\n');
 }
@@ -186,21 +187,33 @@ async function main() {
   const urlTags = routes.map(buildUrl).join('\n');
   const extraTags = STATIC_EXTRA_URLS.filter((entry) => !isMovedToJurassicielts(new URL(entry.loc).pathname) && !isHeldAiSpeaking(new URL(entry.loc).pathname)).map(buildStaticUrl).join('\n');
 
-  const xml = [
+  const watch = [];
+  const seen = new Set();
+  for (const route of published) {
+    if (route.startsWith('/vi/')) continue;
+    for (const video of videosForPath(route)) {
+      if (seen.has(video.slug)) continue;
+      seen.add(video.slug);
+      const url = await writeWatchPage(distDir, video);
+      watch.push('  <url>', '    <loc>' + xml(url) + '</loc>', ...videoLines(video), '  </url>');
+    }
+  }
+  const documentXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
     urlTags,
     extraTags,
+    ...watch,
     '</urlset>',
     '', // trailing newline
   ].join('\n');
 
   await fs.mkdir(distDir, { recursive: true });
-  await fs.writeFile(path.join(distDir, 'sitemap.xml'), xml, 'utf8');
+  await fs.writeFile(path.join(distDir, 'sitemap.xml'), documentXml, 'utf8');
 
-  const datedCount = (xml.match(/<lastmod>/g) ?? []).length;
+  const datedCount = (documentXml.match(/<lastmod>/g) ?? []).length;
   const totalCount = routes.length + STATIC_EXTRA_URLS.length;
-  console.log(`[generate-sitemap] wrote ${routes.length} URLs (+${STATIC_EXTRA_URLS.length} static) to dist/sitemap.xml`);
+  console.log(`[generate-sitemap] wrote ${routes.length} URLs, ${seen.size} watch pages (+${STATIC_EXTRA_URLS.length} static) to dist/sitemap.xml`);
   console.log(
     lastmodResolver.status === 'ok'
       ? `[generate-sitemap] lastmod from per-page git history on ${datedCount}/${totalCount} URLs (others omitted: shared-pool pages, other-project pages and sweep-only history are never stamped)`

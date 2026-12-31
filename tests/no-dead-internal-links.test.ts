@@ -17,7 +17,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { register } from 'node:module';
 import { join } from 'node:path';
-import { getClientOnlyRoutes, getPrerenderRoutes } from '../src/lib/routeMetadata';
+import { videosForPath } from '../src/lib/videoSeo';
+import { isMovedToJurassicielts } from '../src/config/movedToJurassicielts';
+import { isHeldPhonicsPage } from '../src/config/phonicsHold';
+import { getExpectedPublicIndexableRoutes, getClientOnlyRoutes, getPrerenderRoutes } from '../src/lib/routeMetadata';
 
 // Some English routes lazy-load the BotUI chat, whose .scss import tsx cannot
 // load. Stylesheets carry no links, so they load as empty modules here.
@@ -65,6 +68,22 @@ const VERCEL_MATCHERS = [...(vercel.rewrites ?? []), ...(vercel.redirects ?? [])
 // Vite multi-page inputs and their build-time VI copy (vite.config.ts input,
 // scripts/prerender-yl-vi.mjs). They live outside the SPA router and public/.
 const STATIC_PAGES = new Set(['/young-learners-speaking', '/vi/luyen-noi-ielts', '/site-map', '/vi/so-do-trang']);
+
+// generate-sitemap.mjs also builds watch pages. Only recognise a published
+// film when its public video, poster and transcript sources are present.
+for (const route of getExpectedPublicIndexableRoutes()) {
+  if (route.startsWith('/vi/') || isMovedToJurassicielts(route) || isHeldPhonicsPage(route)) continue;
+  for (const { slug } of videosForPath(route)) {
+    const files = ['video.mp4', 'poster.webp', 'en.vtt'];
+    if (files.every(file => existsSync(join(ROOT, 'public', 'videos', slug, file)))) {
+      STATIC_PAGES.add('/watch/' + slug);
+    }
+  }
+}
+test('only public watch routes resolve', () => {
+  assert.ok(isServed('/watch/student-workbook-l2'));
+  assert.ok(!isServed('/watch/not-a-real-film'));
+});
 
 function servedByPublic(pathname: string) {
   const file = join(ROOT, 'public', decodeURIComponent(pathname));
