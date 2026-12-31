@@ -59,7 +59,17 @@ const toolPairs = [
   ['/tools/ielts-band-score-calculator', '/vi/cong-cu/tinh-diem-ielts'],
   ['/tools/ielts-speaking-part-2-timer', '/vi/cong-cu/dong-ho-ielts-speaking-part-2'],
 ];
+const published = new Set();
 function toolAlternates(pathname) {
+  // Include only reciprocal translations that are actually in this release.
+  if (/^\/(vi\/)?(products|thinking-cycle|series|student-academy)(\/|$)/.test(pathname)) {
+    const en = pathname.replace(/^\/vi\//, '/');
+    const vi = '/vi' + en;
+    if (published.has(en) && published.has(vi)) {
+      return [['en', en], ['vi', vi], ['x-default', en]].map(([lang, path]) =>
+        `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_URL}${path}" />`);
+    }
+  }
   const seoPage = getSeoPage(pathname);
   if (seoPage) {
     if (isInternationalMarketPath(seoPage.path)) return (getInternationalAlternates(pathname) ?? []).map(
@@ -171,6 +181,7 @@ const isHeldAiSpeaking = (pathname) => /^\/ai-speaking\/(?:vi\/)?(?:exam|solutio
 async function main() {
   // Pages moved to jurassicielts.com (redirected in vercel.json) leave the sitemap, as do the held phonics pages.
   const routes  = getExpectedPublicIndexableRoutes().filter((route) => { const p = typeof route === 'string' ? route : route.path ?? route; return !isMovedToJurassicielts(p) && !isHeldAiSpeaking(p) && !isHeldPhonicsPage(p); });
+  for (const route of routes) published.add(typeof route === "string" ? route : route.path);
   const urlTags = routes.map(buildUrl).join('\n');
   const extraTags = STATIC_EXTRA_URLS.filter((entry) => !isMovedToJurassicielts(new URL(entry.loc).pathname) && !isHeldAiSpeaking(new URL(entry.loc).pathname)).map(buildStaticUrl).join('\n');
 
