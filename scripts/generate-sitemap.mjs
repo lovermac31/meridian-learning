@@ -111,6 +111,7 @@ function buildUrl(pathname) {
  * discovered by search engines without touching routeMetadata.ts.
  */
 const STATIC_EXTRA_URLS = [
+  ...['/reading-at-home/', '/vi/doc-tieng-anh-tai-nha/', '/zh/english-reading/'].map(pathname => ({ loc: SITE_URL + pathname })),
   ...['/site-map', '/vi/so-do-trang'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
   // Rename announcement pages in public/new-name/, listed at their canonical (trailing slash) addresses.
   ...['/new-name/en/', '/new-name/vi/'].map(pathname => ({ loc: `${SITE_URL}${pathname}` })),
