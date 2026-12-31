@@ -111,6 +111,10 @@ export function ProductVideo({ slug, locale, id, fallbackTitle = '', mutedLine =
             ))}
           </span>
         </span>
+        {/* IELTS and baseline films are outside the public Jurassic Learning catalogue. */}
+        {!/^(ielts-|baseline$|writing-baseline$)/.test(slug) && <a className="inline-block py-2 font-semibold underline" href={'/watch/' + slug}>
+          {locale === 'vi' ? 'Xem video riêng và đọc lời thoại tiếng Anh' : 'Watch with English transcript'}
+        </a>}
         {mutedLine && <span className="mt-1.5 block">{copy.muted}</span>}
         {note && <span className="mt-1.5 block">{note}</span>}
       </figcaption>
