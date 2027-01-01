@@ -251,7 +251,7 @@ const staticRoutes: Record<string, StaticRouteDefinition> = {
       description: 'Nathaniel Jay Adams leads the education work presented by Jurassic Learning and WorldWise Learning.',
       worksFor: [
         { '@id': 'https://jurassiclearning.com/#organization' },
-        { '@type': 'Organization', name: 'WorldWise Learning', url: 'https://www.worldwiselearning.app/' },
+        { '@type': 'Organization', '@id': 'https://www.worldwiselearning.app/#organization', name: 'WorldWise Learning', url: 'https://www.worldwiselearning.app/' },
       ],
     }],
   },
@@ -1293,11 +1293,13 @@ function resolveRouteMetadataBase(pathname: string): RouteMetadata {
     }] : [{
       '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE_URL}/#jay-adams`,
       name: 'Nathaniel Jay Adams', alternateName: ['Mr. Jay Adams', 'Jay Adams', 'thầy Jay'],
+      url: 'https://jurassiclearning.com/about/nathaniel-jay-adams',
+      sameAs: ['https://www.linkedin.com/in/jayadams/', 'https://x.com/WorldWiseJay'],
       nationality: { '@type': 'Country', name: 'United States' },
       workLocation: { '@type': 'Place', name: 'Hanoi, Vietnam' },
       homeLocation: { '@type': 'Place', name: 'Hanoi, Vietnam' },
       jobTitle: ['Founder and Lead Coach', 'Founder and AI Systems Architect'],
-      worksFor: [{ '@id': `${SITE_URL}/#organization` }, { '@type': 'Organization', name: 'WorldWise Learning', url: 'https://www.worldwiselearning.app/' }],
+      worksFor: [{ '@id': `${SITE_URL}/#organization` }, { '@type': 'Organization', '@id': 'https://www.worldwiselearning.app/#organization', name: 'WorldWise Learning', url: 'https://www.worldwiselearning.app/' }],
       hasCredential: [
         { '@type': 'EducationalOccupationalCredential', name: 'CELTA', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'Cambridge' } },
         { '@type': 'EducationalOccupationalCredential', name: 'Advanced TEFL Certificate (120 hours)', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'International TESOL TEFL Academy' } },
